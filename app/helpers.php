@@ -199,6 +199,26 @@ function renderRatingBar($rating)
     return $progressBarHtml;
 }
 
+function nameTrainSeat($str) {
+    $typeParts = explode('-', $str);
+    $typeName = '';
+    switch ($typeParts[0]) {
+        case 'adult':
+            $typeName = 'Người lớn';
+            break;
+        case 'child':
+            $typeName = 'Trẻ em';
+            break;
+        // Thêm các trường hợp khác nếu có
+        default:
+            $typeName = 'Khác';
+    }
+
+    // Nếu có số thứ tự, thêm vào tên
+    $typeDisplay = isset($typeParts[1]) ? "$typeName {$typeParts[1]}" : $typeName;
+    return $typeDisplay;
+}
+
 function underscoreToStr($str)
 {
     switch ($str) {

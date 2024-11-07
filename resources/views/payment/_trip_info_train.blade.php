@@ -4,7 +4,7 @@
         <div class="d-flex justify-content-between w-100 pointer">
             <div class="fw-bold fs-5 mb-0 text-black">Tạm tính</div>
             <div class="d-flex align-items-center gap-1">
-                <p class="fw-bold fs-5 mb-0">1.500.000 đ</p>
+                <p class="fw-bold fs-5 mb-0">{{ formatCurrency((int)(array_sum(array_column($seatList, 'fareSeat')) * 1000)) }}</p>
                 <i class="fa-solid fa-angle-down p-1" id="totalAmount"></i>
             </div>
         </div>

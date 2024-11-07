@@ -83,9 +83,10 @@ Route::prefix('/route-search')->group(function () {
 });
 
 
-Route::get('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
+Route::any('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
+Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
 //payment
 Route::get('/payment', [PaymentController::class, 'showPaymentPage'])->name('payment');
