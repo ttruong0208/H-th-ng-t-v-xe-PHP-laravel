@@ -116,7 +116,7 @@
                                     <span class="flag-icon">🇻🇳</span> (+84)
                                 </span>
                             </div>
-                            <input type="text" class="form-control" id="phoneInput" value="0966105411">
+                            <input type="text" class="form-control" id="phoneInput" value="">
                             <div class="input-group-append">
                                 <button class="btn btn-outline-secondary clear-btn" type="button"
                                     onclick="clearInput('phoneInput')">
@@ -128,7 +128,7 @@
                         </div>
 
                         <div class="input-group mb-4">
-                            <input type="email" class="form-control" id="emailInput" value="nguyenvana@gmail.com">
+                            <input type="email" class="form-control" id="emailInput" value="">
                             <div class="input-group-append">
                                 <button class="btn btn-outline-secondary clear-btn" type="button"
                                     onclick="clearInput('emailInput')">
@@ -141,7 +141,7 @@
                         </div>
 
                         <div class="input-group mb-4">
-                            <input type="text" class="form-control" id="idInput" value="08937466267184">
+                            <input type="text" class="form-control" id="idInput" value="">
                             <div class="input-group-append">
                                 <button class="btn btn-outline-secondary clear-btn" type="button"
                                     onclick="clearInput('idInput')">
@@ -161,15 +161,14 @@
 
 <div class="total-amount-train">
     <div class="left-total-amount-train">
-        <button onclick="navigateStep('previous', '{{ $key }}')"> Quay lại</button>
-        <span class="selected-seats"> Ghế: </span><span class="left-seat-train"></span>
-    </div>    
-    <div class="right-total-amount-train ">
-        <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
-        </div>
+        <button onclick="navigateStep('previous', '{{ $key }}')"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
         <div>
-            <button onclick="navigateStep('next', '{{ $key }}')">Tiếp tục <i
-                    class="fa-solid fa-arrow-right"></i></button>
+            <button onclick="navigateStep('next', '{{ $key }}')">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>  
+    <div class="right-total-amount-train ">
+        <span class="selected-seats"> Ghế: <span class="left-seat-train"></span></span>
+        <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
         </div>
     </div>
 </div>
