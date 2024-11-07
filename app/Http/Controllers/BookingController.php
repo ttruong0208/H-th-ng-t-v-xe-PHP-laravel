@@ -366,7 +366,7 @@ class BookingController extends Controller
                 $seatMaps[$carriageId] = null;
             }
         }
-
+        [$departure_place, $arrival_place] = Str::of($seatInfo['name'])->explode(' - ');
         // $data = array_merge(
         //     [
         //         'seatMaps' => $seatMaps,
@@ -374,11 +374,13 @@ class BookingController extends Controller
         //     $seatInfo
         // );
 
-        // dd($d);
+        // dd($data);
 
         return view('payment.train_bookingconfirmation', array_merge(
             [
                 'seatMaps' => $seatMaps,
+                'departure_place' => $departure_place,
+                'arrival_place' => $arrival_place,
             ],
             $seatInfo
         ));

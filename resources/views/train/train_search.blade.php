@@ -847,6 +847,7 @@
             $(".wrap-coupon-train").removeClass('active');
             carriage.addClass('active');
             let trainId = carriage.data('physical-train-id');
+            let carriageNumber = carriage.data('carriage-number') ?? 0;
             let carriageId = carriage.data('physical-carriage-id');
             console.log(trainId, carriageId);
             $(`.card-body-train #template-seat-${trainId}`).html(`
@@ -857,7 +858,7 @@
                     </div>`);
             // /api/info/tau-hoa/seat-map
             $.ajax({
-                url: "/api/info/tau-hoa/seat-map",
+                url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
                 type: 'POST',
                 data: {
                     trainId,

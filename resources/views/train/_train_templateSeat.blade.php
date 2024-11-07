@@ -67,6 +67,8 @@
                                                             <div class="seat-choose-item seat-container"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                 data-full-code="{{ $seat['full_code'] }}"
+                                                                data-carriage-number="{{ $carriageNumber ?? 0 }}"
+                                                                data-seat-type="{{ $seat['seat_type'] ?? "" }}"
                                                                 data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
                                                                 data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? [] }}"
                                                                 data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? [] }}"
@@ -132,7 +134,7 @@
                 <div class="wrap-shipSeat">
                     @foreach ($seatMap['data'] as $i => $carriage)
                         <div class="shipSeat gap-3 mb-3 border border-1 rounded-3 p-2">
-                            <div class="d-flex align-self-center fw-bold">Khoang {{ $i + 1 }}</div>
+                            <div class="d-flex align-self-center fw-bold">Khoang {{ $carriage['carriage_number'] }}</div>
                             <div class="bg-secondary-subtle p-4 align-self-center rounded">
                                 @foreach ($carriage as $y => $seats)
                                     <div class=" d-flex gap-5 align-items-center">
@@ -149,8 +151,13 @@
                                                 <td class="seat">
                                                     <div class="seat-choose-item seat-container"
                                                         data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                        data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
+                                                        data-carriage-number="{{ $carriageNumber ?? 0 }}"
+                                                        data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? [] }}"
+                                                        data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? [] }}"
                                                         data-full-code="{{ $seat['full_code'] }}"
                                                         data-seat-code="{{ $seat['seat_code'] }}"
+                                                        data-seat-type="{{ $seat['seat_type'] ?? "" }}"
                                                         data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
                                                         {!! renderSeat(3, $seat['seat_code']) !!}
                                                     </div>
@@ -209,6 +216,8 @@
             const seatCode = $(this).data('seat-code');
             const seatFare = parseInt($(this).data('fare-seat'));
             const fullCode = $(this).data('full-code');
+            const seatType = $(this).data('seat-type');
+            const carriageNumber = $(this).data('carriage-number');
 
             const ticketId = $(this).data('ticket-id');
             const physicalSeatId = $(this).data('physical-seat-id');
@@ -230,6 +239,8 @@
                             // Nếu type trùng, cập nhật fareSeat và fullCode
                             listSeatChoosed[key].fareSeat = seatFare; // Giá trị mới cho fareSeat
                             listSeatChoosed[key].fullCode = fullCode; // Giá trị mới cho fullCode
+                            listSeatChoosed[key].seatType = seatType;
+                            listSeatChoosed[key].carriageNumber = carriageNumber,
                             listSeatChoosed[key].ticketId = ticketId;
                             listSeatChoosed[key].physicalSeatId = physicalSeatId;
                             listSeatChoosed[key].physicalCarriageId = physicalCarriageId;
@@ -245,6 +256,8 @@
                         listSeatChoosed[seatCode] = {
                             fareSeat: seatFare,
                             fullCode: fullCode,
+                            seatType: seatType,
+                            carriageNumber: carriageNumber,
                             type: selectedType,
                             ticketId: ticketId,
                             physicalSeatId: physicalSeatId,

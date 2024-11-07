@@ -10,13 +10,13 @@
             <div class="d-flex flex-column w-100 justify-content-start mb-1 pt-1">
                 <div class="d-flex flex-row">
                     <p class="mb-0 text-white fw-bold" style="line-height: 24px; letter-spacing: 0px;">
-                        Chuyến tàu SP06
+                        Chuyến tàu {{ $segments['train_number'] }}
                     </p>
                 </div>
                 <div class="d-flex align-items-center">
                     <p class="fw-normal text-nowrap text-white mb-0"
                         style="font-size: 14px; line-height: 20px; letter-spacing: 0px;">
-                        <span class="fw-medium">10:30 • Thứ Sáu, 20/10/2023</span>
+                        <span class="fw-medium">{{$segments['pickup_time']}} • {{formatDateTime($segments['departure_time'], "D, d/m/Y", 0, 0, 'vi')}}</span>
                     </p>
                 </div>
             </div>
@@ -31,7 +31,7 @@
                         <p class="fw-normal text-nowrap mb-0" style="line-height: 20px; letter-spacing: 0px;">
                             Tuyến</p>
                         <span class="fw-medium text-end mb-0 " style="font-size: 14px; line-height: 20px;">
-                            Hà Nội - Sài Gòn
+                            {{ $name }}
                         </span>
                     </div>
                     <div class="d-flex justify-content-between gap-5">
@@ -39,7 +39,7 @@
                             Đơn vị
                         </p>
                         <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
-                            Đường sắt Việt Nam
+                            {{ $segments['operating'] == ' VNR' ? "Đường sắt Việt Nam" : "Dịch vụ tàu khác" }}
                         </span>
                     </div>
                     <div class="d-flex justify-content-between gap-5">
@@ -47,7 +47,7 @@
                             Thời gian
                         </p>
                         <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
-                            10:30 • Thứ Sáu, 20/10/2023
+                            {{$segments['pickup_time']}} • {{formatDateTime($segments['departure_time'], "D, d/m/Y", 0, 0, 'vi')}}
                         </span>
                     </div>
                     <div class="d-flex justify-content-between gap-5">
@@ -55,7 +55,7 @@
                             Chuyến tàu
                         </p>
                         <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
-                            Chuyến SP05
+                            Chuyến {{$segments['train_number']}}
                         </span>
                     </div>
                     <div class="d-flex justify-content-between gap-5">
@@ -63,7 +63,9 @@
                             Toa tàu
                         </p>
                         <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
-                            Toa 1 (Ghế mềm), Toa 8 (Ghế cứng)
+                            @foreach ($seatList as $id => $ticket)
+                                (Toa {{ $ticket['carriageNumber'] }} - Ghế {{ $id }}),
+                            @endforeach
                         </span>
                     </div>
                     <div class="d-flex justify-content-between gap-5">
@@ -71,7 +73,7 @@
                             Số lượng
                         </p>
                         <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
-                            3 vé
+                            {{ count($seatList) }} vé
                         </span>
                     </div>
                     <div class="w-100">
@@ -81,7 +83,7 @@
                             </p>
                             <div class="d-flex align-items-center gap-sm-1 pointer">
                                 <p class="fw-bold mb-0" style="font-size: 14px; line-height: 20px; letter-spacing: 0px">
-                                <div class="fw-bold">A1, A2, A3</div>
+                                <div class="fw-bold">{{ implode(', ', array_keys($seatList)) }}</div>
                                 </p>
                                 <img class="icon-expand-less"
                                     src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg"
@@ -90,23 +92,19 @@
                         </div>
                         <div class="d-flex flex-column gap-2 mt-2 overflow-auto">
                             <div class="d-flex justify-content-end">
-                                <p class="fw-normal mb-0"
-                                    style="line-height: 20px; letter-spacing: 0px;font-size: 14px;">
-                                    Toa 01: Ghế A1, Ghế A2
-                                </p>
-                            </div>
-                            <div class="d-flex justify-content-end">
-                                <p class="fw-normal mb-0"
-                                    style="line-height: 20px; letter-spacing: 0px;font-size: 14px;">
-                                    Toa 8: Ghế A3
-                                </p>
+                                @foreach ($seatList as $id => $ticket)
+                                    <p class="fw-normal mb-0"
+                                        style="line-height: 20px; letter-spacing: 0px;font-size: 14px;">
+                                        Toa {{ $ticket['carriageNumber'] }}: Ghế {{ $id }},
+                                    </p>
+                                @endforeach
                             </div>
                         </div>
                         <div class="overflow-auto d-flex flex-row coupon-container-train pt-2 pb-2"
                             style="width: 500px">
                             <div class="locomotive">
                                 <div class="boxTrain"> </div>
-                                <div class="textTrain">SE6</div>
+                                <div class="textTrain">{{$segments['train_number']}}</div>
                             </div>
                             {{-- Khoang tau  --}}
                             @foreach ($carriages as $i => $carriage)
@@ -292,42 +290,33 @@
                             <div class="d-flex align-items-center gap-sm-1">
                                 <p class="fw-bold mb-0"
                                     style="font-size: 14px; line-height: 20px; letter-spacing: 0px">
-                                    1.800.000 đ
+                                    {{ formatCurrency((int)array_sum(array_column($seatList, 'fareSeat')) * 1000) }}
                                 </p>
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg"
                                     alt="icon-expand-less" width="20" height="20">
                             </div>
                         </div>
                         <div class="pt-2 d-none" id="showTotalAmountModal">
-                            <div class="d-flex justify-content-between">
-                                <p class="label color--darkness">Giá vé</p>
-                                <div class="d-flex flex-column">
-                                    <div class="text-end">
-                                        <p class="mb-0 fw-medium">600.000đ x 1</p>
-                                        <p class="mb-0"
-                                            style="font-size: 12px;color: rgb(133, 133, 133) !important;">Mã
-                                            ghế/giường: A1</p>
-                                    </div>
-                                    <div class="text-end">
-                                        <p class="mb-0 fw-medium">600.000đ x 1</p>
-                                        <p class="mb-0"
-                                            style="font-size: 12px;color: rgb(133, 133, 133) !important;">Mã
-                                            ghế/giường: A2</p>
-                                    </div>
-                                    <div class="text-end">
-                                        <p class="mb-0 fw-medium">600.000đ x 1</p>
-                                        <p class="mb-0"
-                                            style="font-size: 12px;color: rgb(133, 133, 133) !important;">Mã
-                                            ghế/giường: A3</p>
+                            @foreach ($seatList as $id => $ticket)
+                                <div class="d-flex justify-content-between">
+                                    <p class="label color--darkness">Giá vé</p>
+                                    <div class="d-flex flex-column">
+                                        <div class="text-end">
+                                            <p class="mb-0 fw-medium">{{ formatCurrency((int) ($ticket['fareSeat'] * 1000)) }} x 1</p>
+                                            <p class="mb-0"
+                                                style="font-size: 12px;color: rgb(133, 133, 133) !important;">(Toa
+                                                {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="d-flex justify-content-between mt-1">
+                            @endforeach
+
+                            {{-- <div class="d-flex justify-content-between mt-1">
                                 <p class="label color--darkness">Bảo hiểm chuyến đi</p>
                                 <div class="text-end">
                                     <p class="mb-0">60.000đ</p>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                     <div class="d-flex flex-column gap-2" data-bs-toggle="offcanvas" data-bs-target="#changeRight"
@@ -338,16 +327,15 @@
                                     alt="pickup-icon" width="16" height="16">
                                 <p class="mb-0 fw-bold" style="line-height: 20px; letter-spacing: 0px;">Điểm đón</p>
                             </div>
-                            <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer">Thay đổi</p>
                         </div>
                         <div class="gap-1 d-flex flex-column mb-0">
-                            <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">Hà Nội</p>
-                            <p class="mb-0 fw-normal mb-0 text-secondary"
+                            <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">Ga {{ $departure_place }}</p>
+                            {{-- <p class="mb-0 fw-normal mb-0 text-secondary"
                                 style="line-height: 20px; letter-spacing: 0px;">
                                 123 Đường ABC, Quận XYZ
-                            </p>
+                            </p> --}}
                             <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
-                                Dự kiến đón lúc: 08:00 20/10/2023
+                                Dự kiến đón lúc: {{$segments['pickup_time']}} • {{formatDateTime($segments['departure_time'], "D, d/m/Y", 0, 0, 'vi')}}
                             </span>
                         </div>
                     </div>
@@ -359,16 +347,15 @@
                                     alt="dropoff-icon" width="16" height="16">
                                 <p class="mb-0 fw-bold" style="line-height: 20px; letter-spacing: 0px;">Điểm trả</p>
                             </div>
-                            <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer">Thay đổi</p>
                         </div>
                         <div class="gap-1 d-flex flex-column mb-0">
-                            <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">Sài Gòn</p>
-                            <p class="mb-0 fw-normal mb-0 text-secondary"
+                            <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">Ga {{ $arrival_place }}</p>
+                            {{-- <p class="mb-0 fw-normal mb-0 text-secondary"
                                 style="line-height: 20px; letter-spacing: 0px;">
                                 456 Đường DEF, Quận UVW
-                            </p>
+                            </p> --}}
                             <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
-                                Dự kiến trả lúc: 18:00 20/10/2023
+                                Dự kiến trả lúc: {{$segments['dropoff_time']}} • {{formatDateTime($segments['arrival_time'], "D, d/m/Y", 0, 0, 'vi')}}
                             </span>
                         </div>
                     </div>
