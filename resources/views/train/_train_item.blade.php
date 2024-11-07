@@ -587,7 +587,7 @@
                                             <i class="fa-solid fa-ticket"></i>
                                             <small>Đã mua vé</small>
                                         </div>
-                                    </div> --}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
