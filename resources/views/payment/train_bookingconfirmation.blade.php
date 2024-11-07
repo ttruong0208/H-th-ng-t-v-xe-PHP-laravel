@@ -162,7 +162,8 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
-                        <form action="#" method="POST" accept-charset="UTF-8" id="bookingForm">
+                        <form action="{{ route('booking.train.store') }}" method="POST" accept-charset="UTF-8"
+                            id="bookingForm">
                             <!-- Đăng nhập -->
                             <div class="d-flex justify-content-between align-items-center border border-secondary rounded mb-3"
                                 style="padding: 12px 12px 12px 16px">
@@ -173,133 +174,78 @@
                             </div>
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
                             <ul class="list-group" id="list-user-form">
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
-                                    style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem1')">
-                                    <span class="fw-bold">Người lớn 1</span>
-                                    <i class="fa-solid fa-chevron-up"></i>
-                                </li>
-                                <div class="collapse show" id="collapseItem1">
-                                    <div class="card card-body border-0 p-3 mb-3 shadow-sm">
-                                        <div class="form-input mb-3">
-                                            <label for="name1" class="form-label">Tên người đi <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="name1" name="customer_name"
-                                                placeholder="Nhập tên người đi" value="Tên mẫu" required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="id1" class="form-label">CMND/CCCD <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="id1" name="customer_id"
-                                                placeholder="Nhập CMND/CCCD" value="0123456789" required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="seat1" class="form-label">Vị trí ghế ngồi <span
-                                                    class="text-danger">*</span></label>
-                                            <select class="form-select" id="seat1">
-                                                <option selected>Vị Trí</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
-                                    style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem2')">
-                                    <span class="fw-bold">Người lớn 2</span>
-                                    <i class="fa-solid fa-chevron-up"></i>
-                                </li>
-                                <div class="collapse show" id="collapseItem2">
-                                    <div class="card card-body border-0 p-3 mb-3 shadow-sm">
-                                        <div class="form-input mb-3">
-                                            <label for="name2" class="form-label">Tên người đi <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="name2" name="customer_name"
-                                                placeholder="Nhập tên người đi" value="Tên mẫu" required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="id2" class="form-label">CMND/CCCD <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="id2" name="customer_id"
-                                                placeholder="Nhập CMND/CCCD" value="0123456789" required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="seat2" class="form-label">Vị trí ghế ngồi <span
-                                                    class="text-danger">*</span></label>
-                                            <select class="form-select" id="seat2">
-                                                <option selected>Vị Trí</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
-                                            </select>
+                                @php
+                                    $i = 0;
+                                @endphp
+                                @foreach ($seatList as $seatId => $seat)
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
+                                        style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem1')">
+                                        <span class="fw-bold">{{ nameTrainSeat($seat['type']) }}</span>
+                                        <i class="fa-solid fa-chevron-up"></i>
+                                    </li>
+                                    <div class="collapse show" id="collapseItem1" data-fullCode="{{ $seat['fullCode'] }}">
+                                        <div class="card card-body border-0 p-3 mb-3 shadow-sm">
+                                            <div class="form-input mb-3">
+                                                <label for="name1" class="form-label">Tên người đi <span
+                                                        class="text-danger">*</span></label>
+                                                <!-- Đặt tên với cấu trúc mảng -->
+                                                <input class="form-control" type="text" id="name-{{ $seatId }}"
+                                                    name="passengers[{{ $i }}][name]"
+                                                    placeholder="Nhập tên người đi" required>
+                                            </div>
+                                            <div class="form-input mb-3">
+                                                <label for="id1" class="form-label">CMND/CCCD <span
+                                                        class="text-danger">*</span></label>
+                                                <input class="form-control" type="text"
+                                                    id="identification-{{ $seatId }}"
+                                                    name="passengers[{{ $i }}][identification]"
+                                                    placeholder="Nhập CMND/CCCD" required>
+                                            </div>
+                                            <div class="form-input mb-3">
+                                                <label for="seat1" class="form-label">Vị trí ghế ngồi <span
+                                                        class="text-danger">*</span></label>
+                                                <select class="form-select" id="seat-{{ $seatId }}"
+                                                    name="passengers[{{ $i }}][seat]">
+                                                    @foreach ($seatList as $key => $seatOption)
+                                                        <option value="{{ $key }}"
+                                                            {{ $key == $seatId ? 'selected' : '' }}>
+                                                            {{ $key }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-
-                                <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
-                                    style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem3')">
-                                    <span class="fw-bold">Trẻ em 1</span>
-                                    <i class="fa-solid fa-chevron-up"></i>
-                                </li>
-                                <div class="collapse show" id="collapseItem3">
-                                    <div class="card card-body border-0 p-3 mb-3 shadow-sm">
-                                        <div class="form-input mb-3">
-                                            <label for="name3" class="form-label">Tên người đi <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="name3"
-                                                name="customer_name" placeholder="Nhập tên người đi" value="Tên mẫu"
-                                                required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="id3" class="form-label">CMND/CCCD <span
-                                                    class="text-danger">*</span></label>
-                                            <input class="form-control" type="text" id="id3" name="customer_id"
-                                                placeholder="Nhập CMND/CCCD" value="0123456789" required>
-                                        </div>
-                                        <div class="form-input mb-3">
-                                            <label for="seat3" class="form-label">Vị trí ghế ngồi <span
-                                                    class="text-danger">*</span></label>
-                                            <select class="form-select" id="seat3">
-                                                <option selected>Vị Trí</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
+                                    @php
+                                        $i++;
+                                    @endphp
+                                @endforeach
                             </ul>
-
-
-
-
-
-
                             <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
-
-                            <input name="_token" type="hidden" value="dummy_csrf_token" />
+                            <input name="_token" type="hidden" value="{{ csrf_token() }}" />
                             <!-- Data form booking -->
-                            <input type="hidden" name="trip_code" value="Mã_chuyến_dummy">
-                            <input type="hidden" name="seats" value="Ghế_dummy">
-                            <input type="hidden" name="price" value="1000000">
-                            <input type="hidden" name="pickup_id" value="pickup_id_dummy">
-                            <input type="hidden" name="drop_off_info" value="drop_off_info_dummy">
-                            <input type="hidden" name="drop_off_point_id" value="drop_off_point_id_dummy">
-                            <input type="hidden" name="data" value="data_dummy">
+                            <input type="hidden" name="trip_code" value="{{ $tripCode }}">
+                            <input type="hidden" name="seats" value={{ json_encode($seatList) }}>
+                            <input type="hidden" name="price"
+                                value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
+                            <input type="hidden" name="physical_train_id" value="{{ $physical_train_id }}">
+                            <input type="hidden" name="train_id" value="{{ $train_id }}">
+                            <input type="hidden" name="name" value="{{ $name }}">
+                            <input type="hidden" name="data"
+                                value="{{ json_encode(array_merge($seatMaps, $carriages, $segments)) }}">
                             <!-- end set data booking for form -->
 
                             <div class="form-input mb-3">
-                                <label for="name">Tên người đi <span class="text-danger">*</span></label>
+                                <label for="name">Tên người đặt <span class="text-danger">*</span></label>
                                 <input class="form-control" type="text" id="name" name="customer_name"
-                                    placeholder="Nhập tên người đi" value="Tên mẫu" required>
+                                    placeholder="Nhập tên người đặt" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
                                 <input class="form-control" type="text" id="phone" name="customer_phone"
-                                    placeholder="Nhập số điện thoại" value="0123456789" required>
+                                    placeholder="Nhập số điện thoại" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
@@ -307,7 +253,7 @@
                                 <label for="email">Email để nhận thông tin đặt chỗ <span
                                         class="text-danger">*</span></label>
                                 <input class="form-control" type="email" id="email" name="customer_email"
-                                    placeholder="Nhập email để nhận thông tin" value="email@mau.com" required>
+                                    placeholder="Nhập email để nhận thông tin" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
@@ -315,9 +261,7 @@
                                 style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
                                 <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng
-                                    và
-                                    liên hệ khi
-                                    cần thiết.</p>
+                                    và liên hệ khi cần thiết.</p>
                             </div>
                         </form>
                     </div>

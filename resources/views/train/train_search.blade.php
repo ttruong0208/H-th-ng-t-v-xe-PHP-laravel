@@ -248,7 +248,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- /////// lọc mobile///////// -->
     <div id="floating" class="floating-container">
         <button onclick="openFilterModal()">
@@ -808,17 +808,14 @@
             });
         });
 
-        function nextStep(step) {
-            document.querySelector('.wizard-step.active').classList.remove('active');
-            document.getElementById('step' + step).classList.add('active');
-        }
+        // function nextStep(step) {
+        //     console.log(step);
 
-        function prevStep(step) {
-            document.querySelector('.wizard-step.active').classList.remove('active');
-            document.getElementById('step' + step).classList.add('active');
-        }
+
+        // }
 
         $('.coupon-container-train').on('click', '.wrap-coupon-train', function() {
+            localStorage.removeItem('listSeatChoosed');
             let carriage = $(this);
             $(".wrap-coupon-train").removeClass('active');
             carriage.addClass('active');
@@ -856,10 +853,10 @@
 
         });
 
-        // config variable 
+        // config variable
         var listRoutesTrain = @json($list_routes_train),
         route_update_train = '{{ route('route.sort.train') }}';
-       
+
     </script>
 
     <script src="{{ asset('js/sort_train.js') }}"></script>

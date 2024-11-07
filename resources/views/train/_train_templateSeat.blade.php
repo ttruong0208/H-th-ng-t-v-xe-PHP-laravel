@@ -1,5 +1,5 @@
 @if (!empty($seatMap['data']) && isset($seatMap['data']['coach_seat_template']))
-    <div class="wrap-steps-train">
+    <div class="wrap-steps-train" data-booking-code="{{$seatMap['booking_code']}}">
         <div class="left-steps-train">
             <div class="seat-groups-train">
                 <div class="note-train">Chú thích</div>
@@ -67,6 +67,9 @@
                                                             <div class="seat-choose-item seat-container"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                 data-full-code="{{ $seat['full_code'] }}"
+                                                                data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
+                                                                data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? [] }}"
+                                                                data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? [] }}"
                                                                 data-seat-code="{{ $seat['seat_code'] }}"
                                                                 data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
                                                                 {!! renderSeat('', $seat['seat_code']) !!}
@@ -195,7 +198,9 @@
 </div>
 <script>
     $(document).ready(function() {
-        let listSeatChoosed = {};
+        // let dataTrainSeats = JSON.parse(localStorage.getItem('dataTrainSeats')) || {};
+        const bookingCode = $('.wrap-steps-train').data('booking-code');
+        let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
         $('.seat-container').on('click', function() {
             if ($(this).data('disabled') === 'true') {
                 return;
@@ -203,14 +208,18 @@
 
             const seatCode = $(this).data('seat-code');
             const seatFare = parseInt($(this).data('fare-seat'));
-            const fullCode = $(this).data('full-code')
+            const fullCode = $(this).data('full-code');
+
+            const ticketId = $(this).data('ticket-id');
+            const physicalSeatId = $(this).data('physical-seat-id');
+            const physicalCarriageId = $(this).data('physical-carriage-id');
 
             if ($(this).hasClass('seat-selected')) {
                 delete listSeatChoosed[seatCode];
                 $(this).removeClass('seat-selected');
             } else {
                 if (Object.keys(listSeatChoosed).length < $('input[name="user_type"]').length) {
-                    
+
                     // Lấy giá trị của input radio đã được chọn
                     const selectedType = $('input[name="user_type"]:checked').val();
                     let isUpdated = false; // Biến để kiểm tra xem đã cập nhật hay chưa
@@ -221,6 +230,10 @@
                             // Nếu type trùng, cập nhật fareSeat và fullCode
                             listSeatChoosed[key].fareSeat = seatFare; // Giá trị mới cho fareSeat
                             listSeatChoosed[key].fullCode = fullCode; // Giá trị mới cho fullCode
+                            listSeatChoosed[key].ticketId = ticketId;
+                            listSeatChoosed[key].physicalSeatId = physicalSeatId;
+                            listSeatChoosed[key].physicalCarriageId = physicalCarriageId;
+                            listSeatChoosed[key].bookingCode = bookingCode;
                             isUpdated = true; // Đánh dấu là đã cập nhật
                             break; // Thoát khỏi vòng lặp khi đã tìm thấy và cập nhật
                         }
@@ -232,13 +245,17 @@
                         listSeatChoosed[seatCode] = {
                             fareSeat: seatFare,
                             fullCode: fullCode,
-                            type: selectedType
+                            type: selectedType,
+                            ticketId: ticketId,
+                            physicalSeatId: physicalSeatId,
+                            physicalCarriageId: physicalCarriageId,
+                            bookingCode: bookingCode,
                         };
                     }
 
 
                     $(this).addClass('seat-selected');
-                    
+
                     // Tìm ô radio hiện đang được chọn
                     var currentChecked = $('input[name="user_type"]:checked');
 
@@ -264,6 +281,7 @@
                     return;
                 }
             }
+            localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
             updateTotalAndSeats();
         });
 
@@ -295,7 +313,7 @@
 
             for (let index = 0; index < userPresent.child; index++) {
                 let count = index + 1;
-                const dataHtml = 
+                const dataHtml =
                     `<div class="item-child">
                         <label for="child-${count}" class="child-type">
                             <h6><b>Trẻ em ${count}</b></h6>
@@ -310,7 +328,7 @@
 
             for (let index = 0; index < userPresent.adult; index++) {
                 let count = index + 1;
-                const dataHtml = 
+                const dataHtml =
                 `<div class="item-child">
                     <label for="adult-${count}" class="child-type">
                         <h6><b>Người lớn ${count}</b></h5>
@@ -318,7 +336,7 @@
                     </label>
                     <input type="radio" value="adult-${count}" name="user_type" id="adult-${count}"/>
                 </div>`;
-                
+
                 $('.type-seat').append(dataHtml);
                 totalArrayUsersType.push({id: 'adult-' + count});
             }

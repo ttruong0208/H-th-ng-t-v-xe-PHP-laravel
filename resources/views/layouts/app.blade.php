@@ -48,22 +48,22 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
     </script>
-    <script src="{{ asset('js/lightbox.min.js')}}"></script>
+    <script src="{{ asset('js/lightbox.min.js') }}"></script>
     @stack('page-scripts')
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     {{-- login with google  --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            @auth
-            var userPhone = '{{ Auth::user()->phone ?? 'null' }}';
+        // document.addEventListener('DOMContentLoaded', function() {
+        //     @auth
+        //     var userPhone = '{{ Auth::user()->phone ?? 'null' }}';
 
-            if (userPhone === 'null') {
-                var myModal = new bootstrap.Modal(document.getElementById('addPhonenumberModal'));
-                myModal.show();
-            }
-        @endauth
-        });
+        //     if (userPhone === 'null') {
+        //         var myModal = new bootstrap.Modal(document.getElementById('addPhonenumberModal'));
+        //         myModal.show();
+        //     }
+        // @endauth
+        // });
     </script>
 
 </body>
