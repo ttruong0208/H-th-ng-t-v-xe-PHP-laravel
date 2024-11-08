@@ -277,6 +277,7 @@
         width: 97%;
         padding: 10px;
         margin: auto;
+        margin-bottom: 15px;
     }
 
     .ticket-info-l {
@@ -363,7 +364,12 @@
     }
 }
 
+
+
 @media (max-width: 768px) {
+    .ticket-image-l{
+        display: none;
+    }
     .steps-container-train {
         padding: 0px 4px !important;
         justify-content: center;
@@ -415,6 +421,57 @@
         text-align: center;
         justify-content: center;
         align-items: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .container-l {
+        width: 95%;
+        padding: 10px;
+    }
+
+    .custom-hour {
+        font-size: 15px;
+    }
+
+    .floating-filter-button {
+        left: 41%;
+    }
+
+    .custom-place {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .custom-hour {
+        font-size: 15px;
+    }
+
+    .floating-filter-button {
+        left: 41%;
+    }
+
+    .custom-hour {
+        font-size: 13px;
+    }
+    .compartments .bottom-container{
+        display: block !important;
+    }
+    .carriage-description{
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 63px;
+    }
+
+    .fare-l{
+        margin-top: -40px !important;
+    }
+    .from-to-content-l {
+        margin-right: 0px !important;
+        gap: 8% !important;
     }
 }
 

@@ -1,4 +1,11 @@
 @media (max-width: 1040px) {
+    .seat-available{
+        margin-top: 10px;
+    }
+    .carousel.slide{
+        margin-bottom: 10px;
+        padding: 0px 2%;
+    }
     .wrap-filter {
         display: flex;
         justify-content: space-between;
@@ -276,6 +283,7 @@
     }
     .custom-content-from .custom-hour {
         margin-top: 30px;
+        margin-top: 16px !important;
     }
     .ant-btn-link-l span {
         font-size: 12px;
@@ -605,8 +613,15 @@
     .seat-name {
         display: none;
     }
+
 }
 @media (max-width: 600px) {
+    .custom-green-dot{
+        display: none !important;
+    }
+    .custom-status-dot{
+        display: none;
+    }
     .rating {
         font-size: 12px;
         display: flex;

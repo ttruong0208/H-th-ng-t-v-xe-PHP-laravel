@@ -508,7 +508,7 @@
                                             <i class="fa-solid fa-ticket"></i>
                                             <small>Đã mua vé</small>
                                         </div>
-                                    </div> --}}
+                                    </div>
                                 </div>
                                 <div class="list-group-item list-group-item-action p-3" aria-current="true">
                                     <div class="d-flex w-100 justify-content-between">
@@ -587,7 +587,7 @@
                                             <i class="fa-solid fa-ticket"></i>
                                             <small>Đã mua vé</small>
                                         </div>
-                                    </div> --}}
+                                    </div>
                                 </div>
                             </div>
                         </div>
