@@ -55,15 +55,14 @@
 
 <div class="total-amount-train">
     <div class="left-total-amount-train">
-        <button onclick="navigateStep('previous', '{{ $key }}')"> Quay lại</button>
-        <span class="selected-seats"> Ghế: </span><span class="left-seat-train"></span>
-    </div>
-    <div class="right-total-amount-train ">
-        <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
-        </div>
+        <button onclick="navigateStep('previous', '{{ $key }}')"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
         <div>
-            <button onclick="navigateStep('next', '{{ $key }}')">Tiếp tục <i
-                    class="fa-solid fa-arrow-right"></i></button>
+            <button onclick="navigateStep('next', '{{ $key }}')">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>  
+    <div class="right-total-amount-train ">
+        <span class="selected-seats"> Ghế: <span class="left-seat-train"></span></span>
+        <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
         </div>
     </div>
 </div>
