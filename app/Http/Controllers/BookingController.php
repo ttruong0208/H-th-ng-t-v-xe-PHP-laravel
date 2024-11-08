@@ -22,15 +22,16 @@ class BookingController extends Controller
     private $route_url;
     private $client_id;
     private $client_secret;
-    private $use_profile_url;
+    private $gom_url;
 
     public function __construct()
     {
         $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
         $this->route_url = env('VXR_ROUTE_URL_TEST');
-        $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
+        $this->gom_url = env('VXR_GOM_URL_TEST');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
+
     }
     public function index(Request $request)
     {
@@ -325,6 +326,7 @@ class BookingController extends Controller
         $data = json_decode($response->getBody(), true);
         return $data['data'];
     }
+    /* ------------------ TRAIN BOOKING FUNCTIONS ---------------- */
 
 
     public function bookingConfirmationTrain(Request $request)
@@ -370,6 +372,8 @@ class BookingController extends Controller
         // $data = array_merge(
         //     [
         //         'seatMaps' => $seatMaps,
+        //         'departure_place' => $departure_place,
+        //         'arrival_place' => $arrival_place,
         //     ],
         //     $seatInfo
         // );
@@ -388,24 +392,272 @@ class BookingController extends Controller
 
     public function storeTrain(Request $request)
     {
-        try {
             $data_booking = $request->all();
-            dd($data_booking);
-
-            return redirect()->route('payment');
-        } catch (RequestException $e) {
-            if ($e->hasResponse()) {
-                $statusCode = $e->getResponse()->getStatusCode();
-                $errorMessage = $e->getResponse()->getBody()->getContents();
-
-                return response()->json([
-                    'error' => 'Client error',
-                    'status_code' => $statusCode,
-                    'message' => $errorMessage
-                ], $statusCode);
-            } else {
-                return response()->json(['error' => 'Request failed'], 500);
+            if (empty($data_booking)) {
+                return response()->json(['error' => 'Missing required parameters.'], 400);
             }
+            // Format json data
+            foreach ($data_booking['passengers'] as $index => $passenger) {
+                if (isset($passenger['train_ticket'])) {
+                    // Decode train_ticket từ JSON thành mảng
+                    $data_booking['passengers'][$index]['train_ticket'] = json_decode($passenger['train_ticket'], true);
+
+                }
+            }
+            $data_booking['seats'] = json_decode($data_booking['seats'], true);
+            $data_booking['data'] = json_decode($data_booking['data'], true);
+
+             // Post api
+            $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+            $uniqueToken = Str::uuid();
+            $client = new Client();
+            // dd($data_booking);
+
+            $responses = [];
+            foreach ($data_booking['seats'] as $seat) {
+                try {
+                    // Gọi API cho từng ghế
+                    $response = $client->post($this->route_url . '/v2/agent/train/lock_seat', [
+                        'headers' => [
+                            'Postman-Token' => (string) $uniqueToken,
+                            'cache-control' => 'no-cache',
+                            'Authorization' => 'Bearer ' . $token,
+                            'Content-Type' => 'application/x-www-form-urlencoded',
+                        ],
+                        'form_params' => [
+                            "ticket_id" => $seat['ticketId'],
+                            "pickup_date" => $data_booking['pickup_date'],
+                            "booking_code" => $seat['bookingCode'],
+                            "direction" => "0",
+                            "train_id" => $data_booking['train_id'],  // Sửa lại nếu cần thiết
+                            "physical_train_id" => $data_booking['physical_train_id'],  // Sửa lại nếu cần thiết
+                            "physical_carriage_id" => $seat['physicalCarriageId'],
+                            "physical_seat_id" => $seat['physicalSeatId'],
+                        ],
+                    ]);
+
+                    // Giải mã phản hồi JSON
+                    $responseBody = json_decode($response->getBody(), true);
+                    // Lưu phản hồi vào mảng
+                    $responses[] = [
+                        'seat' => $seat['fullCode'],
+                        'response' => $responseBody['data'],
+                    ];
+                } catch (\Exception $e) {
+                    // Xử lý lỗi nếu có
+                    $responses[] = [
+                        'seat' => $seat['fullCode'],
+                        'error' => $e->getMessage(),
+                    ];
+                }
+            }
+
+            $ticketIds = array_map(function($response) {
+                return $response['response']['ticket_id'];
+            }, $responses);
+
+            $ticketIdString = implode(',', $ticketIds);
+
+            $filteredPassengers = array_map(function($passenger) {
+                unset($passenger['train_ticket']);
+                return $passenger;
+            }, $data_booking['passengers']);
+
+            $booking = Booking::create([
+                 'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
+                 'trip_code'         => $data_booking['trip_code'],
+                 'type'              => config('apps.common.type_booking.train'),
+                 'user_id'           => Auth::user() ? Auth::id() : null,
+                 'customer_name'     => $request->customer_name,
+                 'customer_phone'    => $request->customer_phone,
+                 'customer_email'    => $request->customer_email,
+                 'seats'             => implode(',',array_column($data_booking['seats'], 'fullCode')),
+                 'code'              => $data_booking['train_id'],
+                 'booking_code'      => reset($data_booking['data']['seatMaps'])['booking_code'], // booking code
+                 'tickets'           => $ticketIdString, // ticket_id đang booking
+                 'price'             => $request->price,
+                 'pickup_id'         => $request->pickup_date,
+                 'drop_off_info'     => $data_booking['name'],
+                 'drop_off_point_id' => $data_booking['passengers'][0]['train_ticket']['from'] ?? "",
+                 'passengers'        => json_encode($filteredPassengers),
+                 'status'            => config('apps.common.status_booking.reserve'),
+             ]);
+
+            $booking->save();
+            $order_code = $booking->order_code;
+            $order_price = $booking->price;
+
+             // Save variables in the session
+            session([
+                'train_booking' => [
+                    'order_code' => $order_code,
+                    'order_price' => $order_price,
+                    'data_order' => $data_booking,
+                    'booking_responses' => $responses,
+                ]
+            ]);
+
+            return redirect()->route('payment.train');
+    }
+
+
+
+    public function paymentTrainBooking($bookingCode)
+    {
+        function splitName($fullName) {
+            $nameParts = explode(' ', $fullName);
+            $firstName = array_pop($nameParts);
+            $lastName = implode(' ', $nameParts);
+            return [$lastName, $firstName];
+        }
+        // Post api
+        try {
+            $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+            $uniqueToken = Str::uuid();
+            $client = new Client();
+            $data = session('train_booking');
+            // Format data booking
+            $formattedData = [
+                "booking_code" => $data['data_order']['passengers'][0]['train_ticket']['bookingCode'],
+                "contact" => [
+                    "address" => "",
+                    "customer_id_number" => $data['data_order']['passengers'][0]['identification'],
+                    "email" => $data['data_order']['customer_email'],
+                    "first_name" => splitName($data['data_order']['customer_name'])[1],
+                    "last_name" => splitName($data['data_order']['customer_name'])[0],
+                    "phone" => "84-" . ltrim($data['data_order']['customer_phone'], '0'),
+                ],
+                "list_passenger" => array_map(function ($passenger) {
+                    [$lastName, $firstName] = splitName($passenger['name']);
+                    return [
+                        "customer_id_number" => $passenger['identification'],
+                        "first_name" => $firstName,
+                        "last_name" => $lastName,
+                        "type" => $passenger['train_ticket']['type'],
+                        "gender" => 0,
+                        "birthday" => "25/12/2000", // Giả sử là giá trị mặc định, cập nhật theo thực tế nếu có
+                        "train_ticket" => [
+                            "from" => $passenger['train_ticket']['from'],
+                            "to" => $passenger['train_ticket']['to'],
+                            "time" => "2024-07-12", // Giả định, cập nhật theo thực tế nếu có
+                            "person_type" => 1,
+                            "is_return" => false,
+                            "ticket_id" => $passenger['train_ticket']['ticketId'],
+                            "train_id" => 37267, // Giả định lấy từ $data nếu có
+                            "physical_carriage_id" => $passenger['train_ticket']['physicalCarriageId'],
+                            "physical_seat_id" => $passenger['train_ticket']['physicalSeatId'],
+                            "seat_type_id" => $passenger['train_ticket']['seatTypeId'],
+                            "seat_type" => $passenger['train_ticket']['seatType'],
+                            "signature" => "",
+                            "has_promotions" => false,
+                            "train_original_fare" => $passenger['train_ticket']['fareSeat'],
+                            "train_insurance_fee" => 1,
+                        ]
+                    ];
+                }, $data['data_order']['passengers']),
+                "product_type" => 2
+            ];
+            // return json_encode($formattedData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+            return $formattedData;
+
+            $response = $client->post($this->gom_url . '/v1/ams/order/train/reserve', [
+                'headers' => [
+                    'Postman-Token' => (string) $uniqueToken,
+                    'cache-control' => 'no-cache',
+                    'Authorization' => 'Bearer ' .  $token,
+                    'Content-Type' => 'application/x-www-form-urlencoded',
+                ],
+                'form_params' => [
+                    'code' => $bookingCode,
+                ],
+            ]);
+            $responseBody = json_decode($response->getBody(), true);
+            return $responseBody['data'];
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    public function updateBookingTrainStatus(Request $request)
+    {
+        $check_memo = $request->order_code; // truyền vào order_code
+        $check_type = "2";    // chỉ lấy giao dịch nhận
+        $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
+        $booking = Booking::where(['order_code' => $check_memo])->first();
+        $paymentBooking = $this->paymenttrainBooking($booking->booking_code);
+        return response()->json([
+            $check_memo,
+            $paymentBooking,
+        ]);
+        // Gọi api giao dịch
+        $response = Http::get('https://sbaygroup.net/global-apis/bun-vcb.php', [
+            'key' => env('PAYMENT_VCB_KEY', 'tin_sbay_key_vcb'),
+            'gidzl' => env('PAYMENT_VCB_GIDZL')
+        ]);
+
+        $status = $request->status;
+        $orderCode = $request->order_code;
+        $statusConfig = config('apps.common.status_booking');
+
+        // Xử lý trạng thái hủy
+        if ($status == $statusConfig['cancel']) {
+            // $this->cancelBooking($orderCode);
+            // $booking = Booking::where('order_code', $orderCode)->first();
+
+            // if ($booking) {
+            //     $data = $this->getInfoBookings($booking->booking_code);
+            //     Mail::to($booking->customer_email)->send(new ExampleMail($data));
+            // }
+
+            // return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result');
+        }
+        // Xử lý trạng thái chờ
+        else if ($status == $statusConfig['pending']) {
+            // $booking = Booking::where('order_code', $orderCode)->first();
+            // if ($booking) {
+            //     $booking->status = $statusConfig['pending'];
+            //     $booking->save();
+
+            //     $data = $this->getInfoBookings($booking->booking_code);
+            //     Mail::to($booking->customer_email)->send(new ExampleMail($data));
+            // }
+
+            // return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result');
+        }
+        // Xử lý trạng thái giữ chỗ
+        else if ($response->successful() && $status == $statusConfig['reserve']) {
+            $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_memo, $check_type, $check_date) {
+                return ($item['memo'] == $check_memo && $item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
+            });
+
+            if ($result != null) {
+                $amount = intval(str_replace([',', '+'], '', $result['money']));
+                $booking = Booking::where(['order_code' => $orderCode, 'price' => $amount])->first();
+
+                if ($booking) {
+                    $paymentBooking = $this->paymenttrainBooking($booking->booking_code);
+                    if ($paymentBooking != null) {
+                        $booking->ticket_code = $paymentBooking['ticket_code'];
+                        $booking->vxr_transaction_id = $paymentBooking['vxr_transaction_id'];
+                        $booking->status = $statusConfig['paid'];
+                        $booking->save();
+
+                        $data = $this->getInfoBookings($booking->booking_code);
+                        Mail::to($booking->customer_email)->send(new ExampleMail($data));
+
+                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result');
+                    } else {
+                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result');
+                    }
+                } else {
+                    return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
+                }
+            } else {
+                return $this->jsonResponse(400, 'Không tìm thấy Booking trong api');
+            }
+        } else {
+            return $this->jsonResponse(400, 'Api error');
         }
     }
 }

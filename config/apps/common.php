@@ -7,9 +7,13 @@ return [
         'paid' => 4,    // Đã thanh toán
         'cancel' => 5, // Hủy đặt vé
     ],
+    'type_booking' => [
+        'bus' => 0,
+        'train' => 1,
+    ],
     'sex' => [
         'female' => 0,
-        'male' => 1, 
+        'male' => 1,
         'other' => 2,
     ],
     'role' => [

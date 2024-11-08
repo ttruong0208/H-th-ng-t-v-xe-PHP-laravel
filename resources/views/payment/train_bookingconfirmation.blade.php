@@ -2,152 +2,6 @@
 @section('title', 'Xác nhận thông tin đặt vé')
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/trip-info.css') }}">
-    <style>
-        .navigation-button-custom {
-            border: 0;
-            border-radius: 5px;
-            background-color: #f9f9f9;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .navigation-button-custom-active {
-            color: #fff;
-        }
-
-        .coupon-container-train {
-            display: flex;
-            scroll-behavior: smooth;
-            overflow: auto;
-            padding-bottom: 10px;
-
-        }
-
-        .coupon-container-train .locomotive {
-            width: 90px;
-            height: 92px;
-            min-width: 94px;
-            background-color: #c8c8c9;
-            padding: 10px;
-            border-radius: 50px 0px 5px 0px;
-            margin-right: 5px;
-        }
-
-        .locomotive .boxTrain {
-            width: 50px;
-            height: 40px;
-            background-color: white;
-            border-radius: 50px 0px 5px 0px;
-        }
-
-        .locomotive .textTrain {
-            color: white;
-        }
-
-        .coupon-container-train .wrap-coupon-train input {
-            display: none;
-        }
-
-        .wrap-coupon-train.active {
-            border: 2px solid #0056b3;
-            border-radius: 8px;
-        }
-
-        .wrap-coupon-train .carriage-train {
-            -webkit-box-align: stretch;
-            align-items: stretch;
-            border: 1px solid rgb(224, 224, 224);
-            border-radius: 8px;
-            background-color: white;
-            position: relative;
-            width: 272px;
-            cursor: pointer;
-        }
-
-        .wrap-coupon-train .border-coupon-train {
-            height: 92px;
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            -webkit-box-align: center;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .border-coupon-train .flex-coupon-train {
-            display: flex;
-            gap: 12px;
-            width: 100%;
-            min-width: 0px;
-        }
-
-        .flex-coupon-train .count {
-            width: 80px;
-            height: 92px;
-            position: relative;
-            background-color: #c8c8c9;
-            align-content: center;
-            color: white;
-            border-radius: 5px;
-
-        }
-
-        .flex-coupon-train .text-coupon-train {
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .text-coupon-train .coupon-exp-train {
-            font-weight: 700;
-            font-size: 12px;
-            line-height: 12px;
-            margin-bottom: 0px;
-            color: rgb(47, 128, 237);
-            text-transform: uppercase;
-        }
-
-        .text-coupon-train .text-coupon-train {
-            font-size: 12px;
-            line-height: 20px;
-            letter-spacing: 0px;
-            margin-bottom: 0px;
-            color: rgb(20, 20, 20) !important;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 1;
-            line-clamp: 1;
-            font-size: 12px;
-            line-height: 20px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wrap-coach-train span {
-            font-size: 16px;
-        }
-
-        .wrap-coach-train {
-            padding: 20px;
-            gap: 20px;
-            display: flex;
-            text-align: center;
-            overflow: auto;
-            width: 500px;
-        }
-
-        .wrap-coach-train .coach-train {
-            padding: 20px 8px 12px;
-            background: rgb(242, 242, 242);
-            border-radius: 25px 25px 5px 5px;
-        }
-
-        .wrap-coach-train .train-hl {
-            height: 32px;
-            width: 40px;
-        }
-    </style>
 @endsection
 @section('content')
     <div class="content">
@@ -209,7 +63,7 @@
                                                     @foreach ($seatList as $key => $seatOption)
                                                         <option value="{{ $key }}"
                                                             {{ $key == $seatId ? 'selected' : '' }}>
-                                                            {{ $key }}
+                                                            (Ghế {{ $key }} - Toa {{ $seatOption['carriageNumber'] }})
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -230,9 +84,9 @@
                                 value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
                             <input type="hidden" name="physical_train_id" value="{{ $physical_train_id }}">
                             <input type="hidden" name="train_id" value="{{ $train_id }}">
+                            <input type="hidden" name="pickup_date" value="{{ $pickup_date }}">
                             <input type="hidden" name="name" value="{{ $name }}">
-                            <input type="hidden" name="data"
-                                value="{{ json_encode(array_merge($seatMaps, $carriages, $segments)) }}">
+                            <input type="hidden" name="data" value="{{ json_encode(['seatMaps' => $seatMaps, 'carriages' => $carriages, 'segments' => $segments]) }}">
                             <!-- end set data booking for form -->
 
                             <div class="form-input mb-3">
@@ -436,7 +290,32 @@
                     label.closest('.error-message').empty();
                 },
                 submitHandler: function(form) {
+                    let formData = $(form).serializeArray();
+                    let seatsData = JSON.parse($('input[name="seats"]').val());
+                    formData.forEach((field) => {
+                        // Kiểm tra các trường 'passengers[i][seat]'
+                        if (field.name.match(/^passengers\[\d+\]\[seat\]$/)) {
+                            let seatKey = field.value; // Lấy giá trị ghế (key trong seatsData)
+
+                            // Kiểm tra nếu seatKey tồn tại trong seatsData
+                            if (seatsData.hasOwnProperty(seatKey)) {
+                                let passengerIndex = field.name.match(/\d+/)[
+                                    0]; // Lấy index của hành khách
+
+                                // Thêm dữ liệu ghế vào formData cho hành khách này
+                                $('<input>')
+                                    .attr({
+                                        type: 'hidden',
+                                        name: `passengers[${passengerIndex}][train_ticket]`,
+                                        value: JSON.stringify(seatsData[seatKey])
+                                    })
+                                    .appendTo(form);
+                            }
+                        }
+                    });
                     form.submit();
+                    // console.log(formData);
+
                 }
             });
 

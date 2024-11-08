@@ -24,12 +24,14 @@ class Booking extends Model
         'ticket_code',
         'vxr_transaction_id',
         'pickup_id',
-        'drop_off_info',  
-        'drop_off_point_id',   
+        'drop_off_info',
+        'drop_off_point_id',
         'customer_name',
         'customer_phone',
         'customer_email',
-        'user_id'
+        'user_id',
+        'type',
+        'passengers'
     ];
 
     public function user()

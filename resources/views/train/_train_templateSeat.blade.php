@@ -66,13 +66,14 @@
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                data-full-code="{{ $seat['full_code'] }}"
-                                                                data-carriage-number="{{ $carriageNumber ?? 0 }}"
-                                                                data-seat-type="{{ $seat['seat_type'] ?? "" }}"
                                                                 data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
+                                                                data-carriage-number="{{ $carriageNumber ?? 0 }}"
                                                                 data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? [] }}"
                                                                 data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? [] }}"
+                                                                data-full-code="{{ $seat['full_code'] }}"
                                                                 data-seat-code="{{ $seat['seat_code'] }}"
+                                                                data-seat-type="{{ $seat['train_data']['seat_type'] ?? "" }}"
+                                                                data-seat-type-id="{{ $seat['train_data']['seat_type_id'] ?? ""}}"
                                                                 data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
                                                                 {!! renderSeat('', $seat['seat_code']) !!}
                                                             </div>
@@ -157,7 +158,8 @@
                                                         data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? [] }}"
                                                         data-full-code="{{ $seat['full_code'] }}"
                                                         data-seat-code="{{ $seat['seat_code'] }}"
-                                                        data-seat-type="{{ $seat['seat_type'] ?? "" }}"
+                                                        data-seat-type="{{ $seat['train_data']['seat_type'] ?? "" }}"
+                                                        data-seat-type-id="{{ $seat['train_data']['seat_type_id'] ?? ""}}"
                                                         data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
                                                         {!! renderSeat(3, $seat['seat_code']) !!}
                                                     </div>
@@ -217,7 +219,10 @@
             const seatFare = parseInt($(this).data('fare-seat'));
             const fullCode = $(this).data('full-code');
             const seatType = $(this).data('seat-type');
+            const seatTypeId = $(this).data('seat-type-id');
             const carriageNumber = $(this).data('carriage-number');
+            let startPoint = localStorage.getItem("train_select_from");
+            let endPoint =  localStorage.getItem("train_select_to");
 
             const ticketId = $(this).data('ticket-id');
             const physicalSeatId = $(this).data('physical-seat-id');
@@ -237,9 +242,12 @@
                     for (let key in listSeatChoosed) {
                         if (listSeatChoosed[key].type === selectedType) {
                             // Nếu type trùng, cập nhật fareSeat và fullCode
+                            listSeatChoosed[key].from = startPoint; // Giá trị mới cho fareSeat
+                            listSeatChoosed[key].to = endPoint;
                             listSeatChoosed[key].fareSeat = seatFare; // Giá trị mới cho fareSeat
                             listSeatChoosed[key].fullCode = fullCode; // Giá trị mới cho fullCode
                             listSeatChoosed[key].seatType = seatType;
+                            listSeatChoosed[key].seatTypeId = seatTypeId;
                             listSeatChoosed[key].carriageNumber = carriageNumber,
                             listSeatChoosed[key].ticketId = ticketId;
                             listSeatChoosed[key].physicalSeatId = physicalSeatId;
@@ -254,9 +262,12 @@
                     if (!isUpdated) {
                         // Thêm phần tử mới vào obj
                         listSeatChoosed[seatCode] = {
+                            from: startPoint,// Giá trị mới cho fareSeat
+                            to: endPoint,
                             fareSeat: seatFare,
                             fullCode: fullCode,
                             seatType: seatType,
+                            seatTypeId: seatTypeId,
                             carriageNumber: carriageNumber,
                             type: selectedType,
                             ticketId: ticketId,
