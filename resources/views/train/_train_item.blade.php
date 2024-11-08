@@ -46,7 +46,7 @@
                                 </div>
                             </div>
                             <div class="fare-info-l-train">
-                                <div class="fare-l">{{ $route['min_price'] }} - {{ $route['max_price'] }}</div>
+                                <div class="fare-l">{{ formatCurrency($route['min_price']) }} - {{ formatCurrency($route['max_price']) }}</div>
 
                             </div>
                         </div>

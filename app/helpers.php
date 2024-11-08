@@ -3,10 +3,10 @@
 use Carbon\Carbon;
 
 
-function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'en')
+function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'en',  $timezone = 'UTC')
 {
     try {
-        $date = Carbon::parse($dateTimeStr);
+        $date = Carbon::parse($dateTimeStr)->setTimezone($timezone);
 
         if ($hours != 0) {
             $date->subHours((int)$hours);
@@ -199,7 +199,7 @@ function renderRatingBar($rating)
     return $progressBarHtml;
 }
 
-function nameTrainSeat($str) {
+function nameTrainSeat($str, $isAddNum = false) {
     $typeParts = explode('-', $str);
     $typeName = '';
     switch ($typeParts[0]) {
@@ -215,7 +215,7 @@ function nameTrainSeat($str) {
     }
 
     // Nếu có số thứ tự, thêm vào tên
-    $typeDisplay = isset($typeParts[1]) ? "$typeName {$typeParts[1]}" : $typeName;
+    $typeDisplay = isset($typeParts[1]) && $isAddNum ? "$typeName {$typeParts[1]}" : $typeName;
     return $typeDisplay;
 }
 
