@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 
-@section('title', ' booking2 Management')
+@section('title', ' payment Management')
 @section('contents')
     <div class="container mt-5">
         <div class="flex flex-wrap items-center justify-between gap-4">

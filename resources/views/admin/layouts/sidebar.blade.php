@@ -80,80 +80,79 @@
                         </div>
                     </a>
                 </li>            
-           <!-- Mục Booking với xổ lên/xuống -->
-           <li class="nav-item">
-            <a href="javascript:;" id="booking-toggle" class="nav-link group flex items-center justify-between">
-                <div class="flex items-center">
-                    <i class="fa-solid fa-train"></i>
-                    <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Booking</span>
-                </div>
-                <i id="booking-arrow" class="fa fa-chevron-right transition-all"></i>
-            </a>
-            <ul id="booking-menu" class="pl-4 space-y-1 {{ request()->segment(2) == 'booking' || request()->segment(2) == 'booking2' ? '' : 'hidden' }}">
-                <li>
-                    <a href="{{ route('admin.booking') }}" 
-                       class="nav-link group flex items-center {{ request()->is('admin/booking') ? 'active text-blue-500' : '' }}">
-                        <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking</span>
+                 <!-- Mục Booking với xổ lên/xuống -->
+                <li class="nav-item">
+                    <a href="javascript:;" id="booking-toggle" class="nav-link group flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-train"></i>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Booking</span>
+                        </div>
+                        <i id="booking-arrow" class="fa fa-chevron-right transition-all"></i>
                     </a>
-                </li>
-                <li>
-                    <a href="{{ route('admin.booking2') }}" 
-                       class="nav-link group flex items-center {{ request()->is('admin/booking2') ? 'active text-blue-500' : '' }}">
-                        <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking</span>
-                    </a>
-                </li>
-            </ul>
-            
-        </li>
-        
-        
+                    <ul id="booking-menu" class="pl-4 space-y-1 {{ request()->segment(2) == 'booking' || request()->segment(2) == 'booking-overview' ? '' : 'hidden' }}">
 
+                        <li>
+                            <a href="{{ route('admin.booking') }}" 
+                            class="nav-link group flex items-center {{ request()->is('admin/booking') ? 'active text-blue-500' : '' }}">
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('admin.booking.overview') }}" 
+                               class="nav-link group flex items-center {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}">
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking </span>
+                            </a>
+                        </li>
+                    </ul>
+            
+                 </li>
+        
             </ul>
         </div>
     </nav>
 </div>
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-    const menu = document.getElementById('booking-menu'); // Menu con
-    const arrow = document.getElementById('booking-arrow'); // Mũi tên chỉ hướng
-
-    // Check if the menu was explicitly set to open last session
-    if (localStorage.getItem('bookingMenuOpen') === 'true' && window.location.pathname.includes('/admin/booking')) {
-        menu.classList.remove('hidden'); // Mở menu nếu trước đó đã mở
-        arrow.classList.remove('fa-chevron-right');
-        arrow.classList.add('fa-chevron-down');
-    } else {
-        localStorage.setItem('bookingMenuOpen', 'false');
-    }
-
-   
-    function toggleMenu() {
-        if (menu.classList.contains('hidden')) {
-            menu.classList.remove('hidden'); 
+        const menu = document.getElementById('booking-menu'); // Submenu
+        const arrow = document.getElementById('booking-arrow'); // Arrow icon
+    
+        // Check if the menu was explicitly set to open last session
+        if (localStorage.getItem('bookingMenuOpen') === 'true' && 
+            (window.location.pathname.includes('/admin/booking') || window.location.pathname.includes('/admin/booking/overview'))) {
+            menu.classList.remove('hidden'); // Open menu if previously open
             arrow.classList.remove('fa-chevron-right');
             arrow.classList.add('fa-chevron-down');
-            localStorage.setItem('bookingMenuOpen', 'true'); 
         } else {
-            menu.classList.add('hidden'); 
-            arrow.classList.remove('fa-chevron-down');
-            arrow.classList.add('fa-chevron-right');
             localStorage.setItem('bookingMenuOpen', 'false');
         }
-    }
-
     
-    document.getElementById('booking-toggle').addEventListener('click', function (event) {
-        event.preventDefault(); 
-        toggleMenu(); 
-    });
-
-   
-    document.querySelectorAll('#booking-menu a').forEach(item => {
-        item.addEventListener('click', function(event) {
-            event.stopPropagation(); 
-            localStorage.setItem('bookingMenuOpen', 'true'); 
+        // Toggle menu function
+        function toggleMenu() {
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden'); 
+                arrow.classList.remove('fa-chevron-right');
+                arrow.classList.add('fa-chevron-down');
+                localStorage.setItem('bookingMenuOpen', 'true'); 
+            } else {
+                menu.classList.add('hidden'); 
+                arrow.classList.remove('fa-chevron-down');
+                arrow.classList.add('fa-chevron-right');
+                localStorage.setItem('bookingMenuOpen', 'false');
+            }
+        }
+    
+        // Event listener for the booking toggle
+        document.getElementById('booking-toggle').addEventListener('click', function (event) {
+            event.preventDefault(); 
+            toggleMenu(); 
+        });
+    
+        // Keep menu open on link clicks inside it
+        document.querySelectorAll('#booking-menu a').forEach(item => {
+            item.addEventListener('click', function(event) {
+                event.stopPropagation(); 
+                localStorage.setItem('bookingMenuOpen', 'true'); 
+            });
         });
     });
-});
-
 </script>

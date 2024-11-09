@@ -67,7 +67,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
     });
-    Route::get('/booking2', [ControllerPayment::class, 'index'])->name('admin.booking2');
+    Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 });
 
 Route::get('/', [RouteController::class, 'index'])->name('home');
