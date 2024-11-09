@@ -247,7 +247,7 @@ class BookingController extends Controller
                 Mail::to($booking->customer_email)->send(new ExampleMail($data));
             }
 
-            return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result');
+            return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ
         else if ($status == $statusConfig['pending']) {
@@ -260,7 +260,7 @@ class BookingController extends Controller
                 Mail::to($booking->customer_email)->send(new ExampleMail($data));
             }
 
-            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result');
+            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái giữ chỗ
         else if ($response->successful() && $status == $statusConfig['reserve']) {
@@ -283,9 +283,9 @@ class BookingController extends Controller
                         $data = $this->getInfoBookings($booking->booking_code);
                         Mail::to($booking->customer_email)->send(new ExampleMail($data));
 
-                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result');
+                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {
-                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result');
+                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result/' . $booking->order_code);
                     }
                 } else {
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
@@ -391,6 +391,8 @@ class BookingController extends Controller
     public function storeTrain(Request $request)
     {
         $data_booking = $request->all();
+
+        // dd($data_booking);
         if (empty($data_booking)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
         }
@@ -424,7 +426,7 @@ class BookingController extends Controller
                     'form_params' => [
                         "ticket_id" => $seat['ticketId'],
                         "pickup_date" => $data_booking['pickup_date'],
-                        "booking_code" => $seat['bookingCode'],
+                        "booking_code" => $data_booking['booking_code'],
                         "direction" => "0",
                         "train_id" => $data_booking['train_id'],  // Sửa lại nếu cần thiết
                         "physical_train_id" => $data_booking['physical_train_id'],  // Sửa lại nếu cần thiết
@@ -438,6 +440,7 @@ class BookingController extends Controller
                 // Lưu phản hồi vào mảng
                 $responses[] = [
                     'seat' => $seat['fullCode'],
+                    'booking_code' => $data_booking['booking_code'],
                     'response' => $responseBody['data'],
                 ];
             } catch (\Exception $e) {
@@ -470,7 +473,7 @@ class BookingController extends Controller
             'customer_email'    => $request->customer_email,
             'seats'             => implode(',', array_column($data_booking['seats'], 'fullCode')),
             'code'              => null, // order_code tra ve khi payment hoàn tất
-            'booking_code'      => reset($data_booking['data']['seatMaps'])['booking_code'], // booking code
+            'booking_code'      => $data_booking['booking_code'], // booking code
             'tickets'           => $ticketIdString, // ticket_id đang booking
             'price'             => ((int)$request->price * 1000),
             'pickup_id'         => $request->pickup_date,
@@ -577,7 +580,7 @@ class BookingController extends Controller
         ]);
 
         $data = json_decode($response->getBody(), true);
-        return $data['data'];
+        return $data['order_info'];
     }
 
     public function paymentTrainBooking($bookingCode)
@@ -586,12 +589,10 @@ class BookingController extends Controller
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid()->toString();
             $data = session('train_booking');
-            $client = new Client();
             // Format data booking
             $formattedData = [
                 "booking_code" => $bookingCode,
                 "contact" => [
-                    "address" => "",
                     "customer_id_number" => $data['data_order']['passengers'][0]['identification'],
                     "email" => $data['data_order']['customer_email'],
                     "first_name" => $this->splitName($data['data_order']['customer_name'])[1],
@@ -600,7 +601,6 @@ class BookingController extends Controller
                 ],
                 "list_passenger" => array_map(function ($passenger) use ($data) {
                     [$lastName, $firstName] = $this->splitName($passenger['name']);
-                    // dd($data['data_order']['data']['segments']);
                     return [
                         "customer_id_number" => $passenger['identification'],
                         "first_name" => $firstName,
@@ -620,6 +620,7 @@ class BookingController extends Controller
                             "ticket_id" => (int)$passenger['train_ticket']['ticketId'],
                             "person_type" => 1, // get in config
                             "is_return" => false,
+                            "signature" => "",
                             "has_promotions" => false,
                             "train_original_fare" => (int)$passenger['train_ticket']['fareSeat'],
                             "train_insurance_fee" => 1,
@@ -628,7 +629,7 @@ class BookingController extends Controller
                 }, $data['data_order']['passengers']),
                 "product_type" => 2 // Mặc đinh là 2 với tàu
             ];
-            // dd($formattedData);
+
             $responseData = [];
             $response = Http::withHeaders([
                 'Postman-Token' => (string) $uniqueToken,
@@ -640,10 +641,6 @@ class BookingController extends Controller
             if ($response->successful()) {
                 $responseData = $response->json();
                 return $responseData;
-            } else {
-                return [
-                    'error' => $response->body()
-                ];
             }
 
             return $responseData;
@@ -656,7 +653,7 @@ class BookingController extends Controller
 
     public function updateBookingTrainStatus(Request $request)
     {
-        $check_memo = "020097041511091045552024YKTJ884410.77973.104551.0867123368"; //$request->order_code; // truyền vào order_code
+        $check_memo = $request->order_code; // truyền vào order_code
         $check_type = "deposit";    // chỉ lấy giao dịch nhận
         $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
 
@@ -678,7 +675,7 @@ class BookingController extends Controller
                 // Mail::to($booking->customer_email)->send(new ExampleMail($booking));
             }
 
-            return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result');
+            return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ
         else if ($status == $statusConfig['pending']) {
@@ -691,7 +688,7 @@ class BookingController extends Controller
                 // Mail::to($booking->customer_email)->send(new ExampleMail($booking));
             }
 
-            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result');
+            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái giữ chỗ
         else if ($response->successful() && $status == $statusConfig['reserve']) {
@@ -708,15 +705,13 @@ class BookingController extends Controller
                         $booking->code = $paymentBooking['orders'][0]['code'];
                         $booking->status = $statusConfig['paid'];
                         $booking->save();
-                        // dd($booking);
 
-                        $data = $this->getInfoTrainBookings($booking->booking_code);
+                        // $data = $this->getInfoTrainBookings($booking->booking_code);
                         // Mail::to($booking->customer_email)->send(new ExampleMail($data)); Chưa fix mail
 
-                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result');
+                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {
-                        // dd($paymentBooking);
-                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result');
+                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result/' . $booking->order_code);
                     }
                 } else {
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);

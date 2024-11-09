@@ -80,6 +80,7 @@
                             <!-- Data form booking -->
                             <input type="hidden" name="trip_code" value="{{ $tripCode }}">
                             <input type="hidden" name="seats" value={{ json_encode($seatList) }}>
+                            <input type="hidden" name="booking_code" value={{ reset($seatList)['bookingCode'] }}>
                             <input type="hidden" name="price"
                                 value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
                             <input type="hidden" name="physical_train_id" value="{{ $physical_train_id }}">

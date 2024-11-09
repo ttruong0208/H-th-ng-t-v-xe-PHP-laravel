@@ -93,6 +93,7 @@ Route::post('/update-booking/ve-tau', [BookingController::class, 'updateBookingT
 //payment
 Route::get('/payment', [PaymentController::class, 'showPaymentPage'])->name('payment');
 Route::get('/payment/ve-tau', [PaymentController::class, 'showPaymentTrainPage'])->name('payment.train');
+Route::get('/payment-result/{oder_code}', [PaymentResultController::class, 'showPaymentResult'])->name('payment.result');
 
 # user login
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
@@ -110,7 +111,6 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/dang-xuat', [InfoController::class, 'logout'])->name('auth.logout');
 });
 
-Route::get('/payment-result', [PaymentResultController::class, 'showPaymentResult'])->name('payment.result');
 
 // loading page
 Route::get('/load-content', function () {

@@ -78,9 +78,11 @@
                                     <p><strong>Tổng tiền:</strong>
                                         {{ number_format(session('train_booking')['order_price'], 0, ',', '.') . ' ₫' }}
                                         <i class="bi bi-clipboard copy-icon"
-                                            onclick="copyToClipboard('{{ session('train_booking')['order_price'] }}')" title="Sao chép"></i>
+                                            onclick="copyToClipboard('{{ session('train_booking')['order_price'] }}')"
+                                            title="Sao chép"></i>
                                     </p>
-                                    <p><strong>Vui lòng nhập lời nhắn là:</strong> {{ session('train_booking')['order_code'] }}</p>
+                                    <p><strong>Vui lòng nhập lời nhắn là:</strong>
+                                        {{ session('train_booking')['order_code'] }}</p>
                                     <p class="text-muted">Hệ thống sẽ tự động xác thực giao dịch</p>
                                     <p class="text-muted">Quét mã QR hỗ trợ nhập nhanh thông tin, hạn chế sai sót trong quá
                                         trình chuyển khoản. Nếu bạn vẫn muốn tự nhập, vui lòng chuyển khoản nhanh 24/7 và
@@ -189,9 +191,6 @@
             </div>
         </div>
 
-
-        <button class="btn btn-primary" id="check-booking">Check thanh toán</button>
-
         <div class="fixed-payment-button">
             <div class="d-flex justify-content-center align-items-center flex-wrap payment-info-container">
                 <div class="total-money-section">
@@ -269,19 +268,18 @@
                     if (data.code == 200) {
                         localStorage.removeItem("countdownEndTime");
                         window.location.href = data.url;
+                        // console.log(data.url);
+
                     } else {
                         console.info(data.message);
                     }
                 })
         }
 
-        $('#check-booking').click(function() {
-            handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 1);
-        });
         // tự động check thanh toán 10s/1 lần
-        // setInterval(() => {
-        //     handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 1)
-        // }, 5000);
+        setInterval(() => {
+            handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 1)
+        }, 10000);
 
 
         $(document).ready(function() {
@@ -295,7 +293,8 @@
                     $('#timer').text("Đã hết thời gian!");
                     localStorage.removeItem("countdownEndTime");
                     clearInterval(interval);
-                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 5) // hết 10p thì update hủy booking
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}',
+                        5) // hết 10p thì update hủy booking
                 } else {
                     let minutes = Math.floor(timeLeft / 60000);
                     let seconds = Math.floor((timeLeft % 60000) / 1000);

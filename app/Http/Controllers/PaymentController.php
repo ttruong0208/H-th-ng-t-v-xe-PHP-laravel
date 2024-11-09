@@ -44,8 +44,8 @@ class PaymentController extends Controller
             'accountNo' => "0021000337309",
             'accountName' => 'NGUYEN THE TRINH',
             'acqId' => 970436,
-            'amount' => session('order_price'),
-            'addInfo' => session('order_code'),
+            'amount' => session('train_booking')['order_price'],
+            'addInfo' => session('train_booking')['order_code'],
             'format' => 'text',
             'template' => 'compact'
         ]);
@@ -53,7 +53,7 @@ class PaymentController extends Controller
         if ($response->successful()) {
             $qr_code = $response['data']['qrDataURL'];
         } else {
-            $qr_code = "https://img.vietqr.io/image/VCB-0021000337309-compact.png?amount=".session('order_price')."&addInfo=". session('order_code');
+            $qr_code = "https://img.vietqr.io/image/VCB-0021000337309-compact.png?amount=".session('train_booking')['order_price']."&addInfo=". session('train_booking')['order_code'];
         }
 
         // dd($bookingData);
