@@ -19,6 +19,20 @@ return [
     'role' => [
         'user' => 1,
         'admin' => 2
+    ],
+    'person_type' => [
+        'Adult'         => 1,
+        'Children'      => 2,
+        'Student'       => 12,
+        'Seniors'       => 13,
+        'Union_member'  => 25
+    ],
+    'customer_type' => [ // tương ứng với số của person_type
+        1 => 'ADT',
+        2 => 'CHD',
+        12 => 'STU',
+        13 => 'ELD',
+        25 => 'UNI'
     ]
 ];
 

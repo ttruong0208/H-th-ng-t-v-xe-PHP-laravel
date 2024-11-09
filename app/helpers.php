@@ -203,10 +203,10 @@ function nameTrainSeat($str, $isAddNum = false) {
     $typeParts = explode('-', $str);
     $typeName = '';
     switch ($typeParts[0]) {
-        case 'adult':
+        case '1':
             $typeName = 'Người lớn';
             break;
-        case 'child':
+        case '2':
             $typeName = 'Trẻ em';
             break;
         // Thêm các trường hợp khác nếu có

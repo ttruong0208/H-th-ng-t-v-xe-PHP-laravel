@@ -7,6 +7,9 @@
                     <div class="animate__animated p-6" :class="[$store.app.animation]">
                         <!-- start main content section -->
                         <div x-data="invoicePreview">
+                            <div class="mb-6 flex flex-wrap gap-4 ">
+                                <button type="button" class="btn bg-black text-white gap-2" onclick="window.history.back();"><i class="fa-solid fa-right-from-bracket"></i> Quay về</button>
+                            </div>
                             <div class="mb-6 flex flex-wrap items-center justify-center gap-4 lg:justify-end">
                                 <button type="button" class="btn btn-info gap-2">
                                     <svg width="24" height="24" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5">
@@ -107,7 +110,6 @@
                                 
                                 <div class="mt-6 grid grid-cols-1 px-4 sm:grid-cols-2">
                                     <div>
-                                        <button type="button" class="btn bg-black text-white gap-2"onclick="window.history.back();">Thoát</button>
                                     </div>
                                     @php 
                                     $totalFare = 0; 

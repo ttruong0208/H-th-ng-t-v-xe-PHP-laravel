@@ -75,6 +75,7 @@ class RouteController extends Controller
         return view('index', [
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'allPosts' => $paginator,
             'typeMapping' => $typeMapping,
             'postTypes' => $postTypes,
@@ -236,6 +237,7 @@ class RouteController extends Controller
             "list_routes" => $list_routes,
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             "params" => $params,
             'currentPage' => $res_routes['page'],
             'pageSize' => $res_routes['page_size'],
@@ -576,6 +578,7 @@ class RouteController extends Controller
         // dd($list_routes);
         return view("train.train_search", [
             "list_areas" => $all_area['bus'],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'list_routes_train' => $list_routes,
             'list_areas_train' => $train_stations_list,
             'params' => $params,
