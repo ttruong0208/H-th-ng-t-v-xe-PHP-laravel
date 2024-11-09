@@ -196,7 +196,7 @@
                                                 </div>
                                                 <div class="form-input mb-3">
                                                     <label for="identification-{{ $seatId }}" class="form-label">Nhập tuổi<span class="text-danger">*</span></label>
-                                                    <input class="form-control" type="text" id="identification-{{ $seatId }}"
+                                                    <input class="form-control" type="date" id="identification-{{ $seatId }}"
                                                         name="passengers[{{ $i }}][age]" placeholder="Nhập Tuổi" required>
                                                         <div class="error-message text-danger"></div>
                                                 </div>
@@ -431,40 +431,53 @@
         });
 
         $(document).ready(function() {
-            var passengerCount = <?php echo json_encode($custommerType); ?>; // get passenger count from PHP
+            $.validator.addMethod("validateWords", function(value) {
+                return value.trim().split(/\s+/).length >= 2;
+            }, "Tên phải có ít nhất 2 từ.");
+            
+            $.validator.addMethod("validateBirthYear", function(value) {
+                let currentYear = new Date().getFullYear();
+                let birthYear = parseInt(value.trim(), 10);
+
+                if (isNaN(birthYear) || birthYear >= currentYear || birthYear <= 1900) {
+                    return false;
+                }
+                return true;
+            }, "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai.");
+            
+            var passengerCount = {!!json_encode($custommerType)!!}; 
             var mess = {};  
             var messages = {};  
+            
             passengerCount.forEach(function (custommerType, i) {  
                 mess['passengers[' + i + '][seat]'] = { required: true };
                 if (custommerType == "CHD") { 
-                    mess['passengers[' + i + '][name]'] = { required: true, minlength: 2 };
-                    mess['passengers[' + i + '][age number]'] = { required: false }; 
-                    mess['passengers[' + i + '][age]'] = { required: true, digits: true, minlength: 1, maxlength: 2 };  
+                    mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
+                    mess['passengers[' + i + '][age]'] = { required: true, validateBirthYear: true };  
                 } else if (custommerType == "ADT") { 
-                    mess['passengers[' + i + '][name]'] = { required: true, minlength: 2 };
+                    mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
                     mess['passengers[' + i + '][identification]'] = { required: true, digits: true, minlength: 9, maxlength: 12 }; 
-                    mess['passengers[' + i + '][age]'] = { required: false }; 
                 }
             });
+
             passengerCount.forEach(function (custommerType, i) {
                 messages['passengers[' + i + '][seat]'] = { required: "Vui lòng chọn vị trí ghế ngồi." };
                 if (custommerType == "CHD") {  
                     messages['passengers[' + i + '][name]'] = {
                         required: "Vui lòng nhập tên người đi.",
-                        minlength: "Tên người đi phải có ít nhất 2 ký tự."
+                        minlength: "Tên người đi phải có ít nhất 2 ký tự.",
+                        validateWords: "Tên phải có ít nhất 2 từ.",
                     };
                     messages['passengers[' + i + '][identification]'] = { required: "Không cần nhập CMND/CCCD cho trẻ em." };
                     messages['passengers[' + i + '][age]'] = {
-                        required: "Vui lòng nhập tuổi.",
-                        digits: "Tuổi phải là số.",
-                        minlength: "Tuổi phải có ít nhất 1 ký tự.",
-                        maxlength: "Tuổi không đúng."
+                        required: "Vui lòng nhập ngày sinh.",
+                        validateBirthYear: "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai."
                     };
-
                 } else if (custommerType == "ADT") {  
                     messages['passengers[' + i + '][name]'] = {
                         required: "Vui lòng nhập tên người đi.",
-                        minlength: "Tên người đi phải có ít nhất 2 ký tự."
+                        validateWords: "Tên phải có ít nhất 2 từ.",
+                        minlength: "Tên người đi phải có ít nhất 2 ký tự.",
                     };
                     messages['passengers[' + i + '][identification]'] = {
                         required: "Vui lòng nhập CMND/CCCD.",
@@ -472,62 +485,59 @@
                         minlength: "CMND/CCCD phải có ít nhất 9 chữ số.",
                         maxlength: "CMND/CCCD không được vượt quá 12 chữ số."
                     };
-                    messages['passengers[' + i + '][age]'] = { required: "Không cần nhập tuổi cho người lớn." };
+                    messages['passengers[' + i + '][seat]'] = { required: "Vui lòng chọn ghế" };
                 }
             });
 
-
-    $('#bookingForm').validate({
-        rules: {
-            customer_name: {
-                required: true,
-                minlength: 2
-            },
-            customer_phone: {
-                required: true,
-                digits: true,
-                minlength: 10,
-                maxlength: 15
-            },
-            customer_email: {
-                required: true,
-                email: true
-            },
-            ...mess 
-        },
-        messages: {
-            customer_name: {
-                required: "Vui lòng nhập tên người đi.",
-                minlength: "Tên phải có ít nhất 2 ký tự."
-            },
-            customer_phone: {
-                required: "Vui lòng nhập số điện thoại.",
-                digits: "Số điện thoại chỉ được chứa các chữ số.",
-                minlength: "Số điện thoại phải có ít nhất 10 ký tự.",
-                maxlength: "Số điện thoại không được vượt quá 15 ký tự."
-            },
-            customer_email: {
-                required: "Vui lòng nhập email.",
-                email: "Vui lòng nhập một địa chỉ email hợp lệ."
-            },
-           ... messages
-        },
-        errorPlacement: function(error, element) {
-            error.appendTo(element.closest('.form-input').find('.error-message'));
-            element.addClass('is-invalid');
-        },
-        success: function(label, element) {
-            $(element).removeClass('is-invalid').addClass('is-valid');
-            label.closest('.error-message').empty();
-        },
-        submitHandler: function(form) {
-            form.submit();
-        }
-    });
-
-
-
-            // Sự kiện click cho nút thanh toán
+            $('#bookingForm').validate({
+                rules: {
+                    customer_name: {
+                        validateWords: true,
+                        required: true,
+                        minlength: 2
+                    },
+                    customer_phone: {
+                        required: true,
+                        digits: true,
+                        minlength: 10,
+                        maxlength: 15
+                    },
+                    customer_email: {
+                        required: true,
+                        email: true
+                    },
+                    ...mess 
+                },
+                messages: {
+                    customer_name: {
+                        validateWords: "Tên phải có ít nhất 2 từ.",
+                        required: "Vui lòng nhập tên người đi.",
+                        minlength: "Tên phải có ít nhất 2 ký tự."
+                    },
+                    customer_phone: {
+                        required: "Vui lòng nhập số điện thoại.",
+                        digits: "Số điện thoại chỉ được chứa các chữ số.",
+                        minlength: "Số điện thoại phải có ít nhất 10 ký tự.",
+                        maxlength: "Số điện thoại không được vượt quá 15 ký tự."
+                    },
+                    customer_email: {
+                        required: "Vui lòng nhập email.",
+                        email: "Vui lòng nhập một địa chỉ email hợp lệ."
+                    },
+                    ...messages
+                },
+                errorPlacement: function(error, element) {
+                    error.appendTo(element.closest('.form-input').find('.error-message'));
+                    element.addClass('is-invalid');
+                },
+                success: function(label, element) {
+                    $(element).removeClass('is-invalid').addClass('is-valid');
+                    label.closest('.error-message').empty();
+                },
+                submitHandler: function(form) {
+                    form.submit();
+                }
+            });
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
                     $('#bookingForm').submit();
