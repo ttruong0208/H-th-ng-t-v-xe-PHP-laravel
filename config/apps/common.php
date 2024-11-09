@@ -7,14 +7,32 @@ return [
         'paid' => 4,    // Đã thanh toán
         'cancel' => 5, // Hủy đặt vé
     ],
+    'type_booking' => [
+        'bus' => 0,
+        'train' => 1,
+    ],
     'sex' => [
         'female' => 0,
-        'male' => 1, 
+        'male' => 1,
         'other' => 2,
     ],
     'role' => [
         'user' => 1,
         'admin' => 2
+    ],
+    'person_type' => [
+        'Adult'         => 1,
+        'Children'      => 2,
+        'Student'       => 12,
+        'Seniors'       => 13,
+        'Union_member'  => 25
+    ],
+    'customer_type' => [ // tương ứng với số của person_type
+        1 => 'ADT',
+        2 => 'CHD',
+        12 => 'STU',
+        13 => 'ELD',
+        25 => 'UNI'
     ]
 ];
 

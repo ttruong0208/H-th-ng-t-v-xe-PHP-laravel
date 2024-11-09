@@ -1,4 +1,11 @@
-    <div id="item-train-{{ $key }}">
+    <div id="item-train-{{ $key }}"
+        data-pickup-date="{{ $route['pickup_date'] }}"
+        data-trip-id="{{ $route['trip_id'] }}"
+        data-train-id="{{ $route['train_id'] }}"
+        data-physical-train-id="{{ $route['physical_train_id'] }}"
+        data-segments="{{ json_encode($route['segments']) }}"
+        data-carriages="{{ json_encode($route['carriage_list']) }}"
+        data-train-name="{{ $route['departure_place'] . ' - ' . $route['arrival_place'] }}">
         <div class="container-l">
             <div class="ticket-container-l">
                 <div class="ticket-body-l">
@@ -34,13 +41,12 @@
                                         data-bs-target="#ticket-detail-collapse-{{ $key }}" role="button"
                                         aria-expanded="false"
                                         aria-controls="ticket-detail-collapse-{{ $key }}">
-
                                     </button>
 
                                 </div>
                             </div>
                             <div class="fare-info-l-train">
-                                <div class="fare-l">{{ $route['min_price'] }} - {{ $route['max_price'] }}</div>
+                                <div class="fare-l">{{ formatCurrency($route['min_price']) }} - {{ formatCurrency($route['max_price']) }}</div>
 
                             </div>
                         </div>
@@ -113,7 +119,8 @@
                                         <span>Thông tin chi tiết </span>
                                         <i aria-label="icon: caret-down" class="anticon anticon-caret-down">
                                             <svg viewBox="0 0 1024 1024" focusable="false" data-icon="caret-down"
-                                                width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                                width="1em" height="1em" fill="currentColor"
+                                                aria-hidden="true">
                                                 <path
                                                     d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                 </path>
@@ -668,9 +675,10 @@
                 const detailCollapse = document.getElementById(`ticket-detail-collapse-${key}`);
                 const stepCollapse = document.getElementById(`ticket-step-collapse-${key}`);
 
-            if (!detailButton || !chooseTripButton || !detailCollapse || !stepCollapse) {
-                console.warn(`Some elements not found for key ${key}`);
-                return;
+                if (!detailButton || !chooseTripButton || !detailCollapse || !stepCollapse) {
+                    console.warn(`Some elements not found for key ${key}`);
+                    return;
+                }
             }
 
             let isChooseTrip = true;
@@ -688,99 +696,91 @@
                     bsCollapse.hide();
                 }
             }
+            let isChooseTrip = true;
+
+            function updateButtonText() {
+                const textElement = chooseTripButton.querySelector('.text-chooseeTrip');
+                if (textElement) {
+                    textElement.textContent = isChooseTrip ? 'Chọn chuyến' : 'Đóng';
+                }
+            }
+
+            function closeCollapse(element) {
+                const bsCollapse = bootstrap.Collapse.getInstance(element);
+                if (bsCollapse) {
+                    bsCollapse.hide();
+                }
+            }
 
             // Xử lý sự kiện cho nút "Chọn chuyến"
-            chooseTripButton.addEventListener('click', function (event) {
-                event.preventDefault();                
+            chooseTripButton.addEventListener('click', function(event) {
+                event.preventDefault();
 
                 if (detailCollapse.classList.contains('show')) {
                     closeCollapse(detailCollapse);
                 }
 
-                let isChooseTrip = true;
-
-                function updateButtonText() {
-                    const textElement = chooseTripButton.querySelector('.text-chooseeTrip');
-                    if (textElement) {
-                        textElement.textContent = isChooseTrip ? 'Chọn chuyến' : 'Đóng';
-                    }
+                const bsCollapse = bootstrap.Collapse.getInstance(stepCollapse);
+                if (stepCollapse.classList.contains('show')) {
+                    bsCollapse.hide();
+                    isChooseTrip = true;
+                } else {
+                    bsCollapse.show();
+                    isChooseTrip = false;
                 }
 
-                function closeCollapse(element) {
-                    const bsCollapse = bootstrap.Collapse.getInstance(element);
-                    if (bsCollapse) {
-                        bsCollapse.hide();
-                    }
-                }
+                updateButtonText();
+            });
 
-                // Xử lý sự kiện cho nút "Chọn chuyến"
-                chooseTripButton.addEventListener('click', function(event) {
-                    event.preventDefault();
+            // Xử lý sự kiện cho nút "Thông tin chi tiết"
+            detailButton.addEventListener('click', function(event) {
+                event.preventDefault();
 
-                    if (detailCollapse.classList.contains('show')) {
-                        closeCollapse(detailCollapse);
-                    }
-
-                    const bsCollapse = bootstrap.Collapse.getInstance(stepCollapse);
-                    if (stepCollapse.classList.contains('show')) {
-                        bsCollapse.hide();
-                        isChooseTrip = true;
-                    } else {
-                        bsCollapse.show();
-                        isChooseTrip = false;
-                    }
-
-                    updateButtonText();
-                });
-
-                // Xử lý sự kiện cho nút "Thông tin chi tiết"
-                detailButton.addEventListener('click', function(event) {
-                    event.preventDefault();
-
-                    if (stepCollapse.classList.contains('show')) {
-                        closeCollapse(stepCollapse);
-                        isChooseTrip = true;
-                        updateButtonText();
-                    }
-
-                    const bsCollapse = bootstrap.Collapse.getInstance(detailCollapse);
-                    if (detailCollapse.classList.contains('show')) {
-                        bsCollapse.hide();
-                    } else {
-                        bsCollapse.show();
-                    }
-                });
-
-                // Lắng nghe sự kiện collapse của Bootstrap
-                stepCollapse.addEventListener('hidden.bs.collapse', function() {
+                if (stepCollapse.classList.contains('show')) {
+                    closeCollapse(stepCollapse);
                     isChooseTrip = true;
                     updateButtonText();
-                });
+                }
 
-                stepCollapse.addEventListener('shown.bs.collapse', function() {
-                    isChooseTrip = false;
-                    updateButtonText();
-                    if (detailCollapse.classList.contains('show')) {
-                        closeCollapse(detailCollapse);
-                    }
-                });
-
-                detailCollapse.addEventListener('shown.bs.collapse', function() {
-                    if (stepCollapse.classList.contains('show')) {
-                        closeCollapse(stepCollapse);
-                        isChooseTrip = true;
-                        updateButtonText();
-                    }
-                });
-            }
-
-            // Tìm tất cả các nút detail và thiết lập handlers cho mỗi key
-            const allDetailButtons = document.querySelectorAll('[data-bs-target^="#ticket-detail-collapse-"]');
-            allDetailButtons.forEach(button => {
-                const targetId = button.getAttribute('data-bs-target');
-                const key = targetId.replace('#ticket-detail-collapse-', '');
-                setupTicketHandlers(key);
+                const bsCollapse = bootstrap.Collapse.getInstance(detailCollapse);
+                if (detailCollapse.classList.contains('show')) {
+                    bsCollapse.hide();
+                } else {
+                    bsCollapse.show();
+                }
             });
+
+            // Lắng nghe sự kiện collapse của Bootstrap
+            stepCollapse.addEventListener('hidden.bs.collapse', function() {
+                isChooseTrip = true;
+                updateButtonText();
+            });
+
+            stepCollapse.addEventListener('shown.bs.collapse', function() {
+                isChooseTrip = false;
+                updateButtonText();
+                if (detailCollapse.classList.contains('show')) {
+                    closeCollapse(detailCollapse);
+                }
+            });
+
+            detailCollapse.addEventListener('shown.bs.collapse', function() {
+                if (stepCollapse.classList.contains('show')) {
+                    closeCollapse(stepCollapse);
+                    isChooseTrip = true;
+                    updateButtonText();
+                }
+            });
+        }
+        });
+
+        // Tìm tất cả các nút detail và thiết lập handlers cho mỗi key
+        const allDetailButtons = document.querySelectorAll(
+            '[data-bs-target^="#ticket-detail-collapse-"]');
+        allDetailButtons.forEach(button => {
+            const targetId = button.getAttribute('data-bs-target');
+            const key = targetId.replace('#ticket-detail-collapse-', '');
+            setupTicketHandlers(key);
         });
 
         // Các loại ghế
@@ -832,6 +832,7 @@
     </script>
 
     <script>
+        let dataSeat = {};
         let currentStep = 1;
         let currentKey = ''; // Biến để lưu trữ giá trị key hiện tại
 
@@ -841,79 +842,123 @@
                 currentStep = 1;
                 currentKey = key;
             }
+            let carriages = $('#item-train-{{ $key }}').data('carriages');
+            let segments = $('#item-train-{{ $key }}').data('segments');
+            let name = $('#item-train-{{ $key }}').data('train-name');
 
-            // Ẩn nội dung bước hiện tại
-            let currentContent = document.getElementById(`content-step-${currentStep}-${currentKey}`);
-            if (currentContent) {
-                currentContent.style.display = 'none';
-            }
+            let train_id = $('#item-train-{{ $key }}').data('train-id');
+            let trip_id = $('#item-train-{{ $key }}').data('trip-id');
+            let physical_train_id = $('#item-train-{{ $key }}').data('physical-train-id');
+            let pickup_date = $('#item-train-{{ $key }}').data('pickup-date');
 
-            let currentStepElement = document.getElementById(`step-${currentStep}-${currentKey}`);
-            if (currentStepElement) {
-                currentStepElement.classList.remove('navigation-step-active');
-                currentStepElement.classList.add('navigation-step-inactive');
-            }
+            let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
 
-            // Cập nhật bước hiện tại
-            if (direction === 'next' && currentStep < 3) {
-                currentStep++;
-            } else if (direction === 'previous' && currentStep > 1) {
-                currentStep--;
-            }
+            dataSeat = {
+                tripCode: trip_id,
+                carriages: JSON.stringify(carriages),
+                segments: JSON.stringify(segments[0]),
+                name,
+                train_id: train_id,
+                physical_train_id: physical_train_id,
+                pickup_date: pickup_date,
+                seatList: JSON.stringify(listSeatChoosed)
+            };
 
-            // Hiển thị nội dung của bước mới
-            let newContent = document.getElementById(`content-step-${currentStep}-${currentKey}`);
-            if (newContent) {
-                newContent.style.display = 'block';
-            }
+            const form = $('<form>', {
+                method: 'POST',
+                action: '/bookingconfirmation/ve-tau'
+            });
 
-            let newStepElement = document.getElementById(`step-${currentStep}-${currentKey}`);
-            if (newStepElement) {
-                newStepElement.classList.add('navigation-step-active');
-                newStepElement.classList.remove('navigation-step-inactive');
-            }
+            $.each(dataSeat, function(key, value) {
+                form.append($('<input>', {
+                    type: 'hidden',
+                    name: key,
+                    value: value
+                }));
+            });
 
-            // Ẩn class wizard-step-train cho bước 2 và 3
-            const wizardStepTrain = document.querySelector('.card-body-train');
-            const stepContent = document.querySelector('.step-content');
-            if (wizardStepTrain) {
-                if (currentStep === 2 || currentStep === 3) {
-                    wizardStepTrain.style.display = 'none';
-                    stepContent.style.display = 'none';
-                } else {
-                    wizardStepTrain.style.display = 'block';
-                    stepContent.style.display = 'block';
-                }
-            }
+            const csrfToken = $('meta[name="csrf-token"]')
+                .attr('content');
+            form.append($('<input>', {
+                type: 'hidden',
+                name: '_token',
+                value: csrfToken
+            }));
+            // console.log("tripCode: ", dataSeat);
+            form.appendTo('body').submit();
 
-            // Đặt lại trạng thái bước 1 nếu đang ở bước 2 hoặc 3
-            if (currentStep === 2) {
-                let step1Element = document.getElementById(`step-${currentKey}`);
-                if (step1Element) {
-                    step1Element.classList.remove('navigation-step-active');
-                    step1Element.classList.add('navigation-step-inactive');
-                }
-            }
+            // // Ẩn nội dung bước hiện tại
+            // let currentContent = document.getElementById(`content-step-${currentStep}-${currentKey}`);
+            // if (currentContent) {
+            //     currentContent.style.display = 'none';
+            // }
 
-            // Đổi màu bước hiện tại
-            if (currentStep === 1) {
-                let step1Element = document.getElementById(`step-${currentKey}`);
-                if (step1Element) {
-                    step1Element.classList.remove('navigation-step-inactive');
-                    step1Element.classList.add('navigation-step-active');
-                }
-                // Nếu đang ở bước 1, đặt lại bước 2 và 3 về trạng thái ban đầu
-                let step2Element = document.getElementById(`step-2-${currentKey}`);
-                if (step2Element) {
-                    step2Element.classList.remove('navigation-step-active');
-                    step2Element.classList.add('navigation-step-inactive');
-                }
-                let step3Element = document.getElementById(`step-3-${currentKey}`);
-                if (step3Element) {
-                    step3Element.classList.remove('navigation-step-active');
-                    step3Element.classList.add('navigation-step-inactive');
-                }
-            }
+            // let currentStepElement = document.getElementById(`step-${currentStep}-${currentKey}`);
+            // if (currentStepElement) {
+            //     currentStepElement.classList.remove('navigation-step-active');
+            //     currentStepElement.classList.add('navigation-step-inactive');
+            // }
+
+            // // Cập nhật bước hiện tại
+            // if (direction === 'next' && currentStep < 3) {
+            //     currentStep++;
+            // } else if (direction === 'previous' && currentStep > 1) {
+            //     currentStep--;
+            // }
+
+            // // Hiển thị nội dung của bước mới
+            // let newContent = document.getElementById(`content-step-${currentStep}-${currentKey}`);
+            // if (newContent) {
+            //     newContent.style.display = 'block';
+            // }
+
+            // let newStepElement = document.getElementById(`step-${currentStep}-${currentKey}`);
+            // if (newStepElement) {
+            //     newStepElement.classList.add('navigation-step-active');
+            //     newStepElement.classList.remove('navigation-step-inactive');
+            // }
+
+            // // Ẩn class wizard-step-train cho bước 2 và 3
+            // const wizardStepTrain = document.querySelector('.card-body-train');
+            // const stepContent = document.querySelector('.step-content');
+            // if (wizardStepTrain) {
+            //     if (currentStep === 2 || currentStep === 3) {
+            //         wizardStepTrain.style.display = 'none';
+            //         stepContent.style.display = 'none';
+            //     } else {
+            //         wizardStepTrain.style.display = 'block';
+            //         stepContent.style.display = 'block';
+            //     }
+            // }
+
+            // // Đặt lại trạng thái bước 1 nếu đang ở bước 2 hoặc 3
+            // if (currentStep === 2) {
+            //     let step1Element = document.getElementById(`step-${currentKey}`);
+            //     if (step1Element) {
+            //         step1Element.classList.remove('navigation-step-active');
+            //         step1Element.classList.add('navigation-step-inactive');
+            //     }
+            // }
+
+            // // Đổi màu bước hiện tại
+            // if (currentStep === 1) {
+            //     let step1Element = document.getElementById(`step-${currentKey}`);
+            //     if (step1Element) {
+            //         step1Element.classList.remove('navigation-step-inactive');
+            //         step1Element.classList.add('navigation-step-active');
+            //     }
+            //     // Nếu đang ở bước 1, đặt lại bước 2 và 3 về trạng thái ban đầu
+            //     let step2Element = document.getElementById(`step-2-${currentKey}`);
+            //     if (step2Element) {
+            //         step2Element.classList.remove('navigation-step-active');
+            //         step2Element.classList.add('navigation-step-inactive');
+            //     }
+            //     let step3Element = document.getElementById(`step-3-${currentKey}`);
+            //     if (step3Element) {
+            //         step3Element.classList.remove('navigation-step-active');
+            //         step3Element.classList.add('navigation-step-inactive');
+            //     }
+            // }
         }
 
         function toggleCustomContent(key, step) {

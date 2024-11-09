@@ -75,6 +75,7 @@ class RouteController extends Controller
         return view('index', [
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'allPosts' => $paginator,
             'typeMapping' => $typeMapping,
             'postTypes' => $postTypes,
@@ -236,6 +237,7 @@ class RouteController extends Controller
             "list_routes" => $list_routes,
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             "params" => $params,
             'currentPage' => $res_routes['page'],
             'pageSize' => $res_routes['page_size'],
@@ -576,6 +578,7 @@ class RouteController extends Controller
         // dd($list_routes);
         return view("train.train_search", [
             "list_areas" => $all_area['bus'],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'list_routes_train' => $list_routes,
             'list_areas_train' => $train_stations_list,
             'params' => $params,
@@ -585,6 +588,10 @@ class RouteController extends Controller
     public function getSeatMap(Request $request)
     {
         $seatInfo = $request->all();
+        $carriageNumber = request('carriage_number', 0);
+        $startPoint = request('from', "");
+        $endPoint = request('to', "");
+
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if (empty($seatInfo)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -610,6 +617,9 @@ class RouteController extends Controller
             "message" => "success",
             "seatMap" => $seatMap,
             'dataHTML' => view('train._train_templateSeat', [
+                'carriageNumber' => $carriageNumber,
+                'startPoint' => $startPoint,
+                'endPoint' => $endPoint,
                 "seatMap" => $seatMap,
                 "seatInfo" => $seatInfo,
             ])->render(),

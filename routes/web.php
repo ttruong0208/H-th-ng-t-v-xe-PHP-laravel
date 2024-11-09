@@ -83,12 +83,17 @@ Route::prefix('/route-search')->group(function () {
 });
 
 
-Route::get('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
+Route::any('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
+Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
+Route::post('/update-booking/ve-tau', [BookingController::class, 'updateBookingTrainStatus'])->name('booking.train.update');
+
 //payment
 Route::get('/payment', [PaymentController::class, 'showPaymentPage'])->name('payment');
+Route::get('/payment/ve-tau', [PaymentController::class, 'showPaymentTrainPage'])->name('payment.train');
+Route::get('/payment-result/{oder_code}', [PaymentResultController::class, 'showPaymentResult'])->name('payment.result');
 
 # user login
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
@@ -106,7 +111,6 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/dang-xuat', [InfoController::class, 'logout'])->name('auth.logout');
 });
 
-Route::get('/payment-result', [PaymentResultController::class, 'showPaymentResult'])->name('payment.result');
 
 // loading page
 Route::get('/load-content', function () {
