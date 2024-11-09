@@ -179,12 +179,12 @@
                                 @endphp
                                 @foreach ($seatList as $seatId => $seat)
                                     <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
-                                        style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem1')">
+                                        style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem-{{$seatId}}')">
                                         <span class="fw-bold">{{ nameTrainSeat($seat['type']) }}</span>
                                         <i class="fa-solid fa-chevron-up"></i>
                                     </li>
-                                    <div class="collapse show" id="collapseItem1" data-fullCode="{{ $seat['fullCode'] }}">
-                                        <div class="card card-body border-0 p-3 mb-3 shadow-sm">
+                                    <div class="collapse show" id="collapseItem-{{$seatId}}" data-fullCode="{{ $seat['fullCode'] }}">
+                                        <div class="card card-body border-0 p-3 my-3 shadow-sm">
                                             <div class="form-input mb-3">
                                                 <label for="name1" class="form-label">Tên người đi <span
                                                         class="text-danger">*</span></label>
@@ -219,9 +219,10 @@
                                     @php
                                         $i++;
                                     @endphp
+                                    <hr>
                                 @endforeach
                             </ul>
-                            <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
+                            <h1 class="fw-bold fs-5 mt-4">Thông tin liên hệ</h1>
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
                             <!-- Data form booking -->
                             <input type="hidden" name="trip_code" value="{{ $tripCode }}">

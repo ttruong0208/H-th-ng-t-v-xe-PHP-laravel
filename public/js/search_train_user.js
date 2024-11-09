@@ -24,10 +24,10 @@ function addUser(value) {
     } else {
         totalUsers = ++totalUsers;        
         switch (value) {
-            case 'adult':
+            case 1:
                 userPresent.adult = userPresent.adult + 1;
                 break;
-            case 'child':
+            case 2:
                 userPresent.child = userPresent.child + 1;
                 break;
             default:
@@ -70,10 +70,10 @@ $('.minus-btn').click( function () {
         $(this).siblings("div").text(currentNumberUser)
         minusUser()
         switch ($(this).data('value')) {
-            case 'adult':
+            case 1:
                 userPresent.adult = userPresent.adult - 1;
                 break;
-            case 'child':
+            case 2:
                 userPresent.child = userPresent.child - 1;
                 break;
             default:
