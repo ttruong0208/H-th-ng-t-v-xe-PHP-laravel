@@ -835,18 +835,12 @@
             });
         });
 
-        // function nextStep(step) {
-        //     console.log(step);
-
-
-        // }
-
         $('.coupon-container-train').on('click', '.wrap-coupon-train', function() {
             localStorage.removeItem('listSeatChoosed');
             let carriage = $(this);
             $(".wrap-coupon-train").removeClass('active');
             carriage.addClass('active');
-            let trainId = carriage.data('physical-train-id');
+            let trainId = carriage.data('train-id');
             let carriageNumber = carriage.data('carriage-number') ?? 0;
             let carriageId = carriage.data('physical-carriage-id');
             console.log(trainId, carriageId);

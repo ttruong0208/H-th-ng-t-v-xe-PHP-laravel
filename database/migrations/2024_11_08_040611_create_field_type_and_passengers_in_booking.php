@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::table('booking', function (Blueprint $table) {
             $table->tinyText('type')->nullable();
             $table->json('passengers')->nullable();
+            $table->string('code')->nullable()->change();
             $table->tinyText('drop_off_point_id')->nullable()->change();
         });
     }

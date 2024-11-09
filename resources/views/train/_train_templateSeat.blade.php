@@ -65,6 +65,7 @@
                                                     @elseif($seat)
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container"
+                                                                data-status="{{ $seat['train_data']['status']['status'] }}"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                 data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
                                                                 data-carriage-number="{{ $carriageNumber ?? 0 }}"
@@ -135,7 +136,7 @@
                 <div class="wrap-shipSeat">
                     @foreach ($seatMap['data'] as $i => $carriage)
                         <div class="shipSeat gap-3 mb-3 border border-1 rounded-3 p-2">
-                            <div class="d-flex align-self-center fw-bold">Khoang {{ $carriage['carriage_number'] }}</div>
+                            <div class="d-flex align-self-center fw-bold">Khoang {{ $carriageNumber }}</div>
                             <div class="bg-secondary-subtle p-4 align-self-center rounded">
                                 @foreach ($carriage as $y => $seats)
                                     <div class=" d-flex gap-5 align-items-center">
@@ -151,6 +152,7 @@
                                             @elseif($seat)
                                                 <td class="seat">
                                                     <div class="seat-choose-item seat-container"
+                                                        data-status="{{ $seat['train_data']['status']['status'] }}"
                                                         data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                         data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? [] }}"
                                                         data-carriage-number="{{ $carriageNumber ?? 0 }}"
@@ -221,6 +223,7 @@
             const seatType = $(this).data('seat-type');
             const seatTypeId = $(this).data('seat-type-id');
             const carriageNumber = $(this).data('carriage-number');
+
             let startPoint = localStorage.getItem("train_select_from");
             let endPoint =  localStorage.getItem("train_select_to");
 

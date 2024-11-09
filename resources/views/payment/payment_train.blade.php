@@ -6,13 +6,9 @@
 @endsection
 
 @section('content')
-    @php
-        // $dataSeat = [];
-        // if (isset(session('info_booking')['data'])) {
-        //     $dataSeat = json_decode(session('info_booking')['data'], true);
-        // }
-        // dd($)
-    @endphp
+    {{-- @php
+        dd(session('train_booking'))
+    @endphp --}}
     <div class="container mt-5">
         <div class="countdown-timer">
             <div>
@@ -53,13 +49,14 @@
                                         </div>
                                         <div class="text-center">
                                             <i class="fa-solid fa-check-circle"></i>
-                                            <p>Hoàn tất thanh toán, chờ Vexere xác nhận</p>
+                                            <p>Hoàn tất thanh toán, chờ SbayVeXe xác nhận</p>
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-md-4 text-center">
                                     <p>Quét mã bên dưới</p>
-                                    @if (session('order_code') && session('order_price'))
+                                    @if (session('qr_code') && session('train_booking'))
                                         <img class="w-75 h-75" src="{{ $qr_code }}" alt="QR Code">
                                     @endif
                                     <p class="mt-2">VIETQR | NAPAS</p>
@@ -79,9 +76,9 @@
                                     </p>
                                     <p><strong>Chủ tài khoản:</strong> NGUYEN THE TRINH</p>
                                     <p><strong>Tổng tiền:</strong>
-                                        {{ number_format(session('order_price'), 0, ',', '.') . ' ₫' }}
+                                        {{ number_format(session('train_booking')['order_price'], 0, ',', '.') . ' ₫' }}
                                         <i class="bi bi-clipboard copy-icon"
-                                            onclick="copyToClipboard('{{ session('order_price') }}')" title="Sao chép"></i>
+                                            onclick="copyToClipboard('{{ session('train_booking')['order_price'] }}')" title="Sao chép"></i>
                                     </p>
                                     <p><strong>Vui lòng nhập lời nhắn là:</strong> {{ session('train_booking')['order_code'] }}</p>
                                     <p class="text-muted">Hệ thống sẽ tự động xác thực giao dịch</p>
@@ -184,9 +181,9 @@
                         <div class="d-flex justify-content-between align-items-center">
                             <h4 class="mt-4 mb-4 mb-0 info-search">Thông tin liên hệ</h4>
                         </div>
-                        <p><strong>Hành khách: </strong>{{ session('info_booking')['customer_name'] }}</p>
-                        <p><strong>Số điện thoại: </strong>{{ session('info_booking')['customer_phone'] }}</p>
-                        <p><strong>Email: </strong>{{ session('info_booking')['customer_email'] }}</p>
+                        <p><strong>Hành khách: </strong>{{ $data_order['customer_name'] }}</p>
+                        <p><strong>Số điện thoại: </strong>{{ $data_order['customer_phone'] }}</p>
+                        <p><strong>Email: </strong>{{ $data_order['customer_email'] }}</p>
                     </div>
                 </div>
             </div>
@@ -255,6 +252,7 @@
 
 @endsection
 
+
 @push('page-scripts')
     <script>
         function handleChangeStatusBooking(order_code, status) {
@@ -283,7 +281,7 @@
         // tự động check thanh toán 10s/1 lần
         // setInterval(() => {
         //     handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 1)
-        // }, 10000);
+        // }, 5000);
 
 
         $(document).ready(function() {

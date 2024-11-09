@@ -21,7 +21,7 @@
                 {{-- Khoang tau  --}}
                 @foreach ($carriage_list as $i => $carriage)
                     <div class="wrap-coupon-train" id="template-seat-train-{{ $i }}"
-                        data-id="{{ $carriage['carriage_number'] }}" data-physical-train-id="{{ $route['train_id'] }}" data-start-point="{{ $route['start_point'] }}" data-end-point="{{ $route['end_point']}}"
+                        data-id="{{ $carriage['carriage_number'] }}" data-train-id="{{ $route['train_id'] }}" data-start-point="{{ $route['start_point'] }}" data-end-point="{{ $route['end_point']}}"
                         data-physical-carriage-id="{{ $carriage['physical_carriage_id'] }}" data-carriage-number="{{ $carriage['carriage_number'] }}">
                         <button id="button-step-custom-1-{{ $key }}" class="navigation-button-custom"
                             data-key="{{ $key }}" data-step="1">
