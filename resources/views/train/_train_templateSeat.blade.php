@@ -53,11 +53,11 @@
                                                             return $s['row_num'] == $row && $s['col_num'] == $col;
                                                         });
                                                     @endphp
-                                                    @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL')
+                                                    @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL' && !isset($seat['train_data']))
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container seat-unavailable"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                {!! renderSeat('', 'unselected') !!}
+                                                                {{-- {!! renderSeat('', 'unselected') !!} --}}
                                                             </div>
                                                         </td>
                                                     @elseif ($seat['is_available'] == false && $seat['seat_code'] == 'HL')

@@ -422,6 +422,9 @@
         justify-content: center;
         align-items: center;
     }
+    .ticket-body-l{
+        margin-bottom: 0px;
+    }
 }
 
 @media (max-width: 550px) {
