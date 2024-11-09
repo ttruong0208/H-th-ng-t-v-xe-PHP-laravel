@@ -230,7 +230,9 @@
                 if (Object.keys(listSeatChoosed).length < $('input[name="user_type"]').length) {
 
                     // Lấy giá trị của input radio đã được chọn
-                    const selectedType = $('input[name="user_type"]:checked').val();
+                    const radio = $('input[name="user_type"]:checked');
+                    const selectedType = radio.val();
+                    const custommerType = radio.attr('data-customer_type');
                     let isUpdated = false; // Biến để kiểm tra xem đã cập nhật hay chưa
 
                     // Duyệt qua từng phần tử trong obj để kiểm tra và cập nhật
@@ -259,6 +261,7 @@
                             seatType: seatType,
                             carriageNumber: carriageNumber,
                             type: selectedType,
+                            custommerType: custommerType,
                             ticketId: ticketId,
                             physicalSeatId: physicalSeatId,
                             physicalCarriageId: physicalCarriageId,
@@ -321,9 +324,8 @@
             }) + 'đ';
         }
 
-        var totalArrayUsersType = [];
         function handleRenderTypeUser() {
-
+            
             for (let index = 0; index < userPresent.child; index++) {
                 let count = index + 1;
                 const dataHtml =
@@ -332,11 +334,10 @@
                             <h6><b>Trẻ em ${count}</b></h6>
                             <div>Bấm để chọn chỗ</div>
                         </label>
-                        <input type="radio" value="child-${count}" name="user_type" id="child-${count}"/>
+                        <input type="radio" value="2-${count}" data-customer_type="CHD" name="user_type" id="child-${count}"/>
                     </div>`;
 
                 $('.type-seat').append(dataHtml);
-                totalArrayUsersType.push({id: 'child-' + count});
             }
 
             for (let index = 0; index < userPresent.adult; index++) {
@@ -347,11 +348,10 @@
                         <h6><b>Người lớn ${count}</b></h5>
                         <div>Bấm để chọn chỗ</div>
                     </label>
-                    <input type="radio" value="adult-${count}" name="user_type" id="adult-${count}"/>
+                    <input type="radio" value="1-${count}" data-customer_type="ADT" name="user_type" id="adult-${count}"/> 
                 </div>`;
 
                 $('.type-seat').append(dataHtml);
-                totalArrayUsersType.push({id: 'adult-' + count});
             }
 
             $('input[name="user_type"]').first().prop('checked', true);
