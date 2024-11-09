@@ -48,7 +48,7 @@
                         </div>
                     </div>
                 @endif
-                @if (session('order_status') == config('apps.common.status_booking.cancel'))
+                @if ($infoBooking['status'] == config('apps.common.status_booking.pending'))
                     <div class="card mb-4">
                         <div class="card-body">
                             <div class="qr-details" id="qr-details">
@@ -72,9 +72,7 @@
                                     </div>
                                     <div class="col-md-4 text-center">
                                         <p>Quét mã bên dưới</p>
-                                        @if (session('order_code') && session('order_price'))
                                             <img class="w-75 h-75" src="{{ session('qr_code') }}" alt="QR Code">
-                                        @endif
                                         <p class="mt-2">VIETQR | NAPAS</p>
                                     </div>
                                 </div>
@@ -90,7 +88,7 @@
                         <h5 class="card-title fw-bold">Thông tin thanh toán</h5>
                         <div class="d-flex justify-content-between align-items-center mb-2 custom-pay">
                             <span>Trạng thái</span>
-                            @if (session('order_status') == config('apps.common.status_booking.paid'))
+                            @if ($infoBooking['status'] == config('apps.common.status_booking.paid'))
                                 <span class="text-primary fw-bold">Đã thanh toán</span>
                             @else
                                 <span class="text-danger fw-bold">Chưa thanh toán</span>

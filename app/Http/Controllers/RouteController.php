@@ -589,6 +589,9 @@ class RouteController extends Controller
     {
         $seatInfo = $request->all();
         $carriageNumber = request('carriage_number', 0);
+        $startPoint = request('from', "");
+        $endPoint = request('to', "");
+
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if (empty($seatInfo)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -615,6 +618,8 @@ class RouteController extends Controller
             "seatMap" => $seatMap,
             'dataHTML' => view('train._train_templateSeat', [
                 'carriageNumber' => $carriageNumber,
+                'startPoint' => $startPoint,
+                'endPoint' => $endPoint,
                 "seatMap" => $seatMap,
                 "seatInfo" => $seatInfo,
             ])->render(),

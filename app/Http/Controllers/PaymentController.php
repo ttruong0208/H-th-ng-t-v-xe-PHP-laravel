@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -30,7 +31,37 @@ class PaymentController extends Controller
         session([
             'qr_code' => $qr_code,
         ]);
-        
+
         return view('payment.payment', compact('bookingData', 'qr_code'));
+    }
+
+    public function showPaymentTrainPage()
+    {
+        $bookingData = session('train_booking');
+        [$departure_place, $arrival_place] = Str::of($bookingData['data_order']['name'])->explode(' - ');
+        // Trả về view `payments.payment`
+        $response = Http::post('https://api.vietqr.io/v2/generate', [
+            'accountNo' => "0021000337309",
+            'accountName' => 'NGUYEN THE TRINH',
+            'acqId' => 970436,
+            'amount' => session('train_booking')['order_price'],
+            'addInfo' => session('train_booking')['order_code'],
+            'format' => 'text',
+            'template' => 'compact'
+        ]);
+        $qr_code = "";
+        if ($response->successful()) {
+            $qr_code = $response['data']['qrDataURL'];
+        } else {
+            $qr_code = "https://img.vietqr.io/image/VCB-0021000337309-compact.png?amount=".session('train_booking')['order_price']."&addInfo=". session('train_booking')['order_code'];
+        }
+
+        // dd($bookingData);
+
+        session([
+            'qr_code' => $qr_code,
+        ]);
+
+        return view('payment.payment_train', array_merge(["qr_code" => $qr_code, 'start_point' => $departure_place,'end_point' => $arrival_place], $bookingData));
     }
 }

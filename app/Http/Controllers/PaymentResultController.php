@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use Illuminate\Http\Request;
 
 class PaymentResultController extends Controller
 {
-    public function showPaymentResult()
+    public function showPaymentResult($order_code)
     {
-        $infoBooking = session('info_booking');
-        $dataBooking = json_decode(session('info_booking')['data']);
-        return view('payment.payment-result', compact('dataBooking', 'infoBooking'));
+        $infoBooking = Booking::where(['order_code' => $order_code])->first();
+        return view('payment.payment-result', compact('infoBooking'));
     }
 }

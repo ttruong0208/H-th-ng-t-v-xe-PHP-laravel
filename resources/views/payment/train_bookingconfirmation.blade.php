@@ -2,152 +2,6 @@
 @section('title', 'Xác nhận thông tin đặt vé')
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/trip-info.css') }}">
-    <style>
-        .navigation-button-custom {
-            border: 0;
-            border-radius: 5px;
-            background-color: #f9f9f9;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        .navigation-button-custom-active {
-            color: #fff;
-        }
-
-        .coupon-container-train {
-            display: flex;
-            scroll-behavior: smooth;
-            overflow: auto;
-            padding-bottom: 10px;
-
-        }
-
-        .coupon-container-train .locomotive {
-            width: 90px;
-            height: 92px;
-            min-width: 94px;
-            background-color: #c8c8c9;
-            padding: 10px;
-            border-radius: 50px 0px 5px 0px;
-            margin-right: 5px;
-        }
-
-        .locomotive .boxTrain {
-            width: 50px;
-            height: 40px;
-            background-color: white;
-            border-radius: 50px 0px 5px 0px;
-        }
-
-        .locomotive .textTrain {
-            color: white;
-        }
-
-        .coupon-container-train .wrap-coupon-train input {
-            display: none;
-        }
-
-        .wrap-coupon-train.active {
-            border: 2px solid #0056b3;
-            border-radius: 8px;
-        }
-
-        .wrap-coupon-train .carriage-train {
-            -webkit-box-align: stretch;
-            align-items: stretch;
-            border: 1px solid rgb(224, 224, 224);
-            border-radius: 8px;
-            background-color: white;
-            position: relative;
-            width: 272px;
-            cursor: pointer;
-        }
-
-        .wrap-coupon-train .border-coupon-train {
-            height: 92px;
-            width: 100%;
-            display: flex;
-            flex-direction: row;
-            -webkit-box-align: center;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .border-coupon-train .flex-coupon-train {
-            display: flex;
-            gap: 12px;
-            width: 100%;
-            min-width: 0px;
-        }
-
-        .flex-coupon-train .count {
-            width: 80px;
-            height: 92px;
-            position: relative;
-            background-color: #c8c8c9;
-            align-content: center;
-            color: white;
-            border-radius: 5px;
-
-        }
-
-        .flex-coupon-train .text-coupon-train {
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .text-coupon-train .coupon-exp-train {
-            font-weight: 700;
-            font-size: 12px;
-            line-height: 12px;
-            margin-bottom: 0px;
-            color: rgb(47, 128, 237);
-            text-transform: uppercase;
-        }
-
-        .text-coupon-train .text-coupon-train {
-            font-size: 12px;
-            line-height: 20px;
-            letter-spacing: 0px;
-            margin-bottom: 0px;
-            color: rgb(20, 20, 20) !important;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 1;
-            line-clamp: 1;
-            font-size: 12px;
-            line-height: 20px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .wrap-coach-train span {
-            font-size: 16px;
-        }
-
-        .wrap-coach-train {
-            padding: 20px;
-            gap: 20px;
-            display: flex;
-            text-align: center;
-            overflow: auto;
-            width: 500px;
-        }
-
-        .wrap-coach-train .coach-train {
-            padding: 20px 8px 12px;
-            background: rgb(242, 242, 242);
-            border-radius: 25px 25px 5px 5px;
-        }
-
-        .wrap-coach-train .train-hl {
-            height: 32px;
-            width: 40px;
-        }
-    </style>
 @endsection
 @section('content')
     <div class="content">
@@ -178,7 +32,7 @@
                                     $i = 0;
                                     $custommerType=[];
                                 @endphp
-                            
+
                                 @foreach ($seatList as $seatId => $seat)
                                    @if($seat['custommerType'] == "CHD")
                                     <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
@@ -240,8 +94,9 @@
                                                 <label for="seat-{{ $seatId }}" class="form-label">Vị trí ghế ngồi <span class="text-danger">*</span></label>
                                                 <select class="form-select" id="seat-{{ $seatId }}" name="passengers[{{ $i }}][seat]">
                                                     @foreach ($seatList as $key => $seatOption)
-                                                        <option value="{{ $key }}" {{ $key == $seatId ? 'selected' : '' }}>
-                                                            {{ $key }}
+                                                        <option value="{{ $key }}"
+                                                            {{ $key == $seatId ? 'selected' : '' }}>
+                                                            (Ghế {{ $key }} - Toa {{ $seatOption['carriageNumber'] }})
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -264,13 +119,14 @@
                             <!-- Data form booking -->
                             <input type="hidden" name="trip_code" value="{{ $tripCode }}">
                             <input type="hidden" name="seats" value={{ json_encode($seatList) }}>
+                            <input type="hidden" name="booking_code" value={{ reset($seatList)['bookingCode'] }}>
                             <input type="hidden" name="price"
                                 value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
                             <input type="hidden" name="physical_train_id" value="{{ $physical_train_id }}">
                             <input type="hidden" name="train_id" value="{{ $train_id }}">
+                            <input type="hidden" name="pickup_date" value="{{ $pickup_date }}">
                             <input type="hidden" name="name" value="{{ $name }}">
-                            <input type="hidden" name="data"
-                                value="{{ json_encode(array_merge($seatMaps, $carriages, $segments)) }}">
+                            <input type="hidden" name="data" value="{{ json_encode(['seatMaps' => $seatMaps, 'carriages' => $carriages, 'segments' => $segments]) }}">
                             <!-- end set data booking for form -->
 
                             <div class="form-input mb-3">
@@ -434,7 +290,7 @@
             $.validator.addMethod("validateWords", function(value) {
                 return value.trim().split(/\s+/).length >= 2;
             }, "Tên phải có ít nhất 2 từ.");
-            
+
             $.validator.addMethod("validateBirthYear", function(value) {
                 let currentYear = new Date().getFullYear();
                 let birthYear = parseInt(value.trim(), 10);
@@ -444,25 +300,25 @@
                 }
                 return true;
             }, "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai.");
-            
-            var passengerCount = {!!json_encode($custommerType)!!}; 
-            var mess = {};  
-            var messages = {};  
-            
-            passengerCount.forEach(function (custommerType, i) {  
+
+            var passengerCount = {!!json_encode($custommerType)!!};
+            var mess = {};
+            var messages = {};
+
+            passengerCount.forEach(function (custommerType, i) {
                 mess['passengers[' + i + '][seat]'] = { required: true };
-                if (custommerType == "CHD") { 
+                if (custommerType == "CHD") {
                     mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
-                    mess['passengers[' + i + '][age]'] = { required: true, validateBirthYear: true };  
-                } else if (custommerType == "ADT") { 
+                    mess['passengers[' + i + '][age]'] = { required: true, validateBirthYear: true };
+                } else if (custommerType == "ADT") {
                     mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
-                    mess['passengers[' + i + '][identification]'] = { required: true, digits: true, minlength: 9, maxlength: 12 }; 
+                    mess['passengers[' + i + '][identification]'] = { required: true, digits: true, minlength: 9, maxlength: 12 };
                 }
             });
 
             passengerCount.forEach(function (custommerType, i) {
                 messages['passengers[' + i + '][seat]'] = { required: "Vui lòng chọn vị trí ghế ngồi." };
-                if (custommerType == "CHD") {  
+                if (custommerType == "CHD") {
                     messages['passengers[' + i + '][name]'] = {
                         required: "Vui lòng nhập tên người đi.",
                         minlength: "Tên người đi phải có ít nhất 2 ký tự.",
@@ -473,7 +329,7 @@
                         required: "Vui lòng nhập ngày sinh.",
                         validateBirthYear: "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai."
                     };
-                } else if (custommerType == "ADT") {  
+                } else if (custommerType == "ADT") {
                     messages['passengers[' + i + '][name]'] = {
                         required: "Vui lòng nhập tên người đi.",
                         validateWords: "Tên phải có ít nhất 2 từ.",
@@ -506,7 +362,7 @@
                         required: true,
                         email: true
                     },
-                    ...mess 
+                    ...mess
                 },
                 messages: {
                     customer_name: {
@@ -535,7 +391,32 @@
                     label.closest('.error-message').empty();
                 },
                 submitHandler: function(form) {
+                    let formData = $(form).serializeArray();
+                    let seatsData = JSON.parse($('input[name="seats"]').val());
+                    formData.forEach((field) => {
+                        // Kiểm tra các trường 'passengers[i][seat]'
+                        if (field.name.match(/^passengers\[\d+\]\[seat\]$/)) {
+                            let seatKey = field.value; // Lấy giá trị ghế (key trong seatsData)
+
+                            // Kiểm tra nếu seatKey tồn tại trong seatsData
+                            if (seatsData.hasOwnProperty(seatKey)) {
+                                let passengerIndex = field.name.match(/\d+/)[
+                                    0]; // Lấy index của hành khách
+
+                                // Thêm dữ liệu ghế vào formData cho hành khách này
+                                $('<input>')
+                                    .attr({
+                                        type: 'hidden',
+                                        name: `passengers[${passengerIndex}][train_ticket]`,
+                                        value: JSON.stringify(seatsData[seatKey])
+                                    })
+                                    .appendTo(form);
+                            }
+                        }
+                    });
                     form.submit();
+                    // console.log(formData);
+
                 }
             });
             $('#submitButton').on('click', function() {
