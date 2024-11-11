@@ -82,7 +82,7 @@
 
 <div class="container">
     <div class="header">
-        <img src="https://example.com/logo.png" alt="Đại Lý Vé Xe Logo">
+        <img src="{{ asset('images/logo-svexere.svg')}}"alt="logo"> >
         <h1>Chi Tiết Đặt Vé Của Bạn</h1>
     </div>
 
@@ -92,7 +92,7 @@
     <div class="info-item"><span class="label">Trạng Thái:</span> <span class="value">{{ $data[0]['description'] }}</span></div>
     <div class="info-item"><span class="label">Số Ghế:</span> <span class="value">{{ $data[0]['seats'] }}</span></div>
     <div class="info-item"><span class="label">Giá Vé:</span> <span class="value">{{ number_format($data[0]['fare'], 0, ',', '.') }} VND</span></div>
-    <div class="info-item"><span class="label">Tổng Giá:</span> <span class="value">{{ number_format($data[0]['final_price'], 0, ',', '.') }} VND</span></div>
+    <div class="info-item"><span class="label">Tổng Giá:</span> <span class="value">{{ number_format($data[0]['amount_booking'], 0, ',', '.') }} VND</span></div>
     <div class="info-item"><span class="label">Điểm Khởi Hành:</span> <span class="value">{{ $data[0]['from'] }}</span></div>
     <div class="info-item"><span class="label">Điểm Đến:</span> <span class="value">{{ $data[0]['to'] }}</span></div>
 

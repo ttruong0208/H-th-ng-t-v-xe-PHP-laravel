@@ -19,13 +19,6 @@
                         <form action="{{ route('booking.train.store') }}" method="POST" accept-charset="UTF-8"
                             id="bookingForm">
                             <!-- Đăng nhập -->
-                            <div class="d-flex justify-content-between align-items-center border border-secondary rounded mb-3"
-                                style="padding: 12px 12px 12px 16px">
-                                <p class="fw-medium mb-0 text-dark">Đăng nhập để tự điền thông tin và nhận điểm khi đặt vé
-                                </p>
-                                <button class="btn btn-dark" type="button" style="width: 120px" data-bs-toggle="modal"
-                                    data-bs-target="#authModal">Đăng nhập</button>
-                            </div>
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
                             <ul class="list-group" id="list-user-form">
                                 @php
@@ -58,9 +51,10 @@
                                                     <label for="seat-{{ $seatId }}" class="form-label">Vị trí ghế ngồi <span class="text-danger">*</span></label>
                                                     <select class="form-select" id="seat-{{ $seatId }}" name="passengers[{{ $i }}][seat]">
                                                         @foreach ($seatList as $key => $seatOption)
-                                                            <option value="{{ $key }}" {{ $key == $seatId ? 'selected' : '' }}>
-                                                                {{ $key }}
-                                                            </option>
+                                                        <option value="{{ $key }}"
+                                                                {{ $key == $seatId ? 'selected' : '' }}>
+                                                                (Ghế {{ $key }} - Toa {{ $seatOption['carriageNumber'] }})
+                                                        </option>
                                                         @endforeach
                                                     </select>
                                                     <div class="error-message text-danger"></div>
