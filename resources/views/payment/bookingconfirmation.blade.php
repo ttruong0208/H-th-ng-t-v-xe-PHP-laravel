@@ -18,14 +18,6 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
-                        @guest
-                            <div class="d-flex justify-content-between align-items-center border border-secondary rounded mb-3"
-                                style="padding: 12px 12px 12px 16px">
-                                <p class="fw-medium mb-0 text-dark">Đăng nhập để tự điền thông tin và nhận điểm khi đặt vé</p>
-                                <button class="btn btn-dark" type="button" style="width: 120px" data-bs-toggle="modal"
-                                    data-bs-target="#authModal">Đăng nhập</button>
-                            </div>
-                        @endguest
                         <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
                         <form action="{{ route('booking.store') }}" method="POST" accept-charset="UTF-8" id="bookingForm">
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />

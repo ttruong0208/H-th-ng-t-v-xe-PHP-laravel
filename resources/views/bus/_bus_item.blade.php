@@ -159,12 +159,6 @@
             <div class="container ticket-detail-container ps-3 pe-3">
                 <ul class="nav nav-pills mb-1 pills-ticket-tab custom-nav" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="coupon-tab-{{ $key }}" data-bs-toggle="pill"
-                            data-bs-target="#coupon-{{ $key }}" type="button" role="tab"
-                            aria-controls="coupon-{{ $key }}" aria-selected="true">Giảm
-                            giá</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="pickup-tab-{{ $key }}" data-bs-toggle="pill"
                             data-bs-target="#pickup-{{ $key }}" type="button" role="tab"
                             aria-controls="pickup-{{ $key }}" aria-selected="false">Điểm đón,
