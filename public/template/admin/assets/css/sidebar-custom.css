@@ -1,0 +1,56 @@
+.nav-item .nav-link.group:hover {
+    background-color: #d0e7ff; 
+    color: #0077ff; 
+}
+
+#booking-menu {
+    transition: max-height 0.4s ease-in-out;
+    overflow: hidden;
+    max-height: 0;
+}
+
+#booking-menu:not(.hidden) {
+    max-height: 500px;
+}
+
+.nav-item ul li {
+    margin-bottom: 8px;
+}
+
+.nav-item ul li a {
+    padding-left: 25px;
+    display: flex;
+    align-items: center;
+    color: #0059ff;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    font-size: 14px;
+}
+
+.nav-item ul li a:hover,
+.nav-item ul li a:hover span {
+    color: #0077ff;
+    background-color: #d0e7ff;
+}
+
+.nav-item ul li a span {
+    display: inline-block;
+    width: auto;
+}
+
+.hidden {
+    display: none;
+}
+
+.nav-link.active {
+    background-color: #d0e7ff;
+    color: #3B82F6;
+    font-weight: bold;
+}
+
+#booking-menu .nav-link.active {
+    color: #0077ff;
+}
+
+#booking-menu .nav-link.active span {
+    color: #0077ff;
+}

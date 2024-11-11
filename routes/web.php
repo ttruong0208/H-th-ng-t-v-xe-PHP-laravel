@@ -19,6 +19,7 @@ use App\Http\Controllers\PaymentResultController;
 use App\Http\Controllers\PaymentController;
 // use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\admin\AdminBookingController;
+use App\Http\Controllers\admin\ControllerPayment;
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -66,6 +67,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
     });
+    Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 });
 
 Route::get('/', [RouteController::class, 'index'])->name('home');
@@ -117,4 +119,4 @@ Route::get('/load-content', function () {
     return view('components._loading'); // Trả về file Blade cần include
 });
 //update profile
-Route::post('/tai-khoan/thong-tin/update_profile',[InfoController::class,'update_profile'])->name('update_profile');
+Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');

@@ -19,6 +19,8 @@
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/perfect-scrollbar.min.css') }}">
     <link rel="stylesheet" href="{{ asset('template/admin/assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/animate.css') }}">
+    <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/sidebar-custom.css') }}">
+
     <script src="{{ asset('/template/admin/assets/js/perfect-scrollbar.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/popper.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/tippy-bundle.umd.min.js') }}"></script>
