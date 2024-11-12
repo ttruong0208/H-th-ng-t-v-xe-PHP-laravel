@@ -123,4 +123,57 @@ class UserController extends Controller
             return response()->json(['success' => false, 'error' => 'Có lỗi xảy ra khi xóa người dùng.'], 500);
         }
     } 
+    public function delete($id)
+    {
+        if (!auth()->user() || auth()->user()->role == 1) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Bạn không có quyền xóa người dùng.'
+            ],403);
+        }
+        $user = User::find($id);
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Người dùng không tồn tại!'
+            ]);
+        }
+        try {
+            $user->delete();
+            return response()->json([
+                'success' => true,
+                'message' => 'Đã xóa tài khoản thành công!'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Có lỗi xảy ra khi xóa người dùng.'
+            ]);
+        }
+    }
+    public function show($id)
+    {
+        if (!auth()->user() || auth()->user()->role == 1) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Bạn không có quyền chỉnh sửa người dùng.'
+            ], 403); 
+        }
+        $user = User::find($id);
+
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Người dùng không tồn tại.'
+            ], 404); 
+        }
+
+        return response()->json([
+            'success' => true,
+            'user' => $user
+        ], 200); 
+    }
+
+
+    
 }

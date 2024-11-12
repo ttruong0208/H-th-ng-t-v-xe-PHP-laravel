@@ -18,7 +18,7 @@ $(document).ready(function () {
         };
 
         $.ajax({
-            url: "/admin/users/store",
+            url: "/admin/user/store",
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -55,9 +55,36 @@ $(document).ready(function () {
     // -------------- Sửa ------------
     $(".editUser").on("click", function () {
         const userId = $(this).data("id");
-        openEditUserModal(userId);
+    
+        $.ajax({
+            url: `/admin/user/api/${userId}`,
+            method: "GET",  
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+            success: function(data) {
+                if (data && data.success) {
+                    openEditUserModal(data.user);
+                } else {
+                    alert('Không tìm thấy thông tin người dùng.');
+                }
+            },
+            error: function(jqXHR, textStatus, errorThrown) {
+                console.error("Lỗi khi gọi API:", textStatus, errorThrown);
+                alert('Có lỗi xảy ra khi lấy dữ liệu.');
+            }
+        });
     });
-
+    function openEditUserModal(user) {
+        $("#name_edit").val(user.name); 
+        $("#email_edit").val(user.email); 
+        $("#phone_edit").val(user.phone); 
+        $("#status_edit").val(user.status); 
+        $("#role_edit").val(user.role); 
+        $("#userId_edit").val(user.id);
+        $("#editUserModal").removeClass("hidden");
+    }
+    
     $("#userForm_edit").on("submit", function (event) {
         event.preventDefault();
         const userId = $("#userId_edit").val();
@@ -70,7 +97,7 @@ $(document).ready(function () {
         };
 
         $.ajax({
-            url: `/admin/users/${userId}`,
+            url: `/admin/user/update/${userId}`,
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -164,7 +191,7 @@ function openEditUserModal(userId) {
 function deleteUser() {
     const userId = $("#deleteUserModal").data("userId");
     $.ajax({
-        url: `/admin/users/delete/${userId}`,
+        url: `/admin/user/delete/${userId}`,
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
