@@ -57,7 +57,7 @@ $(document).ready(function () {
         const userId = $(this).data("id");
     
         $.ajax({
-            url: `/admin/user/api/${userId}`,
+            url: `/admin/user/show/${userId}`,
             method: "GET",  
             headers: {
                 "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),

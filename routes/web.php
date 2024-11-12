@@ -38,7 +38,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit/{id}', [UserController::class, 'edit'])->name('admin.user.edit');
         Route::put('/update/{id}', [UserController::class, 'update'])->name('admin.user.update');
         Route::delete('/delete/{id}', [UserController::class, 'delete'])->name('admin.user.delete');
-        Route::get('/api/{id}',[UserController::class,'show']);
+        Route::get('/show/{id}',[UserController::class,'show']);
     });
 
     Route::prefix('/blogs')->group(function () {

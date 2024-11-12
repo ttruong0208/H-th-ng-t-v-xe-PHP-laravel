@@ -125,7 +125,7 @@ class UserController extends Controller
     } 
     public function delete($id)
     {
-        if (!auth()->user() || auth()->user()->role == 1) {
+        if (!auth()->user() || auth()->user()->role == config('apps.common.role.user')) {
             return response()->json([
                 'success' => false,
                 'error' => 'Bạn không có quyền xóa người dùng.'
@@ -153,7 +153,7 @@ class UserController extends Controller
     }
     public function show($id)
     {
-        if (!auth()->user() || auth()->user()->role == 1) {
+        if (!auth()->user() || auth()->user()->role == config('apps.common.role.user')) {
             return response()->json([
                 'success' => false,
                 'error' => 'Bạn không có quyền chỉnh sửa người dùng.'
