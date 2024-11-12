@@ -599,12 +599,14 @@ $("#train_search").click(() => {
     var trainFromPlace = $('#train_from_input option:selected').attr('data-name');
     var dateTo = $("#train_date_to").val();
     var dateFrom = $("#train_date_from").val();
+    var quantity = $("#total-user").text();
 
     var data = {
         train_from: trainFrom,
         train_to: trainTo,
         date_from: dateFrom,
         date_to: dateTo,
+        quantity: quantity,
     };
     var url =
         "/route-search/tau-hoa?q=" +
