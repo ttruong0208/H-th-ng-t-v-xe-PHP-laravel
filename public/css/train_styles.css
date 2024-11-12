@@ -1223,12 +1223,13 @@
     scroll-behavior: smooth;
     font-size: 16px;
     display: flex;
-    justify-content: space-between;
+    justify-content: end;
 }
 
 .total-amount-train .left-total-amount-train button {
     display: inline;
-    height: 46px;
+    height: 40px;
+    min-width: 120px;
     background: rgb(0, 96, 196);
     color: #fff;
     border-radius: 3px;

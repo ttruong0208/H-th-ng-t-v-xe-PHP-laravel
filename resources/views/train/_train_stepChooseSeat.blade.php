@@ -1,10 +1,3 @@
-<div class="steps-container-train">
-    <div id="step-{{ $key }}" class="step-train step-active navigation-step navigation-step-active">
-        <div class="step-icon-train step-icon-n step-content2">1</div>
-        Chỗ mong muốn
-    </div>
-</div>
-
 <div id="content-step-{{ $key }}" class="step-content" style="display: block;">
     <div class="card-body-train">
         <div id="step-{{ $key }}" class="wizard-step-train active-train">
@@ -16,7 +9,7 @@
             <div class="coupon-container-train pt-2 pb-2">
                 <div class="locomotive">
                     <div class="boxTrain"> </div>
-                    <div class="textTrain">SE6</div>
+                    <div class="textTrain">{{ $segments['train_number']}}</div>
                 </div>
                 {{-- Khoang tau  --}}
                 @foreach ($carriage_list as $i => $carriage)
@@ -55,14 +48,13 @@
 
 <div class="total-amount-train">
     <div class="left-total-amount-train">
-        <button onclick="navigateStep('previous', '{{ $key }}')"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
-        <div>
-            <button onclick="navigateStep('next', '{{ $key }}')">Tiếp tục <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="right-total-amount-train w-100 d-none">
+            <div class="selected-seats"> Ghế: <span class="left-seat-train"></span></div>
+            <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
+            </div>
         </div>
-    </div>  
-    <div class="right-total-amount-train ">
-        <span class="selected-seats"> Ghế: <span class="left-seat-train"></span></span>
-        <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
+        <div>
+            <button onclick="navigateStep('next', '{{ $key }}')">Xác nhận <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 </div>
