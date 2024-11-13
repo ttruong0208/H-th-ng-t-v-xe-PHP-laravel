@@ -45,7 +45,7 @@ class BookingController extends Controller
         }
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
-        $seatMap = Helpers::cacheData("seat-map-bus-" . $tripCode, $token, $urlSeatMap, 60 * 10);
+        $seatMap = Helpers::getDataApi($token, $urlSeatMap);
         $pickup_points = $seatMap['pickup_points'];
         $transfer_points = $seatMap['transfer_points_at_arrive'];
         $drop_points = $seatMap['drop_off_points_at_arrive'];

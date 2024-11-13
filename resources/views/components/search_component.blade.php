@@ -294,7 +294,7 @@
                                                     Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam
                                                     @break
                                                 @default
-                                                    
+
                                             @endswitch
                                         </div>
                                     </div>
@@ -305,7 +305,7 @@
                                         <div class="item-number">
                                             @if ($person['person_type'] == 1)
                                                 1
-                                            @else 
+                                            @else
                                                 0
                                             @endif
                                         </div>

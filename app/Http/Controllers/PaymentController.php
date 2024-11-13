@@ -64,4 +64,10 @@ class PaymentController extends Controller
 
         return view('payment.payment_train', array_merge(["qr_code" => $qr_code, 'start_point' => $departure_place,'end_point' => $arrival_place], $bookingData));
     }
+
+    public function showPaymentResult($order_code)
+    {
+        $infoBooking = Booking::where(['order_code' => $order_code])->first();
+        return view('payment.payment-result', compact('infoBooking'));
+    }
 }

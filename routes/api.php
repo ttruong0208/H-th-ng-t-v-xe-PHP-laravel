@@ -15,5 +15,7 @@ Route::get('/search/xe-khach',  [RouteController::class, 'busListRouteSearch'])-
 Route::get('/info/xe-khach/seat-map/{tripCode}/{keyId}',  [RouteController::class, 'busSeatMap']);
 Route::get('/info/xe-khach/{companyId}/{type}',  [RouteController::class, 'busInfo']);
 Route::get('/info/xe-khach/cancel-policy/{tripCode}/{seatTemplateMap}',  [RouteController::class, 'busCancellationPolicy']);
+Route::get('/images/xe-khach/{companyId}',  [RouteController::class, 'busImageCompany']);
+
 // Train view api
 Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
