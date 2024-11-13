@@ -423,7 +423,7 @@
             });
 
             // count down
-            const countdownDuration = 10 * 60 * 100; // 10 phút (tính bằng milliseconds)
+            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
             let endTime = localStorage.getItem("countdownEndTimeTrain") || (Date.now() + countdownDuration);
             localStorage.setItem("countdownEndTimeTrain", endTime);
 

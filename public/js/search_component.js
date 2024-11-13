@@ -599,7 +599,7 @@ $("#train_search").click(() => {
     var trainFromPlace = $('#train_from_input option:selected').attr('data-name');
     var dateTo = $("#train_date_to").val();
     var dateFrom = $("#train_date_from").val();
-    var quantity = $("#total-user").text();
+    var quantity = JSON.parse(localStorage.getItem('selectedUser'))?.totalUsers ?? $("#total-user").text();
 
     var data = {
         train_from: trainFrom,
