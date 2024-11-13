@@ -21,33 +21,40 @@
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
                             <ul class="list-group" id="list-user-form">
                                 @php
-                                    $i = 0;
+                                    $i = 1;
                                     $custommerType = [];
                                 @endphp
                                 @foreach ($seatList as $seatId => $seat)
                                     @php
                                         $custommerTypeLabel = '';
-                                        if ($seat['custommerType'] == 'CHD') {
-                                            $custommerTypeLabel = 'Trẻ em';
-                                            $custommerType[] = 'CHD';
-                                        } elseif ($seat['custommerType'] == 'ADT') {
-                                            $custommerTypeLabel = 'Người lớn';
-                                            $custommerType[] = 'ADT';
-                                        } elseif ($seat['custommerType'] == 'STU') {
-                                            $custommerTypeLabel = 'Sinh viên';
-                                            $custommerType[] = 'STU';
-                                        } elseif ($seat['custommerType'] == 'ELD') {
-                                            $custommerTypeLabel = 'Người cao tuổi';
-                                            $custommerType[] = 'ELD';
-                                        } elseif ($seat['custommerType'] == 'UNI') {
-                                            $custommerTypeLabel = 'Khách khác';
-                                            $custommerType[] = 'UNI';
+                                        $custommerTypeLabel = '';
+                                        switch ($seat['custommerType']) {
+                                            case 'CHD':
+                                                $custommerTypeLabel = 'Trẻ em';
+                                                $custommerType[] = 'CHD';
+                                                break;
+                                            case 'ADT':
+                                                $custommerTypeLabel = 'Người lớn';
+                                                $custommerType[] = 'ADT';
+                                                break;
+                                            case 'STU':
+                                                $custommerTypeLabel = 'Sinh viên';
+                                                $custommerType[] = 'STU';
+                                                break;
+                                            case 'ELD':
+                                                $custommerTypeLabel = 'Người cao tuổi';
+                                                $custommerType[] = 'ELD';
+                                                break;
+                                            case 'UNI':
+                                                $custommerTypeLabel = 'Đoàn viên';
+                                                $custommerType[] = 'UNI';
+                                                break;
                                         }
                                     @endphp
                         
                                     <!-- Ghế khách -->
                                     <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2" style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem-{{$seatId}}')">
-                                        <span class="fw-bold">{{ nameTrainSeat($seat['type']) }} ({{ $custommerTypeLabel }})</span>
+                                        <span class="fw-bold"> {{ $custommerTypeLabel }} {{$i}}</span>
                                         <i class="fa-solid fa-chevron-up"></i>
                                     </li>
                         
@@ -61,7 +68,7 @@
                                             </div>
                         
                                             <!-- CMND/CCCD hoặc Tuổi -->
-                                            @if ($seat['custommerType'] == 'CHD' || $seat['custommerType'] == 'STU' || $seat['custommerType'] == 'ELD')
+                                            @if ($seat['custommerType'] == 'CHD')
                                                 <div class="form-input mb-3">
                                                     <label for="identification-{{ $seatId }}" class="form-label">Nhập tuổi <span class="text-danger">*</span></label>
                                                     <input class="form-control" type="date" id="identification-{{ $seatId }}" name="passengers[{{ $i }}][age]" placeholder="Nhập Tuổi" >
