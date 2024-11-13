@@ -289,7 +289,7 @@
                                     </div>
                                 </div>
                             </div>
-    
+
                             <div class="filter-group filter-bus-type">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Loại xe</p>
@@ -312,7 +312,7 @@
                                     </div>
                                 </div>
                             </div>
-    
+
                             <div class="filter-group filter-seat-type">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Loại ghế / giường</p>
@@ -335,7 +335,7 @@
                                     </div>
                                 </div>
                             </div>
-    
+
                             <div class="filter-group filter-rating">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Đánh giá</p>
@@ -509,7 +509,7 @@
                 url += "&" + queryString;
                 window.location.href = url;
             });
-            
+
             let urlCurrent = window.location.href;
 
             function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
@@ -768,6 +768,30 @@
                         });
                 });
 
+                // Image tab
+                $('.wrap-filter').on('click', '.nav-link.image-tab', function() {
+                    let companyId = $(this).data('company-id');
+                    let key = $(this).data('key');
+                    const url = `/api/images/xe-khach/${companyId}?key=${key}`;
+                    fetch(url, {
+                            method: 'GET',
+                        })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error('Network response was not ok ' + response.statusText);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            // console.log(data);
+                            $($(this).attr('data-bs-target')).html(data.dataHTML);
+
+                        })
+                        .catch(error => {
+                            console.error('Eror:', error);
+                        });
+                });
+
                 $('.wrap-filter').on('click', '.nav-link.policy-tab', function() {
                     let tripCode = $(this).data('trip-code');
                     let seatTemplateId = $(this).data('seat-template-id');
@@ -864,6 +888,7 @@
                     let target = $(this).data('bs-target'); // ID của collapse cần mở
                     let $currentCollapse = $(target);
                     $('.collapse.ticket-step-collapse.show').not(target).collapse('hide');
+                    $currentCollapse.off('shown.bs.collapse');
                     $currentCollapse.collapse('toggle');
 
                     if (!proxies[keyId]) {
@@ -874,7 +899,7 @@
                     $currentCollapse.on('shown.bs.collapse', function() {
                         const url =
                             `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
-                        // console.log(url);
+                        console.log(url);
                         $.ajax({
                             url: url,
                             method: 'GET',

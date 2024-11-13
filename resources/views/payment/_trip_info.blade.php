@@ -71,7 +71,7 @@
                                     data-bs-target="#changeRight" aria-controls="changeRight">
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
-                                            <p class="fw-bold   mb-0">
+                                            <p class="fw-bold mb-0 time-pickup">
                                                 {{formatDateTime($selectedPickupPoint['real_time'], "H:i (d/m)")}}
                                             </p>
                                         </div>
@@ -93,10 +93,10 @@
                                     </div>
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                         <div class="d-flex flex-column w-100">
-                                            <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">
+                                            <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
                                                 {{$selectedPickupPoint['areaDetail']['state_name']}}
                                             </p>
-                                            <p class="text-muted mb-0"
+                                            <p class="text-muted mb-0 address-pickup"
                                                 style="font-size: 10px; line-height: 12px;">
                                                 {{$selectedPickupPoint['areaDetail']['address']}}, {{$selectedPickupPoint['areaDetail']['city_name']}}
                                             </p>
@@ -113,13 +113,18 @@
                                     data-bs-target="#changeRight" aria-controls="changeRight">
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
-                                            <p class="fw-bold   mb-0">
+                                            <p class="fw-bold mb-0 time-drop">
                                                 {{formatDateTime($selectedDropPoint['real_time'], "H:i (d/m)")}}
-
                                             </p>
                                         </div>
                                     </div>
                                     <div class="d-flex flex-column justify-content-between">
+                                        <div class="d-flex flex-column justify-content-between mx-auto"
+                                            style="padding: 4px 16px 16px;">
+                                            <img data-src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
+                                                src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
+                                                alt="dropoff-icon" width="12" height="12">
+                                        </div>
                                         <div class="d-flex" style="min-height: 24px;">
                                             <div class="border-end border-light" style="border-width: 1px;">
                                             </div>
@@ -127,19 +132,13 @@
                                                 style="border-width: 1px;">
                                             </div>
                                         </div>
-                                        <div class="d-flex flex-column justify-content-between mx-auto"
-                                            style="padding: 4px 16px 16px;">
-                                            <img data-src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
-                                                src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
-                                                alt="dropoff-icon" width="12" height="12">
-                                        </div>
                                     </div>
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                         <div class="d-flex flex-column w-100">
-                                            <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">
+                                            <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
                                                 {{$selectedDropPoint['areaDetail']['state_name']}}
                                             </p>
-                                            <p class="text-muted mb-0"
+                                            <p class="text-muted mb-0 address-drop"
                                                 style="font-size: 10px; line-height: 12px;">
                                                 {{$selectedDropPoint['areaDetail']['address']}}, {{$selectedDropPoint['areaDetail']['city_name']}}
                                             </p>

@@ -338,7 +338,6 @@
             setupOffcanvasOrModal('sortedBy', 'sortedByShow');
             setupOffcanvasOrModal('changeLocation', 'changeLocationShow');
             setupOffcanvasOrModal('reportUs', 'reportUsShow');
-            setupOffcanvasOrModal('viewLocation', 'viewLocationShow', true);
 
             const popoverTriggerEl = $('#detailsButton');
             popoverTriggerEl.popover({
@@ -365,9 +364,14 @@
 
         $(document).ready(function() {
             // Xác thực form
+            $.validator.addMethod("validateWords", function(value) {
+                return value.trim().split(/\s+/).length >= 2;
+            }, "Tên phải có ít nhất 2 từ.");
+
             $('#bookingForm').validate({
                 rules: {
                     customer_name: {
+                        validateWords: true,
                         required: true,
                         minlength: 2
                     },
@@ -384,6 +388,7 @@
                 },
                 messages: {
                     customer_name: {
+                        validateWords: "Tên người đi phải có ít nhất 2 ký tự",
                         required: "Vui lòng nhập tên người đi.",
                         minlength: "Tên phải có ít nhất 2 ký tự."
                     },
@@ -418,6 +423,34 @@
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
+            });
+
+            $('#btn-update-pickup').on('click', function() {
+                const pickupInput = $('input[name="rdPickupPoint"]:checked');
+                const selectedValue = pickupInput.val();
+                const name = pickupInput.data('name');
+                const readTime = pickupInput.data('real-time');
+                const address = pickupInput.data('address');
+                $('input[name="pickup_id"]').val(selectedValue);
+
+                $('.d-flex.pointer .time-pickup').text(readTime);
+                $('.d-flex.pointer .name-pickup').text(name);
+                $('.d-flex.pointer .address-pickup').text(address);
+
+            });
+
+            $('#btn-update-dropoff').on('click', function() {
+                const dropInput = $('input[name="rdDropPoint"]:checked');
+                const selectedValue = dropInput.val();
+                const name = dropInput.data('name');
+                const readTime = dropInput.data('real-time');
+                const address = dropInput.data('address');
+                $('input[name="drop_off_info"]').val(selectedValue);
+                $('input[name="drop_off_point_id"]').val(name);
+
+                $('.d-flex.pointer .time-drop').text(readTime);
+                $('.d-flex.pointer .name-drop').text(name);
+                $('.d-flex.pointer .address-drop').text(address);
             });
         });
     </script>

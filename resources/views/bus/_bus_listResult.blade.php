@@ -6,34 +6,6 @@
     </div>
 </div>
 
-<div class="pe-3 ps-3 filter-Criteria">
-    <div class="ant-radio-group ant-radio-group-outline ant-radio-group-large Criteria dynamic-filter">
-        <p class="dynamic-Criteria dynamic-filter-title color--darkness">
-            Tiêu chí lọc nhanh phổ biến
-        </p>
-        <div class="dynamic-filter-scroll-list">
-            @foreach (array_slice([
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter-auto/images/3/banner.png?v=16',
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter-auto/images/2/banner.png?v=7',
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter/images/265/banner.png?v=1',
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter/images/266/banner.png?v=1',
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter/images/267/banner.png?v=1',
-                'https://f1e425bd6cd9ac6.cmccloud.com.vn/dynamic-filter/images/268/banner.png?v=1'
-            ], 0, 6) as $image) <!-- Hiển thị 6 hình -->
-            <div class="dynamic-filter-container" data-filter="{{ $loop->index < 2 ? 'discount' : 'no-discount' }}">
-                <label class="dynamic-filter-Coupon ant-radio-button-wrapper-unchecked ant-radio-button-wrapper"
-                    style="background-image:url({{ $image }}), url(https://229a2c9fe669f7b.cmccloud.com.vn/images/default-dynamic-filter-background-sm.jpg); background-size:cover; overflow:hidden">
-                    <span class="ant-radio-button">
-                        <span class="ant-radio-button-inner"></span>
-                    </span>
-                    <span class="selection-text" style="display: none;">Đang chọn</span>
-                </label>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</div>
-
 <div id="routes-container">
     @foreach ($list_routes as $key => $route)
     @php

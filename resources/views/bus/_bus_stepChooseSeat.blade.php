@@ -22,158 +22,6 @@
             <div class="trust-message">
                 <p class="trust-message-text"><i class="fas fa-shield-alt"></i> Vexere cam kết giữ đúng chỗ của bạn.</p>
             </div>
-            {{-- <div class="coupon-container">
-                <div class="wrap-coupon">
-                    <input class="Coupon__HiddenInput-sc-1mhp588-4 cFDugh" value="FS060824VXR10">
-                    <div class="kNCupL">
-                        <div class="border-coupon">
-                            <div class="flex-coupon">
-                                <div class="img-coupon">
-                                    <div class="icon-tau-coupon">
-                                        <i class="fa fa-train" aria-hidden="true"></i>
-                                    </div>
-                                    <img src="{{ asset('images/img-coupon.jpg') }}" alt="logo">
-                                    <div class="coupon-image-title">
-                                        <p class="coupon-image-title-t">Giảm</p>
-                                        <p class="coupon-image-title-b">10%</p>
-                                    </div>
-                                </div>
-                                <div class="text-coupon">
-                                    <div class="coupon-exp">
-                                        Giờ vàng <i class="fas fa-exclamation-circle"></i>
-                                    </div>
-                                    <p class="text-coupon-reduce">Giảm 10%</p>
-                                    <p class="text-coupon-reduce-b">Đơn hàng tối đa 1 vé </p>
-                                    <div class="wrap-expiry">
-                                        <div class="text-expiry">HSD:</div>
-                                        <p class="date-expiry">T3, 06/08 14:00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="wrap-coupon">
-                    <input class="Coupon__HiddenInput-sc-1mhp588-4 cFDugh" value="FS060824VXR10">
-                    <div class="kNCupL">
-                        <div class="border-coupon">
-                            <div class="flex-coupon">
-                                <div class="img-coupon">
-                                    <div class="icon-tau-coupon">
-                                        <i class="fa fa-train" aria-hidden="true"></i>
-                                    </div>
-                                    <img src="{{ asset('images/img-coupon.jpg') }}" alt="logo">
-                                    <div class="coupon-image-title">
-                                        <p class="coupon-image-title-t">Giảm</p>
-                                        <p class="coupon-image-title-b">10%</p>
-                                    </div>
-                                </div>
-                                <div class="text-coupon">
-                                    <div class="coupon-exp">
-                                        Giờ vàng <i class="fas fa-exclamation-circle"></i>
-                                    </div>
-                                    <p class="text-coupon-reduce">Giảm 10%</p>
-                                    <p class="text-coupon-reduce-b">Đơn hàng tối đa 1 vé </p>
-                                    <div class="wrap-expiry">
-                                        <div class="text-expiry">HSD:</div>
-                                        <p class="date-expiry">T3, 06/08 14:00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="wrap-coupon">
-                    <input class="Coupon__HiddenInput-sc-1mhp588-4 cFDugh" value="FS060824VXR10">
-                    <div class="kNCupL">
-                        <div class="border-coupon">
-                            <div class="flex-coupon">
-                                <div class="img-coupon">
-                                    <div class="icon-tau-coupon">
-                                        <i class="fa fa-train" aria-hidden="true"></i>
-                                    </div>
-                                    <img src="{{ asset('images/img-coupon.jpg') }}" alt="logo">
-                                    <div class="coupon-image-title">
-                                        <p class="coupon-image-title-t">Giảm</p>
-                                        <p class="coupon-image-title-b">10%</p>
-                                    </div>
-                                </div>
-                                <div class="text-coupon">
-                                    <div class="coupon-exp">
-                                        Giờ vàng <i class="fas fa-exclamation-circle"></i>
-                                    </div>
-                                    <p class="text-coupon-reduce">Giảm 10%</p>
-                                    <p class="text-coupon-reduce-b">Đơn hàng tối đa 1 vé </p>
-                                    <div class="wrap-expiry">
-                                        <div class="text-expiry">HSD:</div>
-                                        <p class="date-expiry">T3, 06/08 14:00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="wrap-coupon">
-                    <input class="Coupon__HiddenInput-sc-1mhp588-4 cFDugh" value="FS060824VXR10">
-                    <div class="kNCupL">
-                        <div class="border-coupon">
-                            <div class="flex-coupon">
-                                <div class="img-coupon">
-                                    <div class="icon-tau-coupon">
-                                        <i class="fa fa-train" aria-hidden="true"></i>
-                                    </div>
-                                    <img src="{{ asset('images/img-coupon.jpg') }}" alt="logo">
-                                    <div class="coupon-image-title">
-                                        <p class="coupon-image-title-t">Giảm</p>
-                                        <p class="coupon-image-title-b">10%</p>
-                                    </div>
-                                </div>
-                                <div class="text-coupon">
-                                    <div class="coupon-exp">
-                                        Giờ vàng <i class="fas fa-exclamation-circle"></i>
-                                    </div>
-                                    <p class="text-coupon-reduce">Giảm 10%</p>
-                                    <p class="text-coupon-reduce-b">Đơn hàng tối đa 1 vé </p>
-                                    <div class="wrap-expiry">
-                                        <div class="text-expiry">HSD:</div>
-                                        <p class="date-expiry">T3, 06/08 14:00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="wrap-coupon">
-                    <input class="Coupon__HiddenInput-sc-1mhp588-4 cFDugh" value="FS060824VXR10">
-                    <div class="kNCupL">
-                        <div class="border-coupon">
-                            <div class="flex-coupon">
-                                <div class="img-coupon">
-                                    <div class="icon-tau-coupon">
-                                        <i class="fa fa-train" aria-hidden="true"></i>
-                                    </div>
-                                    <img src="{{ asset('images/img-coupon.jpg') }}" alt="logo">
-                                    <div class="coupon-image-title">
-                                        <p class="coupon-image-title-t">Giảm</p>
-                                        <p class="coupon-image-title-b">10%</p>
-                                    </div>
-                                </div>
-                                <div class="text-coupon">
-                                    <div class="coupon-exp">
-                                        Giờ vàng <i class="fas fa-exclamation-circle"></i>
-                                    </div>
-                                    <p class="text-coupon-reduce">Giảm 10%</p>
-                                    <p class="text-coupon-reduce-b">Đơn hàng tối đa 1 vé </p>
-                                    <div class="wrap-expiry">
-                                        <div class="text-expiry">HSD:</div>
-                                        <p class="date-expiry">T3, 06/08 14:00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div> --}}
             <div class="container-steps-content">
                 <div class="wrap-steps-content">
                     <div class="left-steps-content left-step-bus1">
@@ -264,7 +112,9 @@
                                                                         data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                         data-full-code="{{ $seat['full_code'] }}"
                                                                         data-seat-code="{{ $seat['seat_code'] }}"
-                                                                        data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}">
+                                                                        data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}"
+                                                                        data-seat-groups=@json($seat['seat_groups'] ?? [])
+                                                                        >
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code']) !!}
                                                                     </div>
                                                                 </td>
