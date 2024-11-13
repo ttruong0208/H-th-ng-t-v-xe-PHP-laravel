@@ -21,12 +21,11 @@
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
                             <ul class="list-group" id="list-user-form">
                                 @php
-                                    $i = 1;
+                                    $i = 0;
                                     $custommerType = [];
                                     @endphp
 
-@foreach ($seatList as $seatId => $seat)
-{{-- {{dd($seat['type'])}} --}}
+                                @foreach ($seatList as $seatId => $seat)
                                     @php
                                         $custommerTypeLabel = '';
                                         $custommerTypeLabel = '';
