@@ -349,7 +349,6 @@ class BookingController extends Controller
         $seatInfo['segments'] = json_decode($seatInfo['segments'], true);
         // List ghế
         $seatInfo['seatList'] = json_decode($seatInfo['seatList'], true);
-
         $uniqueCarriageIds = array_unique(array_column($seatInfo['seatList'], 'physicalCarriageId'));
         $urlSeatMap = $this->route_url . "/v2/agent/train/seat_map";
         foreach ($uniqueCarriageIds as $carriageId) {
