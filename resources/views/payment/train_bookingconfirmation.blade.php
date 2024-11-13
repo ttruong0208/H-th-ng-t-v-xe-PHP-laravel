@@ -168,6 +168,7 @@
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
                             <button type="submit" id="submitButton" class="btn fw-bold rounded-3 w-100"
                                 style="color: rgb(44, 44, 44); background: rgb(255, 211, 51); border-color: rgb(255, 211, 51); height: 48px; line-height: 24px; white-space: nowrap;">
+                                (<span class="text-danger" id="time_train_left">10:00</span>)
                                 <span>Thanh toán</span>
                             </button>
                         </div>
@@ -420,6 +421,29 @@
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
             });
+
+            // count down
+            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
+            let endTime = localStorage.getItem("countdownEndTimeTrain") || (Date.now() + countdownDuration);
+            localStorage.setItem("countdownEndTimeTrain", endTime);
+
+            function updateCountdown() {
+                let timeLeft = endTime - Date.now();
+                if (timeLeft <= 0) {
+                    $('#time_train_left').text("Đã hết thời gian!");
+                    localStorage.removeItem("countdownEndTimeTrain");
+                    clearInterval(interval);
+                    window.location.href = "/";
+                } else {
+                    let minutes = Math.floor(timeLeft / 60000);
+                    let seconds = Math.floor((timeLeft % 60000) / 1000);
+                    seconds = seconds < 10 ? '0' + seconds : seconds;
+                    $('#time_train_left').text(`${minutes}:${seconds}`);
+                }
+            }
+
+            var interval = setInterval(updateCountdown, 1000);
+            updateCountdown();
         });
     </script>
 @endpush

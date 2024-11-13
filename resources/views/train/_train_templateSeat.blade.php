@@ -291,32 +291,20 @@
         }
 
         function handleRenderTypeUser() {
-            for (let index = 0; index < userPresent.child; index++) {
-                let count = index + 1;
-                const dataHtml =
-                    `<div class="item-child">
-                    <label for="child-${count}" class="child-type">
-                        <h6><b>Trẻ em ${count}</b></h6>
-                        <div>Bấm để chọn chỗ</div>
-                    </label>
-                    <input type="radio" value="2-${count}" data-customer_type="CHD" name="user_type" id="child-${count}"/>
-                </div>`;
-
-                $('.type-seat').append(dataHtml);
-            }
-
-            for (let index = 0; index < userPresent.adult; index++) {
-                let count = index + 1;
-                const dataHtml =
-                    `<div class="item-child">
-                    <label for="adult-${count}" class="child-type">
-                        <h6><b>Người lớn ${count}</b></h6>
-                        <div>Bấm để chọn chỗ</div>
-                    </label>
-                    <input type="radio" value="1-${count}" data-customer_type="ADT" name="user_type" id="adult-${count}"/>
-                </div>`;
-
-                $('.type-seat').append(dataHtml);
+            for (const key in userPresent) {
+                const userType = userPresent[key];
+                for (let index = 0; index < userType.valuePrefix; index++) {
+                    let count = index + 1;
+                    const dataHtml = `
+                        <div class="item-child">
+                            <label for="${key}-${count}" class="child-type">
+                                <h6><b>${userType.label} ${count}</b></h6>
+                                <div>Bấm để chọn chỗ</div>
+                            </label>
+                            <input type="radio" value="${userType.numberType}-${count}" data-customer_type="${userType.dataCustomerType}" name="user_type" id="${key}-${count}"/>
+                        </div>`;
+                    $('.type-seat').append(dataHtml);
+                }
             }
 
             $('input[name="user_type"]').first().prop('checked', true);
