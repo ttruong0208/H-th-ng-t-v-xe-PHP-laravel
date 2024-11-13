@@ -23,8 +23,10 @@
                                 @php
                                     $i = 1;
                                     $custommerType = [];
-                                @endphp
-                                @foreach ($seatList as $seatId => $seat)
+                                    @endphp
+
+@foreach ($seatList as $seatId => $seat)
+{{-- {{dd($seat['type'])}} --}}
                                     @php
                                         $custommerTypeLabel = '';
                                         $custommerTypeLabel = '';
@@ -54,7 +56,12 @@
                         
                                     <!-- Ghế khách -->
                                     <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2" style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem-{{$seatId}}')">
-                                        <span class="fw-bold"> {{ $custommerTypeLabel }} {{$i}}</span>
+                                        @php
+                                            $type = $seat['type'];  // lấy giá trị 'type' ví dụ '1-1' hoặc '1-2'
+                                            $typeParts = explode('-', $type);  // tách chuỗi theo dấu '-'
+                                            $lastPart = end($typeParts);  // lấy phần tử cuối cùng trong mảng
+                                        @endphp
+                                        <span class="fw-bold"> {{ $custommerTypeLabel }} ({{$lastPart}})</span>
                                         <i class="fa-solid fa-chevron-up"></i>
                                     </li>
                         
