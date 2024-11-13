@@ -676,6 +676,42 @@
 
             $('#flexRadioDefault3, #flexRadioDefault4').on('change', toggleTextarea34);
             toggleTextarea34();
+
+            // action select train
+            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {                
+                localStorage.removeItem('listSeatChoosed');
+                let carriage = $(this);
+                $(".wrap-coupon-train").removeClass('active');
+                carriage.addClass('active');
+                let trainId = carriage.data('train-id');
+                let carriageNumber = carriage.data('carriage-number') ?? 0;
+                let carriageId = carriage.data('physical-carriage-id');
+                console.log(trainId, carriageId);
+                $(`.card-body-train #template-seat-${trainId}`).html(`
+                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
+                        <div class="spinner-grow" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `);
+                // /api/info/tau-hoa/seat-map
+                $.ajax({
+                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
+                    type: 'POST',
+                    data: {
+                        trainId,
+                        carriageId,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Đã xảy ra lỗi: ' + error);
+                    }
+                });
+
+            });
         });
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -718,40 +754,6 @@
                     $(this).addClass('selected');
                 });
             });
-        });
-
-        $('.coupon-container-train').on('click', '.wrap-coupon-train', function() {
-            localStorage.removeItem('listSeatChoosed');
-            let carriage = $(this);
-            $(".wrap-coupon-train").removeClass('active');
-            carriage.addClass('active');
-            let trainId = carriage.data('train-id');
-            let carriageNumber = carriage.data('carriage-number') ?? 0;
-            let carriageId = carriage.data('physical-carriage-id');
-            console.log(trainId, carriageId);
-            $(`.card-body-train #template-seat-${trainId}`).html(`
-                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
-                        <div class="spinner-grow" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>`);
-            // /api/info/tau-hoa/seat-map
-            $.ajax({
-                url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
-                type: 'POST',
-                data: {
-                    trainId,
-                    carriageId,
-                    _token: $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
-                },
-                error: function(xhr, status, error) {
-                    alert('Đã xảy ra lỗi: ' + error);
-                }
-            });
-
         });
 
         // config variable

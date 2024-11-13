@@ -546,7 +546,7 @@ class RouteController extends Controller
         $trainFrom = $request->query('train_from', '');
         $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : '';
         $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
-        $quantity = 2;
+        $quantity = $request->quantity;
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
         if (!$token) {

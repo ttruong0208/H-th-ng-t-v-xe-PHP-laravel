@@ -278,44 +278,9 @@
                         <img src="{{ asset('/template/admin/assets/images/icons/ic_down_arrow.svg') }} " alt="Icon">
                     </div>
                 </div>
-                <div class="user-block-items">
-                    <div class="mb-4">
-                        @foreach($person_type_list as $key => $person)
-                            @if ($key == 0 || $key == 1)
-                                <div class="item-info" id="audult">
-                                    <div class="item-title-decs">
-                                        <div class="item-title">{{$person['name']}}</div>
-                                        <div class="item-decs">
-                                            @switch($person['person_type'])
-                                                @case(1)
-                                                    Từ trên 10-59 tuổi vào ngày khời hành
-                                                    @break
-                                                @case(2)
-                                                    Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam
-                                                    @break
-                                                @default
-
-                                            @endswitch
-                                        </div>
-                                    </div>
-                                    <div class="item-action">
-                                        <button type="button" class="btn action minus-btn false" data-value="{{$person['person_type']}}">
-                                            <img src="{{ asset('/template/admin/assets/images/icons/ic_minus.svg') }} " alt="Icon">
-                                        </button>
-                                        <div class="item-number">
-                                            @if ($person['person_type'] == 1)
-                                                1
-                                            @else
-                                                0
-                                            @endif
-                                        </div>
-                                        <button type="button" class="btn action add-btn active" data-value="{{$person['person_type']}}">
-                                            <img src="{{ asset('/template/admin/assets/images/icons/ic_plus.svg') }} " alt="Icon">
-                                        </button>
-                                    </div>
-                                </div>
-                            @endif
-                        @endforeach
+                <div class="user-block-items pb-4">
+                    <div class="mb-4 render_users">
+                        {{-- Render data here --}}
                     </div>
                     {{-- close button --}}
                     <div class="icon-close">
