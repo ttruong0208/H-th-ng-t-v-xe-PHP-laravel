@@ -43,14 +43,14 @@ var defaultUserData = {
     seniors: { 
         label: 'Người cao tuổi', 
         valuePrefix: 0, 
-        dataCustomerType: 'SEN', 
+        dataCustomerType: 'ELD', 
         numberType: 13,
         description: 'Từ 60 tuổi trở lên vào ngày khởi hành'
     },
     unionMember: { 
         label: 'Công đoàn viên', 
         valuePrefix: 0, 
-        dataCustomerType: 'UNM', 
+        dataCustomerType: 'UNI', 
         numberType: 25,
         description: 'Ưu đãi áp dụng cho công dân Việt Nam có đem theo Thẻ Đoàn vien hợp lệ'
     },
