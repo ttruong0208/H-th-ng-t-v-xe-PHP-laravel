@@ -216,12 +216,18 @@
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
     <script>
         var resultData;
+        
+        const pathname = window.location.pathname;
+        const segments = pathname.split('/');
+        const lastSegment = segments.pop();  
+
 
         const dataTables = $('#dataTables-example').DataTable({
-            ajax: ({
-                url: "/admin/booking/get-data-table",
+            
+            ajax: {
+                url: `/admin/booking/get-data-table/${lastSegment}`,  // Thêm pathSegment vào URL
                 type: 'GET',
-            }),
+            },
             columns: [
                 { data: 'order_code' },
                 { data: 'booking_code' },
@@ -276,6 +282,7 @@
             ],
             order: [[7, 'desc']], // Sắp xếp mặc định theo cột ngày tạo giảm dần
         });
+
 
         function formatDate(input) {
             const date = new Date(input);

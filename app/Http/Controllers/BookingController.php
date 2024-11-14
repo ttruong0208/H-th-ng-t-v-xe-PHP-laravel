@@ -652,7 +652,7 @@ class BookingController extends Controller
 
     public function updateBookingTrainStatus(Request $request)
     {
-        $check_memo = $request->order_code; // truyền vào order_code
+        $check_memo = "020097042211141514452024P8A3476243.20112.151446.0967165166"; //$request->order_code; // truyền vào order_code
         $check_type = "deposit";    // chỉ lấy giao dịch nhận
         $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
 
