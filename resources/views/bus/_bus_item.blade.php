@@ -3,7 +3,7 @@
         <div class="ticket-container-l">
             <div class="ticket-body-l">
                 <div class="ticket-image-l">
-                    <img class="operator-l" src="{{ $route['company']['images'][0]['files']['1000x600'] ?? ""}}"
+                    <img class="operator-l" src="{{ $route['company']['images'][0]['files']['1000x600'] ?? '' }}"
                         alt="Đình Nhân">
                     <div class="ticket-confirm-l">
                         <i class="fa-solid fa-ticket"></i>Xác nhận tức thì
@@ -12,7 +12,8 @@
                 <div class="ticket-info-l">
                     <div class="ticket-bus-info-l">
                         <div class="bus-name-l">{{ $route['company']['name'] }}
-                            <button type="button" class="ant-btn ant-btn-bus bus-rating-button-l" data-id="{{ $key }}">
+                            <button type="button" class="ant-btn ant-btn-bus bus-rating-button-l"
+                                data-id="{{ $key }}">
                                 <div class="bus-rating-l">
                                     <i class="fa-solid fa-star"></i>
                                     <span>{{ $route['company']['ratings']['overall'] }}
@@ -59,24 +60,24 @@
                     <!--  -->
                     <!-- ///// địa điểm//// -->
                     <div class="custom-from-to-content">
-                    <div class="custom-content-from">
-                        <div class="custom-hour">
-                            18:45 <span class="custom-status-dot custom-green-dot"></span>
+                        <div class="custom-content-from">
+                            <div class="custom-hour">
+                                18:45 <span class="custom-status-dot custom-green-dot"></span>
+                            </div>
+                            <div class="custom-place">VP Đà Nẵng</div>
                         </div>
-                        <div class="custom-place">VP Đà Nẵng</div>
-                    </div>
-                    <div class="custom-timeline">
-                        <div class="line"></div>
-                       <div class="custom-duration">12 giờ</div>
-                   </div>
-                   <div class="custom-content-to">
-                        <div class="custom-arrival-date">(18/08)</div>
-                        <div class="custom-hour">
-                            <span class="custom-status-dot custom-red-dot"></span> 06:45
+                        <div class="custom-timeline">
+                            <div class="line"></div>
+                            <div class="custom-duration">12 giờ</div>
                         </div>
-                        <div class="custom-place">VP Tân Bình</div>
+                        <div class="custom-content-to">
+                            <div class="custom-arrival-date">(18/08)</div>
+                            <div class="custom-hour">
+                                <span class="custom-status-dot custom-red-dot"></span> 06:45
+                            </div>
+                            <div class="custom-place">VP Tân Bình</div>
+                        </div>
                     </div>
-                </div>
                     <!--  -->
 
 
@@ -87,8 +88,9 @@
                         </div>
                         <div class="action-l">
                             <button type="button" class="ant-btn btn-detail-l ant-btn-link-l" data-bs-toggle="collapse"
-                                data-bs-target="#ticket-detail-collapse-{{ $key }}" role="button" id="ticket-button-collapse-{{ $key }}"
-                                aria-expanded="false" aria-controls="ticket-detail-collapse-{{ $key }}">
+                                data-bs-target="#ticket-detail-collapse-{{ $key }}" role="button"
+                                id="ticket-button-collapse-{{ $key }}" aria-expanded="false"
+                                aria-controls="ticket-detail-collapse-{{ $key }}">
                                 <span>Thông tin chi tiết</span>
                                 <i aria-label="icon: caret-down" class="anticon anticon-caret-down">
                                     <svg viewBox="0 0 1024 1024" focusable="false" class="" data-icon="caret-down"
@@ -113,9 +115,8 @@
                                 data-trip-code="{{ $dataRoute['schedules'][0]['trip_code'] }}"
                                 data-config="{{ $dataRoute['schedules'][0]['config'] }}"
                                 data-unchoosable="{{ $dataRoute['schedules'][0]['unchoosable'] }}"
-                                data-company-id="{{ $route['company']['id'] }}"
-                                data-key="{{ $key }}">
-                                <span>{{ $dataRoute['schedules'][0]['config'] != "CALLING" ? "Chọn chuyến" : "Gọi điện" }}</span>
+                                data-company-id="{{ $route['company']['id'] }}" data-key="{{ $key }}">
+                                <span>{{ $dataRoute['schedules'][0]['config'] != 'CALLING' ? 'Chọn chuyến' : 'Gọi điện' }}</span>
                             </button>
                         </div>
                     </div>
@@ -159,12 +160,6 @@
             <div class="container ticket-detail-container ps-3 pe-3">
                 <ul class="nav nav-pills mb-1 pills-ticket-tab custom-nav" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="coupon-tab-{{ $key }}" data-bs-toggle="pill"
-                            data-bs-target="#coupon-{{ $key }}" type="button" role="tab"
-                            aria-controls="coupon-{{ $key }}" aria-selected="true">Giảm
-                            giá</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="pickup-tab-{{ $key }}" data-bs-toggle="pill"
                             data-bs-target="#pickup-{{ $key }}" type="button" role="tab"
                             aria-controls="pickup-{{ $key }}" aria-selected="false">Điểm đón,
@@ -178,10 +173,10 @@
                             giá</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="thumb-tab-{{ $key }}" data-bs-toggle="pill"
+                        <button class="nav-link image-tab" id="thumb-tab-{{ $key }}" data-bs-toggle="pill"
                             data-bs-target="#image-{{ $key }}" type="button" role="tab"
-                            aria-controls="image-{{ $key }}" aria-selected="false">Hình
-                            ảnh</button>
+                            aria-controls="image-{{ $key }}" data-key="{{ $key }}"
+                            data-company-id="{{ $route['company']['id'] }}" aria-selected="false">Hình ảnh</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link policy-tab" id="policy-tab-{{ $key }}"
@@ -195,8 +190,8 @@
                         <button class="nav-link" id="utilities-tab-{{ $key }}" data-bs-toggle="pill"
                             data-bs-target="#utilities-{{ $key }}" type="button" role="tab"
                             aria-controls="tilities-{{ $key }}" aria-selected="false"
-                            onclick="handleUtilitiesTab({{ $route['company']['id'] }}, {{ $dataRoute['schedules'][0]['seat_template_id'] }})"
-                        >Tiện ích
+                            onclick="handleUtilitiesTab({{ $route['company']['id'] }}, {{ $dataRoute['schedules'][0]['seat_template_id'] }})">Tiện
+                            ích
                         </button>
                     </li>
                 </ul>
@@ -370,8 +365,8 @@
                                 <div class="list-group">
                                     @foreach ($pickupData as $i => $pickup)
                                         <div class="list-group-item list-group-item-action list-distance-item"
-                                            data-map-lat="{{ $pickup['location']['lat']  ?? ""}}"
-                                            data-map-lon="{{ $pickup['location']['lon']  ?? ""}}"
+                                            data-map-lat="{{ $pickup['location']['lat'] ?? '' }}"
+                                            data-map-lon="{{ $pickup['location']['lon'] ?? '' }}"
                                             data-key="{{ $i }}">
                                             <div class="d-flex w-100 justify-content-between">
                                                 <h6 class="mb-1">
@@ -398,8 +393,8 @@
                                 <div class="list-group">
                                     @foreach ($dropoffData as $i => $dropoff)
                                         <div class="list-group-item list-group-item-action list-distance-item"
-                                            data-map-lat="{{ $dropoff['location']['lat'] ?? ""}}"
-                                            data-map-lon="{{ $dropoff['location']['lon'] ?? ""}}"
+                                            data-map-lat="{{ $dropoff['location']['lat'] ?? '' }}"
+                                            data-map-lon="{{ $dropoff['location']['lon'] ?? '' }}"
                                             data-key="{{ $i }}">
                                             <div class="d-flex w-100 justify-content-between">
                                                 <h6 class="mb-1">
@@ -432,39 +427,14 @@
 
                     <div class="tab-pane fade image-tab" id="image-{{ $key }}" role="tabpanel"
                         aria-labelledby="image-tab" tabindex="3">
-                        <div class="d-flex flex-column w-100 h-100 m-2">
-                            <div id="carousel-img-{{ $key }}" class="carousel slide" data-bs-ride="true">
-                                <div class="carousel-inner">
-                                    @foreach ($route['company']['images'] as $i => $image)
-                                        <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
-                                            <img src="{{ $image['files']['1000x600'] }}" class="img-child"
-                                                alt="{{ $image['alt']['vi'] }}">
-                                            <div class="carousel-caption d-none d-md-block p-0 m-0">
-                                                {{ $image['caption']['vi'] }}
-                                            </div>
-                                        </div>
-                                    @endforeach
-
-                                </div>
-                                <button class="carousel-control-prev" type="button"
-                                    data-bs-target="#carousel-img-{{ $key }}" data-bs-slide="prev">
-                                    <div class="carousel-icon">
-                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Tiếp theo</span>
-                                    </div>
-                                </button>
-                                <button class="carousel-control-next" type="button"
-                                    data-bs-target="#carousel-img-{{ $key }}" data-bs-slide="next">
-                                    <div class="carousel-icon">
-                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                        <span class="visually-hidden">Lùi lại</span>
-                                    </div>
-                                </button>
+                        <div class="d-flex justify-content-center mt-4">
+                            <div class="loading-wrap">
+                                @include('components._loading');
                             </div>
                         </div>
                     </div>
 
-                    
+
                     <div class="tab-pane fade policy-tab" id="policy-{{ $key }}" role="tabpanel"
                         aria-labelledby="policy" tabindex="4">
                         {{-- Loading tab policy --}}

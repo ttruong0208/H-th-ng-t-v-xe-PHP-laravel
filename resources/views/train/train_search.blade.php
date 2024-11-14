@@ -24,219 +24,219 @@
             ])
         </div>
         <div class="wrap-filter">
-            <div class="sidebar-filter" id="sidebar-filter">
-                <button class="close-button-filter" onclick="toggleMenuFilter()">✖</button>
-                <div class="left-filter left-filter-mmenu">
-                    <div class="wrap-arrange-top">
-                        <div class="text-arrange">
-                            <h3>Sắp xếp</h3>
-                        </div>
-                        <div class="radio-group sort-options">
-                            <label class="radio-wrapper checked">
-                                <span class="radio checked">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Mặc định</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giá tăng dần</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giá giảm dần</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giờ đi sớm nhất</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giờ đi muộn nhất</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giờ đến sớm nhất</p>
-                                </span>
-                            </label>
-                            <label class="radio-wrapper">
-                                <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
-                                    <span class="radio-inner"></span>
-                                </span>
-                                <span>
-                                    <p class="option-label">Giờ đến muộn nhất</p>
-                                </span>
-                            </label>
-                        </div>
+            <div class="left-filter">
+                <div class="wrap-arrange-top">
+                    <div class="text-arrange">
+                        <h3>Sắp xếp</h3>
                     </div>
-                    <div class="wrap-arrange-bottom">
-                        <div class="filters-wrapper">
-                            <div class="filter-title">
-                                <div class="filter-header">Lọc</div>
-                                <p class="btn-clear">Xóa lọc</p>
-                            </div>
-                            {{-- Giờ đi --}}
-                            <div class="filter-item">
-                                <div class="filter-group filter-times">
-                                    <div class="filter-header-container">
-                                        <p class="filter-label">Giờ đi</p>
-                                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
-                                    </div>
-                                    <div class="filter-content">
-                                        <div class="d-flex filter-time">
-                                            <div class="group-time" data-value="timeGo:6h">
-                                                <b>Sáng sớm</b>
-                                                <div>00:00 - 06:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeGo:12h">
-                                                <b>Buổi sáng</b>
-                                                <div>06:01 - 12:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeGo:18h">
-                                                <b>Buổi chiều</b>
-                                                <div>12:01 - 18:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeGo:23h">
-                                                <strong>Buổi tối</strong>
-                                                <div>18:01 - 23:59</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- Giờ đến --}}
-                            <div class="filter-item">
-                                <div class="filter-group filter-times">
-                                    <div class="filter-header-container">
-                                        <p class="filter-label">Giờ đến</p>
-                                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
-                                    </div>
-                                    <div class="filter-content">
-                                        <div class="d-flex filter-time">
-                                            <div class="group-time" data-value="timeCome:6h">
-                                                <b>Sáng sớm</b>
-                                                <div>00:00 - 06:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeCome:12h">
-                                                <b>Buổi sáng</b>
-                                                <div>06:01 - 12:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeCome:18h">
-                                                <b>Buổi chiều</b>
-                                                <div>12:01 - 18:00</div>
-                                            </div>
-                                            <div class="group-time" data-value="timeCome:23h">
-                                                <strong>Buổi tối</strong>
-                                                <div>18:01 - 23:59</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- Giá vé --}}
-                            <div class="filter-group filter-price">
-                                <div class="filter-header-container">
-                                    <p class="filter-label">Giá vé</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
-                                </div>
-                                <div class="filter-content">
-                                    <div class="custom-group-info">
-                                        <div class="custom-slider-container">
-                                            <div class="custom-slider">
-                                                <div class="custom-slider-rail"></div>
-                                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-1"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="0" style="left: 0%;">
-                                                </div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-2"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="2000000" style="left: 100%;">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-value-info custom-value-left">0 đ</div>
-                                        <div class="custom-value-info custom-value-right">2,000,000 đ</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {{-- Loại ghế/giường --}}
-                            <div class="filter-group filter-seat-type">
-                                <div class="filter-header-container">
-                                    <p class="filter-label">Loại ghế / giường</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
-                                </div>
-                                <div class="filter-content">
-                                    <div class="group-items-b">
-                                        <label class="Filter_ACSeater ant-checkbox-wrapper-b" style="margin: 10px; display:flex">
-                                            <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="" id="allSeats">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Tất cả</span>
-                                        </label>
-                                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                            <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Ngồi cứng</span>
-                                        </label>
-                                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                            <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Ngồi mềm</span>
-                                        </label>
-                                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                            <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Nằm khoang 4</span>
-                                        </label>
-                                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                            <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Nằm khoang 6</span>
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-
+                    <div class="radio-group sort-options">
+                        <label class="radio-wrapper checked">
+                            <span class="radio checked">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Mặc định</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giá tăng dần</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giá giảm dần</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giờ đi sớm nhất</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giờ đi muộn nhất</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giờ đến sớm nhất</p>
+                            </span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <span class="radio">
+                                <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
+                                <span class="radio-inner"></span>
+                            </span>
+                            <span>
+                                <p class="option-label">Giờ đến muộn nhất</p>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="wrap-arrange-bottom">
+                    <div class="filters-wrapper">
+                        <div class="filter-title">
+                            <div class="filter-header">Lọc</div>
+                            <p class="btn-clear">Xóa lọc</p>
                         </div>
+                        {{-- Giờ đi --}}
+                        <div class="filter-item">
+                            <div class="filter-group filter-times">
+                                <div class="filter-header-container">
+                                    <p class="filter-label">Giờ đi</p>
+                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="filter-content">
+                                    <div class="d-flex filter-time">
+                                        <div class="group-time" data-value="timeGo:6h">
+                                            <b>Sáng sớm</b>
+                                            <div>00:00 - 06:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeGo:12h">
+                                            <b>Buổi sáng</b>
+                                            <div>06:01 - 12:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeGo:18h">
+                                            <b>Buổi chiều</b>
+                                            <div>12:01 - 18:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeGo:23h">
+                                            <strong>Buổi tối</strong>
+                                            <div>18:01 - 23:59</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- Giờ đến --}}
+                        <div class="filter-item">
+                            <div class="filter-group filter-times">
+                                <div class="filter-header-container">
+                                    <p class="filter-label">Giờ đến</p>
+                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="filter-content">
+                                    <div class="d-flex filter-time">
+                                        <div class="group-time" data-value="timeCome:6h">
+                                            <b>Sáng sớm</b>
+                                            <div>00:00 - 06:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeCome:12h">
+                                            <b>Buổi sáng</b>
+                                            <div>06:01 - 12:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeCome:18h">
+                                            <b>Buổi chiều</b>
+                                            <div>12:01 - 18:00</div>
+                                        </div>
+                                        <div class="group-time" data-value="timeCome:23h">
+                                            <strong>Buổi tối</strong>
+                                            <div>18:01 - 23:59</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- Giá vé --}}
+                        <div class="filter-group filter-price">
+                            <div class="filter-header-container">
+                                <p class="filter-label">Giá vé</p>
+                                <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                            </div>
+                            <div class="filter-content">
+                                <div class="custom-group-info">
+                                    <div class="custom-slider-container">
+                                        <div class="custom-slider">
+                                            <div class="custom-slider-rail"></div>
+                                            <div class="custom-slider-track custom-slider-track-1"
+                                                style="left: 0%; width: 100%;"></div>
+                                            <div tabindex="0" class="custom-slider-handle custom-slider-handle-1"
+                                                role="slider" aria-valuemin="0" aria-valuemax="2000000"
+                                                aria-valuenow="0" style="left: 0%;">
+                                            </div>
+                                            <div tabindex="0" class="custom-slider-handle custom-slider-handle-2"
+                                                role="slider" aria-valuemin="0" aria-valuemax="2000000"
+                                                aria-valuenow="2000000" style="left: 100%;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="custom-value-info custom-value-left">0 đ</div>
+                                    <div class="custom-value-info custom-value-right">2,000,000 đ</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Loại ghế/giường --}}
+                        <div class="filter-group filter-seat-type">
+                            <div class="filter-header-container">
+                                <p class="filter-label">Loại ghế / giường</p>
+                                <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                            </div>
+                            <div class="filter-content">
+                                <div class="group-items-b">
+                                    <label class="Filter_ACSeater ant-checkbox-wrapper-b"
+                                        style="margin: 10px; display:flex">
+                                        <span class="ant-checkbox-b">
+                                            <input type="checkbox" class="ant-checkbox-input-b" value=""
+                                                id="allSeats">
+                                            <span class="ant-checkbox-inner-b"></span>
+                                        </span>
+                                        <span>Tất cả</span>
+                                    </label>
+                                    <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                                        <span class="ant-checkbox-b">
+                                            <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
+                                            <span class="ant-checkbox-inner-b"></span>
+                                        </span>
+                                        <span>Ngồi cứng</span>
+                                    </label>
+                                    <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                                        <span class="ant-checkbox-b">
+                                            <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
+                                            <span class="ant-checkbox-inner-b"></span>
+                                        </span>
+                                        <span>Ngồi mềm</span>
+                                    </label>
+                                    <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                                        <span class="ant-checkbox-b">
+                                            <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
+                                            <span class="ant-checkbox-inner-b"></span>
+                                        </span>
+                                        <span>Nằm khoang 4</span>
+                                    </label>
+                                    <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                                        <span class="ant-checkbox-b">
+                                            <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
+                                            <span class="ant-checkbox-inner-b"></span>
+                                        </span>
+                                        <span>Nằm khoang 6</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -248,6 +248,278 @@
                         'key' => (string) $key,
                     ])
                 @endforeach
+            </div>
+        </div>
+    </div>
+
+    <!-- /////// lọc mobile///////// -->
+    <div id="floating" class="floating-container">
+        <button onclick="openFilterModal()">
+            <span>&#9881;</span> Lọc
+        </button>
+        <button onclick="openSortModal()">
+            <span>&#9650;</span> Sắp xếp
+        </button>
+    </div>
+
+    {{--  --}}
+    <div id="filterModal" class="modal">
+        <div class="modal-content">
+            <span class="close mb-4" onclick="closeFilterModal()">&times;</span>
+            <div class="filter-title">
+                <div class="filter-header">Lọc</div>
+                <p class="btn-clear">Xóa lọc</p>
+            </div>
+
+            {{-- Giờ đi --}}
+            <div class="filter-item">
+                <div class="filter-group filter-times">
+                    <div class="filter-header-container">
+                        <p class="filter-label">Giờ đi</p>
+                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                    </div>
+                    <div class="filter-content">
+                        <div class="d-flex filter-time">
+                            <div class="group-time" data-value="timeGo:6h">
+                                <b>Sáng sớm</b>
+                                <div>00:00 - 06:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeGo:12h">
+                                <b>Buổi sáng</b>
+                                <div>06:01 - 12:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeGo:18h">
+                                <b>Buổi chiều</b>
+                                <div>12:01 - 18:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeGo:23h">
+                                <strong>Buổi tối</strong>
+                                <div>18:01 - 23:59</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- Giờ đến --}}
+            <div class="filter-item">
+                <div class="filter-group filter-times">
+                    <div class="filter-header-container">
+                        <p class="filter-label">Giờ đến</p>
+                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                    </div>
+                    <div class="filter-content">
+                        <div class="d-flex filter-time">
+                            <div class="group-time" data-value="timeCome:6h">
+                                <b>Sáng sớm</b>
+                                <div>00:00 - 06:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeCome:12h">
+                                <b>Buổi sáng</b>
+                                <div>06:01 - 12:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeCome:18h">
+                                <b>Buổi chiều</b>
+                                <div>12:01 - 18:00</div>
+                            </div>
+                            <div class="group-time" data-value="timeCome:23h">
+                                <strong>Buổi tối</strong>
+                                <div>18:01 - 23:59</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Giá vé --}}
+            <div class="filter-group filter-price">
+                <div class="filter-header-container">
+                    <p class="filter-label">Giá vé</p>
+                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                </div>
+                <div class="" style="display: none">
+                    <div class="custom-group-info">
+                        <div class="custom-slider-container">
+                            <div class="custom-slider">
+                                <div class="custom-slider-rail"></div>
+                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;">
+                                </div>
+                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                    aria-valuemin="0" aria-valuemax="2000000" aria-valuenow="0" style="left: 0%;">
+                                </div>
+                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-2" role="slider"
+                                    aria-valuemin="0" aria-valuemax="2000000" aria-valuenow="2000000"
+                                    style="left: 100%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="custom-value-info custom-value-left">0 đ</div>
+                        <div class="custom-value-info custom-value-right">2,000,000 đ</div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Loại ghế/giường --}}
+            <div class="filter-group filter-seat-type">
+                <div class="filter-header-container">
+                    <p class="filter-label">Loại ghế / giường</p>
+                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                </div>
+                <div class="filter-content">
+                    <div class="group-items-b">
+                        <label class="Filter_ACSeater ant-checkbox-wrapper-b" style="margin: 10px; display:flex">
+                            <span class="ant-checkbox-b">
+                                <input type="checkbox" class="ant-checkbox-input-b" value="" id="allSeats">
+                                <span class="ant-checkbox-inner-b"></span>
+                            </span>
+                            <span>Tất cả</span>
+                        </label>
+                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                            <span class="ant-checkbox-b">
+                                <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
+                                <span class="ant-checkbox-inner-b"></span>
+                            </span>
+                            <span>Ngồi cứng</span>
+                        </label>
+                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                            <span class="ant-checkbox-b">
+                                <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
+                                <span class="ant-checkbox-inner-b"></span>
+                            </span>
+                            <span>Ngồi mềm</span>
+                        </label>
+                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                            <span class="ant-checkbox-b">
+                                <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
+                                <span class="ant-checkbox-inner-b"></span>
+                            </span>
+                            <span>Nằm khoang 4</span>
+                        </label>
+                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
+                            <span class="ant-checkbox-b">
+                                <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
+                                <span class="ant-checkbox-inner-b"></span>
+                            </span>
+                            <span>Nằm khoang 6</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <button class="close-button" onclick="closeFilterModal()">Xem 36 chuyến</button>
+                <button class="close-button" onclick="closeFilterModal()">Xóa Lọc</button>
+            </div>
+        </div>
+
+    </div>
+    <!-- ///////// sắp xếp/////////// -->
+    <div id="sortModal" class="modal">
+        <div class="modal-content-1">
+            <span class="close" onclick="closeSortModal()">&times;</span>
+            <h2>Sắp xếp</h2>
+            <div class="radio-group sort-options">
+                <label class="radio-wrapper checked">
+                    <span class="radio checked">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Mặc định</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giá tăng dần</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giá giảm dần</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giờ đi sớm nhất</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giờ đi muộn nhất</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giờ đến sớm nhất</p>
+                    </span>
+                </label>
+                <label class="radio-wrapper">
+                    <span class="radio">
+                        <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
+                        <span class="radio-inner"></span>
+                    </span>
+                    <span>
+                        <p class="option-label">Giờ đến muộn nhất</p>
+                    </span>
+                </label>
+            </div>
+            <button class="close-button" onclick="closeSortModal()">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Modal cảnh báo -->
+    <div class="modal fade" id="modals-warning" tabindex="-1" aria-labelledby="modals-warningLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mt-2 mb-2">Bạn đã chọn tối đa hành khách, vui lòng chọn thêm hành khách.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal cảnh báo -->
+    <div class="modal fade" id="modals-warning-min" tabindex="-1" aria-labelledby="modals-warningLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mt-2 mb-2">Bạn phải chọn tối thiểu 1 ghế ngồi, vui lòng chọn thêm hành khách.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                </div>
             </div>
         </div>
     </div>
@@ -339,181 +611,6 @@
             url += "&" + queryString;
             window.location.href = url;
         });
-
-        // Lọc Giờ slide
-        document.addEventListener('DOMContentLoaded', function() {
-            const slider = document.querySelector('.slider');
-            const handle1 = slider.querySelector('.slider-handle-1');
-            const handle2 = slider.querySelector('.slider-handle-2');
-            const track = slider.querySelector('.slider-track');
-            const inputFrom = document.querySelector('.from-time');
-            const inputTo = document.querySelector('.to-time');
-            const max = 24; // Max value for the slider in hours
-
-            // Function to convert time to hours
-            function timeToHours(time) {
-                return parseInt(time.split(':')[0]);
-            }
-
-            // Function to convert hours to time
-            function hoursToTime(hours) {
-                return `${String(hours).padStart(2, '0')}:00`;
-            }
-
-            // Function to update track and input values
-            function updateTrack() {
-                const value1 = parseFloat(handle1.style.left);
-                const value2 = parseFloat(handle2.style.left);
-                track.style.left = Math.min(value1, value2) + '%';
-                track.style.width = Math.abs(value1 - value2) + '%';
-                inputFrom.value = hoursToTime(Math.round(Math.min(value1, value2) * max / 100));
-                inputTo.value = hoursToTime(Math.round(Math.max(value1, value2) * max / 100));
-            }
-
-            // Function to handle dragging
-            function onDrag(event, handle) {
-                const sliderRect = slider.getBoundingClientRect();
-                const newLeft = Math.min(Math.max(0, event.clientX - sliderRect.left), sliderRect.width);
-                const valueInHours = Math.round((newLeft / sliderRect.width) * max); // Round to nearest hour
-                handle.style.left = (valueInHours / max) * 100 + '%';
-                updateTrack();
-            }
-
-            function onDragEnd() {
-                document.removeEventListener('mousemove', onMouseMove);
-                document.removeEventListener('mouseup', onMouseUp);
-            }
-
-            function onMouseMove(event) {
-                onDrag(event, draggingHandle);
-            }
-
-            function onMouseUp(event) {
-                onDrag(event, draggingHandle);
-                onDragEnd();
-            }
-
-            let draggingHandle;
-
-            handle1.addEventListener('mousedown', function(event) {
-                draggingHandle = handle1;
-                document.addEventListener('mousemove', onMouseMove);
-                document.addEventListener('mouseup', onMouseUp);
-            });
-
-            handle2.addEventListener('mousedown', function(event) {
-                draggingHandle = handle2;
-                document.addEventListener('mousemove', onMouseMove);
-                document.addEventListener('mouseup', onMouseUp);
-            });
-
-            // Set initial positions and update track
-            handle1.style.left = '0%';
-            handle2.style.left = '100%';
-            updateTrack();
-
-            // Update the slider based on input change
-            inputFrom.addEventListener('change', function() {
-                const hours = Math.min(Math.max(timeToHours(inputFrom.value), 0), max);
-                handle1.style.left = (hours / max) * 100 + '%';
-                updateTrack();
-            });
-
-            inputTo.addEventListener('change', function() {
-                const hours = Math.min(Math.max(timeToHours(inputTo.value), 0), max);
-                handle2.style.left = (hours / max) * 100 + '%';
-                updateTrack();
-            });
-        });
-
-        // Lọc slide tiền
-        document.addEventListener('DOMContentLoaded', function() {
-            const slider = document.querySelector('.custom-slider');
-            const handle1 = slider.querySelector('.custom-slider-handle-1');
-            const handle2 = slider.querySelector('.custom-slider-handle-2');
-            const track = slider.querySelector('.custom-slider-track-1');
-            const valueLeft = document.querySelector('.custom-value-left');
-            const valueRight = document.querySelector('.custom-value-right');
-            const max = 2000000; // Max value for the slider
-
-            // Function to format currency
-            function formatCurrency(value) {
-                return value.toLocaleString('vi-VN', {
-                    style: 'currency',
-                    currency: 'VND'
-                });
-            }
-
-            // Function to update track and value display
-            function updateTrack() {
-                const value1 = parseFloat(handle1.style.left);
-                const value2 = parseFloat(handle2.style.left);
-                track.style.left = Math.min(value1, value2) + '%';
-                track.style.width = Math.abs(value1 - value2) + '%';
-                valueLeft.textContent = formatCurrency(Math.min(value1, value2) * max / 100);
-                valueRight.textContent = formatCurrency(Math.max(value1, value2) * max / 100);
-            }
-
-            // Function to handle dragging
-            function onDrag(event, handle) {
-                const clientX = event.clientX || event.touches[0].clientX; // Support both mouse and touch events
-                const sliderRect = slider.getBoundingClientRect();
-                const newLeft = Math.min(Math.max(0, clientX - sliderRect.left), sliderRect.width);
-                handle.style.left = (newLeft / sliderRect.width) * 100 + '%';
-                updateTrack();
-            }
-
-            function onDragEnd() {
-                document.removeEventListener('mousemove', onMouseMove);
-                document.removeEventListener('mouseup', onMouseUp);
-                document.removeEventListener('touchmove', onMouseMove);
-                document.removeEventListener('touchend', onMouseUp);
-                filterByPrice(valueLeft.textContent, valueRight.textContent)
-            }
-
-            function onMouseMove(event) {
-                onDrag(event, draggingHandle);
-            }
-
-            function onMouseUp(event) {
-                onDrag(event, draggingHandle);
-                onDragEnd();
-            }
-
-            let draggingHandle;
-
-            handle1.addEventListener('mousedown', function(event) {
-                draggingHandle = handle1;
-                document.addEventListener('mousemove', onMouseMove);
-                document.addEventListener('mouseup', onMouseUp);
-            });
-
-            handle1.addEventListener('touchstart', function(event) {
-                event.preventDefault();
-                draggingHandle = handle1;
-                document.addEventListener('touchmove', onMouseMove);
-                document.addEventListener('touchend', onMouseUp);
-            });
-
-            handle2.addEventListener('mousedown', function(event) {
-                draggingHandle = handle2;
-                document.addEventListener('mousemove', onMouseMove);
-                document.addEventListener('mouseup', onMouseUp);
-            });
-
-            handle2.addEventListener('touchstart', function(event) {
-                event.preventDefault();
-                draggingHandle = handle2;
-                document.addEventListener('touchmove', onMouseMove);
-                document.addEventListener('touchend', onMouseUp);
-            });
-
-            // Set initial positions and update track
-            handle1.style.left = '0%';
-            handle2.style.left = '100%';
-            updateTrack();
-        });
-
         //
         $(document).ready(function() {
             // Sắp xếp
@@ -579,6 +676,42 @@
 
             $('#flexRadioDefault3, #flexRadioDefault4').on('change', toggleTextarea34);
             toggleTextarea34();
+
+            // action select train
+            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {                
+                localStorage.removeItem('listSeatChoosed');
+                let carriage = $(this);
+                $(".wrap-coupon-train").removeClass('active');
+                carriage.addClass('active');
+                let trainId = carriage.data('train-id');
+                let carriageNumber = carriage.data('carriage-number') ?? 0;
+                let carriageId = carriage.data('physical-carriage-id');
+                console.log(trainId, carriageId);
+                $(`.card-body-train #template-seat-${trainId}`).html(`
+                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
+                        <div class="spinner-grow" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `);
+                // /api/info/tau-hoa/seat-map
+                $.ajax({
+                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
+                    type: 'POST',
+                    data: {
+                        trainId,
+                        carriageId,
+                        _token: $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Đã xảy ra lỗi: ' + error);
+                    }
+                });
+
+            });
         });
 
         document.addEventListener('DOMContentLoaded', function() {
@@ -623,55 +756,116 @@
             });
         });
 
-        // function nextStep(step) {
-        //     console.log(step);
+        // config variable
+        var listRoutesTrain = @json($list_routes_train),
+            route_update_train = '{{ route('route.sort.train') }}';
 
+        // Train item func
+        function toggleCollapse(button) {
+            let targetSelector = button.getAttribute('data-bs-target');
+            let $currentCollapse = $(targetSelector);
+            // Chon chuyen
+            if (targetSelector.includes('ticket-step-collapse')) {
+                $currentCollapse.on('shown.bs.collapse', function() {
+                    button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
+                });
+                $currentCollapse.on('hidden.bs.collapse', function() {
+                    button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
+                });
+            }
 
-        // }
+            $('.collapse.show').not($currentCollapse).collapse('hide');
+            $currentCollapse.collapse('toggle');
+        }
 
-        $('.coupon-container-train').on('click', '.wrap-coupon-train', function() {
-            localStorage.removeItem('listSeatChoosed');
-            let carriage = $(this);
-            $(".wrap-coupon-train").removeClass('active');
-            carriage.addClass('active');
-            let trainId = carriage.data('physical-train-id');
-            let carriageId = carriage.data('physical-carriage-id');
-            console.log(trainId, carriageId);
-            $(`.card-body-train #template-seat-${trainId}`).html(`
-                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
-                        <div class="spinner-grow" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>`);
-            // /api/info/tau-hoa/seat-map
-            $.ajax({
-                url: "/api/info/tau-hoa/seat-map",
-                type: 'POST',
-                data: {
-                    trainId,
-                    carriageId,
-                    _token: $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+        let dataSeat = {};
+        let currentStep = 1;
+        // Submit form data
+        function navigateStep(direction, key) {
+            let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
+            const selectedSeats = Object.keys(listSeatChoosed);
 
-                    // if (response.status === 'success') {
+            // Hiển thị cảnh báo nếu không có ghế nào được chọn
+            if (selectedSeats.length < 1) {
+                $('#modals-warning-min').modal('show');
+                return; // Dừng nếu không có ghế nào được chọn
+            }
+            let carriages = $(`#item-train-${key}`).data('carriages');
+            let segments = $(`#item-train-${key}`).data('segments');
+            let name = $(`#item-train-${key}`).data('train-name');
 
-                    // } else {
-                    //     alert('Đã xảy ra lỗi: ' + response.message);
-                    // }
-                },
-                error: function(xhr, status, error) {
-                    alert('Đã xảy ra lỗi: ' + error);
+            let train_id = $(`#item-train-${key}`).data('train-id');
+            let trip_id = $(`#item-train-${key}`).data('trip-id');
+            let physical_train_id = $(`#item-train-${key}`).data('physical-train-id');
+            let pickup_date = $(`#item-train-${key}`).data('pickup-date');
+
+            dataSeat = {
+                tripCode: trip_id,
+                carriages: JSON.stringify(carriages),
+                segments: JSON.stringify(segments[0]),
+                name,
+                train_id: train_id,
+                physical_train_id: physical_train_id,
+                pickup_date: pickup_date,
+                seatList: JSON.stringify(listSeatChoosed)
+            };
+
+            const form = $('<form>', {
+                method: 'POST',
+                action: '/bookingconfirmation/ve-tau'
+            });
+
+            $.each(dataSeat, function(key, value) {
+                form.append($('<input>', {
+                    type: 'hidden',
+                    name: key,
+                    value: value
+                }));
+            });
+
+            const csrfToken = $('meta[name="csrf-token"]')
+                .attr('content');
+            form.append($('<input>', {
+                type: 'hidden',
+                name: '_token',
+                value: csrfToken
+            }));
+            // console.log("tripCode: ", dataSeat);
+            form.appendTo('body').submit();
+        }
+
+        function highlightNumbers(indices, selectedButtonId) {
+            var numbers = document.querySelectorAll('.number');
+            numbers.forEach(function(num) {
+                num.classList.remove('activetrain');
+            });
+
+            indices.forEach(function(index) {
+                if (index > 0 && index <= numbers.length) {
+                    numbers[index - 1].classList.add('activetrain');
                 }
             });
 
-        });
-
-        // config variable
-        var listRoutesTrain = @json($list_routes_train),
-        route_update_train = '{{ route('route.sort.train') }}';
-
+            var buttons = document.querySelectorAll('.btn');
+            buttons.forEach(function(btn) {
+                if (btn.getAttribute('data-btn-id') === selectedButtonId) {
+                    btn.classList.add('button-active');
+                    btn.classList.remove('button-default');
+                } else {
+                    btn.classList.add('button-default');
+                    btn.classList.remove('button-active');
+                }
+            });
+        }
+        // Hàm định dạng tiền
+        function formatCurrency(amount) {
+            // Định dạng số với hai chữ số thập phân và dấu phẩy phân cách hàng nghìn
+            return amount.toLocaleString('vi-VN', {
+                style: 'decimal',
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            }) + 'đ';
+        }
     </script>
 
     <script src="{{ asset('js/sort_train.js') }}"></script>

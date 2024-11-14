@@ -16,7 +16,12 @@ body {
     padding: 0px 10px;
     margin: auto;
 }
-
+.post-content img {
+    max-width: 100%;
+    height: auto; 
+    display: block;
+    margin: 0 auto; 
+}
 .total-header {
     display: flex;
     -webkit-box-align: center;
@@ -779,6 +784,7 @@ html [type="button"] {
     -webkit-box-align: center;
     align-items: center;
     gap: 20px;
+    justify-content: space-between;
 }
 
 .block-search-user .user-component .user-block-items .item-info .item-title-decs {
@@ -847,6 +853,7 @@ html [type="button"] {
     justify-content: center;
     align-items: center;
     z-index: 10;
+    border-top: 1px solid #eb5757;
 }
 
 .block-search-user .user-component .user-block-items .icon-close i {

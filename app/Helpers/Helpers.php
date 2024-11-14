@@ -7,21 +7,31 @@ use Illuminate\Support\Facades\Http;
 
 class Helpers
 {
-    public static function cacheData($nameCache, $token, $url, $queryParams = [], $time = 60 * 60, $pagination = false)
+    public static function cacheData($nameCache, $token, $url, $queryParams = [], $time = 3600, $isGetAll = false)
     {
-        // Tạo cache key động dựa trên nameCache, url và queryParams
-        $cacheKey = $nameCache . '_' . md5($url . json_encode($queryParams));
-        // Cache::forget($cacheKey);
-        $data = Cache::remember($cacheKey, $time, function () use ($token, $url, $pagination) {
+        $cacheKey = self::generateCacheKey($nameCache, $url, $queryParams);
+        return Cache::remember($cacheKey, $time, function () use ($token, $url, $isGetAll) {
+            return self::getDataApi($token, $url, $isGetAll);
+        });
+    }
+
+    public static function getDataApi($token, $url, $isGetAll = false)
+    {
+        try {
             $res = Http::withToken($token)->get($url);
             if ($res->successful()) {
                 $responseData = $res->json();
-                return $pagination ? $responseData : (isset($responseData['data']) && is_array($responseData['data']) ? $responseData['data'] : []);
-            } else {
-                return [];
+                return $isGetAll ? $responseData : ($responseData['data'] ?? []);
             }
-        });
-        return $data;
+        } catch (\Exception $e) {
+            \Log::error("API call failed: " . $e->getMessage());
+        }
+        return []; // Trả về mảng rỗng nếu có lỗi
+    }
+
+    public static function generateCacheKey($nameCache, $url, $queryParams = [])
+    {
+        return $nameCache . '_' . crc32($url . json_encode($queryParams));
     }
 
     public static function getToken($main_url, $client_id, $client_secret)
@@ -54,5 +64,4 @@ class Helpers
 
         return $tokenData['token'];
     }
-
 }

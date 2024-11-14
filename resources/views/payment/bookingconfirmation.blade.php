@@ -18,14 +18,6 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
-                        @guest
-                            <div class="d-flex justify-content-between align-items-center border border-secondary rounded mb-3"
-                                style="padding: 12px 12px 12px 16px">
-                                <p class="fw-medium mb-0 text-dark">Đăng nhập để tự điền thông tin và nhận điểm khi đặt vé</p>
-                                <button class="btn btn-dark" type="button" style="width: 120px" data-bs-toggle="modal"
-                                    data-bs-target="#authModal">Đăng nhập</button>
-                            </div>
-                        @endguest
                         <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
                         <form action="{{ route('booking.store') }}" method="POST" accept-charset="UTF-8" id="bookingForm">
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
@@ -346,7 +338,6 @@
             setupOffcanvasOrModal('sortedBy', 'sortedByShow');
             setupOffcanvasOrModal('changeLocation', 'changeLocationShow');
             setupOffcanvasOrModal('reportUs', 'reportUsShow');
-            setupOffcanvasOrModal('viewLocation', 'viewLocationShow', true);
 
             const popoverTriggerEl = $('#detailsButton');
             popoverTriggerEl.popover({
@@ -373,9 +364,14 @@
 
         $(document).ready(function() {
             // Xác thực form
+            $.validator.addMethod("validateWords", function(value) {
+                return value.trim().split(/\s+/).length >= 2;
+            }, "Tên phải có ít nhất 2 từ.");
+
             $('#bookingForm').validate({
                 rules: {
                     customer_name: {
+                        validateWords: true,
                         required: true,
                         minlength: 2
                     },
@@ -392,6 +388,7 @@
                 },
                 messages: {
                     customer_name: {
+                        validateWords: "Tên người đi phải có ít nhất 2 ký tự",
                         required: "Vui lòng nhập tên người đi.",
                         minlength: "Tên phải có ít nhất 2 ký tự."
                     },
@@ -426,6 +423,34 @@
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
+            });
+
+            $('#btn-update-pickup').on('click', function() {
+                const pickupInput = $('input[name="rdPickupPoint"]:checked');
+                const selectedValue = pickupInput.val();
+                const name = pickupInput.data('name');
+                const readTime = pickupInput.data('real-time');
+                const address = pickupInput.data('address');
+                $('input[name="pickup_id"]').val(selectedValue);
+
+                $('.d-flex.pointer .time-pickup').text(readTime);
+                $('.d-flex.pointer .name-pickup').text(name);
+                $('.d-flex.pointer .address-pickup').text(address);
+
+            });
+
+            $('#btn-update-dropoff').on('click', function() {
+                const dropInput = $('input[name="rdDropPoint"]:checked');
+                const selectedValue = dropInput.val();
+                const name = dropInput.data('name');
+                const readTime = dropInput.data('real-time');
+                const address = dropInput.data('address');
+                $('input[name="drop_off_info"]').val(selectedValue);
+                $('input[name="drop_off_point_id"]').val(name);
+
+                $('.d-flex.pointer .time-drop').text(readTime);
+                $('.d-flex.pointer .name-drop').text(name);
+                $('.d-flex.pointer .address-drop').text(address);
             });
         });
     </script>

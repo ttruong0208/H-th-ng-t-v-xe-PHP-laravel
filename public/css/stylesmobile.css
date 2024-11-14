@@ -1061,8 +1061,6 @@
     }
 }
 
-
-
 @media (max-width: 768px) {
     .footer {
         padding-top: 20px;
@@ -1092,11 +1090,6 @@
 }
 
 @media (max-width: 1045px) {
-    .custom-slider-handle{
-        width: 15px !important;
-        height: 15px !important;
-        top: -6px !important;
-    }
     .slider-handle {
         width: 15px !important;
         height: 15px !important;

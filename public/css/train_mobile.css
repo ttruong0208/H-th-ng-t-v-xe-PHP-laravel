@@ -367,9 +367,16 @@
 
 
 @media (max-width: 768px) {
-    .ticket-image-l{
-        display: none;
+
+    .total-amount-train .left-total-amount-train {
+        scroll-behavior: smooth;
+        font-size: 16px;
+        display: flex;
+        justify-content: end;
+        align-items: end;
+        flex-direction: column-reverse;
     }
+
     .steps-container-train {
         padding: 0px 4px !important;
         justify-content: center;

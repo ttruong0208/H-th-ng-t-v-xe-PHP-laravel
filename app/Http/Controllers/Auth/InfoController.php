@@ -41,7 +41,7 @@ class InfoController extends Controller
     {
         try {
             $validatedData = $request->validate([
-                'name' => 'required|string|min:3|max:255', 
+                'name' => 'required|string|min:3|max:255',
                 'birthday' => 'nullable|date|before:today',
                 'sex' => 'required|in:0,1,2',
             ]);
@@ -63,11 +63,11 @@ class InfoController extends Controller
     {
         try {
             if(auth()->check()){
-                $results = []; 
+                $results = [];
 
                 $user = User::find(Auth::id());
                 foreach ($user->bookings as $booking) {
-                    // Post api 
+                    // Post api
                     $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
                     $uniqueToken = Str::uuid();
                     $client = new Client();

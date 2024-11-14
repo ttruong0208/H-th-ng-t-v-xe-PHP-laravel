@@ -19,6 +19,7 @@ use App\Http\Controllers\PaymentResultController;
 use App\Http\Controllers\PaymentController;
 // use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\admin\AdminBookingController;
+use App\Http\Controllers\admin\ControllerPayment;
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -35,8 +36,9 @@ Route::prefix('/admin')->group(function () {
         Route::get('/create', [UserController::class, 'create'])->name('admin.user.create');
         Route::post('/store', [UserController::class, 'store'])->name('admin.user.store');
         Route::get('/edit/{id}', [UserController::class, 'edit'])->name('admin.user.edit');
-        Route::post('/update/{id}', [UserController::class, 'update'])->name('admin.user.update');
-        Route::get('/delete/{id}', [UserController::class, 'delete'])->name('admin.user.delete');
+        Route::put('/update/{id}', [UserController::class, 'update'])->name('admin.user.update');
+        Route::delete('/delete/{id}', [UserController::class, 'delete'])->name('admin.user.delete');
+        Route::get('/show/{id}',[UserController::class,'show']);
     });
 
     Route::prefix('/blogs')->group(function () {
@@ -66,6 +68,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
     });
+    Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 });
 
 Route::get('/', [RouteController::class, 'index'])->name('home');
@@ -86,10 +89,14 @@ Route::prefix('/route-search')->group(function () {
 Route::any('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
-Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
+Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
+Route::post('/update-booking/ve-tau', [BookingController::class, 'updateBookingTrainStatus'])->name('booking.train.update');
+
 //payment
 Route::get('/payment', [PaymentController::class, 'showPaymentPage'])->name('payment');
+Route::get('/payment/ve-tau', [PaymentController::class, 'showPaymentTrainPage'])->name('payment.train');
+Route::get('/payment-result/{oder_code}', [PaymentController::class, 'showPaymentResult'])->name('payment.result');
 
 # user login
 Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
@@ -107,11 +114,10 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/dang-xuat', [InfoController::class, 'logout'])->name('auth.logout');
 });
 
-Route::get('/payment-result', [PaymentResultController::class, 'showPaymentResult'])->name('payment.result');
 
 // loading page
 Route::get('/load-content', function () {
     return view('components._loading'); // Trả về file Blade cần include
 });
 //update profile
-Route::post('/tai-khoan/thong-tin/update_profile',[InfoController::class,'update_profile'])->name('update_profile');
+Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');

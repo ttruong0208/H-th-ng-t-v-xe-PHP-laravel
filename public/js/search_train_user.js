@@ -1,68 +1,129 @@
-$('.select-user').click(() => {
-    $('.user-block-items').toggleClass('active');
-    $('.icon-arrow').toggleClass('active-icon');
-})
+$(document).ready(function() {
+    $('.select-user').click(function(event) {
+        event.stopPropagation(); 
+        $('.user-block-items').toggleClass('active');
+        $('.icon-arrow').toggleClass('active-icon');
+    });
 
-$('.icon-close').click(() => {
-    $('.user-block-items').toggleClass('active');
-    $('.icon-arrow').toggleClass('active-icon');
-})
+    $('.icon-close').click(function(event) {
+        event.stopPropagation(); 
+        $('.user-block-items').removeClass('active');
+        $('.icon-arrow').removeClass('active-icon');
+    });
+    $(document).click(function(event) {
+        if (!$(event.target).closest('.select-user, .user-block-items').length) {
+            $('.user-block-items').removeClass('active');
+            $('.icon-arrow').removeClass('active-icon');
+        }
+    });
+});
 
-// 
-var totalUsers = 1;
-var userPresent = {
-    adult: 1,
-    child: 0
+var defaultUserData = {
+    adult: { 
+        label: 'Người lớn', 
+        valuePrefix: 1, 
+        dataCustomerType: 'ADT', 
+        numberType: 1,
+        description: 'Tử trên 10-59 tuổi vào ngày khởi hành'
+    },
+    child: { 
+        label: 'Trẻ em', 
+        valuePrefix: 0, 
+        dataCustomerType: 'CHD', 
+        numberType: 2,
+        description: 'Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam'
+    },
+    student: { 
+        label: 'Sinh viên', 
+        valuePrefix: 0, 
+        dataCustomerType: 'STU', 
+        numberType: 12,
+        description: 'Ưu đãi áp dụng cho sinh viên Việt Nam có đem theo Thẻ Sinh viên khi đi tàu'
+    },
+    seniors: { 
+        label: 'Người cao tuổi', 
+        valuePrefix: 0, 
+        dataCustomerType: 'ELD', 
+        numberType: 13,
+        description: 'Từ 60 tuổi trở lên vào ngày khởi hành'
+    },
+    unionMember: { 
+        label: 'Công đoàn viên', 
+        valuePrefix: 0, 
+        dataCustomerType: 'UNI', 
+        numberType: 25,
+        description: 'Ưu đãi áp dụng cho công dân Việt Nam có đem theo Thẻ Đoàn vien hợp lệ'
+    },
+    totalUsers: 1,
 };
 
+// Check if 'selectedUser' exists in localStorage
+let userPresent = JSON.parse(localStorage.getItem('selectedUser'));
+
+// Kiểm tra xem có local storage ko? nếu ko thì set mặc định
+if (!userPresent) {
+    userPresent = defaultUserData;
+    localStorage.setItem('selectedUser', JSON.stringify(defaultUserData));
+}
+
 function addUser(value) {
-    if (totalUsers == 8) {
-        totalUsers = ++totalUsers;
-        $("#total-user").text(totalUsers);
+    if (userPresent.totalUsers == 8) {
+        userPresent.totalUsers = ++userPresent.totalUsers;
+        $("#total-user").text(userPresent.totalUsers);
         $('.user-block-items .add-btn').attr('disabled', 'disabled');
-        return false;
     } else {
-        totalUsers = ++totalUsers;        
-        switch (value) {
-            case 'adult':
-                userPresent.adult = userPresent.adult + 1;
-                break;
-            case 'child':
-                userPresent.child = userPresent.child + 1;
-                break;
-            default:
-                break;
-        }
-        $("#total-user").text(totalUsers);
+        userPresent.totalUsers = ++userPresent.totalUsers;        
+        $("#total-user").text(userPresent.totalUsers);
         $('.user-block-items .add-btn').removeAttr('disabled');
         $('.user-block-items .minus-btn').removeAttr('disabled');        
     }
+    switch (value) {
+        case 1:
+            userPresent.adult.valuePrefix = userPresent.adult.valuePrefix + 1;
+            break;
+        case 2:
+            userPresent.child.valuePrefix = userPresent.child.valuePrefix + 1;
+            break;
+        case 12:
+            userPresent.student.valuePrefix = userPresent.student.valuePrefix + 1;
+            break;
+        case 13:
+            userPresent.seniors.valuePrefix = userPresent.seniors.valuePrefix + 1;
+            break;
+        case 25:
+            userPresent.unionMember.valuePrefix = userPresent.unionMember.valuePrefix + 1;
+            break;
+        default:
+            break;
+    }
+    // lưu khách hàng vào local storage khi người dùng nhấn cộng
+    setSelectedUserLocalStorage();
 }
 
 function minusUser() {
-    if (totalUsers == 2) {
-        totalUsers = --totalUsers;
-        $("#total-user").text(totalUsers);
+    if (userPresent.totalUsers == 2) {
+        userPresent.totalUsers = --userPresent.totalUsers;
+        $("#total-user").text(userPresent.totalUsers);
 
         return false;
     } else {
-        totalUsers = --totalUsers;
-        $("#total-user").text(totalUsers);
+        userPresent.totalUsers = --userPresent.totalUsers;
+        $("#total-user").text(userPresent.totalUsers);
         $('.user-block-items .add-btn').removeAttr('disabled');
         $('.user-block-items .minus-btn').removeAttr('disabled');
     }    
 }
 
-$('.add-btn').click(function () {
+$('.user-block-items').on('click', '.add-btn',function () {
     let currentNumberUser = Number($(this).siblings("div").text());
     currentNumberUser = currentNumberUser + 1;
     $(this).siblings("div").text(currentNumberUser)
     addUser($(this).data('value'))
 });
 
-$('.minus-btn').click( function () {
+$('.user-block-items').on('click', '.minus-btn', function () {
     let currentNumberUser = Number($(this).siblings("div").text());
-    if (currentNumberUser == 0 || totalUsers == 1) {
+    if (currentNumberUser == 0 || userPresent.totalUsers == 1) {
         console.log('Bạn phải chọn số lượng ghế!');
         return false;
     } else {
@@ -70,15 +131,67 @@ $('.minus-btn').click( function () {
         $(this).siblings("div").text(currentNumberUser)
         minusUser()
         switch ($(this).data('value')) {
-            case 'adult':
-                userPresent.adult = userPresent.adult - 1;
+            case 1:
+                userPresent.adult.valuePrefix = userPresent.adult.valuePrefix - 1;
                 break;
-            case 'child':
-                userPresent.child = userPresent.child - 1;
+            case 2:
+                userPresent.child.valuePrefix = userPresent.child.valuePrefix - 1;
+                break;
+            case 12:
+                userPresent.student.valuePrefix = userPresent.student.valuePrefix - 1;
+                break;
+            case 13:
+                userPresent.seniors.valuePrefix = userPresent.seniors.valuePrefix - 1;
+                break;
+            case 25:
+                userPresent.unionMember.valuePrefix = userPresent.unionMember.valuePrefix - 1;
                 break;
             default:
                 break;
         }
+
+        // lưu khách hàng vào local storage khi người dùng nhấn trừ
+        setSelectedUserLocalStorage();
     }
 });
 
+function setSelectedUserLocalStorage() {
+    localStorage.setItem('selectedUser', JSON.stringify(userPresent));
+}
+
+function renderUsers() {
+    let selectedUser = userPresent;
+    console.log(selectedUser);
+    let returnHtml = '';
+    Object.keys(selectedUser).map((key) => {
+        if (key == 'totalUsers') {
+            $('#total-user').text(selectedUser[key])
+           return false;
+        } else {
+            returnHtml += `
+                <div class="item-info">
+                    <div class="item-title-decs">
+                        <div class="item-title">${selectedUser[key].label}</div>
+                        <div class="item-decs">
+                            ${selectedUser[key].description}
+                        </div>
+                    </div>
+                    <div class="item-action">
+                        <button type="button" class="btn action minus-btn false" data-value="${selectedUser[key].numberType}">
+                            <img src="${window.location.origin}/template/admin/assets/images/icons/ic_minus.svg" alt="Icon">
+                        </button>
+                        <div class="item-number">
+                            ${selectedUser[key].valuePrefix}
+                        </div>
+                        <button type="button" class="btn action add-btn active" data-value="${selectedUser[key].numberType}">
+                            <img src="${window.location.origin}/template/admin/assets/images/icons/ic_plus.svg" alt="Icon">
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+    });
+    $('.user-block-items .render_users').replaceWith(returnHtml);
+}
+
+renderUsers()

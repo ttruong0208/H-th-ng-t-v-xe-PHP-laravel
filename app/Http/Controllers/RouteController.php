@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\BlogPostModel;
-use App\Models\PostType;
-
-use function PHPUnit\Framework\isNull;
 
 class RouteController extends Controller
 {
@@ -75,6 +72,7 @@ class RouteController extends Controller
         return view('index', [
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'allPosts' => $paginator,
             'typeMapping' => $typeMapping,
             'postTypes' => $postTypes,
@@ -82,23 +80,25 @@ class RouteController extends Controller
         ]);
     }
 
-    private function getAllRoute($token, $key = "all", $time = 60 * 60 * 24)
+    private function getAllRoute($token, $key = "all", $time = 60 * 60 * 24 * 60)
     {
         $areas = [];
         switch ($key) {
             case 'bus':
-                $url = $this->main_url . '/v3/area/city_district';
-                $areas = collect(Helpers::cacheData('areas_bus', $token, $url, $time));
+                $cacheKeyBus = 'areas_bus';
+                $areas = collect(Helpers::cacheData($cacheKeyBus, $token, $this->main_url . '/v3/area/city_district', [], $time, false, true));
                 break;
+
             case 'train':
-                $url = $this->route_url . '/v2/agent/train/get_config';
-                $areas = collect(Helpers::cacheData('areas_train', $token, $url, $time));
+                $cacheKeyTrain = 'areas_train';
+                $areas = collect(Helpers::cacheData($cacheKeyTrain, $token, $this->route_url . '/v2/agent/train/get_config', [], $time, false, true));
                 break;
+
             case "all":
-                $urlBus = $this->main_url . '/v3/area/city_district';
-                $areasBus = collect(Helpers::cacheData('areas_bus', $token, $urlBus, $time));
-                $urlTrain = $this->route_url . '/v2/agent/train/get_config';
-                $areasTrain = collect(Helpers::cacheData('areas_train', $token, $urlTrain, $time));
+                $cacheKeyBus = 'areas_bus';
+                $cacheKeyTrain = 'areas_train';
+                $areasBus = collect(Helpers::cacheData($cacheKeyBus, $token, $this->main_url . '/v3/area/city_district', [], $time, false, true));
+                $areasTrain = collect(Helpers::cacheData($cacheKeyTrain, $token, $this->route_url . '/v2/agent/train/get_config', [], $time, false, true));
                 $areas = [
                     'bus' => $areasBus,
                     'train' => $areasTrain,
@@ -150,7 +150,7 @@ class RouteController extends Controller
         // Thông tim tuyến đường
         $cacheKeyRoute = 'route_' . $busFrom . '_' . $busTo . '_' . $dateTo;
         // $list_routes = Helpers::cacheData($cacheKeyRoute, $token, $urlRoute, 60 * 20);\
-        $res_routes = Helpers::cacheData($cacheKeyRoute, $token, $urlRoute, $queryParams, 60 * 20, true);
+        $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $list_routes = $res_routes['data'];
 
         //dữ liệu trong fillter
@@ -228,14 +228,12 @@ class RouteController extends Controller
                 ];
             });
 
-
-        // Thông tin ảnh nhà xe
-        // $list_routes = $this->addBusImagesToRoutes($token, $list_routes);
         return view("bus.bus_search", [
             "fromtoPlace" => $request->query('q', null),
             "list_routes" => $list_routes,
             "list_areas" => $all_area['bus'],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             "params" => $params,
             'currentPage' => $res_routes['page'],
             'pageSize' => $res_routes['page_size'],
@@ -250,23 +248,9 @@ class RouteController extends Controller
         ]);
     }
 
-    private function addBusImagesToRoutes($token, $list_routes)
-    {
-        foreach ($list_routes as &$route) {
-            $cacheKeyImages = 'company_images_' . $route['company']['id'];
-            $route['company']['images'] = Cache::remember($cacheKeyImages, 60 * 60, function () use ($token, $route) {
-                $res = Http::withToken($token)->get($this->main_url . '/v3/company/' . $route['company']['id'] . '/image');
-                return isset($res['data']) && is_array($res['data']) ? $res['data'] : [];
-            });
-        }
-
-        return $list_routes;
-    }
-
     public function busInfo($companyId, $type, Request $request)
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        // $itemKey = $request->query('itemKey') ? $request->query('itemKey') : null;
         if ($companyId === null || $type === null) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
         }
@@ -293,8 +277,8 @@ class RouteController extends Controller
                     $url .= '&' . $key . '=' . $value;
                 }
             }
-            $reviewPoint = Helpers::cacheData("company-bus-'.$companyId.'-ratingpoint", $token, $urlRPoint, 60 * 20);
-            $reviews = Helpers::cacheData("company-bus-'.$companyId.'-reviews", $token, $url, $queryParams, 60 * 20);
+            $reviewPoint = Helpers::getDataApi($token, $urlRPoint);
+            $reviews = Helpers::getDataApi($token, $url);
 
             if (isset($reviews)) {
                 $reviewByType = [
@@ -335,6 +319,7 @@ class RouteController extends Controller
 
     function busCancellationPolicy($tripCode, $seatTemplateMap, Request $request)
     {
+        // Lấy token
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if ($tripCode === null) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -346,15 +331,44 @@ class RouteController extends Controller
             ], 500);
         }
 
+        $cancelCacheKey = "cancellation-policy-bus-" . $tripCode;
+        $operatorCacheKey = "bus_operator_policy-bus-" . $tripCode . "-" . $seatTemplateMap;
+
         $urlCancel = $this->main_url . "/v3/cancellation/policy?trip_code=" . $tripCode;
         $urlPolicy = $this->main_url . "/v3/company_policy/config_detail?seat_template_id=" . $seatTemplateMap . "&trip_code=" . $tripCode;
-        $cancelPolicy = Helpers::cacheData("cancellation-policy-bus-" . $tripCode, $token, $urlCancel, 60 * 20);
-        $operatorPolicy = Helpers::cacheData("bus_operator_policy-bus-" . $tripCode . "-" . $seatTemplateMap, $token, $urlPolicy, 60 * 20);
-        // dd($operatorPolicy);
+
+        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
+        $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
+
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
             'dataHTML' => view('bus._bus_policyTab', compact('tripCode', 'cancelPolicy', 'operatorPolicy'))->render(),
+        ]);
+    }
+
+    function busImageCompany($companyId, Request $request)
+    {
+        // Lấy token
+        $key = request('key', "");
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        if ($companyId === null) {
+            return response()->json(['error' => 'Missing required parameters.'], 400);
+        }
+
+        if (!$token) {
+            return response()->json([
+                'error' => 'Failed to retrieve token',
+            ], 500);
+        }
+
+        $cacheKey = "images-company-" . $companyId;
+        $urlImg = $this->main_url . '/v3/company/' . $companyId . '/image';
+        $imgCompany = Helpers::cacheData($cacheKey, $token, $urlImg, [], 60 * 60 * 24 * 60, false, true);
+        return response()->json([
+            "message" => "success",
+            'companyId' => $companyId,
+            'dataHTML' => view('bus._bus_imageTab', compact('companyId', 'imgCompany', 'key'))->render(),
         ]);
     }
 
@@ -377,7 +391,7 @@ class RouteController extends Controller
 
         if ($config == "CALLING" && $companyId != 'none') {
             $urlCpn =  $this->main_url . "/v3/company/" . $companyId . "/info_for_agent";
-            $companyData = Helpers::cacheData("seat-map-bus-" . $tripCode, $token, $urlCpn, 60 * 20);
+            $companyData = Helpers::getDataApi($token, $urlCpn);
             $hotline = explode(",", $companyData['hotline_info']);
             // dd($companyData['name']);
             return response()->json([
@@ -397,7 +411,7 @@ class RouteController extends Controller
         }
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
-        $seatMap = Helpers::cacheData("seat-map-bus-" . $tripCode, $token, $urlSeatMap, 60 * 20);
+        $seatMap = Helpers::getDataApi($token, $urlSeatMap);
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -497,21 +511,10 @@ class RouteController extends Controller
         }
 
         // Lấy dữ liệu chuyến đi
-        $main_url = $this->main_url . '/v3/area/city_district';
-        $list_areas = collect(Helpers::cacheData('city_district', $token, $main_url, 60 * 60 * 24));
-        // Lấy thông tin từ params
-        $params = (object)([
-            'busFrom' => (object)$list_areas->where('id', (int)$busFrom)->first(),
-            'busTo' => (object)$list_areas->where('id', (int)$busTo)->first(),
-            'dateTo' => $dateTo,
-            'dateFrom' => $dateFrom,
-        ]);
+        // $list_areas = $this->getAllRoute($token, "bus");
         // Thông tim tuyến đường
-        $cacheKeyRoute = 'route_' . $busFrom . '_' . $busTo . '_' . $dateTo;
-        $res_routes = Helpers::cacheData($cacheKeyRoute, $token, $urlRoute, $queryParams, 60 * 20, true);
+        $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $list_routes = $res_routes['data'];
-        // Thông tin ảnh nhà xe
-        $list_routes = $this->addBusImagesToRoutes($token, $list_routes);
 
         // Tính tổng số chuyến đi cho tất cả trang
         $totalAll = $res_routes['total']; // Lấy tổng từ phản hồi
@@ -543,7 +546,7 @@ class RouteController extends Controller
         $trainFrom = $request->query('train_from', '');
         $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : '';
         $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
-        $quantity = 2;
+        $quantity = $request->quantity;
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
         if (!$token) {
@@ -572,10 +575,11 @@ class RouteController extends Controller
             'dateFromTrain' => $dateFrom,
         ]);
 
-        $list_routes = Helpers::cacheData('train_route_' . $trainFrom . '_' . $trainTo . '_' . $dateTo, $token, $urlRoute, $queryParams, 60 * 30);
+        $list_routes = Helpers::getDataApi($token, $urlRoute);
         // dd($list_routes);
         return view("train.train_search", [
             "list_areas" => $all_area['bus'],
+            "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'list_routes_train' => $list_routes,
             'list_areas_train' => $train_stations_list,
             'params' => $params,
@@ -585,6 +589,10 @@ class RouteController extends Controller
     public function getSeatMap(Request $request)
     {
         $seatInfo = $request->all();
+        $carriageNumber = request('carriage_number', 0);
+        $startPoint = request('from', "");
+        $endPoint = request('to', "");
+
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if (empty($seatInfo)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -610,6 +618,9 @@ class RouteController extends Controller
             "message" => "success",
             "seatMap" => $seatMap,
             'dataHTML' => view('train._train_templateSeat', [
+                'carriageNumber' => $carriageNumber,
+                'startPoint' => $startPoint,
+                'endPoint' => $endPoint,
                 "seatMap" => $seatMap,
                 "seatInfo" => $seatInfo,
             ])->render(),
@@ -620,8 +631,11 @@ class RouteController extends Controller
     public function busUtilitiesSearch(Request $request)
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        if (!$token) {
+            return response()->json(['error' => 'Failed to retrieve token.'], 500);
+        }
         $urlRoute = $this->main_url . '/v3/company/' . $request->id . '/utility?seat_template_id=' . $request->seat_template_id;
-        $list_routes = Helpers::cacheData('utility', $token, $urlRoute);
+        $list_routes = Helpers::cacheData('utility', $token, $urlRoute, [], 60 * 60 * 24 * 30, false, true); // Cache 1 tháng
 
         return response()->json([
             "message" => "success",

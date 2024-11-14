@@ -99,37 +99,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="mb-4">
-                    <label for="phoneNumber" class="form-label m-0">Số điện thoại</label>
-                    <div class="input-group mb-4">
-                        <select class="form-select flex-shrink-1" style="max-width: 120px" id="phoneCode"
-                            aria-label="Phone code">
-                            <option value="+84" selected>(Viet Nam) +84</option>
-                            <option value="+01">(A) +01</option>
-                            <option value="+02">(B) +02</option>
-                        </select>
-                        <input type="text" class="form-control flex-grow-1" id="phoneNumber"
-                            placeholder="Số điện thoại">
-                    </div>
-                </div>
-                <button type="button" class="btn btn-primary w-100">Tiếp tục</button>
-                <div class="text-center my-1">
-                    <div class="d-flex align-items-center justify-content-center">
-                        <hr class="flex-grow-1">
-                        <span class="text-muted mx-2">hoặc</span>
-                        <hr class="flex-grow-1">
-                    </div>
-                </div>
                 <a href="{{ route('auth.google') }}" class="btn btn-danger w-100" style="text-decoration: none;">
                     Tiếp tục với Google
-                </a>
-
-                <div class="mt-3 d-flex align-items-center justify-content-start" id="authSwitch">
-                    <span>Bạn chưa có tài khoản?</span>
-                    <button type="button" class="btn btn-link" id="toggleAuth" style="text-decoration: none;">
-                        Đăng ký
-                    </button>
-                </div>
+                </a>  
             </div>
         </div>
     </div>

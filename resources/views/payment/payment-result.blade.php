@@ -31,6 +31,21 @@
                                     class="text-white"><strong>{{ $infoBooking['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
                         </div>
                     </div>
+                @elseif(session('order_status') == config('apps.common.status_booking.pending'))
+                    <div class="card p-0 mb-4 custom-card">
+                        <div class="card-body text-center" style="background-color: #bc7436b8;">
+                            <div class="mb-3">
+                                <i class="fa-solid fa-circle-exclamation" style="font-size: 50px"></i>
+                            </div>
+                            <img class="confetti-background"
+                                src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png" alt="">
+                            <h4 class="font-weight-bold">Vé của bạn đang chờ thanh toán</h4>
+                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến
+                            <a href="https://mail.google.com/" target="_blank" class="text-white">
+                            <strong>{{ $infoBooking['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                            <p class="mb-0 position-relative">Nếu bạn chưa nhận được thông tin vé vui lòng liên hệ 0967 041 900 để được hỗ trợ kịp thời!</p>
+                        </div>
+                    </div>
                 @else
                     <div class="card p-0 mb-4 custom-card">
                         <div class="card-body text-center">
@@ -48,7 +63,7 @@
                         </div>
                     </div>
                 @endif
-                @if (session('order_status') == config('apps.common.status_booking.cancel'))
+                @if ($infoBooking['status'] == config('apps.common.status_booking.pending'))
                     <div class="card mb-4">
                         <div class="card-body">
                             <div class="qr-details" id="qr-details">
@@ -72,9 +87,7 @@
                                     </div>
                                     <div class="col-md-4 text-center">
                                         <p>Quét mã bên dưới</p>
-                                        @if (session('order_code') && session('order_price'))
                                             <img class="w-75 h-75" src="{{ session('qr_code') }}" alt="QR Code">
-                                        @endif
                                         <p class="mt-2">VIETQR | NAPAS</p>
                                     </div>
                                 </div>
@@ -90,7 +103,7 @@
                         <h5 class="card-title fw-bold">Thông tin thanh toán</h5>
                         <div class="d-flex justify-content-between align-items-center mb-2 custom-pay">
                             <span>Trạng thái</span>
-                            @if (session('order_status') == config('apps.common.status_booking.paid'))
+                            @if ($infoBooking['status'] == config('apps.common.status_booking.paid'))
                                 <span class="text-primary fw-bold">Đã thanh toán</span>
                             @else
                                 <span class="text-danger fw-bold">Chưa thanh toán</span>

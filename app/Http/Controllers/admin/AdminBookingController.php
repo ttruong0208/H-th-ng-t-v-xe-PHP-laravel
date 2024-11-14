@@ -200,15 +200,13 @@ class AdminBookingController extends Controller
 
         $bookingController = new BookingController();
         $dataBooking = $bookingController->getInfoBookings($booking->booking_code);
-        
+        // dd($dataBooking);
         if ($request->status == config('apps.common.status_booking.paid')) {
             $paymentBooking = $bookingController->paymentBooking($booking->booking_code);
-
             if ($paymentBooking != null) {
                 $booking->ticket_code = $paymentBooking['ticket_code'];
                 $booking->vxr_transaction_id = $paymentBooking['vxr_transaction_id'];
                 $booking->status = config('apps.common.status_booking.paid');
-                
                 Mail::to($booking->customer_email)->send(new ExampleMail($dataBooking));
             } else {
                 return response()->json([
