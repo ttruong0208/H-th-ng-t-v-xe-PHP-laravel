@@ -48,25 +48,9 @@
                             <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/account-circle.svg" width="24" height="16" alt="">
                             <span>Thông tin tài khoản</span>
                         </a>
-                        <a href="{{ route('auth.membership') }}" class="list-group-item list-group-item-action">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/loyalty.svg" width="24" height="16" alt="">
-                            <span>Thành viên <b>thường</b></span>
-                        </a>
                         <a href="{{ route('auth.ticket') }}" class="list-group-item list-group-item-action">
                             <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="24" height="16" alt="">
-                            <span class="text-primary">Đơn hàng của tôi</span>
-                        </a>
-                        <a href="{{ route('auth.reward') }}" class="list-group-item list-group-item-action">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/promotion.svg" width="24" height="16" alt="">
-                            <span>Ưu đãi</span>
-                        </a>
-                        <a href="{{ route('auth.card') }}" class="list-group-item list-group-item-action">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/credit-card.svg" width="24" height="16" alt="">
-                            <span>Quản lý thẻ</span>
-                        </a>
-                        <a href="{{ route('auth.review') }}" class="list-group-item list-group-item-action">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/review.svg" width="24" height="16" alt="">
-                            <span>Nhận xét chuyến đi</span>
+                            <span class="text-primary">Đơn hàng của tôi </span>
                         </a>
                         <a href="{{ route('auth.logout') }}" class="list-group-item list-group-item-action" style="cursor: pointer;">
                             <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/logout.svg" width="24" height="16" alt="">

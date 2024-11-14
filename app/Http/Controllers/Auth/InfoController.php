@@ -79,7 +79,10 @@ class InfoController extends Controller
                         ]
                     ]);
                     $responseBody = json_decode($response->getBody(), true);
-                    array_push($results, $responseBody['data'][0]); // push data to array result
+                    // array_push($results, $responseBody['data'][0]); 
+                    if (isset($responseBody['data']) && !empty($responseBody['data']) && isset($responseBody['data'][0])) {
+                        array_push($results, $responseBody['data'][0]); 
+                    }
                 }
                 return view('account.ticket', ['arrayData' => $results]);
             } else {
