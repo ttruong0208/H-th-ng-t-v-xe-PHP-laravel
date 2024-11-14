@@ -194,6 +194,9 @@
 }
 
 @media only screen and (max-width: 430px) {
+    .copyright h2{
+        font-size: 19px;
+    }
     .departure-plane-date-right .fa-plus {
         display: none;
     }
@@ -1058,35 +1061,25 @@
     }
 }
 
-@media (max-width: 550px) {
-    .container-l {
-        width: 95%;
-        padding: 10px;
+@media (max-width: 768px) {
+    .footer {
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
-
-    .custom-hour {
-        font-size: 15px;
+    .footer .copyright{
+        margin-top: 5px;
+        padding-top: 20px;
     }
-
-    .floating-filter-button {
-        left: 41%;
+    .footer .single_footer h4{
+        font-size: 18px;
     }
-
-    .custom-place {
-        font-size: 10px;
-        white-space: nowrap;
-    }
-
-    .custom-hour {
-        font-size: 15px;
-    }
-
-    .floating-filter-button {
-        left: 41%;
-    }
-
-    .custom-hour {
-        font-size: 13px;
+    .carriage-description{
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-height: 42px;
     }
 }
 
