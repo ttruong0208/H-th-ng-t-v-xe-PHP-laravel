@@ -1081,6 +1081,11 @@
         text-overflow: ellipsis;
         min-height: 42px;
     }
+    .custom-slider-handle {
+        width: 15px !important;
+        height: 15px !important;
+        top: -5px !important;
+    }
 }
 
 @media (min-width: 768px) {
