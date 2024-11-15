@@ -354,3 +354,7 @@
     height: 32px;
     width: 40px;
 }
+
+#btn_back:hover {
+    cursor: pointer;
+}
