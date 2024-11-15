@@ -16,18 +16,18 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
-                        <form action="{{ route('booking.train.store') }}" method="POST" accept-charset="UTF-8" id="bookingForm">
+                        <form action="{{ route('booking.train.store') }}" method="POST" accept-charset="UTF-8"
+                            id="bookingForm">
                             <!-- Thông tin người đi -->
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
                             <ul class="list-group" id="list-user-form">
                                 @php
                                     $i = 0;
                                     $custommerType = [];
-                                    @endphp
+                                @endphp
 
                                 @foreach ($seatList as $seatId => $seat)
                                     @php
-                                        $custommerTypeLabel = '';
                                         $custommerTypeLabel = '';
                                         switch ($seat['custommerType']) {
                                             case 'CHD':
@@ -52,49 +52,118 @@
                                                 break;
                                         }
                                     @endphp
-                        
+
                                     <!-- Ghế khách -->
-                                    <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2" style="cursor: pointer;" onclick="toggleCollapse(this, '#collapseItem-{{$seatId}}')">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-3 py-2 border-0 rounded-3 shadow-sm mb-2"
+                                        style="cursor: pointer;"
+                                        onclick="toggleCollapse(this, '#collapseItem-{{ $seatId }}')">
                                         @php
-                                            $type = $seat['type'];  // lấy giá trị 'type' ví dụ '1-1' hoặc '1-2'
-                                            $typeParts = explode('-', $type);  // tách chuỗi theo dấu '-'
-                                            $lastPart = end($typeParts);  // lấy phần tử cuối cùng trong mảng
+                                            $type = $seat['type']; // lấy giá trị 'type' ví dụ '1-1' hoặc '1-2'
+                                            $typeParts = explode('-', $type); // tách chuỗi theo dấu '-'
+                                            $lastPart = end($typeParts); // lấy phần tử cuối cùng trong mảng
                                         @endphp
-                                        <span class="fw-bold"> {{ $custommerTypeLabel }} ({{$lastPart}})</span>
+                                        <span class="fw-bold"> {{ $custommerTypeLabel }} ({{ $lastPart }})</span>
                                         <i class="fa-solid fa-chevron-up"></i>
                                     </li>
-                        
-                                    <div class="collapse show" id="collapseItem-{{$seatId}}" data-fullCode="{{ $seat['fullCode'] }}">
+
+                                    <div class="collapse show" id="collapseItem-{{ $seatId }}"
+                                        data-fullCode="{{ $seat['fullCode'] }}">
                                         <div class="card card-body border-0 p-3 my-3 shadow-sm">
                                             <!-- Tên người đi -->
-                                            <div class="form-input mb-3">
-                                                <label for="name-{{ $seatId }}" class="form-label">Tên người đi <span class="text-danger">*</span></label>
-                                                <input class="form-control" type="text" id="name-{{ $seatId }}" name="passengers[{{ $i }}][name]" placeholder="Nhập tên người đi" >
-                                                <div class="error-message text-danger"></div>
-                                            </div>
-                        
-                                            <!-- CMND/CCCD hoặc Tuổi -->
                                             @if ($seat['custommerType'] == 'CHD')
                                                 <div class="form-input mb-3">
-                                                    <label for="identification-{{ $seatId }}" class="form-label">Nhập tuổi <span class="text-danger">*</span></label>
-                                                    <input class="form-control" type="date" id="identification-{{ $seatId }}" name="passengers[{{ $i }}][age]" placeholder="Nhập Tuổi" >
+                                                    <label for="name-{{ $seatId }}" class="form-label">Tên người đi
+                                                        <span class="text-danger">*</span></label>
+                                                    <input class="form-control" type="text" id="name-{{ $seatId }}"
+                                                        name="passengers[{{ $i }}][name]"
+                                                        placeholder="Nhập tên người đi">
+                                                    <div class="error-message text-danger"></div>
+                                                </div>
+                                                <div class="form-input mb-3">
+                                                    <label for="identification-{{ $seatId }}" class="form-label">Nhập
+                                                        tuổi <span class="text-danger">*</span></label>
+                                                    <input class="form-control" type="date"
+                                                        id="identification-{{ $seatId }}"
+                                                        name="passengers[{{ $i }}][age]"
+                                                        placeholder="Nhập Tuổi">
                                                     <div class="error-message text-danger"></div>
                                                 </div>
                                             @else
                                                 <div class="form-input mb-3">
-                                                    <label for="identification-{{ $seatId }}" class="form-label">CMND/CCCD <span class="text-danger">*</span></label>
-                                                    <input class="form-control" type="text" id="identification-{{ $seatId }}" name="passengers[{{ $i }}][identification]" placeholder="Nhập CMND/CCCD" >
+                                                    <label for="name-{{ $seatId }}" class="form-label">Tên người đi
+                                                        <span class="text-danger">*</span></label>
+                                                    <input class="form-control" type="text"
+                                                        id="name-{{ $seatId }}"
+                                                        name="passengers[{{ $i }}][name]"
+                                                        placeholder="Nhập tên người đi">
+                                                    <div class="error-message text-danger"></div>
+                                                </div>
+                                                <div class="form-input mb-3">
+                                                    <label for="identification-{{ $seatId }}"
+                                                        class="form-label">CMND/CCCD <span
+                                                            class="text-danger">*</span></label>
+                                                    <input class="form-control" type="text"
+                                                        id="identification-{{ $seatId }}"
+                                                        name="passengers[{{ $i }}][identification]"
+                                                        placeholder="Nhập CMND/CCCD">
+                                                    <div class="error-message text-danger"></div>
+                                                </div>
+                                                <div class="form-input mb-3">
+                                                    <label for="age-{{ $seatId }}" class="form-label">Nhập tuổi <span
+                                                            class="text-danger">*</span></label>
+                                                    <input class="form-control" type="date" id="age-{{ $seatId }}"
+                                                        name="passengers[{{ $i }}][age]"
+                                                        placeholder="Nhập Tuổi">
                                                     <div class="error-message text-danger"></div>
                                                 </div>
                                             @endif
-                        
+
+                                            <!-- Thêm chọn giới tính -->
+                                            <div class="form-input mb-3">
+                                                <label class="form-label">Giới tính <span
+                                                        class="text-danger">*</span></label>
+                                                <div>
+                                                    <div class="form-check form-check-inline">
+                                                        <!-- Thêm thuộc tính checked để chọn 'Nam' mặc định -->
+                                                        <input class="form-check-input" type="radio"
+                                                            name="passengers[{{ $i }}][gender]"
+                                                            id="gender-male-{{ $seatId }}" value="male"
+                                                            {{ old('passengers.' . $i . '.gender', 'male') == 'male' ? 'checked' : '' }}>
+                                                        <label class="form-check-label"
+                                                            for="gender-male-{{ $seatId }}">Nam</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="passengers[{{ $i }}][gender]"
+                                                            id="gender-female-{{ $seatId }}" value="female"
+                                                            {{ old('passengers.' . $i . '.gender', 'male') == 'female' ? 'checked' : '' }}>
+                                                        <label class="form-check-label"
+                                                            for="gender-female-{{ $seatId }}">Nữ</label>
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="passengers[{{ $i }}][gender]"
+                                                            id="gender-other-{{ $seatId }}" value="other"
+                                                            {{ old('passengers.' . $i . '.gender', 'male') == 'other' ? 'checked' : '' }}>
+                                                        <label class="form-check-label"
+                                                            for="gender-other-{{ $seatId }}">Khác</label>
+                                                    </div>
+                                                </div>
+                                                <div class="error-message text-danger"></div>
+                                            </div>
+
+
                                             <!-- Vị trí ghế ngồi -->
                                             <div class="form-input mb-3">
-                                                <label for="seat-{{ $seatId }}" class="form-label">Vị trí ghế ngồi <span class="text-danger">*</span></label>
-                                                <select class="form-select" id="seat-{{ $seatId }}" name="passengers[{{ $i }}][seat]">
+                                                <label for="seat-{{ $seatId }}" class="form-label">Vị trí ghế ngồi
+                                                    <span class="text-danger">*</span></label>
+                                                <select class="form-select" id="seat-{{ $seatId }}"
+                                                    name="passengers[{{ $i }}][seat]">
                                                     @foreach ($seatList as $key => $seatOption)
-                                                        <option value="{{ $key }}" {{ $key == $seatId ? 'selected' : '' }}>
-                                                            (Ghế {{ $key }} - Toa {{ $seatOption['carriageNumber'] }})
+                                                        <option value="{{ $key }}"
+                                                            {{ $key == $seatId ? 'selected' : '' }}>
+                                                            (Ghế {{ $key }} - Toa
+                                                            {{ $seatOption['carriageNumber'] }})
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -102,56 +171,71 @@
                                             </div>
                                         </div>
                                     </div>
-                        
+
+
                                     @php
                                         $i++;
                                     @endphp
-                        
+
                                     <hr>
                                 @endforeach
                             </ul>
-                        
+
                             <!-- Thông tin liên hệ -->
                             <h1 class="fw-bold fs-5 mt-4">Thông tin liên hệ</h1>
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
                             <input type="hidden" name="trip_code" value="{{ $tripCode }}">
                             <input type="hidden" name="seats" value="{{ json_encode($seatList) }}">
                             <input type="hidden" name="booking_code" value="{{ reset($seatList)['bookingCode'] }}">
-                            <input type="hidden" name="price" value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
+                            <input type="hidden" name="price"
+                                value="{{ array_sum(array_column($seatList, 'fareSeat')) }}">
                             <input type="hidden" name="physical_train_id" value="{{ $physical_train_id }}">
                             <input type="hidden" name="train_id" value="{{ $train_id }}">
                             <input type="hidden" name="pickup_date" value="{{ $pickup_date }}">
                             <input type="hidden" name="name" value="{{ $name }}">
-                            <input type="hidden" name="data" value="{{ json_encode(['seatMaps' => $seatMaps, 'carriages' => $carriages, 'segments' => $segments]) }}">
-                        
+                            <input type="hidden" name="data"
+                                value="{{ json_encode(['seatMaps' => $seatMaps, 'carriages' => $carriages, 'segments' => $segments]) }}">
+
                             <!-- Tên người đặt -->
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đặt <span class="text-danger">*</span></label>
-                                <input class="form-control" type="text" id="name" name="customer_name" placeholder="Nhập tên người đặt" required>
+                                <input class="form-control" type="text" id="name" name="customer_name"
+                                    placeholder="Nhập tên người đặt" required>
                                 <div class="error-message text-danger"></div>
                             </div>
-                        
+
                             <!-- Số điện thoại -->
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
-                                <input class="form-control" type="text" id="phone" name="customer_phone" placeholder="Nhập số điện thoại" required>
+                                <input class="form-control" type="text" id="phone" name="customer_phone"
+                                    placeholder="Nhập số điện thoại" required>
                                 <div class="error-message text-danger"></div>
                             </div>
-                        
+
                             <!-- Email -->
                             <div class="form-input mb-3">
-                                <label for="email">Email để nhận thông tin đặt chỗ <span class="text-danger">*</span></label>
-                                <input class="form-control" type="email" id="email" name="customer_email" placeholder="Nhập email để nhận thông tin" required>
+                                <label for="email">Email để nhận thông tin đặt chỗ <span
+                                        class="text-danger">*</span></label>
+                                <input class="form-control" type="email" id="email" name="customer_email"
+                                    placeholder="Nhập email để nhận thông tin" required>
                                 <div class="error-message text-danger"></div>
                             </div>
-                        
+                            <div class="form-input mb-3">
+                                <label for="identification" class="form-label">CMND/CCCD <span
+                                        class="text-danger">*</span></label>
+                                <input class="form-control" type="text" id="identification-" name="customer_CCCD"
+                                    placeholder="Nhập CMND/CCCD">
+                                <div class="error-message text-danger"></div>
+                            </div>
                             <!-- Lưu ý thông tin liên hệ -->
-                            <div class="d-flex align-items-center p-2 rounded-2" style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
+                            <div class="d-flex align-items-center p-2 rounded-2"
+                                style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
-                                <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng và liên hệ khi cần thiết.</p>
+                                <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng
+                                    và liên hệ khi cần thiết.</p>
                             </div>
                         </form>
-                        
+
                     </div>
                 </div>
                 <!-- Right section -->
@@ -286,43 +370,74 @@
                 return value.trim().split(/\s+/).length >= 2;
             }, "Tên phải có ít nhất 2 từ.");
 
-            $.validator.addMethod("validateBirthYear", function(value) {
+            $.validator.addMethod("validateBirthYearchildren", function(value) {
                 let currentYear = new Date().getFullYear();
                 let birthYear = parseInt(value.trim(), 10);
-
-                if (isNaN(birthYear) || birthYear >= currentYear || birthYear <= 1900) {
+                // Kiểm tra nếu năm sinh là một số hợp lệ và nhỏ hơn 10 tuổi
+                if (isNaN(birthYear) || birthYear < currentYear - 10 || birthYear >= currentYear) {
                     return false;
                 }
                 return true;
-            }, "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai.");
+            }, "Năm sinh không hợp lệ. Vui lòng nhập năm sinh nhỏ hơn 10 tuổi.");
+            $.validator.addMethod("validateBirthYearadult", function(value) {
+                let currentYear = new Date().getFullYear();
+                let birthYear = parseInt(value.trim(), 10);
+                // Kiểm tra nếu năm sinh là một số hợp lệ và nhỏ hơn 10 tuổi
+                if (isNaN(birthYear) || birthYear > currentYear - 18 || birthYear >= currentYear ||
+                    birthYear < currentYear - 100) {
+                    return false;
+                }
+                return true;
 
-            var passengerCount = {!!json_encode($custommerType)!!};
+            }, "Năm sinh không hợp lệ.");
+
+            var passengerCount = {!! json_encode($custommerType) !!};
             var mess = {};
             var messages = {};
-
-            passengerCount.forEach(function (custommerType, i) {
-                mess['passengers[' + i + '][seat]'] = { required: true };
+            console.log(passengerCount);
+            passengerCount.forEach(function(custommerType, i) {
                 if (custommerType == "CHD") {
-                    mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
-                    mess['passengers[' + i + '][age]'] = { required: true, validateBirthYear: true };
+                    mess['passengers[' + i + '][name]'] = {
+                        required: true,
+                        validateWords: true
+                    };
+                    mess['passengers[' + i + '][age]'] = {
+                        required: true,
+                        validateBirthYearchildren: true
+                    };
                 } else {
-                    mess['passengers[' + i + '][name]'] = { required: true, validateWords: true };
-                    mess['passengers[' + i + '][identification]'] = { required: true, digits: true, minlength: 9, maxlength: 12 };
+                    mess['passengers[' + i + '][name]'] = {
+                        required: true,
+                        validateWords: true
+                    };
+                    mess['passengers[' + i + '][identification]'] = {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    };
+                    mess['passengers[' + i + '][age]'] = {
+                        required: true,
+                        validateBirthYearadult: true
+                    };
                 }
-            });
+                mess['passengers[' + i + '][seat]'] = {
+                    required: true
+                };
 
-            passengerCount.forEach(function (custommerType, i) {
-                messages['passengers[' + i + '][seat]'] = { required: "Vui lòng chọn vị trí ghế ngồi." };
+            });
+            passengerCount.forEach(function(custommerType, i) {
+
                 if (custommerType == "CHD") {
                     messages['passengers[' + i + '][name]'] = {
                         required: "Vui lòng nhập tên người đi.",
                         minlength: "Tên người đi phải có ít nhất 2 ký tự.",
                         validateWords: "Tên phải có ít nhất 2 từ.",
+
                     };
-                    messages['passengers[' + i + '][identification]'] = { required: "Không cần nhập CMND/CCCD cho trẻ em." };
                     messages['passengers[' + i + '][age]'] = {
                         required: "Vui lòng nhập ngày sinh.",
-                        validateBirthYear: "Năm sinh không hợp lệ. Vui lòng nhập năm quá khứ và không phải là năm hiện tại hoặc tương lai."
+                        validateBirthYearchildren: "Năm sinh không hợp lệ. Vui lòng nhập năm sinh nhỏ hơn 10 tuổi."
                     };
                 } else {
                     messages['passengers[' + i + '][name]'] = {
@@ -336,8 +451,15 @@
                         minlength: "CMND/CCCD phải có ít nhất 9 chữ số.",
                         maxlength: "CMND/CCCD không được vượt quá 12 chữ số."
                     };
-                    messages['passengers[' + i + '][seat]'] = { required: "Vui lòng chọn ghế" };
+                    messages['passengers[' + i + '][age]'] = {
+                        required: "Vui lòng nhập ngày sinh.",
+                        validateBirthYearadult: "Năm sinh không hợp lệ."
+                    };
                 }
+                messages['passengers[' + i + '][seat]'] = {
+                    required: "Vui lòng chọn vị trí ghế ngồi."
+                };
+
             });
 
             $('#bookingForm').validate({
@@ -357,6 +479,12 @@
                         required: true,
                         email: true
                     },
+                    customer_CCCD: {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    },
                     ...mess
                 },
                 messages: {
@@ -374,6 +502,12 @@
                     customer_email: {
                         required: "Vui lòng nhập email.",
                         email: "Vui lòng nhập một địa chỉ email hợp lệ."
+                    },
+                    customer_CCCD: {
+                        required: "Vui lòng nhập CMND/CCCD.",
+                        digits: "CMND/CCCD chỉ được chứa các chữ số.",
+                        minlength: "CMND/CCCD phải có ít nhất 9 chữ số.",
+                        maxlength: "CMND/CCCD không được vượt quá 12 chữ số."
                     },
                     ...messages
                 },

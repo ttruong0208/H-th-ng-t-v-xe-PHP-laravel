@@ -39,27 +39,24 @@ class AdminBookingController extends Controller
     //
     public function index($param)
     {
-        if($param == "bus"){
+        if ($param == "bus") {
             $title = 'Danh sách người dùng Booking bus';
-            $users = DB::table('booking')->get();
-            return view('admin.booking.index', compact('users', 'title'));
-        }elseif($param == 'train'){
+            return view('admin.booking.index', compact( 'title'));
+        } elseif ($param == 'train') {
             $title = 'Danh sách người dùng Booking train';
-            $users = DB::table('booking')->get();
-            return view('admin.booking.index', compact('users', 'title'));
+            return view('admin.booking.index', compact( 'title'));
         }
-       
     }
 
-    public function showDataTable($type){   
-        if($type == 'bus'){
+    public function showDataTable($type)
+    {
+        if ($type == 'bus') {
             $bookings = Booking::where('type', config('apps.common.type_booking.bus'))->get();
             return response()->json(['data' => $bookings]);
-        }elseif($type == 'train'){
+        } elseif ($type == 'train') {
             $bookings = Booking::where('type', config('apps.common.type_booking.train'))->get();
             return response()->json(['data' => $bookings]);
         }
-        
     }
 
     public function showDataTransactionsTable() {
