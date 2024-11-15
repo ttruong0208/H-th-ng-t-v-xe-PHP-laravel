@@ -110,6 +110,7 @@ $(document).ready(function () {
     //Giờ đi
     $("#fromTime, #toTime").on("input", function () {
         applyFilters();
+        
     });
     $(".slider-handle-1, .slider-handle-2").on("click", function () {
         applyFilters();
@@ -399,26 +400,51 @@ $(document).ready(function () {
         );
     }
     function onDrag(event, handle) {
+        let clientX;
+    
+        // Kiểm tra loại sự kiện là `touch` hay `mouse`
+        if (event.type === "touchmove" || event.type === "touchstart") {
+            if (event.touches && event.touches[0]) {
+                clientX = event.touches[0].clientX;
+            }
+        } else {
+            clientX = event.clientX;
+        }
+    
+        // Kiểm tra nếu `clientX` có giá trị, nếu không thì bỏ qua
+        if (clientX === undefined) return;
+    
         const sliderRect = slider.getBoundingClientRect();
         const newLeft = Math.min(
-            Math.max(0, event.clientX - sliderRect.left),
+            Math.max(0, clientX - sliderRect.left),
             sliderRect.width
         );
-        const valueInHours = Math.round((newLeft / sliderRect.width) * max); // Round to nearest hour
+        const valueInHours = Math.round((newLeft / sliderRect.width) * max);
         handle.style.left = (valueInHours / max) * 100 + "%";
         updateTrack();
     }
+    
+    // Kết thúc kéo
     function onDragEnd() {
         document.removeEventListener("mousemove", onMouseMove);
         document.removeEventListener("mouseup", onMouseUp);
+        document.removeEventListener("touchmove", onMouseMove);
+        document.removeEventListener("touchend", onMouseUp);
+        applyFilters(); // Gọi bộ lọc sau khi kéo kết thúc
     }
+    
+    // Xử lý khi chuột hoặc cảm ứng di chuyển
     function onMouseMove(event) {
         onDrag(event, draggingHandle);
     }
+    
+    // Xử lý khi chuột hoặc cảm ứng nhả
     function onMouseUp(event) {
         onDrag(event, draggingHandle);
         onDragEnd();
     }
+    
+    // Thiết lập các sự kiện cho chuột và cảm ứng
     let draggingHandle;
     handle1.addEventListener("mousedown", function (event) {
         draggingHandle = handle1;
@@ -430,7 +456,19 @@ $(document).ready(function () {
         document.addEventListener("mousemove", onMouseMove);
         document.addEventListener("mouseup", onMouseUp);
     });
-    // Set initial positions and update track
+    handle1.addEventListener("touchstart", function (event) {
+        draggingHandle = handle1;
+        document.addEventListener("touchmove", onMouseMove, { passive: true });
+        document.addEventListener("touchend", onMouseUp, { passive: true });
+    }, { passive: true });
+    
+    handle2.addEventListener("touchstart", function (event) {
+        draggingHandle = handle2;
+        document.addEventListener("touchmove", onMouseMove, { passive: true });
+        document.addEventListener("touchend", onMouseUp, { passive: true });
+    }, { passive: true });
+    
+    // Cập nhật vị trí ban đầu của các handle
     handle1.style.left = "0%";
     handle2.style.left = "100%";
     updateTrack();
@@ -447,15 +485,16 @@ $(document).ready(function () {
     });
     /* -------------------------------------------*/
 
-    /* -------------- Lọc giá vé -----------------------------*/
+    // Cấu hình slider giá vé
     const sliderM = document.querySelector(".custom-slider");
     const handleM1 = sliderM.querySelector(".custom-slider-handle-1");
     const handleM2 = sliderM.querySelector(".custom-slider-handle-2");
     const trackM = sliderM.querySelector(".custom-slider-track-1");
     const valueLeft = document.querySelector(".custom-value-left");
     const valueRight = document.querySelector(".custom-value-right");
-    const maxM = 2000000; // Max value for the slider
-    // Function to update track and value display
+    const maxM = 2000000; // Giá trị tối đa cho giá vé
+
+    // Cập nhật thanh trượt giá và hiển thị giá trị
     function updateTrack2() {
         const value1 = parseFloat(handleM1.style.left);
         const value2 = parseFloat(handleM2.style.left);
@@ -468,27 +507,52 @@ $(document).ready(function () {
             (Math.max(value1, value2) * maxM) / 100
         );
     }
-    // Function to handle dragging
+
+    // Xử lý kéo thanh trượt giá vé
     function onDragM(event, handle) {
+        let clientX;
+
+        // Kiểm tra loại sự kiện
+        if (event.type === "touchmove" || event.type === "touchstart") {
+            if (event.touches && event.touches[0]) {
+                clientX = event.touches[0].clientX;
+            }
+        } else {
+            clientX = event.clientX;
+        }
+
+        if (clientX === undefined) return;
+
         const sliderRect = sliderM.getBoundingClientRect();
         const newLeft = Math.min(
-            Math.max(0, event.clientX - sliderRect.left),
+            Math.max(0, clientX - sliderRect.left),
             sliderRect.width
         );
         handle.style.left = (newLeft / sliderRect.width) * 100 + "%";
         updateTrack2();
     }
+
+    // Gọi hàm lọc khi kéo kết thúc
     function onDragEndM() {
         document.removeEventListener("mousemove", onMouseMoveM);
         document.removeEventListener("mouseup", onMouseUpM);
+        document.removeEventListener("touchmove", onMouseMoveM);
+        document.removeEventListener("touchend", onMouseUpM);
+        applyFilters(); // Gọi applyFilters() để lọc sau khi kéo xong
     }
+
+    // Kiểm tra và cập nhật giá trị khi di chuyển chuột hoặc cảm ứng
     function onMouseMoveM(event) {
         onDragM(event, draggingHandleM);
     }
+
+    // Xử lý khi nhả chuột hoặc cảm ứng
     function onMouseUpM(event) {
         onDragM(event, draggingHandleM);
         onDragEndM();
     }
+
+    // Thiết lập sự kiện cho các handle của thanh trượt
     let draggingHandleM;
     handleM1.addEventListener("mousedown", function (event) {
         draggingHandleM = handleM1;
@@ -500,7 +564,19 @@ $(document).ready(function () {
         document.addEventListener("mousemove", onMouseMoveM);
         document.addEventListener("mouseup", onMouseUpM);
     });
-    // Set initial positions and update track
+    handleM1.addEventListener("touchstart", function (event) {
+        draggingHandleM = handleM1;
+        document.addEventListener("touchmove", onMouseMoveM, { passive: true });
+        document.addEventListener("touchend", onMouseUpM, { passive: true });
+    }, { passive: true });
+
+    handleM2.addEventListener("touchstart", function (event) {
+        draggingHandleM = handleM2;
+        document.addEventListener("touchmove", onMouseMoveM, { passive: true });
+        document.addEventListener("touchend", onMouseUpM, { passive: true });
+    }, { passive: true });
+
+    // Thiết lập vị trí ban đầu và cập nhật thanh trượt
     handleM1.style.left = "0%";
     handleM2.style.left = "100%";
     updateTrack2();
