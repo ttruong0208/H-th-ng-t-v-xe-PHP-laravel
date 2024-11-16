@@ -10,6 +10,7 @@ class ControllerPayment extends Controller
     //
     public function index()
     {
+        
         return view('admin.payment.booking_overview');
     }
 }

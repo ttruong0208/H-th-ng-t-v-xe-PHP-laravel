@@ -61,8 +61,8 @@ Route::prefix('/admin')->group(function () {
     });
 
     Route::prefix('/booking')->group(function () {
-        Route::get('/', [AdminBookingController::class, 'index'])->name('admin.booking');
-        Route::get('/get-data-table', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');
+        Route::get('/bus-train/{param}', [AdminBookingController::class, 'index'])->name('admin.booking');
+        Route::get('/get-data-table/{type}', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');
         Route::get('/get-data-transaction-table', [AdminBookingController::class, 'showDataTransactionsTable'])->name('admin.booking.dataTransactionTable');
         Route::get('/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.detail');
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
