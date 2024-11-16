@@ -92,15 +92,15 @@
                     <ul id="booking-menu" class="pl-4 space-y-1 {{ request()->segment(2) == 'booking' || request()->segment(2) == 'booking-overview' ? '' : 'hidden' }}">
 
                         <li>
-                            <a href="{{ route('admin.booking') }}" 
-                            class="nav-link group flex items-center {{ request()->is('admin/booking') ? 'active text-blue-500' : '' }}">
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking </span>
+                            <a href="/admin/booking/bus-train/bus" 
+                            class="nav-link group flex items-center py-3 {{ request()->is('admin/booking') ? 'active text-blue-500' : '' }}">
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking bus</span>
                             </a>
                         </li>
                         <li>
-                            <a href="{{ route('admin.booking.overview') }}" 
-                               class="nav-link group flex items-center {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}">
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking </span>
+                            <a href="/admin/booking/bus-train/train" 
+                               class="nav-link group flex items-center py-3 {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}">
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking train</span>
                             </a>
                         </li>
                     </ul>
