@@ -158,6 +158,14 @@
                                     <td>{{ count($data['tickets']) }} vé</td>
                                 </tr>
                                 <tr>
+                                    <td width="50%" style="font-weight: bold;">Giá vé:</td>
+                                    <td width="50%">
+                                        @foreach ($data['tickets'] as $ticket)
+                                            {{ number_format($ticket['price'], 0, ',', '.') }} VND<br>
+                                        @endforeach
+                                    </td>
+                                </tr>
+                                <tr>
                                     <td style="font-weight: bold;">TỔNG CỘNG:</td>
                                     <td style="font-weight: bold;">
                                         {{ number_format(array_reduce($data['tickets'], function ($carry, $ticket) {

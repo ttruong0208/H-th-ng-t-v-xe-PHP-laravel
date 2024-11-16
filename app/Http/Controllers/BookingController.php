@@ -687,7 +687,8 @@ class BookingController extends Controller
             $this->releaseBooking($orderCode);
             $booking = Booking::where('order_code', $orderCode)->first();
             if ($booking) {
-                Mail::to($booking->customer_email)->send(new ExampleMailTrain($booking));
+                $data = $this->getInfoBookingsTrain($booking->booking_code);
+                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
 
             return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
@@ -699,8 +700,6 @@ class BookingController extends Controller
             if ($booking) {
                 $booking->status = $statusConfig['pending'];
                 $booking->save();
-
-                // $data = $this->getInfoBookingsTrain('3Z66AE'); 
                 $data = $this->getInfoBookingsTrain($booking->booking_code);
                 Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
@@ -722,8 +721,8 @@ class BookingController extends Controller
                         $booking->code = $paymentBooking['orders'][0]['code'];
                         $booking->status = $statusConfig['paid'];
                         $booking->save();
-                        // $data = $this->getInfoTrainBookings($booking->booking_code);
-                        Mail::to($booking->customer_email)->send(new ExampleMailTrain($booking));
+                        $data = $this->getInfoTrainBookings($booking->booking_code);
+                        Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
 
                         return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {
