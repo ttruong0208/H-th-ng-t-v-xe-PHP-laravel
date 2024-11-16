@@ -9,8 +9,7 @@
             <!-- Back button and image -->
             <div class="d-flex align-items-center mb-3">
                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
-                <a href="{{ URL::previous() }}" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay
-                    lại</a>
+                <a id="btn_back" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay lại</a>
             </div>
             <div class="main-content d-flex gap-3">
                 <!-- Left section -->
@@ -548,8 +547,15 @@
 
                 }
             });
+
+            $('#btn_back').on('click', function(){
+                localStorage.removeItem("countdownEndTimeTrain");
+                window.history.back();
+            })
+
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
+                    localStorage.removeItem("countdownEndTimeTrain");
                     $('#bookingForm').submit();
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
@@ -567,7 +573,7 @@
                     $('#time_train_left').text("Đã hết thời gian!");
                     localStorage.removeItem("countdownEndTimeTrain");
                     clearInterval(interval);
-                    window.location.href = "/";
+                    window.history.back();
                 } else {
                     let minutes = Math.floor(timeLeft / 60000);
                     let seconds = Math.floor((timeLeft % 60000) / 1000);
