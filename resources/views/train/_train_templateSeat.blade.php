@@ -41,17 +41,11 @@
                                                 @for ($col = 1; $col <= $val['col_num']; $col++)
                                                     @php
                                                         // Tìm ghế tại vị trí hàng và cột tương ứng
-                                                        $seat = collect($val['seats'])->firstWhere(function ($s) use (
-                                                            $row,
-                                                            $col,
-                                                        ) {
+                                                        $seat = collect($val['seats'])->firstWhere(function ($s) use ($row, $col) {
                                                             return $s['row_num'] == $row && $s['col_num'] == $col;
                                                         });
                                                     @endphp
-                                                    @if (isset($seat['is_available']) &&
-                                                            $seat['is_available'] == false &&
-                                                            $seat['seat_code'] !== 'HL' &&
-                                                            !isset($seat['train_data']))
+                                                    @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL' && !isset($seat['train_data']))
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container seat-unavailable"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
@@ -62,26 +56,23 @@
                                                         <td class="train-hl"></td>
                                                     @elseif($seat && isset($seat['train_data']))
                                                         <td class="seat">
-                                                            <div class="seat-choose-item seat-container"
-                                                                data-status="{{ $seat['train_data']['status']['status'] ?? '' }}"
+                                                            <div class="seat-choose-item seat-container" data-carriage-name-app="{{ $carriageNameApp ?? 0 }}"
+                                                                data-carriage-number="{{ $carriageNumber ?? 0 }}" data-carriage-type-app="{{ $carriageTypeApp ?? 0 }}"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? '' }}"
-                                                                data-carriage-number="{{ $carriageNumber ?? 0 }}"
-                                                                data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? '' }}"
-                                                                data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? '' }}"
+                                                                data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}"
                                                                 data-full-code="{{ $seat['full_code'] }}"
-                                                                data-seat-code="{{ $seat['seat_code'] }}"
+                                                                data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? '' }}"
+                                                                data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? '' }}"
+                                                                data-seat-code="{{ $seat['seat_code'] }}" data-seat-type-id="{{ $seat['train_data']['seat_type_id'] ?? '' }}"
                                                                 data-seat-type="{{ $seat['train_data']['seat_type'] ?? '' }}"
-                                                                data-seat-type-id="{{ $seat['train_data']['seat_type_id'] ?? '' }}"
-                                                                data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
+                                                                data-status="{{ $seat['train_data']['status']['status'] ?? '' }}"
+                                                                data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? '' }}">
                                                                 {!! renderSeat('', $seat['seat_code']) !!}
                                                             </div>
                                                         </td>
                                                     @else
                                                         <td class="seat">
-                                                            <div class="seat-choose-item  seat-none"
-                                                                data-disabled="true"
-                                                                style="background-color: transparent;">
+                                                            <div class="seat-choose-item  seat-none" data-disabled="true" style="background-color: transparent;">
                                                                 <!-- Trường hợp không có ghế -->
                                                             </div>
                                                         </td>
@@ -136,33 +127,28 @@
                                         @foreach ($seats as $seat)
                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                 <td class="seat">
-                                                    <div class="seat-choose-item seat-container"
-                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
                                                         {!! renderSeat(3, 'unselected') !!}
 
                                                     </div>
                                                 </td>
                                             @elseif($seat && isset($seat['train_data']))
                                                 <td class="seat">
-                                                    <div class="seat-choose-item seat-container"
-                                                        data-status="{{ $seat['train_data']['status']['status'] }}"
+                                                    <div class="seat-choose-item seat-container" data-carriage-number="{{ $carriageNumber ?? 0 }}"
                                                         data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                        data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? '' }}"
-                                                        data-carriage-number="{{ $carriageNumber ?? 0 }}"
-                                                        data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? '' }}"
-                                                        data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? '' }}"
+                                                        data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}"
                                                         data-full-code="{{ $seat['full_code'] }}"
-                                                        data-seat-code="{{ $seat['seat_code'] }}"
-                                                        data-seat-type="{{ $seat['train_data']['seat_type'] ?? '' }}"
+                                                        data-physical-carriage-id="{{ $seat['train_data']['physical_carriage_id'] ?? '' }}"
+                                                        data-physical-seat-id="{{ $seat['train_data']['physical_seat_id'] ?? '' }}" data-seat-code="{{ $seat['seat_code'] }}"
                                                         data-seat-type-id="{{ $seat['train_data']['seat_type_id'] ?? '' }}"
-                                                        data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}">
+                                                        data-seat-type="{{ $seat['train_data']['seat_type'] ?? '' }}" data-status="{{ $seat['train_data']['status']['status'] }}"
+                                                        data-ticket-id="{{ $seat['train_data']['ticket_id'] ?? '' }}">
                                                         {!! renderSeat(3, $seat['seat_code']) !!}
                                                     </div>
                                                 </td>
                                             @else
                                                 <td class="seat">
-                                                    <div class="seat-choose-item  seat-none" data-disabled="true"
-                                                        style="background-color: transparent;">
+                                                    <div class="seat-choose-item  seat-none" data-disabled="true" style="background-color: transparent;">
                                                         <!-- Trường hợp không có ghế -->
                                                     </div>
                                                 </td>
@@ -196,9 +182,14 @@
             const seatType = $(this).data('seat-type');
             const seatTypeId = $(this).data('seat-type-id');
             const carriageNumber = $(this).data('carriage-number');
+            const carriageTypeApp = $(this).data('carriage-type-app');
+            const carriageNameApp = $(this).data('carriage-name-app');
             const ticketId = $(this).data('ticket-id');
             const physicalSeatId = $(this).data('physical-seat-id');
             const physicalCarriageId = $(this).data('physical-carriage-id');
+            const discountDepartureStation = $('input[name="discount_departure_station"]').val();
+            const discountArrivalStation = $('input[name="discount_arrival_station"]').val();
+
 
             const startPoint = localStorage.getItem("train_select_from");
             const endPoint = localStorage.getItem("train_select_to");
@@ -231,7 +222,11 @@
                                 ticketId: ticketId,
                                 physicalSeatId: physicalSeatId,
                                 physicalCarriageId: physicalCarriageId,
-                                bookingCode: bookingCode
+                                bookingCode: bookingCode,
+                                carriageTypeApp,
+                                carriageNameApp,
+                                discountDepartureStation,
+                                discountArrivalStation
                             });
                             isUpdated = true;
                             break;
@@ -254,7 +249,11 @@
                             ticketId: ticketId,
                             physicalSeatId: physicalSeatId,
                             physicalCarriageId: physicalCarriageId,
-                            bookingCode: bookingCode
+                            bookingCode: bookingCode,
+                            carriageTypeApp,
+                            carriageNameApp,
+                            discountDepartureStation,
+                            discountArrivalStation
                         };
                     }
 

@@ -674,6 +674,9 @@
                 carriage.addClass('active');
                 let trainId = carriage.data('train-id');
                 let carriageNumber = carriage.data('carriage-number') ?? 0;
+                let carriageName = carriage.data('carriage-name-app') ?? "ALT";
+                let carriageType = carriage.data('carriage-type-app') ?? 0;
+
                 let carriageId = carriage.data('physical-carriage-id');
                 console.log(trainId, carriageId);
                 $(`.card-body-train #template-seat-${trainId}`).html(`
@@ -685,7 +688,7 @@
                 `);
                 // /api/info/tau-hoa/seat-map
                 $.ajax({
-                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
+                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
                     type: 'POST',
                     data: {
                         trainId,
@@ -827,6 +830,7 @@
                 value: csrfToken
             }));
             // console.log("tripCode: ", dataSeat);
+            // localStorage.removeItem('listSeatChoosed');
             form.appendTo('body').submit();
         }
 

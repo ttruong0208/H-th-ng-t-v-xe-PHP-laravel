@@ -391,7 +391,6 @@ class BookingController extends Controller
     public function storeTrain(Request $request)
     {
         $data_booking = $request->all();
-        // dd($data_booking);
         if (empty($data_booking)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
         }
@@ -512,7 +511,7 @@ class BookingController extends Controller
     {
         try {
             $data_booking = session('train_booking')['data_order'];
-            // return $data_booking;
+            return $data_booking;
             $booking = Booking::where(['order_code' => $order_code])->first();
             $booking->status = config('apps.common.status_booking.cancel');
             $booking->save();
@@ -581,17 +580,73 @@ class BookingController extends Controller
         return $data['order_info'];
     }
 
+    public function getDiscountSeat($data)
+    {
+        // dd($data);
+        $responseData = [];
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $uniqueToken = Str::uuid()->toString();
+        if (!isset($data)) return $responseData;
+        $discountTicketDetailList = [];
+        // dd($data['data_order']['passengers']);
+        foreach ($data['data_order']['passengers'] as $passenger) {
+            $discountTicketDetailList[] = [
+                "seat_code" => $passenger['seat'],
+                "discount_departure_station" => $passenger['train_ticket']['discountDepartureStation'], // Default, vì không có thông tin
+                "discount_arrival_station" =>  $passenger['train_ticket']['discountArrivalStation'], // Default, vì không có thông tin
+                "train_original_fare" => $passenger['train_ticket']['fareSeat'],
+                "pickup_time" => $data['data_order']['data']['segments']['pickup_time'], // Default, vì không có thông tin
+                "seat_type" => $passenger['train_ticket']['seatType'],
+                "departure_station_code" =>  $passenger['train_ticket']['from'],
+                "arrival_station_code" =>  $passenger['train_ticket']['to'],
+                "person_type" =>  $passenger['train_ticket']['person_type'],
+                "train_number" => $data['data_order']['data']['segments']['train_number'],
+                "pickup_date" => $data['data_order']['data']['segments']['pickup_date'], // Ngày đã cho
+                "departure_date" => formatDateTime($data['data_order']['data']['segments']['departure_time'], 'Y-m-d'), // Ngày đã cho
+                "ticket_id" =>  $passenger['train_ticket']['ticketId'],
+                "carriage_type_app" => $passenger['train_ticket']['carriageTypeApp'], // Ép kiểu thành chuỗi
+                "carriage_name_app" => $passenger['train_ticket']['carriageNameApp'], // Lấy từ carriageNumber
+                "return_ticket_id" => 0, // Default, vì không có thông tin
+                "is_return" => false // Mặc định là false
+            ];
+        }
+
+        $result = [
+            "discount_ticket_detail_list" => $discountTicketDetailList,
+            "booking_code" => $data['data_order']['booking_code'] // Lấy mã booking
+        ];
+
+        // dd($result);
+
+        $response = Http::withHeaders([
+            'Postman-Token' => (string) $uniqueToken,
+            'cache-control' => 'no-cache',
+            'Authorization' => 'Bearer ' . $token,
+            'Content-Type' => 'application/json',
+        ])->post($this->route_url . '/v2/agent/train/discount_value', $result);
+
+        if ($response->successful()) {
+            $responseData = $response->json();
+            return $responseData['data'];
+        }
+        return $responseData;
+    }
+
     public function paymentTrainBooking($bookingCode)
     {
         try {
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid()->toString();
             $data = session('train_booking');
-            // Format data booking
+            // dd($data);
+            // Check discount value
+            $discounts = $this->getDiscountSeat($data);
+            // dd($discounts, $data);
+            // Format data booking $discounts['discount_calculation']['discounts']
             $formattedData = [
                 "booking_code" => $bookingCode,
                 "contact" => [
-                    "customer_id_number" =>$data['data_order']['customer_identification'] ?? $data['data_order']['passengers'][0]['identification'],
+                    "customer_id_number" => $data['data_order']['customer_identification'] ?? $data['data_order']['passengers'][0]['identification'],
                     "email" => $data['data_order']['customer_email'],
                     "first_name" => $this->splitName($data['data_order']['customer_name'])[1],
                     "last_name" => $this->splitName($data['data_order']['customer_name'])[0],
@@ -619,7 +674,7 @@ class BookingController extends Controller
                             "person_type" => (int)$passenger['train_ticket']['person_type'], // get in config
                             "is_return" => false,
                             "signature" => "",
-                            "has_promotions" => false,
+                            "has_promotions" => ($passenger['train_ticket']['person_type'] != 1 && $passenger['train_ticket']['custommerType'] != "ADT") ? true : false,
                             "train_original_fare" => (int)$passenger['train_ticket']['fareSeat'],
                             "train_insurance_fee" => 1,
                         ]
@@ -627,6 +682,9 @@ class BookingController extends Controller
                 }, $data['data_order']['passengers']),
                 "product_type" => 2 // Mặc đinh là 2 với tàu
             ];
+
+            dd($formattedData);
+
             $responseData = [];
             $response = Http::withHeaders([
                 'Postman-Token' => (string) $uniqueToken,
@@ -639,6 +697,7 @@ class BookingController extends Controller
                 $responseData = $response->json();
                 return $responseData;
             }
+            // dd($response);
 
             return $responseData;
         } catch (\Exception $e) {
@@ -650,7 +709,7 @@ class BookingController extends Controller
 
     public function updateBookingTrainStatus(Request $request)
     {
-        $check_memo = $request->order_code; // truyền vào order_code
+        $check_memo = "020097042211160718122024LRRD338435.58559.071812.0914048841"; //$request->order_code; // truyền vào order_code
         $check_type = "deposit";    // chỉ lấy giao dịch nhận
         $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
 
@@ -696,7 +755,7 @@ class BookingController extends Controller
                 $booking = Booking::where(['order_code' => $orderCode, 'price' => $amount])->first();
                 if ($booking) {
                     $paymentBooking = $this->paymentTrainBooking($booking->booking_code);
-                    // dd($paymentBooking);
+                    dd($paymentBooking);
                     if ($paymentBooking != null && isset($paymentBooking['orders'])) {
                         $booking->code = $paymentBooking['orders'][0]['code'];
                         $booking->status = $statusConfig['paid'];
@@ -707,7 +766,7 @@ class BookingController extends Controller
 
                         return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {
-                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result/' . $booking->order_code);
+                        // return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result/' . $booking->order_code);
                     }
                 } else {
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);

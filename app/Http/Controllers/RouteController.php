@@ -590,6 +590,8 @@ class RouteController extends Controller
     {
         $seatInfo = $request->all();
         $carriageNumber = request('carriage_number', 0);
+        $carriageNameApp = request('carriage_name_app', 0);
+        $carriageTypeApp = request('carriage_type_app', "ALT");
         $startPoint = request('from', "");
         $endPoint = request('to', "");
 
@@ -619,6 +621,8 @@ class RouteController extends Controller
             "seatMap" => $seatMap,
             'dataHTML' => view('train._train_templateSeat', [
                 'carriageNumber' => $carriageNumber,
+                'carriageNameApp' => $carriageNameApp,
+                'carriageTypeApp' => $carriageTypeApp,
                 'startPoint' => $startPoint,
                 'endPoint' => $endPoint,
                 "seatMap" => $seatMap,
