@@ -228,3 +228,123 @@ function filterSeats() {
         updateTrainList(listRoutesTrain)
     }
 }
+
+// Hàm định dạng tiền tệ
+function formatCurrency(value) {
+    return value.toLocaleString("vi-VN", {
+        style: "currency",
+        currency: "VND",
+    });
+}
+
+// Cấu hình slider giá vé
+const sliderM = document.querySelector(".custom-slider");
+const handleM1 = sliderM.querySelector(".custom-slider-handle-1");
+const handleM2 = sliderM.querySelector(".custom-slider-handle-2");
+const trackM = sliderM.querySelector(".custom-slider-track-1");
+const valueLeft = document.querySelector(".custom-value-left");
+const valueRight = document.querySelector(".custom-value-right");
+const maxM = 2000000; // Giá trị tối đa cho giá vé
+
+// Cập nhật thanh trượt giá và hiển thị giá trị
+function updateTrack2() {
+    const value1 = parseFloat(handleM1.style.left);
+    const value2 = parseFloat(handleM2.style.left);
+    trackM.style.left = Math.min(value1, value2) + "%";
+    trackM.style.width = Math.abs(value1 - value2) + "%";
+    valueLeft.textContent = formatCurrency(
+        (Math.min(value1, value2) * maxM) / 100
+    );
+    valueRight.textContent = formatCurrency(
+        (Math.max(value1, value2) * maxM) / 100
+    );
+}
+
+// Hàm lọc danh sách chuyến tàu dựa trên khoảng giá
+function filterRoutesByPriceRange(minPrice, maxPrice) {
+    const filteredRoutes = listRoutesTrain.filter(route => {
+        return route.min_price >= minPrice && route.max_price <= maxPrice;
+    });
+    updateTrainList(filteredRoutes); // Cập nhật danh sách chuyến tàu sau khi lọc
+}
+
+// Xử lý kéo thanh trượt giá vé
+function onDragM(event, handle) {
+    let clientX;
+
+    // Kiểm tra loại sự kiện
+    if (event.type === "touchmove" || event.type === "touchstart") {
+        if (event.touches && event.touches[0]) {
+            clientX = event.touches[0].clientX;
+        }
+    } else {
+        clientX = event.clientX;
+    }
+
+    if (clientX === undefined) return;
+
+    const sliderRect = sliderM.getBoundingClientRect();
+    const newLeft = Math.min(
+        Math.max(0, clientX - sliderRect.left),
+        sliderRect.width
+    );
+    handle.style.left = (newLeft / sliderRect.width) * 100 + "%";
+    updateTrack2();
+}
+
+// Gọi hàm lọc khi kéo kết thúc
+function onDragEndM() {
+    document.removeEventListener("mousemove", onMouseMoveM);
+    document.removeEventListener("mouseup", onMouseUpM);
+    document.removeEventListener("touchmove", onMouseMoveM);
+    document.removeEventListener("touchend", onMouseUpM);
+}
+
+// Kiểm tra và cập nhật giá trị khi di chuyển chuột hoặc cảm ứng
+function onMouseMoveM(event) {
+    onDragM(event, draggingHandleM);
+}
+
+// Xử lý khi nhả chuột hoặc cảm ứng
+function onMouseUpM(event) {
+    onDragM(event, draggingHandleM);
+    onDragEndM();
+
+    // Lấy giá trị min và max từ vị trí của các tay cầm
+    const value1 = parseFloat(handleM1.style.left) / 100;
+    const value2 = parseFloat(handleM2.style.left) / 100;
+    const minPrice = Math.min(value1, value2) * maxM;
+    const maxPrice = Math.max(value1, value2) * maxM;
+
+    // Gọi hàm lọc dựa trên giá trị minPrice và maxPrice
+    filterRoutesByPriceRange(minPrice, maxPrice);
+}
+
+// Thiết lập sự kiện cho các handle của thanh trượt
+let draggingHandleM;
+handleM1.addEventListener("mousedown", function (event) {
+    draggingHandleM = handleM1;
+    document.addEventListener("mousemove", onMouseMoveM);
+    document.addEventListener("mouseup", onMouseUpM);
+});
+handleM2.addEventListener("mousedown", function (event) {
+    draggingHandleM = handleM2;
+    document.addEventListener("mousemove", onMouseMoveM);
+    document.addEventListener("mouseup", onMouseUpM);
+});
+handleM1.addEventListener("touchstart", function (event) {
+    draggingHandleM = handleM1;
+    document.addEventListener("touchmove", onMouseMoveM, { passive: true });
+    document.addEventListener("touchend", onMouseUpM, { passive: true });
+}, { passive: true });
+
+handleM2.addEventListener("touchstart", function (event) {
+    draggingHandleM = handleM2;
+    document.addEventListener("touchmove", onMouseMoveM, { passive: true });
+    document.addEventListener("touchend", onMouseUpM, { passive: true });
+}, { passive: true });
+
+// Thiết lập vị trí ban đầu và cập nhật thanh trượt
+handleM1.style.left = "0%";
+handleM2.style.left = "100%";
+updateTrack2();

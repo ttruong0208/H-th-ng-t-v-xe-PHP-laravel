@@ -2,8 +2,7 @@
     <div class="card-body-train">
         <div id="step-{{ $key }}" class="wizard-step-train active-train">
             <div class="trust-message-train">
-                <p class="trust-message-text-train"><i class="fas fa-shield-alt mx-2"></i> Vexere cam kết giữ đúng chỗ
-                    bạn đã chọn.</p>
+                <p class="trust-message-text-train"><i class="fas fa-shield-alt mx-2"></i> Sbayvexe cam kết giữ đúng chỗ bạn đã chọn.</p>
             </div>
 
             <div class="coupon-container-train pt-2 pb-2">

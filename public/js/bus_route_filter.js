@@ -87,6 +87,7 @@ function timeToHours(time) {
 function hoursToTime(hours) {
     return `${String(hours).padStart(2, "0")}:00`;
 }
+
 // Function to convert monney
 function formatCurrency(value) {
     return value.toLocaleString("vi-VN", {

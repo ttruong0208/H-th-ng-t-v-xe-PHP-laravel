@@ -17,6 +17,9 @@
 }
 
 @media only screen and (max-width: 1040px) {
+    .ticket-info-l{
+        margin-left: 0px;
+    }
     .wrap-filter {
         display: flex;
         justify-content: space-between;
@@ -150,7 +153,6 @@
     }
 
     .action-l {
-        margin-left: -18px;
         padding-bottom: 5px;
     }
 
@@ -184,6 +186,7 @@
         position: relative;
         width: 100px;
         height: 100px;
+        display: none;
     }
 
     .ticket-confirm-l {
@@ -194,13 +197,17 @@
         display: none;
     }
 
+    .train-name-l{
+        font-size: 1.8em;
+    }
+
     .bus-rating-l {
         display: none;
     }
 
     .fare-l {
-        font-size: 12px;
-        margin-top: -63px;
+        font-size: 23px;
+        margin-top: -50px;
     }
 
     .content-has-cop {
@@ -228,7 +235,7 @@
     }
 
     .from-to-content-l {
-        margin-right: 40px;
+        margin-right: 0px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -290,7 +297,6 @@
     }
 
     .action-l {
-        margin-left: -18px;
         padding-bottom: 5px;
     }
 
@@ -364,10 +370,7 @@
     }
 }
 
-
-
 @media (max-width: 768px) {
-
     .total-amount-train .left-total-amount-train {
         scroll-behavior: smooth;
         font-size: 16px;
@@ -397,21 +400,27 @@
         justify-content: center;
         align-items: center;
     }
-
-    .seat-groups-train {
+    .wrap-seat-groups{
         display: flex !important;
+        align-items: center;
         flex-direction: row !important;
-        width: 100%;
-        justify-content: center;
-    }
-
-    .seat-groups-train span {
-        display: none;
     }
 
     .seat-info-train {
         display: flex;
         flex-direction: column !important;
+        padding: 0px 7px;
+    }
+
+    .div-type-flex{
+        display: flex;
+        align-items: center;
+        order: -1;
+        justify-content: center;
+    }
+
+    .div-type-flex h5{
+        padding-right: 10px;
     }
 
     .note-train {
@@ -432,9 +441,23 @@
     .ticket-body-l{
         margin-bottom: 0px;
     }
+
+    .train-name-l{
+        font-size: 1.4em;
+    }
+    .fare-l{
+        font-size: 15px;
+        margin-top: -45px;
+    }
 }
 
 @media (max-width: 550px) {
+    .train-name-l{
+        font-size: 1.0em;
+    }
+    .fare-l{
+        font-size: 13px;
+    }
     .container-l {
         width: 95%;
         padding: 10px;
@@ -470,14 +493,14 @@
     .carriage-description{
         display: -webkit-box;
         -webkit-box-orient: vertical;
-        -webkit-line-clamp: 3;
+        line-clamp: 3;
         overflow: hidden;
         text-overflow: ellipsis;
         min-height: 63px;
     }
 
     .fare-l{
-        margin-top: -40px !important;
+        margin-top: -42px !important;
     }
     .from-to-content-l {
         margin-right: 0px !important;
@@ -489,6 +512,14 @@
     .w-container {
         width: 25%;
     }
+    .trust-message-text-train {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+    .note-train{
+        display: none !important;
+    }
+
 }
 
 @media only screen and (max-width: 430px) {
