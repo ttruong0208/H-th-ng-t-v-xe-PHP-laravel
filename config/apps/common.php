@@ -33,6 +33,14 @@ return [
         12 => 'STU',
         13 => 'ELD',
         25 => 'UNI'
-    ]
+    ],
+    'customer_type2' => [
+        'Adult'         => 'ADT',
+        'Children'      => 'CHD',
+        'Student'       => 'STU',
+        'Seniors'       => 'ELD',
+        'Union_member'  => 'UNI'
+    ],
+    
 ];
 
