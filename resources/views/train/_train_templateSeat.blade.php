@@ -2,23 +2,25 @@
     <div class="wrap-steps-train" data-booking-code="{{ $seatMap['booking_code'] }}">
         <div class="left-steps-train">
             <div class="seat-groups-train">
-                <div class="note-train">Chú thích</div>
-                {{-- List type seat train --}}
-                <div class="seat-info-train">
-                    {!! renderSeat(1, 'unselected') !!}
-                    <span class="seat-name">Ghế không bán</span>
+                <div class="wrap-seat-groups">
+                    <div class="note-train">Chú thích</div>
+                    {{-- List type seat train --}}
+                    <div class="seat-info-train">
+                        {!! renderSeat(1, 'unselected') !!}
+                        <span class="seat-name">Ghế không bán</span>
+                    </div>
+                    <div class="seat-info-train">
+                        {!! renderSeat(1, 'selected') !!}
+                        <span class="seat-name">Đang chọn</span>
+                    </div>
+                    <div class="seat-info-train">
+                        {!! renderSeat(1) !!}
+                        <span class="seat-name">
+                            <div class="seat-name-group">Ghế trống</div>
+                        </span>
+                    </div>
                 </div>
-                <div class="seat-info-train">
-                    {!! renderSeat(1, 'selected') !!}
-                    <span class="seat-name">Đang chọn</span>
-                </div>
-                <div class="seat-info-train">
-                    {!! renderSeat(1) !!}
-                    <span class="seat-name">
-                        <div class="seat-name-group">Ghế trống</div>
-                    </span>
-                </div>
-                <div class="type-seat flex mt-3">
+                <div class="type-seat flex mt-3 div-type-flex">
                     <h5>Hành khách: </h5>
                     {{-- Render items in here --}}
                 </div>
@@ -98,23 +100,25 @@
     <div class="wrap-steps-train" data-booking-code="{{ $seatMap['booking_code'] }}">
         <div class="left-steps-train">
             <div class="seat-groups-train">
-                <div class="note-train">Chú thích</div>
-                {{-- List type seat train --}}
-                <div class="seat-info-train">
-                    {!! renderSeat(3, 'unselected') !!}
-                    <span class="seat-name">Ghế không bán</span>
+                <div class="wrap-seat-groups">
+                    <div class="note-train">Chú thích</div>
+                    {{-- List type seat train --}}
+                    <div class="seat-info-train">
+                        {!! renderSeat(3, 'unselected') !!}
+                        <span class="seat-name">Ghế không bán</span>
+                    </div>
+                    <div class="seat-info-train">
+                        {!! renderSeat(3, 'selected') !!}
+                        <span class="seat-name">Đang chọn</span>
+                    </div>
+                    <div class="seat-info-train">
+                        {!! renderSeat(3) !!}
+                        <span class="seat-name">
+                            <div class="seat-name-group">Ghế trống</div>
+                        </span>
+                    </div>
                 </div>
-                <div class="seat-info-train">
-                    {!! renderSeat(3, 'selected') !!}
-                    <span class="seat-name">Đang chọn</span>
-                </div>
-                <div class="seat-info-train">
-                    {!! renderSeat(3) !!}
-                    <span class="seat-name">
-                        <div class="seat-name-group">Ghế trống</div>
-                    </span>
-                </div>
-                <div class="type-seat flex mt-3">
+                <div class="type-seat flex mt-3 div-type-flex">
                     <h5>Hành khách: </h5>
                     {{-- Render items in here --}}
                 </div>

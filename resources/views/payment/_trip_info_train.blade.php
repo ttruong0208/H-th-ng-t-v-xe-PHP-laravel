@@ -87,8 +87,6 @@
                                 <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                     <div class="d-flex flex-column w-100">
                                         <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $departure_place }}</p>
-                                        {{-- <p class="text-muted mb-0" style="font-size: 10px; line-height: 12px;">123 Đường
-                                            ABC, Quận XYZ</p> --}}
                                     </div>
                                 </div>
                             </div>
@@ -114,8 +112,6 @@
                                 <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                     <div class="d-flex flex-column w-100">
                                         <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $arrival_place }}</p>
-                                        {{-- <p class="text-muted mb-0" style="font-size: 10px; line-height: 12px;">456
-                                            Đường DEF, Quận UVW</p> --}}
                                     </div>
                                 </div>
                             </div>
