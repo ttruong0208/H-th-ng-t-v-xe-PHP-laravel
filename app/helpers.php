@@ -209,7 +209,15 @@ function nameTrainSeat($str, $isAddNum = false) {
         case '2':
             $typeName = 'Trẻ em';
             break;
-        // Thêm các trường hợp khác nếu có
+        case '12':
+            $typeName = 'Sinh viên';
+            break;
+        case '13':
+            $typeName = 'Người cao tuổi';
+            break;
+        case '25':
+            $typeName = 'Đoàn viên công đoàn';
+            break;
         default:
             $typeName = 'Khác';
     }
@@ -232,4 +240,21 @@ function underscoreToStr($str)
             return $str . '<i class="fa-solid fa-star ms-1"></i>';
             break;
     }
+}
+
+function getTypePassengerStr($type, &$custommerType = [])
+{
+    $labels = [
+        'CHD' => 'Trẻ em',
+        'ADT' => 'Người lớn',
+        'STU' => 'Sinh viên',
+        'ELD' => 'Người cao tuổi',
+        'UNI' => 'Đoàn viên'
+    ];
+    if (array_key_exists($type, $labels)) {
+        $custommerType[] = $type;
+        return $labels[$type];
+    }
+
+    return '';
 }

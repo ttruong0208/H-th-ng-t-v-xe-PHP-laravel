@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', 'Payment Method')
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/payment.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/trip-info.css') }}">
+    <link href="{{ asset('css/payment.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/trip-info.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -25,11 +25,9 @@
                     <!-- QR chuyển khoản/ Ví điện tử -->
                     <div class="form-check mb-2">
 
-                        <input class="form-check-input" type="radio" name="paymentMethod" id="paymentMethod1" checked
-                            onclick="toggleQRDetails()">
+                        <input checked class="form-check-input" id="paymentMethod1" name="paymentMethod" onclick="toggleQRDetails()" type="radio">
                         <label class="form-check-label" for="paymentMethod1">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg" alt="Icon"
-                                class="payment-icon"> QR chuyển khoản/ Ví
+                            <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg"> QR chuyển khoản/ Ví
                             điện tử
                         </label>
                         <p class="text-muted">Không cần nhập thông tin. Xác nhận thanh toán tức thì, nhanh chóng và ít sai
@@ -57,7 +55,7 @@
                                 <div class="col-md-4 text-center">
                                     <p>Quét mã bên dưới</p>
                                     @if (session('qr_code') && session('train_booking'))
-                                        <img class="w-75 h-75" src="{{ $qr_code }}" alt="QR Code">
+                                        <img alt="QR Code" class="w-75 h-75" src="{{ $qr_code }}">
                                     @endif
                                     <p class="mt-2">VIETQR | NAPAS</p>
                                 </div>
@@ -71,15 +69,12 @@
                                 <div class="bank-details" id="bank-details" style="display: block">
                                     <p><strong>Ngân hàng:</strong> VIETCOMBANK</p>
                                     <p><strong>Số tài khoản:</strong> 0021000337309
-                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')"
-                                            title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')" title="Sao chép"></i>
                                     </p>
                                     <p><strong>Chủ tài khoản:</strong> NGUYEN THE TRINH</p>
                                     <p><strong>Tổng tiền:</strong>
                                         {{ number_format(session('train_booking')['order_price'], 0, ',', '.') . ' ₫' }}
-                                        <i class="bi bi-clipboard copy-icon"
-                                            onclick="copyToClipboard('{{ session('train_booking')['order_price'] }}')"
-                                            title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('{{ session('train_booking')['order_price'] }}')" title="Sao chép"></i>
                                     </p>
                                     <p><strong>Vui lòng nhập lời nhắn là:</strong>
                                         {{ session('train_booking')['order_code'] }}</p>
@@ -97,20 +92,13 @@
                                 </div>
                                 <div class="support-info expandable" id="support-info">
 
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png"
-                                        alt="MoMo">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png"
-                                        alt="viettel">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png"
-                                        alt="cake">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png"
-                                        alt="ACB">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png"
-                                        alt="Bank 1">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png"
-                                        alt="Bank 2">
-                                    <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png"
-                                        alt="Bank 3">
+                                    <img alt="MoMo" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png">
+                                    <img alt="viettel" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png">
+                                    <img alt="cake" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png">
+                                    <img alt="ACB" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png">
+                                    <img alt="Bank 1" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png">
+                                    <img alt="Bank 2" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png">
+                                    <img alt="Bank 3" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png">
                                 </div>
                             </div>
                         </div>
@@ -119,15 +107,15 @@
                     <!-- Phần Bảo Hiểm -->
                     @if (isset($baohiem))
                         <hr>
-                        <div id="insurance-section" class="insurance-section">
-                            <div id="insurance-info" class="insurance-info" style="display: flex;">
+                        <div class="insurance-section" id="insurance-section">
+                            <div class="insurance-info" id="insurance-info" style="display: flex;">
                                 <span id="insurance-status">Vé có bảo hiểm không áp dụng thanh toán tại nhà xe</span>
-                                <a href="#" id="add-insurance" class="add-insurance">Thêm bảo hiểm</a>
+                                <a class="add-insurance" href="#" id="add-insurance">Thêm bảo hiểm</a>
                             </div>
-                            <div id="insurance-details" class="insurance-details" style="display: none;">
+                            <div class="insurance-details" id="insurance-details" style="display: none;">
                                 <span><i class="bi bi-info-circle"></i> Vé có bảo hiểm không áp dụng thanh toán tại nhà
                                     xe</span>
-                                <a href="#" id="remove-insurance" class="remove-insurance">Hủy bảo hiểm</a>
+                                <a class="remove-insurance" href="#" id="remove-insurance">Hủy bảo hiểm</a>
                             </div>
                         </div>
                         <div class="alert alert-warning-custom">
@@ -138,17 +126,15 @@
 
                         <!-- Thanh toán khi lên xe -->
                         <div class="form-check mb-2 d-none">
-                            <input class="form-check-input" type="radio" name="paymentMethod" id="paymentMethod2"
-                                onclick="showPaymentDetails()">
+                            <input class="form-check-input" id="paymentMethod2" name="paymentMethod" onclick="showPaymentDetails()" type="radio">
                             <label class="form-check-label" for="paymentMethod2">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"
-                                    alt="Icon" class="payment-icon"> Thanh toán khi lên xe
+                                <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"> Thanh toán khi lên xe
                             </label>
                             <p class="text-muted">Bạn có thể thanh toán cho tài xế khi lên xe</p>
                         </div>
 
                         <!-- Hiển thị chi tiết thanh toán khi chọn "Thanh toán khi lên xe" -->
-                        <div id="paymentDetails" class="payment-details">
+                        <div class="payment-details" id="paymentDetails">
                             <h5>Hướng dẫn thanh toán</h5>
                             <p>Bạn hãy nói rằng đã đặt chỗ qua Vexere và thanh toán <strong>900.000đ</strong> cho tài xế khi
                                 lên
@@ -188,6 +174,18 @@
                         <p><strong>Email: </strong>{{ $data_order['customer_email'] }}</p>
                     </div>
                 </div>
+                <button class="btn btn-outline-secondary w-100 mt-2 mb-2" data-bs-target=".multi-collapse" data-bs-toggle="collapse" type="button">Chi tiết hành khách</button>
+                <div class="card collapse multi-collapse w-100 mb-4">
+                    <div class="card-body">
+                        @foreach ($data_order['passengers'] as $passenger)
+                            <div class="border-top">
+                                <p><strong>Hành khách: </strong>{{ $passenger['name'] }}</p>
+                                <p><strong>Số CMND/CCCD: </strong>{{ $passenger['identification'] ?? "" }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -195,7 +193,7 @@
             <div class="d-flex justify-content-center align-items-center flex-wrap payment-info-container">
                 <div class="total-money-section">
                     <p class="total-money mb-0" onclick="toggleModal()">Tổng tiền:
-                        {{ formatCurrency(session('order_price')) }} <span id="toggle-arrow" class="arrow">^</span></p>
+                        {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow">^</span></p>
                 </div>
                 <div class="d-flex justify-content-center align-items-center w-75">
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3"
@@ -208,7 +206,7 @@
                     </button>
                 </div>
                 <p class="text-center mt-2 mb-0 w-100 order-1 order-md-0">
-                    Bằng việc nhấn nút Thanh toán, bạn đồng ý với <a href="#" class="text-primary">Chính sách bảo
+                    Bằng việc nhấn nút Thanh toán, bạn đồng ý với <a class="text-primary" href="#">Chính sách bảo
                         mật thanh
                         toán</a>
                 </p>
@@ -220,7 +218,7 @@
     </div>
 
     <!-- Modal Chi Tiết Tổng Tiền -->
-    <div id="totalMoneyModal" class="modal-bottom">
+    <div class="modal-bottom" id="totalMoneyModal">
         <div class="modal-content-bottom">
             @if (isset($dataSeat))
                 <span class="close" onclick="toggleModal()">&times;</span>
@@ -251,9 +249,11 @@
 
 @endsection
 
-
 @push('page-scripts')
     <script>
+        localStorage.removeItem('listSeatChoosed');
+        localStorage.removeItem('selectedUser');
+
         function handleChangeStatusBooking(order_code, status) {
             console.log(order_code, status);
             $.ajax({

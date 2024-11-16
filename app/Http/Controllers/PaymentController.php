@@ -39,6 +39,7 @@ class PaymentController extends Controller
     public function showPaymentTrainPage()
     {
         $bookingData = session('train_booking');
+        // dd($bookingData);
         [$departure_place, $arrival_place] = Str::of($bookingData['data_order']['name'])->explode(' - ');
         // Trả về view `payments.payment`
         $response = Http::post('https://api.vietqr.io/v2/generate', [
@@ -56,8 +57,6 @@ class PaymentController extends Controller
         } else {
             $qr_code = "https://img.vietqr.io/image/VCB-0021000337309-compact.png?amount=".session('train_booking')['order_price']."&addInfo=". session('train_booking')['order_code'];
         }
-
-        // dd($bookingData);
 
         session([
             'qr_code' => $qr_code,

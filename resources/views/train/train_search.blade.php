@@ -2,17 +2,16 @@
 @section('title', 'Tìm kiếm chuyến tàu')
 @section('styles')
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/air-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/search-styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/train_styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/train_mobile.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
-        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/search-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/train_styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/train_mobile.css') }}" rel="stylesheet">
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
+        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <!-- lightgallery plugins -->
     <link href="https://cdn.jsdelivr.net/npm/lightgallery@2.7/css/lightgallery.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css"
-        integrity="sha256-Eg8Gfr1vMiM54szM1+h+M018fqWyvVU/Ml8q48Oub+g=" crossorigin="anonymous">
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css" integrity="sha256-Eg8Gfr1vMiM54szM1+h+M018fqWyvVU/Ml8q48Oub+g="
+        rel="stylesheet">
 @endsection
 
 @section('content')
@@ -32,7 +31,7 @@
                     <div class="radio-group sort-options">
                         <label class="radio-wrapper checked">
                             <span class="radio checked">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -41,7 +40,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="fare:asc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -50,7 +49,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="fare:desc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -59,7 +58,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:asc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -68,7 +67,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:desc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -77,7 +76,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:asc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -86,7 +85,7 @@
                         </label>
                         <label class="radio-wrapper">
                             <span class="radio">
-                                <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
+                                <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:desc">
                                 <span class="radio-inner"></span>
                             </span>
                             <span>
@@ -106,7 +105,7 @@
                             <div class="filter-group filter-times">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Giờ đi</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="d-flex filter-time">
@@ -135,7 +134,7 @@
                             <div class="filter-group filter-times">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Giờ đến</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="d-flex filter-time">
@@ -163,22 +162,19 @@
                         <div class="filter-group filter-price">
                             <div class="filter-header-container">
                                 <p class="filter-label">Giá vé</p>
-                                <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                             </div>
                             <div class="filter-content">
                                 <div class="custom-group-info">
                                     <div class="custom-slider-container">
                                         <div class="custom-slider">
                                             <div class="custom-slider-rail"></div>
-                                            <div class="custom-slider-track custom-slider-track-1"
-                                                style="left: 0%; width: 100%;"></div>
-                                            <div tabindex="0" class="custom-slider-handle custom-slider-handle-1"
-                                                role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                aria-valuenow="0" style="left: 0%;">
+                                            <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
+                                            <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                                style="left: 0%;" tabindex="0">
                                             </div>
-                                            <div tabindex="0" class="custom-slider-handle custom-slider-handle-2"
-                                                role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                aria-valuenow="2000000" style="left: 100%;">
+                                            <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
+                                                role="slider" style="left: 100%;" tabindex="0">
                                             </div>
                                         </div>
                                     </div>
@@ -192,43 +188,41 @@
                         <div class="filter-group filter-seat-type">
                             <div class="filter-header-container">
                                 <p class="filter-label">Loại ghế / giường</p>
-                                <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                             </div>
                             <div class="filter-content">
                                 <div class="group-items-b">
-                                    <label class="Filter_ACSeater ant-checkbox-wrapper-b"
-                                        style="margin: 10px; display:flex">
+                                    <label class="Filter_ACSeater ant-checkbox-wrapper-b" style="margin: 10px; display:flex">
                                         <span class="ant-checkbox-b">
-                                            <input type="checkbox" class="ant-checkbox-input-b" value=""
-                                                id="allSeats">
+                                            <input class="ant-checkbox-input-b" id="allSeats" type="checkbox" value="">
                                             <span class="ant-checkbox-inner-b"></span>
                                         </span>
                                         <span>Tất cả</span>
                                     </label>
                                     <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                         <span class="ant-checkbox-b">
-                                            <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
+                                            <input class="ant-checkbox-input-b" type="checkbox" value="NGC">
                                             <span class="ant-checkbox-inner-b"></span>
                                         </span>
                                         <span>Ngồi cứng</span>
                                     </label>
                                     <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                         <span class="ant-checkbox-b">
-                                            <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
+                                            <input class="ant-checkbox-input-b" type="checkbox" value="NGM">
                                             <span class="ant-checkbox-inner-b"></span>
                                         </span>
                                         <span>Ngồi mềm</span>
                                     </label>
                                     <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                         <span class="ant-checkbox-b">
-                                            <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
+                                            <input class="ant-checkbox-input-b" type="checkbox" value="NAC">
                                             <span class="ant-checkbox-inner-b"></span>
                                         </span>
                                         <span>Nằm khoang 4</span>
                                     </label>
                                     <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                         <span class="ant-checkbox-b">
-                                            <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
+                                            <input class="ant-checkbox-input-b" type="checkbox" value="NAM">
                                             <span class="ant-checkbox-inner-b"></span>
                                         </span>
                                         <span>Nằm khoang 6</span>
@@ -253,7 +247,7 @@
     </div>
 
     <!-- /////// lọc mobile///////// -->
-    <div id="floating" class="floating-container">
+    <div class="floating-container" id="floating">
         <button onclick="openFilterModal()">
             <span>&#9881;</span> Lọc
         </button>
@@ -263,7 +257,7 @@
     </div>
 
     {{--  --}}
-    <div id="filterModal" class="modal">
+    <div class="modal" id="filterModal">
         <div class="modal-content">
             <span class="close mb-4" onclick="closeFilterModal()">&times;</span>
             <div class="filter-title">
@@ -276,7 +270,7 @@
                 <div class="filter-group filter-times">
                     <div class="filter-header-container">
                         <p class="filter-label">Giờ đi</p>
-                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                        <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                     </div>
                     <div class="filter-content">
                         <div class="d-flex filter-time">
@@ -305,7 +299,7 @@
                 <div class="filter-group filter-times">
                     <div class="filter-header-container">
                         <p class="filter-label">Giờ đến</p>
-                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                        <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                     </div>
                     <div class="filter-content">
                         <div class="d-flex filter-time">
@@ -334,7 +328,7 @@
             <div class="filter-group filter-price">
                 <div class="filter-header-container">
                     <p class="filter-label">Giá vé</p>
-                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                 </div>
                 <div class="" style="display: none">
                     <div class="custom-group-info">
@@ -343,12 +337,11 @@
                                 <div class="custom-slider-rail"></div>
                                 <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;">
                                 </div>
-                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
-                                    aria-valuemin="0" aria-valuemax="2000000" aria-valuenow="0" style="left: 0%;">
+                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                    style="left: 0%;" tabindex="0">
                                 </div>
-                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-2" role="slider"
-                                    aria-valuemin="0" aria-valuemax="2000000" aria-valuenow="2000000"
-                                    style="left: 100%;">
+                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2" role="slider"
+                                    style="left: 100%;" tabindex="0">
                                 </div>
                             </div>
                         </div>
@@ -362,41 +355,41 @@
             <div class="filter-group filter-seat-type">
                 <div class="filter-header-container">
                     <p class="filter-label">Loại ghế / giường</p>
-                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                 </div>
                 <div class="filter-content">
                     <div class="group-items-b">
                         <label class="Filter_ACSeater ant-checkbox-wrapper-b" style="margin: 10px; display:flex">
                             <span class="ant-checkbox-b">
-                                <input type="checkbox" class="ant-checkbox-input-b" value="" id="allSeats">
+                                <input class="ant-checkbox-input-b" id="allSeats" type="checkbox" value="">
                                 <span class="ant-checkbox-inner-b"></span>
                             </span>
                             <span>Tất cả</span>
                         </label>
                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                             <span class="ant-checkbox-b">
-                                <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
+                                <input class="ant-checkbox-input-b" type="checkbox" value="NGC">
                                 <span class="ant-checkbox-inner-b"></span>
                             </span>
                             <span>Ngồi cứng</span>
                         </label>
                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                             <span class="ant-checkbox-b">
-                                <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
+                                <input class="ant-checkbox-input-b" type="checkbox" value="NGM">
                                 <span class="ant-checkbox-inner-b"></span>
                             </span>
                             <span>Ngồi mềm</span>
                         </label>
                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                             <span class="ant-checkbox-b">
-                                <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
+                                <input class="ant-checkbox-input-b" type="checkbox" value="NAC">
                                 <span class="ant-checkbox-inner-b"></span>
                             </span>
                             <span>Nằm khoang 4</span>
                         </label>
                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                             <span class="ant-checkbox-b">
-                                <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
+                                <input class="ant-checkbox-input-b" type="checkbox" value="NAM">
                                 <span class="ant-checkbox-inner-b"></span>
                             </span>
                             <span>Nằm khoang 6</span>
@@ -413,14 +406,14 @@
 
     </div>
     <!-- ///////// sắp xếp/////////// -->
-    <div id="sortModal" class="modal">
+    <div class="modal" id="sortModal">
         <div class="modal-content-1">
             <span class="close" onclick="closeSortModal()">&times;</span>
             <h2>Sắp xếp</h2>
             <div class="radio-group sort-options">
                 <label class="radio-wrapper checked">
                     <span class="radio checked">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -429,7 +422,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="fare:asc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -438,7 +431,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="fare:desc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -447,7 +440,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:asc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -456,7 +449,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:desc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -465,7 +458,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:asc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -474,7 +467,7 @@
                 </label>
                 <label class="radio-wrapper">
                     <span class="radio">
-                        <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
+                        <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:desc">
                         <span class="radio-inner"></span>
                     </span>
                     <span>
@@ -487,38 +480,36 @@
     </div>
 
     <!-- Modal cảnh báo -->
-    <div class="modal fade" id="modals-warning" tabindex="-1" aria-labelledby="modals-warningLabel"
-        aria-hidden="true">
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                 </div>
                 <div class="modal-body">
                     <p class="mt-2 mb-2">Bạn đã chọn tối đa hành khách, vui lòng chọn thêm hành khách.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Modal cảnh báo -->
-    <div class="modal fade" id="modals-warning-min" tabindex="-1" aria-labelledby="modals-warningLabel"
-        aria-hidden="true">
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-min" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                 </div>
                 <div class="modal-body">
                     <p class="mt-2 mb-2">Bạn phải chọn tối thiểu 1 ghế ngồi, vui lòng chọn thêm hành khách.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                 </div>
             </div>
         </div>
@@ -529,15 +520,13 @@
     <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- lightgallery plugins -->
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js"
-        integrity="sha256-feKFTnlUEF8rkf9Zg3ScTjx69R4FquJ5+KXWaZSoV3c=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js"
-        integrity="sha256-ghoq24AFURwK2e9vOVwbdL6swtoZTNE6SsQ9NBJG4IU=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js"
-        integrity="sha256-T7w+wYeOkDSLcbNZTY7yfE8QoaTG1edJSNDuWQGP2Hw=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js" integrity="sha256-feKFTnlUEF8rkf9Zg3ScTjx69R4FquJ5+KXWaZSoV3c=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js" integrity="sha256-ghoq24AFURwK2e9vOVwbdL6swtoZTNE6SsQ9NBJG4IU=" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js" integrity="sha256-T7w+wYeOkDSLcbNZTY7yfE8QoaTG1edJSNDuWQGP2Hw="
+        crossorigin="anonymous"></script>
 
     <script>
         // data load search component
@@ -678,7 +667,7 @@
             toggleTextarea34();
 
             // action select train
-            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {                
+            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {
                 localStorage.removeItem('listSeatChoosed');
                 let carriage = $(this);
                 $(".wrap-coupon-train").removeClass('active');
@@ -711,6 +700,13 @@
                     }
                 });
 
+            });
+
+            $('[id^="ticket-step-collapse-"]').on('hidden.bs.collapse', function() {
+                const collapseElement = $(this);
+                const loadSeatEl = collapseElement.find('.container-steps-train');
+                collapseElement.find('.wrap-coupon-train.active').removeClass('active');
+                loadSeatEl.html('<p class="fw-bold">Vui lòng chọn khoang tàu</p>');
             });
         });
 

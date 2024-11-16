@@ -48,7 +48,10 @@
                                                             return $s['row_num'] == $row && $s['col_num'] == $col;
                                                         });
                                                     @endphp
-                                                    @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL' && !isset($seat['train_data']))
+                                                    @if (isset($seat['is_available']) &&
+                                                            $seat['is_available'] == false &&
+                                                            $seat['seat_code'] !== 'HL' &&
+                                                            !isset($seat['train_data']))
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container seat-unavailable"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
@@ -208,8 +211,9 @@
                     const radio = $('input[name="user_type"]:checked');
                     const selectedType = radio.val();
                     const custommerType = radio.attr('data-customer_type');
-                    let isUpdated = false;
+                    const proportion = radio.attr('data-proportion');
 
+                    let isUpdated = false;
                     // Cập nhật ghế nếu cùng loại người dùng
                     for (let key in listSeatChoosed) {
                         if (listSeatChoosed[key].type === selectedType) {
@@ -221,6 +225,9 @@
                                 seatType: seatType,
                                 seatTypeId: seatTypeId,
                                 carriageNumber: carriageNumber,
+                                type: selectedType,
+                                custommerType: custommerType,
+                                proportion: proportion,
                                 ticketId: ticketId,
                                 physicalSeatId: physicalSeatId,
                                 physicalCarriageId: physicalCarriageId,
@@ -243,6 +250,7 @@
                             carriageNumber: carriageNumber,
                             type: selectedType,
                             custommerType: custommerType,
+                            proportion: proportion,
                             ticketId: ticketId,
                             physicalSeatId: physicalSeatId,
                             physicalCarriageId: physicalCarriageId,
@@ -301,7 +309,7 @@
                                 <h6><b>${userType.label} ${count}</b></h6>
                                 <div>Bấm để chọn chỗ</div>
                             </label>
-                            <input type="radio" value="${userType.numberType}-${count}" data-customer_type="${userType.dataCustomerType}" name="user_type" id="${key}-${count}"/>
+                            <input type="radio" value="${userType.numberType}-${count}" data-proportion=${userType.proportion} data-customer_type="${userType.dataCustomerType}" name="user_type" id="${key}-${count}"/>
                         </div>`;
                     $('.type-seat').append(dataHtml);
                 }
