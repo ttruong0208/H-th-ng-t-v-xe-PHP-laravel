@@ -26,6 +26,7 @@ class User extends Authenticatable
         'google_id',
         'sex',
         'birthdate',
+        'avatar',
     ];
 
     /**
