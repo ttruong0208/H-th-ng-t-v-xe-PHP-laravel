@@ -28,6 +28,7 @@ class AdminBookingController extends Controller
     private $client_id;
     private $client_secret;
     private $use_profile_url;
+    private $gom_url;
     public function __construct()
     {
         $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
@@ -35,6 +36,7 @@ class AdminBookingController extends Controller
         $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
+        $this->gom_url = env('VXR_GOM_URL_TEST');
     }
     //
     public function index($param)
@@ -256,4 +258,77 @@ class AdminBookingController extends Controller
         ]);
     }
 
+    public function showTrain($id)
+    {
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $client = new Client();
+    
+        try {
+            $response = $client->get($this->gom_url . '/v1/ams/order/agent/' . $id, [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                    'Content-Type' => 'application/json'
+                ]
+            ]);
+            $responseBody = json_decode($response->getBody(), true);
+            if (!empty($responseBody['order_info'])) {
+                $orderInfo = $responseBody['order_info'];
+                $bookingData = [
+                    'order_id' => $orderInfo['id'],
+                    'order_code' => $orderInfo['code'],
+                    'status' => $orderInfo['status'],
+                    'amount' => $orderInfo['amount'],
+                    'created_time' => $orderInfo['created_time'],
+                    'updated_time' => $orderInfo['updated_time'],
+                    'agent_id' => $orderInfo['agent_id'],
+                    'contact_info' => [
+                        'first_name' => $orderInfo['contact_first_name'],
+                        'last_name' => $orderInfo['contact_last_name'],
+                        'phone' => $orderInfo['contact_phone'],
+                        'email' => $orderInfo['contact_email'],
+                    ],
+                ];
+                $customer_type2 = [
+                    'ADT' => 'Người lớn',
+                    'CHD' => 'Trẻ em',
+                    'STU' => 'Học sinh/Sinh viên',
+                    'ELD' => 'Người già',
+                    'UNI' => 'Đoàn viên'
+                ];
+                if (isset($orderInfo['tickets']) && !empty($orderInfo['tickets'])) {
+                    $tickets = [];
+                    foreach ($orderInfo['tickets'] as $ticket) {
+                        $info = json_decode($ticket['info'], true);
+                        $tickets[] = [
+                            'ticket_id' => $ticket['id'],   
+                            'ticket_code' => $ticket['code'],
+                            'route' => $ticket['route'],
+                            'departure_time' => $ticket['departure_time'],
+                            'arrival_time' => $ticket['arrival_time'],
+                            'from_location' => $ticket['from_location_info']['name_vi'] ?? '',
+                            'to_location' => $ticket['to_location_info']['name_vi'] ?? '',
+                            'passenger_name' => $ticket['passenger_first_name'] . ' ' . $ticket['passenger_last_name'],
+                            'passenger_type' => $customer_type2[$ticket['age_group_type']] ?? 'Không xác định',
+                            'passenger_cccd' => $info['list_segment'][0]['identify_number'], // Nếu CCCD nằm trong info_v_2
+                            'passenger_birthday' => $ticket['passenger_birthday'] ?? null,
+                            'seat_code' => $ticket['list_segment'][0]['seat_code'] ?? '',
+                            'carriage_name' => $ticket['list_segment'][0]['carriage_name_app'] ?? '',
+                            'status' => $ticket['status'],
+                            'price' => $ticket['price'],
+                        ];
+                        
+                    }
+                    $bookingData['tickets'] = $tickets;
+                } else {
+                    $bookingData['tickets'] = [];
+                }
+                return view('admin.booking.booking_train_detail', ['arrayData' => $bookingData]);
+            } else {
+                return response()->json(['message' => 'Order not found.'], 404);
+            }
+        } catch (Exception $e) {
+            return response()->json(['message' => 'Error occurred: ' . $e->getMessage()], 500);
+        }
+    }
+    
 }

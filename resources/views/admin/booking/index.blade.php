@@ -270,7 +270,7 @@
                         return `<div class="flex items-center justify-center gap-2">
                                 <button class="btn btn-sm btn-outline-primary text-nowrap editUser"
                                     data-id="${data.id}">Chỉnh Sửa</button>
-                                <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${row.booking_code}'"
+                                <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}'"
                                     data-id="${data.id}" >Chi tiết</button>
                             </div>`;
                     }
