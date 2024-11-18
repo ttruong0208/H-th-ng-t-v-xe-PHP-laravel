@@ -23,50 +23,17 @@
     </div>
     @if ($key == 0)
     <div id="carousel-ads" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-        <div class="carousel-inner">
-            <a href="#" class="carousel-item active">
+        <div class="carousel-inner mb-3">
+            @foreach($sliders as $key => $banner)
+            <a href="#" class="carousel-item {{ $key == 0 ? 'active' : ''}}">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
+                        srcset="{{asset('storage/images/slider/'. optional($banner)->slide_path)}}"
+                    >
+                    <img src="{{asset('storage/images/slider/'. optional($banner)->slide_path)}}">
                 </picture>
             </a>
-            <a href="#" class="carousel-item ">
-                <picture>
-                    <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
-                </picture>
-            </a>
-            <a href="#" class="carousel-item ">
-                <picture>
-                    <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
-                </picture>
-            </a>
-            <a href="#" class="carousel-item ">
-                <picture>
-                    <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
-                </picture>
-            </a>
-            <a href="#" class="carousel-item ">
-                <picture>
-                    <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
-                </picture>
-            </a>
-            <a href="#" class="carousel-item ">
-                <picture>
-                    <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
-                    <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
-                </picture>
-            </a>
-
+            @endforeach
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carousel-ads"
             data-bs-slide="prev">
@@ -87,8 +54,6 @@
                 aria-label="Slide 4"></button>
             <button type="button" data-bs-target="#carousel-ads" data-bs-slide-to="4"
                 aria-label="Slide 5"></button>
-            <button type="button" data-bs-target="#carousel-ads" data-bs-slide-to="5"
-                aria-label="Slide 6"></button>
         </div>
     </div>
     @endif

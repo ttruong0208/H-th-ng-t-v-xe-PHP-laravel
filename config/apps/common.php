@@ -33,6 +33,10 @@ return [
         12 => 'STU',
         13 => 'ELD',
         25 => 'UNI'
-    ]
+    ],
+    'type_image' => [
+        'banner' => 1,
+        'slider' => 2,
+    ],
 ];
 

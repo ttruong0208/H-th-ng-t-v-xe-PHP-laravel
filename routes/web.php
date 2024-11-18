@@ -60,6 +60,12 @@ Route::prefix('/admin')->group(function () {
         Route::post('/update', [ImageUploadController::class, 'updateBanner'])->name('admin.banner.update');
     });
 
+    // Slider
+    Route::prefix('/slider')->group(function () {
+        Route::get('/', [ImageUploadController::class, 'showSlider'])->name('admin.slider');
+        Route::post('/update', [ImageUploadController::class, 'updateSlider'])->name('admin.slider.update');
+    });
+
     Route::prefix('/booking')->group(function () {
         Route::get('/bus-train/{param}', [AdminBookingController::class, 'index'])->name('admin.booking');
         Route::get('/get-data-table/{type}', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');
