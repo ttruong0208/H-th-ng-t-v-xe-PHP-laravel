@@ -41,6 +41,9 @@ return [
         'Seniors'       => 'ELD',
         'Union_member'  => 'UNI'
     ],
-    
+    'type_image' => [
+        'banner' => 1,
+        'slider' => 2,
+    ],
 ];
 
