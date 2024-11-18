@@ -27,42 +27,42 @@
             <a href="#" class="carousel-item active">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
             <a href="#" class="carousel-item ">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
             <a href="#" class="carousel-item ">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
             <a href="#" class="carousel-item ">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
             <a href="#" class="carousel-item ">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
             <a href="#" class="carousel-item ">
                 <picture>
                     <source media="(max-width: 600px)"
-                        srcset="https://static.vexere.com/production/banners/908/banner-app540x172.png">
+                        srcset="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                     <img src="https://static.vexere.com/production/banners/1083/__banner-pc_1170x155-(2).jpg">
                 </picture>
             </a>
