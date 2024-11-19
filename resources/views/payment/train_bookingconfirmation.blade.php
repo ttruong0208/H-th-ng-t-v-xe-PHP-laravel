@@ -11,7 +11,7 @@
                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
                 <a id="btn_back" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay lại</a>
             </div>
-            <div class="main-content d-flex gap-3">
+            <div class="main-content d-flex gap-3 main-content-thanhtoan">
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
@@ -238,7 +238,7 @@
                     </div>
                 </div>
                 <!-- Right section -->
-                <div class="right-section d-flex flex-column p-0 card-border-radius">
+                <div class="right-section d-flex flex-column p-0 card-border-radius right-section-thanhtoan-tau">
                     {{-- <!-- Dữ liệu mẫu cho phần @include --> --}}
                     @include('payment._trip_info_train')
                 </div>

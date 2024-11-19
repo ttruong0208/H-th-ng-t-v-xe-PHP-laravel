@@ -51,10 +51,9 @@
                     <!-- Nội dung footer của bạn -->
 
                     <div class="copyright">
-                        <h2>CÔNG TY CỔ PHẦN SBAY VIỆT NAM</h2>
-                        <p>Địa chỉ: Số A3012, Tòa nhà Tứ Hiệp Plaza - KĐT Pháp Vân - Tp Hà Nội</p>
-                        <p>Địa chỉ:  Số 3 - Đinh Thị Hoà - Q. Sơn Trà - Tp Đà Nẵng</p>
-                        <p>Giấy chứng nhận ĐKKD số 0102249980 do Sở KH và ĐT TP. Hà Nội cấp lần đầu ngày 05/09/2007</p>
+                        <h2>CÔNG TY CỔ PHẦN SBAY TRAVEL</h2>
+                        <p>Địa chỉ:  25 An Cư 1, Phường An Hải Bắc, Quận Sơn Trà, TP. Đà Nẵng</p>
+                        <p>Giấy chứng nhận ĐKKD số 0402253378 do sở kế hoạch đầu tư Thành Phố Đà Nẵng cấp ngày 29/10/2024</p>
                         <p>Copyright © 2024 <a href="#">Sbaygroup.com.vn</a></p>
                     </div>
                 </div><!--- END COL -->

@@ -43,6 +43,11 @@
     </div>
 
     @include('layouts.footer')
+    <div id="modal_loading">
+        <svg class="spinner" width="65px" height="65px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+            <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
+        </svg>
+    </div>
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -69,7 +74,17 @@
             const sidebar = document.getElementById("sidebar-filter");
             sidebar.classList.toggle("active-filter");
         }
+        $(document).on({
+            ajaxStart: function() {
+                $('#modal_loading').show();
+            },
+            ajaxStop: function() {
+                $('#modal_loading').hide();
+            }
+        });
     </script>
+
+
 </body>
 
 </html>

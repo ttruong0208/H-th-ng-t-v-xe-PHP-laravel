@@ -17,7 +17,7 @@
         </div>
     </div>
     <div class="container mx-auto flex-column flex gap-3">
-        <div class="row">
+        <div class="row wrap-thongtinchuyendi-thanhtoan">
             <!-- Payment Method Section -->
             <div class="col-md-8">
                 <div class="payment-methods">
@@ -167,7 +167,7 @@
 
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4 thongtin-chuyendi-thanhtoan">
                 <!-- Thông tin chuyến đi -->
                 @include('payment._trip_info_train', [
                     'seatList' => $data_order['seats'],

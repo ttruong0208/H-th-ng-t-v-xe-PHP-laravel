@@ -261,7 +261,6 @@
 
 .location-route-svg-l {
     margin-right: 10px;
-    margin-bottom: 22px;
 }
 
 .from-to-content-l {
@@ -281,8 +280,6 @@
     padding: 5px;
     border-radius: 3px;
 }
-
-
 
 .action-train {
     /* position: absolute; */
@@ -816,7 +813,7 @@
 
 .coupon-container-train .locomotive {
     width: 90px;
-    height: 92px;
+    height: 95px;
     min-width: 94px;
     background-color: #c8c8c9;
     padding: 10px;
@@ -1455,6 +1452,13 @@
     color: #666;
 }
 
+.d-flex-pointer{
+    align-items: center !important;
+}
+
+
+
+
 .carriage-details {
     display: none;
     /* Ẩn mô tả mặc định */
@@ -1537,4 +1541,8 @@
 .type-seat .child-type h6 {
     display: flex;
     justify-content: space-between;
+}
+
+.main-content-thanhtoan{
+    position: relative;
 }

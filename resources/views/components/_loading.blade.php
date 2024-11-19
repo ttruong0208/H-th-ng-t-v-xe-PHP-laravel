@@ -1,4 +1,4 @@
-<svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
+{{-- <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
     <g fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
         transform="translate(0,2)">
         <g class="truck__body">
@@ -21,4 +21,4 @@
             </g>
         </g>
     </g>
-</svg>
+</svg> --}}
