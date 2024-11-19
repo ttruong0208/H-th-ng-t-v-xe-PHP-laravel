@@ -367,7 +367,7 @@
             <!-- //////////////// -->
             <div class="right-filter">
                 {{-- Load list item is here --}}
-                @include('components._brand_slide')
+                {{-- @include('components._brand_slide') --}}
                 <div class="container loading-wrap-page">
                     @include('components._loading')
                 </div>

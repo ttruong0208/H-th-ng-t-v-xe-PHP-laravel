@@ -8,6 +8,7 @@
             <div class="text-lg font-semibold mb-4">Cập nhật ảnh Banner</div>
             <form action="{{ route('admin.banner.update') }}" method="POST" enctype="multipart/form-data">
                 @csrf
+                <input type="hidden" name="banner_name" value="{{config('apps.common.type_image.banner')}}">
                 <div class="mt-3">  
                     <div class="mb-5">
                         <label for="picture" class="block mb-2">Hình ảnh</label>

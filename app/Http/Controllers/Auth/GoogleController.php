@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
@@ -22,13 +23,20 @@ class GoogleController extends Controller
         try {
             // Lấy thông tin người dùng từ Google
             $user = Socialite::driver('google')->user();
-            
+
             // Kiểm tra xem người dùng đã tồn tại trong database chưa
             $findUser = User::where('google_id', $user->id)->orWhere('email', $user->email)->first();
 
             if ($findUser) {
-                //update user id cho bookings
+                // Cập nhật avatar nếu chưa có
+                if (empty($findUser->avatar)) {
+                    $findUser->avatar = $user->avatar;
+                    $findUser->save();
+                }
+
+                // Update user_id cho bookings
                 Booking::where('customer_email', $findUser->email)->update(['user_id' => $findUser->id]);
+
                 // Nếu đã tồn tại, đăng nhập và chuyển hướng
                 Auth::login($findUser);
                 return redirect()->intended('/');
@@ -40,9 +48,10 @@ class GoogleController extends Controller
                     ],
                     [
                         'name' => $user->name,
-                        'role' => config('apps.common.role.user'), // Gán quyền mặc định
+                        'role' => config('apps.common.role.user'),
                         'google_id' => $user->id,
-                        'password' => bcrypt('12345678') // Dùng bcrypt thay vì encrypt để mã hóa mật khẩu
+                        'avatar' => $user->avatar,
+                        'password' => bcrypt('12345678')
                     ]
                 );
 
@@ -51,11 +60,11 @@ class GoogleController extends Controller
                 return redirect()->intended('/');
             }
         } catch (Exception $e) {
-        // Log lỗi chi tiết vào file logs để dễ kiểm tra
-        Log::error('Google login error: ' . $e->getMessage());
-            
-        // Chuyển hướng người dùng về trang login với thông báo lỗi
-        return redirect('/login')->with('error', 'Đăng nhập bằng Google thất bại. Vui lòng thử lại sau.');
+            // Log lỗi chi tiết vào file logs
+            Log::error('Google login error: ' . $e->getMessage());
+
+            // Chuyển hướng người dùng về trang login với thông báo lỗi
+            return redirect('/login')->with('error', 'Đăng nhập bằng Google thất bại. Vui lòng thử lại sau.');
         }
     }
 

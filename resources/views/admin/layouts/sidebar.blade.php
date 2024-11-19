@@ -79,7 +79,16 @@
                                 class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Banner</span>
                         </div>
                     </a>
-                </li>            
+                </li>   
+                <li class="nav-item">
+                    <a href="{{ route('admin.slider') }}" class="nav-link group {{ request()->segment(2) == 'slider' ? 'active' : '' }}">
+                        <div class="flex items-center">
+                            <img src="{{ URL::asset('/template/admin/assets/images/icons/slider-icon.svg') }}" class="h-5 w-5" alt="" srcset="">
+                            <span
+                                class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Slider</span>
+                        </div>
+                    </a>
+                </li>           
                  <!-- Mục Booking với xổ lên/xuống -->
                 <li class="nav-item">
                     <a href="javascript:;" id="booking-toggle" class="nav-link group flex items-center justify-between">

@@ -43,11 +43,13 @@
     </div>
 
     @include('layouts.footer')
-    <div id="modal_loading">
-        <svg class="spinner" width="65px" height="65px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
-            <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
-        </svg>
-    </div>
+    @if (!Request::is('/'))
+        <div id="modal_loading">
+            <svg class="spinner" width="65px" height="65px" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                <circle class="path" fill="none" stroke-width="6" stroke-linecap="round" cx="33" cy="33" r="30"></circle>
+            </svg>
+        </div>
+    @endif
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
@@ -59,16 +61,6 @@
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     {{-- login with google  --}}
     <script>
-        // document.addEventListener('DOMContentLoaded', function() {
-        //     @auth
-        //     var userPhone = '{{ Auth::user()->phone ?? 'null' }}';
-
-        //     if (userPhone === 'null') {
-        //         var myModal = new bootstrap.Modal(document.getElementById('addPhonenumberModal'));
-        //         myModal.show();
-        //     }
-        // @endauth
-        // });
         // Hàm mở/đóng menu
         function toggleMenuFilter() {
             const sidebar = document.getElementById("sidebar-filter");
@@ -76,15 +68,15 @@
         }
         $(document).on({
             ajaxStart: function() {
-                $('#modal_loading').show();
+                console.log('AJAX Start');
+                $('#modal_loading').css('display', 'flex').addClass('is-visible'); // Hiển thị và thêm class
             },
             ajaxStop: function() {
-                $('#modal_loading').hide();
+                console.log('AJAX Stop');
+                $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
             }
         });
     </script>
-
-
 </body>
 
 </html>

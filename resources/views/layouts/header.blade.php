@@ -39,12 +39,10 @@
                 <li class="dropdown ms-2" style="cursor: pointer">
                     <div class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="profile-icon rounded-circle shadow">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg" width="32"
-                                height="32" alt="User Profile">
+                            <img src="{{ Auth::user()->avatar ?? 'https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg' }}"
+                                 width="32" height="32" alt="User Avatar">
                         </div>
-                        <div class="material-icons-wrapper md-16">
-                            <i class="material-icons-outlined dropdown-icon">arrow_drop_down</i>
-                        </div>
+                        <i class="material-icons-outlined dropdown-icon">arrow_drop_down</i>
                     </div>
                     <!-- Dropdown menu -->
                     <ul class="dropdown-menu dropdown-menu-end"
@@ -57,24 +55,10 @@
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.membership') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/loyalty.svg" width="16"
-                                    height="16" alt="">
-                                <span class="ms-2 fw-medium" style="font-size: 14px;">Thành viên <b> thường</b></span>
-                            </a>
-                        </li>
-                        <li class="mb-2">
                             <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.ticket') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
                                     height="16" alt="">
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đơn hàng của tôi</span>
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.reward') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/promotion.svg" width="16"
-                                    height="16" alt="">
-                                <span class="ms-2 fw-medium" style="font-size: 14px;">Ưu đãi</span>
                             </a>
                         </li>
                         <li class="mb-2">

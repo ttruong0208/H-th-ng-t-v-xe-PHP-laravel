@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\BlogPostModel;
+use App\Models\Slider;
 
 class RouteController extends Controller
 {
@@ -67,7 +68,7 @@ class RouteController extends Controller
             'path' => LengthAwarePaginator::resolveCurrentPath(),
         ]);
 
-        $banner_current = Banner::first();
+        $banner_current = Banner::where('slide_name', config('apps.common.type_image.banner'))->first();
 
         return view('index', [
             "list_areas" => $all_area['bus'],
@@ -518,7 +519,9 @@ class RouteController extends Controller
 
         // Tính tổng số chuyến đi cho tất cả trang
         $totalAll = $res_routes['total']; // Lấy tổng từ phản hồi
-        // dd($list_routes);
+        // get slider 
+        $sliders = Slider::take(5)->get();
+
         return response()->json([
             "message" => "success",
             'total' => $totalAll, // Tổng số chuyến đi
@@ -533,7 +536,8 @@ class RouteController extends Controller
                 'currentPage' => $res_routes['page'],
                 'pageSize' => $res_routes['page_size'],
                 'total' => $totalAll, // Cập nhật tổng số chuyến
-                'totalPages' => $res_routes['total_pages']
+                'totalPages' => $res_routes['total_pages'],
+                'sliders' => $sliders,
             ])->render(),
         ], 200);
     }
@@ -590,6 +594,8 @@ class RouteController extends Controller
     {
         $seatInfo = $request->all();
         $carriageNumber = request('carriage_number', 0);
+        $carriageNameApp = request('carriage_name_app', 0);
+        $carriageTypeApp = request('carriage_type_app', "ALT");
         $startPoint = request('from', "");
         $endPoint = request('to', "");
 
@@ -619,6 +625,8 @@ class RouteController extends Controller
             "seatMap" => $seatMap,
             'dataHTML' => view('train._train_templateSeat', [
                 'carriageNumber' => $carriageNumber,
+                'carriageNameApp' => $carriageNameApp,
+                'carriageTypeApp' => $carriageTypeApp,
                 'startPoint' => $startPoint,
                 'endPoint' => $endPoint,
                 "seatMap" => $seatMap,

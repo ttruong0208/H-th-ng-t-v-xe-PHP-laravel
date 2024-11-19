@@ -16,7 +16,7 @@
             <div class="fw-bold fs-5 mb-0 text-black">Tạm tính</div>
             <div class="d-flex align-items-center gap-1">
                 <p class="fw-bold fs-5 mb-0">
-                    {{ formatCurrency((int) array_sum(array_column($seatList, 'fareSeat')) * 1000) }}</p>
+                    {{ formatCurrency((float) array_sum(array_column($seatList, 'discountFare')) * 1000) }}</p>
                 <i class="fa-solid fa-angle-down p-1" id="totalAmount"></i>
             </div>
         </div>
@@ -25,9 +25,11 @@
             @foreach ($seatList as $id => $ticket)
                 <div class="d-flex justify-content-between">
                     <div class="label color--darkness">{{ nameTrainSeat($ticket['type']) }} (Toa
-                        {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})</div>
+                        {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})
+                        {{-- <span class="badge bg-primary rounded-pill">{{ $ticket['proportion'] != "100" ? (100 - (int)$ticket['proportion']). "%" : "" }}</span> --}}
+                    </div>
                     <div class="text-end">
-                        <p class="mb-0">{{ formatCurrency((int) ($ticket['fareSeat'] * 1000)) }} x 1</p>
+                        <p class="mb-0">{{ formatCurrency((float) ($ticket['discountFare'] * 1000)) }}</p>
                     </div>
                 </div>
             @endforeach
@@ -68,10 +70,21 @@
                             <p class="mb-0 fw-semibold" style="font-size: 15px;">Chuyến Tàu {{ $segments['train_number'] }}</p>
                             <p class="mb-0" style="font-size: 14px; line-height: 12px;">{{ $segments['operating'] == "VNR" ? 'Đường sắt Việt Nam' : 'Dịch vụ tàu khác'}}</p>
                             <p class="mb-0" style="font-size: 14px; line-height: 12px;">
-                                @foreach ($seatList as $id => $ticket)
-                                    <span>(Toa {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})</span>,
-                                @endforeach
+                            @php
+                                // Nhóm các ghế theo carriageNumber
+                                $groupedSeats = [];
+                                foreach ($seatList as $id => $ticket) {
+                                    $groupedSeats[$ticket['carriageNumber']][] = $id;
+                                }
+                            @endphp
 
+                            @foreach ($groupedSeats as $carriageNumber => $seats)
+                                <span>Toa {{ $carriageNumber }}:</span>
+                                @foreach ($seats as $seatId)
+                                    <span>Ghế {{ $seatId }}</span>@if(!$loop->last), @endif
+                                @endforeach
+                                <br>
+                            @endforeach
                         </div>
                     </div>
                     {{-- <div class="d-flex position-relative w-100">
@@ -79,7 +92,7 @@
                             <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeRight"
                                 aria-controls="changeRight">
                                 <div class="d-flex flex-column justify-content-between">
-                                    <div class="text-nowrap mx-auto text-center">
+                                    <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
                                         <p class="fw-bold mb-0">{{ $segments['pickup_time'] }} {{formatDateTime($segments['pickup_date'], '(d/m)')}}</p>
                                     </div>
                                 </div>
@@ -100,7 +113,7 @@
                             <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeLeft"
                                 aria-controls="changeLeft">
                                 <div class="d-flex flex-column justify-content-between">
-                                    <div class="text-nowrap mx-auto text-center">
+                                    <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
                                         <p class="fw-bold mb-0">{{ $segments['dropoff_time'] }} {{formatDateTime($segments['dropoff_date'], '(d/m)')}}</p>
                                     </div>
                                 </div>
