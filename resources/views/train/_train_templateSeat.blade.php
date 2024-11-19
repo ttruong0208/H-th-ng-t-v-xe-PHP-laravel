@@ -336,9 +336,15 @@
                 total += listSeatChoosed[seat].discountFare;
             }
 
+            let totalStr = total.toLocaleString('vi-VN', {
+                style: 'decimal',
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            }) + 'đ';
+
             if (selectedSeats.length > 0) {
                 $('.right-total-amount-train').removeClass('d-none').addClass('d-flex');
-                $('.right-total-train').text(formatCurrency(total));
+                $('.right-total-train').text(totalStr);
                 $('.left-seat-train').text(seatNumbers);
             } else {
                 $('.right-total-amount-train').addClass('d-none');
