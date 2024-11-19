@@ -167,115 +167,159 @@
 @else
     <div class="fw-bold">Chưa có dữ liệu</div>
 @endif
-
 <script>
     $(document).ready(function() {
         const bookingCode = $('.wrap-steps-train').data('booking-code');
         let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
 
         $('.seat-container').on('click', function() {
+            const seatItem = $(this);
             if ($(this).data('disabled') === 'true') return;
-
-            const seatCode = $(this).data('seat-code');
-            const seatFare = parseInt($(this).data('fare-seat'));
-            const fullCode = $(this).data('full-code');
-            const seatType = $(this).data('seat-type');
-            const seatTypeId = $(this).data('seat-type-id');
-            const carriageNumber = $(this).data('carriage-number');
-            const carriageTypeApp = $(this).data('carriage-type-app');
-            const carriageNameApp = $(this).data('carriage-name-app');
-            const ticketId = $(this).data('ticket-id');
-            const physicalSeatId = $(this).data('physical-seat-id');
-            const physicalCarriageId = $(this).data('physical-carriage-id');
+            const seatCode = seatItem.data('seat-code');
+            const seatFare = parseInt(seatItem.data('fare-seat'));
+            const fullCode = seatItem.data('full-code');
+            const seatType = seatItem.data('seat-type');
+            const seatTypeId = seatItem.data('seat-type-id');
+            const carriageNumber = seatItem.data('carriage-number');
+            const carriageTypeApp = seatItem.data('carriage-type-app');
+            const carriageNameApp = seatItem.data('carriage-name-app');
+            const ticketId = seatItem.data('ticket-id');
+            const physicalSeatId = seatItem.data('physical-seat-id');
+            const physicalCarriageId = seatItem.data('physical-carriage-id');
             const discountDepartureStation = $('input[name="discount_departure_station"]').val();
             const discountArrivalStation = $('input[name="discount_arrival_station"]').val();
-
+            const trainNumber = $('input[name="train_number"]').val();
+            const pickupTime = $('input[name="pickup_time"]').val();
+            const pickupDate = $('input[name="pickup_date"]').val();
+            const departureDate = $('input[name="departure_date"]').val();
+            const pickupDateCode = $('input[name="pickup_date_code"]').val();
+            const trainId = $('input[name="train_id"]').val();
+            const physicalTrainId = $('input[name="physical_train_id"]').val();
 
             const startPoint = localStorage.getItem("train_select_from");
             const endPoint = localStorage.getItem("train_select_to");
 
-            if ($(this).hasClass('seat-selected')) {
+            if (seatItem.hasClass('seat-selected')) {
                 delete listSeatChoosed[seatCode];
-                $(this).removeClass('seat-selected');
+                seatItem.removeClass('seat-selected');
+                localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
+                updateTotalAndSeats();
+                // Cannot delete this func
+                // const seatData = {
+                //     ticketId: ticketId,
+                //     bookingCode: bookingCode,
+                //     trainId,
+                //     physicalSeatId: physicalSeatId,
+                //     physicalCarriageId: physicalCarriageId,
+                //     physicalTrainId
+                // };
+                // $.ajax({
+                //     url: `/api/booking/release-seat`,
+                //     type: 'POST',
+                //     data: {
+                //         seat: seatData,
+                //         _token: $('meta[name="csrf-token"]').attr('content')
+                //     },
+                //     success: function(response) {
+                //         if (response.error) {
+                //             alert('Đã xảy ra lỗi: ' + response.error);
+                //         }
+                //         if (response.lockSeat.status !== 1) {
+                //             alert("Huỷ khoá ghế bị lỗi, Vui lòng liên hệ hỗ trợ");
+                //         } else {
+                //             console.log(response);
+                //             delete listSeatChoosed[seatCode];
+                //             seatItem.removeClass('seat-selected');
+                //         }
+                //     },
+                //     error: function(xhr, status, error) {
+                //         alert('Đã xảy ra lỗi: ' + error);
+                //     }
+                // });
+
             } else {
                 if (Object.keys(listSeatChoosed).length < $('input[name="user_type"]').length) {
                     const radio = $('input[name="user_type"]:checked');
                     const selectedType = radio.val();
-                    const custommerType = radio.attr('data-customer_type');
-                    const proportion = radio.attr('data-proportion');
+                    const seatData = {
+                        from: startPoint,
+                        to: endPoint,
+                        fareSeat: seatFare,
+                        fullCode: fullCode,
+                        seatType: seatType,
+                        seatTypeId: seatTypeId,
+                        carriageNumber: carriageNumber,
+                        type: selectedType,
+                        custommerType: radio.attr('data-customer_type'),
+                        proportion: radio.attr('data-proportion'),
+                        ticketId: ticketId,
+                        physicalSeatId: physicalSeatId,
+                        physicalCarriageId: physicalCarriageId,
+                        bookingCode: bookingCode,
+                        carriageTypeApp,
+                        carriageNameApp,
+                        discountDepartureStation,
+                        discountArrivalStation,
+                        trainNumber,
+                        pickupTime,
+                        pickupDate,
+                        departureDate,
+                        pickupDateCode,
+                        trainId,
+                        physicalTrainId
+                    };
+                    // console.log(seatData);
+                    // Kiểm tra xem có ghế cùng loại người dùng đã chọn chưa
+                    const existingSeat = Object.keys(listSeatChoosed).find(
+                        key => listSeatChoosed[key].type === selectedType
+                    );
 
-                    let isUpdated = false;
-                    // Cập nhật ghế nếu cùng loại người dùng
-                    for (let key in listSeatChoosed) {
-                        if (listSeatChoosed[key].type === selectedType) {
-                            Object.assign(listSeatChoosed[key], {
-                                from: startPoint,
-                                to: endPoint,
-                                fareSeat: seatFare,
-                                fullCode: fullCode,
-                                seatType: seatType,
-                                seatTypeId: seatTypeId,
-                                carriageNumber: carriageNumber,
-                                type: selectedType,
-                                custommerType: custommerType,
-                                proportion: proportion,
-                                ticketId: ticketId,
-                                physicalSeatId: physicalSeatId,
-                                physicalCarriageId: physicalCarriageId,
-                                bookingCode: bookingCode,
-                                carriageTypeApp,
-                                carriageNameApp,
-                                discountDepartureStation,
-                                discountArrivalStation
-                            });
-                            isUpdated = true;
-                            break;
-                        }
+                    if (existingSeat) {
+                        Object.assign(listSeatChoosed[existingSeat], seatData);
+                    } else {
+                        listSeatChoosed[seatCode] = seatData;
+                        console.log(seatData);
+                        $.ajax({
+                            url: `/api/discount/tau-hoa`,
+                            type: 'POST',
+                            data: {
+                                seat: seatData,
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                if (response.error) {
+                                    alert('Đã xảy ra lỗi: ' + response.error);
+                                } else {
+                                    // Get discount value & signature
+                                    if (response && response.discount_calculation) {
+                                        seatData.signature = response.discount_calculation.signature;
+                                        seatData.discountFare = (response.discount_calculation.train_fare != seatData.fareSeat) ? response
+                                            .discount_calculation.train_fare : seatData.fareSeat;
+                                    }
+                                    // Update UI
+                                    seatItem.addClass('seat-selected');
+                                    localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
+                                    updateTotalAndSeats();
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                alert('Đã xảy ra lỗi: ' + error);
+                            }
+                        });
                     }
-
-                    // Nếu chưa có, thêm ghế mới vào danh sách
-                    if (!isUpdated) {
-                        listSeatChoosed[seatCode] = {
-                            from: startPoint,
-                            to: endPoint,
-                            fareSeat: seatFare,
-                            fullCode: fullCode,
-                            seatType: seatType,
-                            seatTypeId: seatTypeId,
-                            carriageNumber: carriageNumber,
-                            type: selectedType,
-                            custommerType: custommerType,
-                            proportion: proportion,
-                            ticketId: ticketId,
-                            physicalSeatId: physicalSeatId,
-                            physicalCarriageId: physicalCarriageId,
-                            bookingCode: bookingCode,
-                            carriageTypeApp,
-                            carriageNameApp,
-                            discountDepartureStation,
-                            discountArrivalStation
-                        };
-                    }
-
-                    $(this).addClass('seat-selected');
-
+                    // console.log(listSeatChoosed);
                     // Tự động chọn radio tiếp theo
-                    const currentChecked = $('input[name="user_type"]:checked');
                     const radios = $('input[name="user_type"]');
-                    if (currentChecked.length > 0) {
-                        let nextIndex = radios.index(currentChecked) + 1;
-                        if (nextIndex < radios.length) radios.eq(nextIndex).prop('checked', true);
+                    const nextIndex = radios.index(radio) + 1;
+                    if (nextIndex < radios.length) {
+                        radios.eq(nextIndex).prop('checked', true);
                     } else {
                         radios.first().prop('checked', true);
                     }
-
                 } else {
                     $('#modals-warning').modal('show');
-                    return;
                 }
             }
-            localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
-            updateTotalAndSeats();
         });
 
         function updateTotalAndSeats() {
@@ -285,7 +329,7 @@
 
             // Tính tổng giá
             for (const seat of selectedSeats) {
-                total += listSeatChoosed[seat].fareSeat;
+                total += listSeatChoosed[seat].discountFare;
             }
 
             if (selectedSeats.length > 0) {
@@ -303,13 +347,13 @@
                 for (let index = 0; index < userType.valuePrefix; index++) {
                     let count = index + 1;
                     const dataHtml = `
-                        <div class="item-child">
-                            <label for="${key}-${count}" class="child-type">
-                                <h6><b>${userType.label} ${count}</b></h6>
-                                <div>Bấm để chọn chỗ</div>
-                            </label>
-                            <input type="radio" value="${userType.numberType}-${count}" data-proportion=${userType.proportion} data-customer_type="${userType.dataCustomerType}" name="user_type" id="${key}-${count}"/>
-                        </div>`;
+                            <div class="item-child">
+                                <label for="${key}-${count}" class="child-type">
+                                    <h6><b>${userType.label} ${count}</b></h6>
+                                    <div>Bấm để chọn chỗ</div>
+                                </label>
+                                <input type="radio" value="${userType.numberType}-${count}" data-proportion=${userType.proportion} data-customer_type="${userType.dataCustomerType}" name="user_type" id="${key}-${count}"/>
+                            </div>`;
                     $('.type-seat').append(dataHtml);
                 }
             }

@@ -15,7 +15,9 @@
             @foreach ($seatList as $id => $ticket)
                 <div class="d-flex justify-content-between">
                     <div class="label color--darkness">{{ nameTrainSeat($ticket['type']) }} (Toa
-                        {{ $ticket['carriageNumber'] }} - Ghế {{ $id }}) <span class="badge bg-primary rounded-pill">{{ $ticket['proportion'] != "100" ? (100 - (int)$ticket['proportion']). "%" : "" }}</span></div>
+                        {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})
+                        {{-- <span class="badge bg-primary rounded-pill">{{ $ticket['proportion'] != "100" ? (100 - (int)$ticket['proportion']). "%" : "" }}</span> --}}
+                    </div>
                     <div class="text-end">
                         <p class="mb-0">{{ formatCurrency((float) ($ticket['discountFare'] * 1000)) }}</p>
                     </div>
