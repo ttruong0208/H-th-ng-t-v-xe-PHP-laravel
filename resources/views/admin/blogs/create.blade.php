@@ -54,12 +54,12 @@
                 </div>  
                 <div class="mt-3">
                     <label for="content" class="block mb-2">Nội dung</label>
-                    <textarea name="content" id="editor" rows="10"></textarea> 
-                </div>
+                    <textarea name="content" id="editor" rows="10"></textarea>
+                </div>          
                 <div class="mt-3">
                     <label for="status" class="form-label">Trạng thái</label>
                     <select name="status" class="selectize"> 
-                            <option value="published" {{ old('status') === 'published' ? 'selected' : '' }}>Xuất bản</option>
+                            <option value="published" {{ old('status') === 'published' ? 'selected' : '' }} selected>Xuất bản</option>
                             <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Nháp</option>
                             <option value="archived" {{ old('status') === 'archived' ? 'selected' : '' }}>Lưu trữ</option>
                        
@@ -115,16 +115,31 @@
         });
     </script>   
     {{-- text editor --}} 
-    <script src="{{ asset('/template/admin/assets/js/ckeditor.js') }}"></script>
+    <script src="https://cdn.ckeditor.com/ckeditor5/38.0.1/classic/ckeditor.js"></script>
+
+    {{-- Khởi tạo CKEditor 5 --}}
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             ClassicEditor
-                .create(document.querySelector('#editor'))
+                .create(document.querySelector('#editor'), {
+                    toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+                    removePlugins: ['PasteFromOffice'],
+                    typing: {
+                        transformations: {
+                            remove: []
+                        }
+                    }
+                })
+                .then(editor => {
+                    window.editor = editor;
+                })
                 .catch(error => {
-                    console.error(error);
+                    console.error('CKEditor initialization failed:', error);
                 });
         });
     </script>
+    
+
     {{-- select --}}
     <script src="{{ asset('/template/admin/assets/js/nice-select2.js') }}"></script>
     <script>
@@ -140,5 +155,5 @@
             };
             NiceSelect.bind(document.getElementById('seachable-select'), options);
         });
-    </script> 
+    </script>  
 @endsection

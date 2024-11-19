@@ -57,7 +57,7 @@
                 <div class="mt-3">
                     <label for="content" class="block mb-2">Nội dung</label>
                     <textarea name="content" id="editor" rows="10">{{ old('content', $blog->content) }}</textarea> 
-                </div>
+                </div>            
                 <div class="mt-3">
                     <label for="status" class="form-label">Trạng thái</label>
                     <select name="status" class="selectize">
@@ -83,54 +83,66 @@
 @section('scripts')
    {{-- Loại bài viết mới --}}
    <script>  
-    $(document).ready(function() { 
-        $('#seachable-select').on('change', function() {
-            const newPostTypeField = document.getElementById('new-post-type');
-            if (this.value === 'new') {
-                newPostTypeField.style.display = 'block';
-            } else {
-                newPostTypeField.style.display = 'none';
-            }
-        });
-    });
-</script> 
-{{-- add file  --}}  
-<script>
-    $(document).ready(function (e) {
-        $('#image').change(function(){
-            let reader = new FileReader();
-            reader.onload = (e) => {
-            $('#image-preview').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(this.files[0]);
-        });
-    });
-</script> 
-{{-- text editor --}} 
-<script src="{{ asset('/template/admin/assets/js/ckeditor.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        ClassicEditor
-            .create(document.querySelector('#editor'))
-            .catch(error => {
-                console.error(error);
+        $(document).ready(function() { 
+            $('#seachable-select').on('change', function() {
+                const newPostTypeField = document.getElementById('new-post-type');
+                if (this.value === 'new') {
+                    newPostTypeField.style.display = 'block';
+                } else {
+                    newPostTypeField.style.display = 'none';
+                }
             });
-    });
-</script>
-{{-- select --}}
-<script src="{{ asset('/template/admin/assets/js/nice-select2.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function(e) {
-        // default
-        var els = document.querySelectorAll('.selectize');
-        els.forEach(function(select) {
-            NiceSelect.bind(select);
         });
-        // seachable
-        var options = {
-            searchable: true,
-        };
-        NiceSelect.bind(document.getElementById('seachable-select'), options);
-    });
-</script> 
+    </script> 
+{{-- add file  --}}  
+    <script>
+        $(document).ready(function (e) {
+            $('#image').change(function(){
+                let reader = new FileReader();
+                reader.onload = (e) => {
+                $('#image-preview').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(this.files[0]);
+            });
+        });
+    </script> 
+    {{-- text editor --}} 
+  <script src="https://cdn.ckeditor.com/ckeditor5/38.0.1/classic/ckeditor.js"></script>
+  {{-- Khởi tạo CKEditor 5 --}}
+  <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          ClassicEditor
+              .create(document.querySelector('#editor'), {
+                  toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+                  removePlugins: ['PasteFromOffice'],
+                  typing: {
+                      transformations: {
+                          remove: []
+                      }
+                  }
+              })
+              .then(editor => {
+                  window.editor = editor;
+              })
+              .catch(error => {
+                  console.error('CKEditor initialization failed:', error);
+              });
+      });
+  </script>
+{{-- select --}}
+    <script src="{{ asset('/template/admin/assets/js/nice-select2.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(e) {
+            // default
+            var els = document.querySelectorAll('.selectize');
+            els.forEach(function(select) {
+                NiceSelect.bind(select);
+            });
+            // seachable
+            var options = {
+                searchable: true,
+            };
+            NiceSelect.bind(document.getElementById('seachable-select'), options);
+        });
+    </script> 
 @endsection
