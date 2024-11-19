@@ -38,12 +38,10 @@
                 <li class="dropdown ms-2" style="cursor: pointer">
                     <div class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
                         <div class="profile-icon rounded-circle shadow">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg" width="32"
-                                height="32" alt="User Profile">
+                            <img src="{{ Auth::user()->avatar ?? 'https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg' }}"
+                                 width="32" height="32" alt="User Avatar">
                         </div>
-                        <div class="material-icons-wrapper md-16">
-                            <i class="material-icons-outlined dropdown-icon">arrow_drop_down</i>
-                        </div>
+                        <i class="material-icons-outlined dropdown-icon">arrow_drop_down</i>
                     </div>
                     <!-- Dropdown menu -->
                     <ul class="dropdown-menu dropdown-menu-end"
