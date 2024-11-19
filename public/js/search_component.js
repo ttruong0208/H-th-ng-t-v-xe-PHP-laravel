@@ -92,9 +92,9 @@ setupBusInput(busTo, busToInput, busToDropdownMenu, busToDropdownList);
 
 // Custom Select slim
 var bus_select_from = new SlimSelect({
-    select: '.bus_from_input',
+    select: ".bus_from_input",
     settings: {
-        placeholderText: 'Điểm Đi',
+        placeholderText: "Điểm Đi",
     },
     events: {
         afterChange: () => {
@@ -103,73 +103,72 @@ var bus_select_from = new SlimSelect({
         afterClose: () => {
             bus_select_to.open();
         },
-    }
-})
+    },
+});
 
 var bus_select_to = new SlimSelect({
-    select: '.bus_to_input',
+    select: ".bus_to_input",
     settings: {
-        placeholderText: 'Điểm Đến',
+        placeholderText: "Điểm Đến",
     },
     events: {
         afterChange: () => {
-            saveSelections()
-        }
-    }
-})
+            saveSelections();
+        },
+    },
+});
 
 var train_select_to = new SlimSelect({
-    select: '.train_to_input',
+    select: ".train_to_input",
     settings: {
-        placeholderText: 'Ga Đến',
+        placeholderText: "Ga Đến",
     },
     events: {
         afterChange: () => {
-            saveSelections()
-        }
-    }
-})
+            saveSelections();
+        },
+    },
+});
 
 var train_select_from = new SlimSelect({
-    select: '.train_from_input',
+    select: ".train_from_input",
     settings: {
-        placeholderText: 'Ga Đi',
+        placeholderText: "Ga Đi",
     },
     events: {
         afterChange: () => {
-            saveSelections()
-        }
-    }
-})
+            saveSelections();
+        },
+    },
+});
 
- // Hàm để lưu lựa chọn vào Local Storage
- function saveSelections() {
-    localStorage.setItem('bus_select_from', bus_select_from.getSelected());
-    localStorage.setItem('bus_select_to', bus_select_to.getSelected());
+// Hàm để lưu lựa chọn vào Local Storage
+function saveSelections() {
+    localStorage.setItem("bus_select_from", bus_select_from.getSelected());
+    localStorage.setItem("bus_select_to", bus_select_to.getSelected());
     busFrom.value = bus_select_from.getSelected();
     busTo.value = bus_select_to.getSelected();
 
     // train
-    localStorage.setItem('train_select_from', train_select_from.getSelected());
-    localStorage.setItem('train_select_to', train_select_to.getSelected());
+    localStorage.setItem("train_select_from", train_select_from.getSelected());
+    localStorage.setItem("train_select_to", train_select_to.getSelected());
     trainFrom.value = train_select_from.getSelected();
     trainTo.value = train_select_to.getSelected();
 
     // set localStorage for date bus
-    localStorage.setItem('bus_date_to', $('#bus_date_to').val());
-    localStorage.setItem('bus_date_from', $('#bus_date_from').val());
+    localStorage.setItem("bus_date_to", $("#bus_date_to").val());
+    localStorage.setItem("bus_date_from", $("#bus_date_from").val());
 
     // set localStorage for date train
-    localStorage.setItem('train_date_to', $('#train_date_to').val());
-    localStorage.setItem('train_date_from', $('#train_date_from').val());
-    console.log('update');
-
+    localStorage.setItem("train_date_to", $("#train_date_to").val());
+    localStorage.setItem("train_date_from", $("#train_date_from").val());
+    console.log("update");
 }
 
 // Hàm để khôi phục lựa chọn từ Local Storage
 function restoreSelections() {
-    var bus_select_from_local = localStorage.getItem('bus_select_from');
-    var bus_select_to_local = localStorage.getItem('bus_select_to');
+    var bus_select_from_local = localStorage.getItem("bus_select_from");
+    var bus_select_to_local = localStorage.getItem("bus_select_to");
 
     if (bus_select_from_local) {
         bus_select_from.setSelected(bus_select_from_local);
@@ -179,8 +178,8 @@ function restoreSelections() {
     }
 
     // Train
-    var train_select_from_local = localStorage.getItem('train_select_from');
-    var train_select_to_local = localStorage.getItem('train_select_to');
+    var train_select_from_local = localStorage.getItem("train_select_from");
+    var train_select_to_local = localStorage.getItem("train_select_to");
 
     if (train_select_from_local) {
         train_select_from.setSelected(train_select_from_local);
@@ -191,7 +190,7 @@ function restoreSelections() {
 }
 
 // Khôi phục lựa chọn khi trang tải
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("DOMContentLoaded", function () {
     restoreSelections();
 });
 
@@ -199,7 +198,7 @@ const busSwapButton = document.getElementById("bus_swap_button");
 busSwapButton.addEventListener("click", function () {
     const fromValue = busFromInput.value;
     const toValue = busToInput.value;
-    const temp = fromValue
+    const temp = fromValue;
 
     busFromInput.value = toValue;
     busToInput.value = temp;
@@ -218,7 +217,6 @@ busSwapButton.addEventListener("click", function () {
 // Khởi tạo danh sách dropdown ban đầu
 updateBusDropdownList(busFrom, busFromInput, busFromDropdownList, "");
 updateBusDropdownList(busTo, busToInput, busToDropdownList, "");
-
 
 // TRAIN ///
 function updateTrainDropdownList(
@@ -298,8 +296,15 @@ const trainFromInput = document.getElementById("train_from_input");
 const trainFromDropdownMenu = document.querySelector(
     ".custom-train-from-select-wrapper .train-dropdown-menu"
 );
-const trainFromDropdownList = document.getElementById("dropdown_list_train_from");
-setupTrainInput(trainFrom, trainFromInput, trainFromDropdownMenu, trainFromDropdownList);
+const trainFromDropdownList = document.getElementById(
+    "dropdown_list_train_from"
+);
+setupTrainInput(
+    trainFrom,
+    trainFromInput,
+    trainFromDropdownMenu,
+    trainFromDropdownList
+);
 // train To
 const trainTo = document.getElementById("train_to");
 const trainToInput = document.getElementById("train_to_input");
@@ -307,13 +312,18 @@ const trainToDropdownMenu = document.querySelector(
     ".custom-train-to-select-wrapper .train-dropdown-menu"
 );
 const trainToDropdownList = document.getElementById("dropdown_list_train_to");
-setupTrainInput(trainTo, trainToInput, trainToDropdownMenu, trainToDropdownList);
+setupTrainInput(
+    trainTo,
+    trainToInput,
+    trainToDropdownMenu,
+    trainToDropdownList
+);
 // Hoán đổi giá trị của hai ô nhập liệu
 const trainSwapButton = document.getElementById("train_swap_button");
 trainSwapButton.addEventListener("click", function () {
     const fromValue = trainFromInput.value;
     const toValue = trainToInput.value;
-    const temp = fromValue
+    const temp = fromValue;
 
     busFromInput.value = toValue;
     busToInput.value = temp;
@@ -413,7 +423,10 @@ function getFormattedDate(dayInput) {
 
 $(".date-input.date-default-input").attr("value", getFormattedDate(dateTo));
 $(".date-input.date-default-input").attr("placeholder", getFormattedDate());
-$(".date-input.data-add-input").attr("value",dateFrom != "" ? getFormattedDate(dateFrom) : "");
+$(".date-input.data-add-input").attr(
+    "value",
+    dateFrom != "" ? getFormattedDate(dateFrom) : ""
+);
 $(".date-input.data-add-input").attr("placeholder", "Thêm ngày về");
 
 $(document).ready(function () {
@@ -452,7 +465,7 @@ $(document).ready(function () {
             dataTrainSelected = date;
             $(this).val(formattedWithDay);
 
-            localStorage.setItem('train_date_to', formattedDate);
+            localStorage.setItem("train_date_to", formattedDate);
         },
     });
 
@@ -461,7 +474,7 @@ $(document).ready(function () {
         dateFormat: "E, dd/MM/yyyy",
         autoClose: true,
         minDate: dataTrainSelected,
-        buttons: ['clear'],
+        buttons: ["clear"],
         // isMobile: true,
         onRenderCell: function ({ date, cellType }) {
             if (cellType === "day") {
@@ -486,7 +499,7 @@ $(document).ready(function () {
             const formattedWithDay = `${dayOfWeek}, ${formattedDate}`;
             $(this).val(formattedWithDay);
 
-            localStorage.setItem('train_date_from', formattedDate);
+            localStorage.setItem("train_date_from", formattedDate);
         },
     });
 
@@ -521,7 +534,7 @@ $(document).ready(function () {
             $(this).val(formattedWithDay);
 
             // set localStorage for date bus
-            localStorage.setItem('bus_date_to', formattedDate);
+            localStorage.setItem("bus_date_to", formattedDate);
         },
     });
 
@@ -530,7 +543,7 @@ $(document).ready(function () {
         dateFormat: "E, dd/MM/yyyy",
         autoClose: true,
         minDate: dataSelected,
-        buttons: ['clear'],
+        buttons: ["clear"],
         // isMobile: true,
         onRenderCell: function ({ date, cellType }) {
             if (cellType === "day") {
@@ -553,16 +566,16 @@ $(document).ready(function () {
             const dayOfWeek = vn.daysShort[date?.getDay()];
             const formattedWithDay = `${dayOfWeek}, ${formattedDate}`;
             $(this).val(formattedWithDay);
-            localStorage.setItem('bus_date_from', formattedDate);
+            localStorage.setItem("bus_date_from", formattedDate);
         },
     });
 });
 
 $("#bus_search").click(() => {
     var busTo = $("#bus_to").val();
-    var busToPlace = $('#bus_to_input option:selected').attr('data-name');
+    var busToPlace = $("#bus_to_input option:selected").attr("data-name");
     var busFrom = $("#bus_from").val();
-    var busFromPlace = $('#bus_from_input option:selected').attr('data-name');
+    var busFromPlace = $("#bus_from_input option:selected").attr("data-name");
     var dateTo = $("#bus_date_to").val();
     var dateFrom = $("#bus_date_from").val();
 
@@ -594,12 +607,16 @@ $("#bus_search").click(() => {
 });
 $("#train_search").click(() => {
     var trainTo = $("#train_to_input").val();
-    var trainToPlace = $('#train_to_input option:selected').attr('data-name');
+    var trainToPlace = $("#train_to_input option:selected").attr("data-name");
     var trainFrom = $("#train_from_input").val();
-    var trainFromPlace = $('#train_from_input option:selected').attr('data-name');
+    var trainFromPlace = $("#train_from_input option:selected").attr(
+        "data-name"
+    );
     var dateTo = $("#train_date_to").val();
     var dateFrom = $("#train_date_from").val();
-    var quantity = JSON.parse(localStorage.getItem('selectedUser'))?.totalUsers ?? $("#total-user").text();
+    var quantity =
+        JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ??
+        $("#total-user").text();
 
     var data = {
         train_from: trainFrom,
@@ -615,5 +632,16 @@ $("#train_search").click(() => {
         convertToSlug(trainToPlace);
     var queryString = $.param(data);
     url += "&" + queryString;
+    // Check type children
+    const hasOtherThanChild =
+        userPresent.adult.valuePrefix > 0 ||
+        userPresent.student.valuePrefix > 0 ||
+        userPresent.seniors.valuePrefix > 0 ||
+        userPresent.unionMember.valuePrefix > 0;
+
+    if (!hasOtherThanChild && userPresent.child.valuePrefix > 0) {
+        $("#md-warning-child").modal("show");
+        return 0;
+    }
     window.location.href = url;
 });

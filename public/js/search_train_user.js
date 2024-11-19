@@ -1,81 +1,91 @@
-$(document).ready(function() {
-    $('.select-user').click(function(event) {
-        event.stopPropagation(); 
-        $('.user-block-items').toggleClass('active');
-        $('.icon-arrow').toggleClass('active-icon');
+$(document).ready(function () {
+    $(".select-user").click(function (event) {
+        event.stopPropagation();
+        $(".user-block-items").toggleClass("active");
+        $(".icon-arrow").toggleClass("active-icon");
     });
 
-    $('.icon-close').click(function(event) {
-        event.stopPropagation(); 
-        $('.user-block-items').removeClass('active');
-        $('.icon-arrow').removeClass('active-icon');
+    $(".icon-close").click(function (event) {
+        event.stopPropagation();
+        $(".user-block-items").removeClass("active");
+        $(".icon-arrow").removeClass("active-icon");
     });
-    $(document).click(function(event) {
-        if (!$(event.target).closest('.select-user, .user-block-items').length) {
-            $('.user-block-items').removeClass('active');
-            $('.icon-arrow').removeClass('active-icon');
+    $(document).click(function (event) {
+        if (
+            !$(event.target).closest(".select-user, .user-block-items").length
+        ) {
+            $(".user-block-items").removeClass("active");
+            $(".icon-arrow").removeClass("active-icon");
         }
     });
 });
 
 var defaultUserData = {
-    adult: { 
-        label: 'Người lớn', 
-        valuePrefix: 1, 
-        dataCustomerType: 'ADT', 
+    adult: {
+        label: "Người lớn",
+        valuePrefix: 1,
+        dataCustomerType: "ADT",
+        proportion: 100,
         numberType: 1,
-        description: 'Tử trên 10-59 tuổi vào ngày khởi hành'
+        description: "Tử trên 10-59 tuổi vào ngày khởi hành",
     },
-    child: { 
-        label: 'Trẻ em', 
-        valuePrefix: 0, 
-        dataCustomerType: 'CHD', 
+    child: {
+        label: "Trẻ em",
+        valuePrefix: 0,
+        dataCustomerType: "CHD",
+        proportion: 75,
         numberType: 2,
-        description: 'Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam'
+        description:
+            "Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam",
     },
-    student: { 
-        label: 'Sinh viên', 
-        valuePrefix: 0, 
-        dataCustomerType: 'STU', 
+    student: {
+        label: "Sinh viên",
+        valuePrefix: 0,
+        dataCustomerType: "STU",
+        proportion: 90,
         numberType: 12,
-        description: 'Ưu đãi áp dụng cho sinh viên Việt Nam có đem theo Thẻ Sinh viên khi đi tàu'
+        description:
+            "Ưu đãi áp dụng cho sinh viên Việt Nam có đem theo Thẻ Sinh viên khi đi tàu",
     },
-    seniors: { 
-        label: 'Người cao tuổi', 
-        valuePrefix: 0, 
-        dataCustomerType: 'ELD', 
+    seniors: {
+        label: "Người cao tuổi",
+        valuePrefix: 0,
+        dataCustomerType: "ELD",
+        proportion: 85,
         numberType: 13,
-        description: 'Từ 60 tuổi trở lên vào ngày khởi hành'
+        description: "Từ 60 tuổi trở lên vào ngày khởi hành",
     },
-    unionMember: { 
-        label: 'Công đoàn viên', 
-        valuePrefix: 0, 
-        dataCustomerType: 'UNI', 
+    unionMember: {
+        label: "Công đoàn viên",
+        valuePrefix: 0,
+        dataCustomerType: "UNI",
+        proportion: 95,
         numberType: 25,
-        description: 'Ưu đãi áp dụng cho công dân Việt Nam có đem theo Thẻ Đoàn vien hợp lệ'
+        description:
+            "Ưu đãi áp dụng cho công dân Việt Nam có đem theo Thẻ Đoàn vien hợp lệ",
     },
     totalUsers: 1,
 };
 
 // Check if 'selectedUser' exists in localStorage
-let userPresent = JSON.parse(localStorage.getItem('selectedUser'));
+let userPresent =
+    JSON.parse(localStorage.getItem("selectedUser")) || defaultUserData;
 
-// Kiểm tra xem có local storage ko? nếu ko thì set mặc định
-if (!userPresent) {
-    userPresent = defaultUserData;
-    localStorage.setItem('selectedUser', JSON.stringify(defaultUserData));
+// Lưu vào localStorage nếu 'selectedUser' chưa tồn tại
+if (!localStorage.getItem("selectedUser")) {
+    localStorage.setItem("selectedUser", JSON.stringify(defaultUserData));
 }
 
 function addUser(value) {
     if (userPresent.totalUsers == 8) {
         userPresent.totalUsers = ++userPresent.totalUsers;
         $("#total-user").text(userPresent.totalUsers);
-        $('.user-block-items .add-btn').attr('disabled', 'disabled');
+        $(".user-block-items .add-btn").attr("disabled", "disabled");
     } else {
-        userPresent.totalUsers = ++userPresent.totalUsers;        
+        userPresent.totalUsers = ++userPresent.totalUsers;
         $("#total-user").text(userPresent.totalUsers);
-        $('.user-block-items .add-btn').removeAttr('disabled');
-        $('.user-block-items .minus-btn').removeAttr('disabled');        
+        $(".user-block-items .add-btn").removeAttr("disabled");
+        $(".user-block-items .minus-btn").removeAttr("disabled");
     }
     switch (value) {
         case 1:
@@ -85,13 +95,16 @@ function addUser(value) {
             userPresent.child.valuePrefix = userPresent.child.valuePrefix + 1;
             break;
         case 12:
-            userPresent.student.valuePrefix = userPresent.student.valuePrefix + 1;
+            userPresent.student.valuePrefix =
+                userPresent.student.valuePrefix + 1;
             break;
         case 13:
-            userPresent.seniors.valuePrefix = userPresent.seniors.valuePrefix + 1;
+            userPresent.seniors.valuePrefix =
+                userPresent.seniors.valuePrefix + 1;
             break;
         case 25:
-            userPresent.unionMember.valuePrefix = userPresent.unionMember.valuePrefix + 1;
+            userPresent.unionMember.valuePrefix =
+                userPresent.unionMember.valuePrefix + 1;
             break;
         default:
             break;
@@ -109,42 +122,47 @@ function minusUser() {
     } else {
         userPresent.totalUsers = --userPresent.totalUsers;
         $("#total-user").text(userPresent.totalUsers);
-        $('.user-block-items .add-btn').removeAttr('disabled');
-        $('.user-block-items .minus-btn').removeAttr('disabled');
-    }    
+        $(".user-block-items .add-btn").removeAttr("disabled");
+        $(".user-block-items .minus-btn").removeAttr("disabled");
+    }
 }
 
-$('.user-block-items').on('click', '.add-btn',function () {
+$(".user-block-items").on("click", ".add-btn", function () {
     let currentNumberUser = Number($(this).siblings("div").text());
     currentNumberUser = currentNumberUser + 1;
-    $(this).siblings("div").text(currentNumberUser)
-    addUser($(this).data('value'))
+    $(this).siblings("div").text(currentNumberUser);
+    addUser($(this).data("value"));
 });
 
-$('.user-block-items').on('click', '.minus-btn', function () {
+$(".user-block-items").on("click", ".minus-btn", function () {
     let currentNumberUser = Number($(this).siblings("div").text());
     if (currentNumberUser == 0 || userPresent.totalUsers == 1) {
-        console.log('Bạn phải chọn số lượng ghế!');
+        console.log("Bạn phải chọn số lượng ghế!");
         return false;
     } else {
         currentNumberUser = currentNumberUser - 1;
-        $(this).siblings("div").text(currentNumberUser)
-        minusUser()
-        switch ($(this).data('value')) {
+        $(this).siblings("div").text(currentNumberUser);
+        minusUser();
+        switch ($(this).data("value")) {
             case 1:
-                userPresent.adult.valuePrefix = userPresent.adult.valuePrefix - 1;
+                userPresent.adult.valuePrefix =
+                    userPresent.adult.valuePrefix - 1;
                 break;
             case 2:
-                userPresent.child.valuePrefix = userPresent.child.valuePrefix - 1;
+                userPresent.child.valuePrefix =
+                    userPresent.child.valuePrefix - 1;
                 break;
             case 12:
-                userPresent.student.valuePrefix = userPresent.student.valuePrefix - 1;
+                userPresent.student.valuePrefix =
+                    userPresent.student.valuePrefix - 1;
                 break;
             case 13:
-                userPresent.seniors.valuePrefix = userPresent.seniors.valuePrefix - 1;
+                userPresent.seniors.valuePrefix =
+                    userPresent.seniors.valuePrefix - 1;
                 break;
             case 25:
-                userPresent.unionMember.valuePrefix = userPresent.unionMember.valuePrefix - 1;
+                userPresent.unionMember.valuePrefix =
+                    userPresent.unionMember.valuePrefix - 1;
                 break;
             default:
                 break;
@@ -156,17 +174,17 @@ $('.user-block-items').on('click', '.minus-btn', function () {
 });
 
 function setSelectedUserLocalStorage() {
-    localStorage.setItem('selectedUser', JSON.stringify(userPresent));
+    localStorage.setItem("selectedUser", JSON.stringify(userPresent));
 }
 
 function renderUsers() {
     let selectedUser = userPresent;
-    console.log(selectedUser);
-    let returnHtml = '';
+    // console.log(selectedUser);
+    let returnHtml = "";
     Object.keys(selectedUser).map((key) => {
-        if (key == 'totalUsers') {
-            $('#total-user').text(selectedUser[key])
-           return false;
+        if (key == "totalUsers") {
+            $("#total-user").text(selectedUser[key]);
+            return false;
         } else {
             returnHtml += `
                 <div class="item-info">
@@ -191,7 +209,7 @@ function renderUsers() {
             `;
         }
     });
-    $('.user-block-items .render_users').replaceWith(returnHtml);
+    $(".user-block-items .render_users").replaceWith(returnHtml);
 }
 
-renderUsers()
+renderUsers();

@@ -2,17 +2,16 @@
 @section('title', 'Tìm kiếm chuyến tàu')
 @section('styles')
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/air-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/search-styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/train_styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/train_mobile.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
-        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/search-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/train_styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/train_mobile.css') }}" rel="stylesheet">
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
+        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <!-- lightgallery plugins -->
     <link href="https://cdn.jsdelivr.net/npm/lightgallery@2.7/css/lightgallery.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css"
-        integrity="sha256-Eg8Gfr1vMiM54szM1+h+M018fqWyvVU/Ml8q48Oub+g=" crossorigin="anonymous">
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css" integrity="sha256-Eg8Gfr1vMiM54szM1+h+M018fqWyvVU/Ml8q48Oub+g="
+        rel="stylesheet">
 @endsection
 
 @section('content')
@@ -255,37 +254,35 @@
         </div>
     </div>
     <!-- Modal cảnh báo -->
-    <div class="modal fade" id="modals-warning" tabindex="-1" aria-labelledby="modals-warningLabel"
-        aria-hidden="true">
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                 </div>
                 <div class="modal-body">
                     <p class="mt-2 mb-2">Bạn đã chọn tối đa hành khách, vui lòng chọn thêm hành khách.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                 </div>
             </div>
         </div>
     </div>
     <!-- Modal cảnh báo -->
-    <div class="modal fade" id="modals-warning-min" tabindex="-1" aria-labelledby="modals-warningLabel"
-        aria-hidden="true">
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-min" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title fw-bold" id="modals-warningLabel">Thông báo</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                 </div>
                 <div class="modal-body">
                     <p class="mt-2 mb-2">Bạn phải chọn tối thiểu 1 ghế ngồi, vui lòng chọn thêm hành khách.</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal">Đã hiểu</button>
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                 </div>
             </div>
         </div>
@@ -296,15 +293,13 @@
     <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- lightgallery plugins -->
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js"
-        integrity="sha256-feKFTnlUEF8rkf9Zg3ScTjx69R4FquJ5+KXWaZSoV3c=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js"
-        integrity="sha256-ghoq24AFURwK2e9vOVwbdL6swtoZTNE6SsQ9NBJG4IU=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js"
-        integrity="sha256-T7w+wYeOkDSLcbNZTY7yfE8QoaTG1edJSNDuWQGP2Hw=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js" integrity="sha256-feKFTnlUEF8rkf9Zg3ScTjx69R4FquJ5+KXWaZSoV3c=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js" integrity="sha256-ghoq24AFURwK2e9vOVwbdL6swtoZTNE6SsQ9NBJG4IU=" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js" integrity="sha256-T7w+wYeOkDSLcbNZTY7yfE8QoaTG1edJSNDuWQGP2Hw="
+        crossorigin="anonymous"></script>
 
     <script>
         // data load search component
@@ -445,13 +440,16 @@
             toggleTextarea34();
 
             // action select train
-            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {                
+            $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {
                 localStorage.removeItem('listSeatChoosed');
                 let carriage = $(this);
                 $(".wrap-coupon-train").removeClass('active');
                 carriage.addClass('active');
                 let trainId = carriage.data('train-id');
                 let carriageNumber = carriage.data('carriage-number') ?? 0;
+                let carriageName = carriage.data('carriage-name-app') ?? "ALT";
+                let carriageType = carriage.data('carriage-type-app') ?? 0;
+
                 let carriageId = carriage.data('physical-carriage-id');
                 console.log(trainId, carriageId);
                 $(`.card-body-train #template-seat-${trainId}`).html(`
@@ -463,7 +461,7 @@
                 `);
                 // /api/info/tau-hoa/seat-map
                 $.ajax({
-                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}`,
+                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
                     type: 'POST',
                     data: {
                         trainId,
@@ -478,6 +476,13 @@
                     }
                 });
 
+            });
+
+            $('[id^="ticket-step-collapse-"]').on('hidden.bs.collapse', function() {
+                const collapseElement = $(this);
+                const loadSeatEl = collapseElement.find('.container-steps-train');
+                collapseElement.find('.wrap-coupon-train.active').removeClass('active');
+                loadSeatEl.html('<p class="fw-bold">Vui lòng chọn khoang tàu</p>');
             });
         });
 
@@ -598,6 +603,7 @@
                 value: csrfToken
             }));
             // console.log("tripCode: ", dataSeat);
+            // localStorage.removeItem('listSeatChoosed');
             form.appendTo('body').submit();
         }
 
