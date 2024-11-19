@@ -115,23 +115,23 @@
                                                         style="font-weight: bold; background-color: #f5f5f5; padding: 10px 15px;">
                                                         Ghế: {{ $passenger['list_train_ticket'][0]['seat_code'] }}
                                                         (@switch($passenger['type'])
-                                                            @case(config('apps.common.customer_type2.Adult'))
+                                                            @case(config('apps.common.clientGroups.Adult'))
                                                                 Người lớn
                                                             @break
 
-                                                            @case(config('apps.common.customer_type2.Children'))
+                                                            @case(config('apps.common.clientGroups.Children'))
                                                                 Trẻ em
                                                             @break
 
-                                                            @case(config('apps.common.customer_type2.Student'))
+                                                            @case(config('apps.common.clientGroups.Student'))
                                                                 Sinh viên
                                                             @break
 
-                                                            @case(config('apps.common.customer_type2.Seniors'))
+                                                            @case(config('apps.common.clientGroups.Seniors'))
                                                                 Người già
                                                             @break
 
-                                                            @case(config('apps.common.customer_type2.Union_member'))
+                                                            @case(config('apps.common.clientGroups.Union_member'))
                                                                 Thành viên công đoàn
                                                             @break
 

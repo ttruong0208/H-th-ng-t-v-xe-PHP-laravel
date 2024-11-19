@@ -474,10 +474,10 @@ class BookingController extends Controller
         $ticketIdString = implode(',', $ticketIds);
 
         $filteredPassengers = array_map(function ($passenger) {
-            unset($passenger['train_ticket']);
+            // dd($passenger);
+            // unset($passenger['train_ticket']);
             return $passenger;
         }, $data_booking['passengers']);
-
         $booking = Booking::create([
             'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
             'trip_code'         => $data_booking['trip_code'],
