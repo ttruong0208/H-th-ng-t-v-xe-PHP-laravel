@@ -33,6 +33,17 @@ return [
         12 => 'STU',
         13 => 'ELD',
         25 => 'UNI'
-    ]
+    ],
+    'clientGroups' => [
+        'Adult'         => 'ADT',
+        'Children'      => 'CHD',
+        'Student'       => 'STU',
+        'Seniors'       => 'ELD',
+        'Union_member'  => 'UNI'
+    ],
+    'type_image' => [
+        'banner' => 1,
+        'slider' => 2,
+    ],
 ];
 

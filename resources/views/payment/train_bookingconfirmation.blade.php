@@ -10,9 +10,8 @@
         <div class="container  mx-auto flex-column flex gap-3" style="padding: 20px 0px;">
             <!-- Back button and image -->
             <div class="d-flex align-items-center mb-3">
-                <img alt="" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg">
-                <a class="fw-medium mb-0 text-decoration-none  " href="{{ URL::previous() }}" style="font-size: 14px;">Quay
-                    lại</a>
+                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
+                <a id="btn_back" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay lại</a>
             </div>
             <div class="main-content d-flex gap-3">
                 <!-- Left section -->
@@ -151,7 +150,8 @@
                             </div>
 
                             <!-- Lưu ý thông tin liên hệ -->
-                            <div class="d-flex align-items-center p-2 rounded-2" style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
+                            <div class="d-flex align-items-center p-2 rounded-2"
+                                style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
                                 <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng
                                     và liên hệ khi cần thiết.</p>
@@ -433,6 +433,12 @@
                         required: true,
                         email: true
                     },
+                    customer_CCCD: {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    },
                     ...mess
                 },
                 messages: {
@@ -456,6 +462,12 @@
                     customer_email: {
                         required: "Vui lòng nhập email.",
                         email: "Vui lòng nhập một địa chỉ email hợp lệ."
+                    },
+                    customer_CCCD: {
+                        required: "Vui lòng nhập CMND/CCCD.",
+                        digits: "CMND/CCCD chỉ được chứa các chữ số.",
+                        minlength: "CMND/CCCD phải có ít nhất 9 chữ số.",
+                        maxlength: "CMND/CCCD không được vượt quá 12 chữ số."
                     },
                     ...messages
                 },
@@ -493,8 +505,15 @@
                     // console.log(formData);
                 }
             });
+
+            $('#btn_back').on('click', function(){
+                localStorage.removeItem("countdownEndTimeTrain");
+                window.history.back();
+            })
+
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
+                    localStorage.removeItem("countdownEndTimeTrain");
                     $('#bookingForm').submit();
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
@@ -512,7 +531,7 @@
                     $('#time_train_left').text("Đã hết thời gian!");
                     localStorage.removeItem("countdownEndTimeTrain");
                     clearInterval(interval);
-                    window.location.href = "/";
+                    window.history.back();
                 } else {
                     let minutes = Math.floor(timeLeft / 60000);
                     let seconds = Math.floor((timeLeft % 60000) / 1000);

@@ -284,17 +284,16 @@
 
         $(document).ready(function() {
             const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
-            let endTime = localStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
-            localStorage.setItem("countdownEndTime", endTime);
+            let endTime = sessionStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
+            sessionStorage.setItem("countdownEndTime", endTime);
 
             function updateCountdown() {
                 let timeLeft = endTime - Date.now();
                 if (timeLeft <= 0) {
                     $('#timer').text("Đã hết thời gian!");
-                    localStorage.removeItem("countdownEndTime");
+                    sessionStorage.removeItem("countdownEndTime");
                     clearInterval(interval);
-                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}',
-                        5) // hết 10p thì update hủy booking
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 5) // hết 10p thì update hủy booking
                 } else {
                     let minutes = Math.floor(timeLeft / 60000);
                     let seconds = Math.floor((timeLeft % 60000) / 1000);
@@ -511,5 +510,15 @@
                 arrow.classList.add('rotate');
             }
         }
+
+        // Đẩy một trạng thái mới vào lịch sử khi trang được tải
+        window.history.pushState({page: 1}, "", window.location.href);
+
+        // Lắng nghe sự kiện 'popstate' khi người dùng nhấn nút Back
+        window.onpopstate = function(event) {
+            // Chuyển hướng tới trang mong muốn khi người dùng nhấn nút Back
+            window.location.href = "/"; // Đổi URL này sang trang bạn muốn
+        };
+
     </script>
 @endpush

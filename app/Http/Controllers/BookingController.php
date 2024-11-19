@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Helpers\helpers;
 use App\Mail\ExampleMail;
+use App\Mail\ExampleMailTrain;
 use App\Models\Booking;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
@@ -314,7 +315,7 @@ class BookingController extends Controller
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         $client = new Client();
-        $response = $client->request('GET', 'https://uat-api.vexere.net/v3/booking', [
+        $response = $client->request('GET', $this->main_url.'/v3/booking', [
             'query' => ['code' => $booking_code],
             'headers' => [
                 'Accept' => 'application/json',
@@ -326,6 +327,21 @@ class BookingController extends Controller
         return $data['data'];
     }
     /* ------------------ TRAIN BOOKING FUNCTIONS ---------------- */
+    public function getInfoBookingsTrain($booking_code)
+    {
+        // dd($booking_code);
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $client = new Client();
+        $response = $client->request('GET', $this->gom_url . '/v1/ams/order/agent/'.$booking_code,
+        [
+            'headers' => [
+                'Accept' => 'application/json',
+                'Authorization' => "Bearer $token",
+            ]
+        ]);
+        $data = json_decode($response->getBody(), true);
+        return $data;
+    }
 
     public function refactorSeats($seatInfo)
     {
@@ -455,10 +471,10 @@ class BookingController extends Controller
         $ticketIdString = implode(',', $ticketIds);
 
         $filteredPassengers = array_map(function ($passenger) {
-            unset($passenger['train_ticket']);
+            // dd($passenger);
+            // unset($passenger['train_ticket']);
             return $passenger;
         }, $data_booking['passengers']);
-
         $booking = Booking::create([
             'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
             'trip_code'         => $data_booking['trip_code'],
@@ -811,19 +827,20 @@ class BookingController extends Controller
             $this->releaseBooking($orderCode);
             $booking = Booking::where('order_code', $orderCode)->first();
             if ($booking) {
-                // Mail::to($booking->customer_email)->send(new ExampleMail($booking));
+                $data = $this->getInfoBookingsTrain($booking->booking_code);
+                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
             return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ
         else if ($status == $statusConfig['pending']) {
+
             $booking = Booking::where(['order_code' => $orderCode])->first();
             if ($booking) {
                 $booking->status = $statusConfig['pending'];
                 $booking->save();
-
-                // $data = $this->getInfoBookings($booking->booking_code);
-                // Mail::to($booking->customer_email)->send(new ExampleMail($booking));
+                $data = $this->getInfoBookingsTrain($booking->booking_code);
+                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
         }
@@ -843,9 +860,8 @@ class BookingController extends Controller
                         $booking->code = $paymentBooking['orders'][0]['code'];
                         $booking->status = $statusConfig['paid'];
                         $booking->save();
-
-                        // $data = $this->getInfoTrainBookings($booking->booking_code);
-                        // Mail::to($booking->customer_email)->send(new ExampleMail($data)); Chưa fix mail
+                        $data = $this->getInfoTrainBookings($booking->booking_code);
+                        Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
 
                         return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {

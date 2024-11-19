@@ -129,7 +129,7 @@
                                         <div class="carriage-train">
                                             <div class="border-coupon-train ">
                                                 <div class="flex-coupon-train">
-                                                    <div class="count text-center">
+                                                    <div class="count text-center div-trip-wrap">
                                                         <div class="">{{ $carriage['carriage_number'] }}</div>
                                                     </div>
                                                     <div class="text-coupon-train">

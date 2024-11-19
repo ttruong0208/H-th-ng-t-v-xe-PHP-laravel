@@ -216,12 +216,14 @@
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
     <script>
         var resultData;
-
+        const pathname = window.location.pathname;
+        const segments = pathname.split('/');
+        const lastSegment = segments.pop();  
         const dataTables = $('#dataTables-example').DataTable({
-            ajax: ({
-                url: "/admin/booking/get-data-table",
+            ajax: {
+                url: `/admin/booking/get-data-table/${lastSegment}`,  // Thêm pathSegment vào URL
                 type: 'GET',
-            }),
+            },
             columns: [
                 { data: 'order_code' },
                 { data: 'booking_code' },
@@ -260,7 +262,7 @@
                             return new Date(data).getTime();
                         }
                     }
-                },
+                },  
                 {
                     data: null,
                     orderable: false,
@@ -268,15 +270,14 @@
                         return `<div class="flex items-center justify-center gap-2">
                                 <button class="btn btn-sm btn-outline-primary text-nowrap editUser"
                                     data-id="${data.id}">Chỉnh Sửa</button>
-                                <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${row.booking_code}'"
+                                <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}/?q=${row.status}'"
                                     data-id="${data.id}" >Chi tiết</button>
                             </div>`;
                     }
                 },
             ],
-            order: [[7, 'desc']], // Sắp xếp mặc định theo cột ngày tạo giảm dần
+            order: [[7, 'desc']], 
         });
-
         function formatDate(input) {
             const date = new Date(input);
             return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')} - ${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;

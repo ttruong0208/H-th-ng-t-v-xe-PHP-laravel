@@ -299,6 +299,11 @@
 
 }
 
+
+.div-trip-wrap{
+    margin-top: 0px !important;
+}
+
 .flex-coupon-train .text-coupon-train {
     display: flex;
     justify-content: center;
@@ -353,4 +358,8 @@
 .wrap-coach-train .train-hl {
     height: 32px;
     width: 40px;
+}
+
+#btn_back:hover {
+    cursor: pointer;
 }

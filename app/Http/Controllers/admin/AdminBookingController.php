@@ -28,7 +28,7 @@ class AdminBookingController extends Controller
     private $client_id;
     private $client_secret;
     private $use_profile_url;
-
+    private $gom_url;
     public function __construct()
     {
         $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
@@ -36,20 +36,29 @@ class AdminBookingController extends Controller
         $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
+        $this->gom_url = env('VXR_GOM_URL_TEST');
     }
     //
-    public function index()
+    public function index($param)
     {
-        $title = 'Danh sách người dùng Booking';
-        $users = DB::table('booking')->get();
-        // dd($users);
-        return view('admin.booking.index', compact('users', 'title'));
+        if ($param == "bus") {
+            $title = 'Danh sách người dùng Booking bus';
+            return view('admin.booking.index', compact( 'title'));
+        } elseif ($param == 'train') {
+            $title = 'Danh sách người dùng Booking train';
+            return view('admin.booking.index', compact( 'title'));
+        }
     }
 
-    public function showDataTable()
+    public function showDataTable($type)
     {
-        $bookings = Booking::get();
-        return response()->json(['data' => $bookings]);
+        if ($type == 'bus') {
+            $bookings = Booking::where('type', config('apps.common.type_booking.bus'))->get();
+            return response()->json(['data' => $bookings]);
+        } elseif ($type == 'train') {
+            $bookings = Booking::where('type', config('apps.common.type_booking.train'))->get();
+            return response()->json(['data' => $bookings]);
+        }
     }
 
     public function showDataTransactionsTable() {
@@ -249,4 +258,150 @@ class AdminBookingController extends Controller
         ]);
     }
 
+    public function showTrain(Request $request, $id)
+    {
+        $clientGroups  = [
+            'ADT' => 'Người lớn',
+            'CHD' => 'Trẻ em',
+            'STU' => 'Học sinh/Sinh viên',
+            'ELD' => 'Người già',
+            'UNI' => 'Đoàn viên'
+        ];
+
+        // Kiểm tra trạng thái đơn hàng (từ API)
+        if ($request->query('q') == config('apps.common.status_booking.paid')) {
+            try {
+                $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+                $client = new Client();
+                $response = $client->get($this->gom_url . '/v1/ams/order/agent/' . $id, [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . $token,
+                        'Content-Type' => 'application/json'
+                    ]
+                ]);
+                $responseBody = json_decode($response->getBody(), true);
+
+                if (!empty($responseBody['order_info'])) {
+                    $orderInfo = $responseBody['order_info'];
+                    $bookingData = [
+                        'order_id' => $orderInfo['id'],
+                        'order_code' => $orderInfo['code'],
+                        'status' => $orderInfo['status'],
+                        'amount' => $orderInfo['amount'],
+                        'created_time' => $orderInfo['created_time'],
+                        'updated_time' => $orderInfo['updated_time'],
+                        'agent_id' => $orderInfo['agent_id'],
+                        'contact_info' => [
+                            'first_name' => $orderInfo['contact_first_name'],
+                            'last_name' => $orderInfo['contact_last_name'],
+                            'phone' => $orderInfo['contact_phone'],
+                            'email' => $orderInfo['contact_email'],
+                        ],
+                    ];
+
+                    $tickets = [];
+                    if (isset($orderInfo['tickets']) && !empty($orderInfo['tickets'])) {
+                        foreach ($orderInfo['tickets'] as $ticket) {
+                            $info = json_decode($ticket['info'], true);
+                            $tickets[] = [
+                                'ticket_id' => $ticket['id'],
+                                'ticket_code' => $ticket['code'],
+                                'route' => $ticket['route'],
+                                'departure_time' => $ticket['departure_time'],
+                                'arrival_time' => $ticket['arrival_time'],
+                                'from_location' => $ticket['from_location_info']['name_vi'] ?? '',
+                                'to_location' => $ticket['to_location_info']['name_vi'] ?? '',
+                                'passenger_name' => $ticket['passenger_first_name'] . ' ' . $ticket['passenger_last_name'],
+                                'passenger_type' => $clientGroups[$ticket['age_group_type']] ?? 'Trống',
+                                'passenger_cccd' => $info['list_segment'][0]['identify_number'] ?? 'Trống',
+                                'passenger_birthday' => $ticket['passenger_birthday'] ?? null,
+                                'seat_code' => $ticket['list_segment'][0]['seat_code'] ?? '',
+                                'carriage_name' => $ticket['list_segment'][0]['carriage_name_app'] ?? '',
+                                'status' => $ticket['status'],
+                                'price' => $ticket['price'],
+                            ];
+                        }
+                    }
+
+                    $bookingData['tickets'] = $tickets;
+
+                    return view('admin.booking.booking_train_detail', ['arrayData' => $bookingData]);
+                } else {
+                    return response()->json(['message' => 'Order not found.'], 404);
+                }
+            } catch (Exception $e) {
+                return response()->json(['message' => 'Error occurred: ' . $e->getMessage()], 500);
+            }
+        }
+
+        // Lấy dữ liệu từ cơ sở dữ liệu
+        try {
+            $booking = Booking::where('booking_code', $id)->first();
+
+            if (!$booking) {
+                return view('admin.booking.booking_train_detail', [
+                    'arrayData' => [
+                        'status' => null,
+                        'contact_info' => [
+                            'first_name' => 'Không có',
+                            'last_name' => '',
+                            'phone' => 'Không có',
+                            'email' => 'Không có',
+                        ],
+                        'tickets' => [],
+                        'amount' => 0,
+                    ]
+                ]);
+            }
+
+            $passengers = json_decode($booking->passengers, true) ?? [];
+            $processedTickets = [];
+
+            foreach ($passengers as $passenger) {
+                $trainTicket = $passenger['train_ticket'] ?? [];
+                $processedTickets[] = [
+                    'seat_code' => $passenger['seat'] ?? 'Không có',
+                    'passenger_name' => $passenger['name'] ?? 'Không có',
+                    'passenger_cccd' => $passenger['identification'] ?? 'Trống',
+                    'passenger_birthday' => $passenger['age'] ?? null,
+                    'ticket_details' => [
+                        'from' => $trainTicket['from'] ?? 'Không có',
+                        'to' => $trainTicket['to'] ?? 'Không có',
+                        'type' => $trainTicket['type'] ?? 'Không có',
+                        'fare_seat' => $trainTicket['fareSeat'] ?? 'Không có',
+                        'seat_type' => $trainTicket['seatType'] ?? 'Không có',
+                        'ticket_id' => $trainTicket['ticketId'] ?? 'Không có',
+                        'custommer_type' => $clientGroups[$trainTicket['custommerType']] ?? 'Không có',
+                        'carriage_number' => $trainTicket['carriageNumber'] ?? 'Không có',
+                    ],
+                ];
+            }
+
+            return view('admin.booking.booking_train_detail', [
+                'arrayData' => [
+                    'status' => $booking->status,
+                    'contact_info' => [
+                        'first_name' => $booking->customer_name,
+                        'last_name' => '',
+                        'phone' => $booking->customer_phone,
+                        'email' => $booking->customer_email,
+                    ],
+                    'tickets' => $processedTickets,
+                    'amount' => $booking->price,
+                    'drop_off_info' => $booking->drop_off_info,
+                    'trip_details' => [
+                        'trip_code' => $booking->trip_code,
+                        'order_code' => $booking->order_code,
+                        'booking_code' => $booking->booking_code,
+                    ],
+                    'created_at' => $booking->created_at,
+                    'updated_at' => $booking->updated_at,
+                ]
+            ]);
+        } catch (\Throwable $th) {
+            return response()->json(['message' => 'Error occurred: ' . $th->getMessage()], 500);
+        }
+    }
+
+    
 }
