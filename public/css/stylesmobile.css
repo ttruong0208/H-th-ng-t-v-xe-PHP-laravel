@@ -344,7 +344,7 @@
     }
 
     .d-flex .justify-content-between .mb-1 {
-        width: 280px;
+        width: 100%;
     }
 
     .tag-dot {
@@ -362,7 +362,7 @@
     }
 
     .d-flex .mb-1 {
-        width: 280px;
+        width: 100%;
     }
 
     .container-airlinetickets {

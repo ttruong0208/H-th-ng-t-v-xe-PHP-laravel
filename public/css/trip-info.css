@@ -209,7 +209,6 @@
     min-width: 40%;
 }
 
-<style>
 .navigation-button-custom {
     border: 0;
     border-radius: 5px;
@@ -362,4 +361,50 @@
 
 #btn_back:hover {
     cursor: pointer;
+}
+
+.right-section-thanhtoan-tau{
+    position: sticky;
+    top: 5px;
+    z-index: 100;
+    height: 100%;
+}
+
+.div-pointer-new{
+    display: flex;
+    align-items: center;
+}
+
+.div-pointer-new p{
+    margin-bottom: 0px !important;
+}
+
+.center-pointer-new{
+    margin: 0px 10px;
+}
+
+.wrap-thongtinchuyendi-thanhtoan{
+    position: relative;
+}
+
+.thongtin-chuyendi-thanhtoan{
+    position: sticky;
+    top: 5px;
+    z-index: 1;
+    height: 99%;
+}
+
+@media (max-width: 775px) {
+    .main-content{
+        display: block !important;
+    }
+    .right-section {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    .right-section {
+        min-width: 45%;
+    }
 }

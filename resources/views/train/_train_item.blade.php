@@ -163,7 +163,7 @@
                                             <div class="Hstack">
                                                 <div
                                                     class="base__Caption02-sc-1tvbuqk-33 priceToTrain color--vex-blue">
-                                                    {{ $carriage['min_price'] }}K
+                                                    {{ $carriage['min_price'] }}đ
                                                 </div>
                                             </div>
                                             <div class="chip-text bg--lighter-border">

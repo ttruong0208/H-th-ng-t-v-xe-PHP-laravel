@@ -48,7 +48,7 @@
                         </p>
                     </div>
                 </div>
-                <div class="d-flex flex-column w-100 gap-3" style="padding: 0px 12px 12px;">
+                <div class="d-flex flex-column w-100  gap-3" style="padding: 0px 12px 12px;">
                     <div class="d-flex align-items-center w-100 gap-3 {{!isset($isPayment) ? "border-bottom" : "" }} pointer"
                         style="padding: 10px 0px;">
                         <div>
@@ -67,7 +67,7 @@
                     @if(!isset($isPayment))
                         <div class="d-flex position-relative w-100">
                             <div class="mx-auto d-grid w-100">
-                                <div class="d-flex pointer" data-bs-toggle="offcanvas"
+                                <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas"
                                     data-bs-target="#changeRight" aria-controls="changeRight">
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
@@ -92,7 +92,7 @@
                                         </div>
                                     </div>
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                        <div class="d-flex flex-column w-100">
+                                        <div class="d-flex flex-column w-100  flex-column-wrap">
                                             <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
                                                 {{$selectedPickupPoint['areaDetail']['state_name']}}
                                             </p>
@@ -109,7 +109,7 @@
                                     </div>
                                 </div>
                                 <!--end row -->
-                                <div class="d-flex pointer" data-bs-toggle="offcanvas"
+                                <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas"
                                     data-bs-target="#changeRight" aria-controls="changeRight">
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
@@ -134,7 +134,7 @@
                                         </div>
                                     </div>
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                        <div class="d-flex flex-column w-100">
+                                        <div class="d-flex flex-column w-100 flex-column-wrap">
                                             <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
                                                 {{$selectedDropPoint['areaDetail']['state_name']}}
                                             </p>
