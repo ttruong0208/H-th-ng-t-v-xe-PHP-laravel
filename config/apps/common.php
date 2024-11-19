@@ -34,7 +34,7 @@ return [
         13 => 'ELD',
         25 => 'UNI'
     ],
-    'customer_type2' => [
+    'clientGroups' => [
         'Adult'         => 'ADT',
         'Children'      => 'CHD',
         'Student'       => 'STU',
