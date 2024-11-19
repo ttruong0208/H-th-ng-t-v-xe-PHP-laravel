@@ -17,7 +17,8 @@
                     <div class="material-icons-wrapper md-20 icon-phone">
                         <i class="fa fa-phone" aria-hidden="true"></i>
                     </div>
-                    <p class="base__Headline03-sc-1tvbuqk-15 content-button-nav">Hotline 24/7</p>
+                    <p class="base__Headline03-sc-1tvbuqk-15 content-button-nav"> <a href="tel:0967041900">
+                        Hotline 24/7</a></p>
                 </div>
                 <div class="contact-dropdown">
                     <i class="fa fa-phone" aria-hidden="true"></i> Hotline 1:<a href="tel:0967041900">

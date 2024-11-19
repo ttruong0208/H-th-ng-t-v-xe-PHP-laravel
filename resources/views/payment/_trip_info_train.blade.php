@@ -1,3 +1,13 @@
+<style>
+.flex-column-wrap{
+    margin: auto; 
+}
+
+.flex-column-wrap p{
+   margin-bottom: 0px !important;
+}
+</style>
+
 <!-- Right top -->
 <div
     class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2">
@@ -28,7 +38,7 @@
 </div>
 <!-- Right bottom -->
 <div
-    class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2 mt-2">
+    class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mt-2">
     <div class="d-flex flex-column gap-3 w-100">
         <div class="fw-bold fs-5 mb-0 text-black">Thông tin chuyến đi</div>
         <div class="d-flex flex-column gap-3">
@@ -77,9 +87,9 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="d-flex position-relative w-100">
+                    {{-- <div class="d-flex position-relative w-100">
                         <div class="mx-auto d-grid w-100">
-                            <div class="d-flex pointer" data-bs-toggle="offcanvas" data-bs-target="#changeRight"
+                            <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeRight"
                                 aria-controls="changeRight">
                                 <div class="d-flex flex-column justify-content-between">
                                     <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
@@ -92,19 +102,15 @@
                                         <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg"
                                             alt="pickup-icon" width="12" height="12">
                                     </div>
-                                    <div class="d-flex" style="min-height: 24px;">
-                                        <div class="border-end border-light" style="border-width: 1px;"></div>
-                                        <div class="border-start border-light" style="border-width: 1px;"></div>
-                                    </div>
                                 </div>
                                 <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                    <div class="d-flex flex-column w-100">
+                                    <div class="d-flex flex-column w-100 flex-column-wrap">
                                         <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $departure_place }}</p>
                                     </div>
                                 </div>
                             </div>
                             <!-- end row -->
-                            <div class="d-flex pointer" data-bs-toggle="offcanvas" data-bs-target="#changeLeft"
+                            <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeLeft"
                                 aria-controls="changeLeft">
                                 <div class="d-flex flex-column justify-content-between">
                                     <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
@@ -123,11 +129,35 @@
                                     </div>
                                 </div>
                                 <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                    <div class="d-flex flex-column w-100">
+                                    <div class="d-flex flex-column w-100 flex-column-wrap">
                                         <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $arrival_place }}</p>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div> --}}
+                    <div class="div-pointer-new">
+                        <div class="left-pointer-new">
+                            <p class="fw-bold mb-0">{{ $segments['pickup_time'] }} {{formatDateTime($segments['pickup_date'], '(d/m)')}}</p>
+                        </div>
+                        <div class="center-pointer-new">
+                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg"
+                            alt="pickup-icon" width="12" height="12">
+                        </div>
+                        <div class="right-pointer-new">
+                            <p class="fw-bold mb-1 lh-1" style="font-size: 14px;">Ga {{ $departure_place }}</p>
+                        </div>
+                    </div>
+                    <div class="div-pointer-new">
+                        <div class="left-pointer-new">
+                            <p class="fw-bold mb-0">{{ $segments['dropoff_time'] }} {{formatDateTime($segments['dropoff_date'], '(d/m)')}}</p>
+                        </div>
+                        <div class="center-pointer-new">
+                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
+                            alt="dropoff-icon" width="12" height="12">
+                        </div>
+                        <div class="right-pointer-new">
+                            <p class="fw-bold mb-1 lh-1" style="font-size: 14px;">Ga {{ $arrival_place }}</p>
                         </div>
                     </div>
                     <!-- end row -->

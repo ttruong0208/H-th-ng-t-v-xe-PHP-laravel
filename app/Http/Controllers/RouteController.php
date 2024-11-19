@@ -590,6 +590,18 @@ class RouteController extends Controller
         ]);
     }
 
+    // TRAIN
+    public function planeRouteSearch()
+    {
+        return view("plane.plane_template", [
+            "list_areas" => [],
+            "person_type_list" =>  [],
+            'list_routes_train' => [],
+            'list_areas_train' => [],
+            'params' => (object)([]),
+        ]);
+    }
+    
     public function getSeatMap(Request $request)
     {
         $seatInfo = $request->all();

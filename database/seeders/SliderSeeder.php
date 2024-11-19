@@ -17,6 +17,7 @@ class SliderSeeder extends Seeder
         for($i = 0; $i <5;$i++){
             $banner = new Slider();
             $banner->slide_name = $faker->name;
+            $banner->status = 1;
             $banner->save();
         }
     }

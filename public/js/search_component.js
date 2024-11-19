@@ -397,7 +397,7 @@ const vn = {
 
 function convertToSlug(text) {
     return text
-        .toLowerCase()
+        ?.toLowerCase()
         .replace(/á|à|ả|ã|ạ|â|ấ|ầ|ẩ|ẫ|ậ|ă|ắ|ằ|ẳ|ẵ|ặ/g, "a")
         .replace(/é|è|ẻ|ẽ|ẹ|ê|ế|ề|ể|ễ|ệ/g, "e")
         .replace(/i|í|ì|ỉ|ĩ|ị/g, "i")
