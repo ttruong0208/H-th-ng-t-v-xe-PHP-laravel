@@ -28,6 +28,7 @@ var defaultUserData = {
         proportion: 100,
         numberType: 1,
         description: "Tử trên 10-59 tuổi vào ngày khởi hành",
+        selectedSeat: [],
     },
     child: {
         label: "Trẻ em",
@@ -37,6 +38,7 @@ var defaultUserData = {
         numberType: 2,
         description:
             "Từ trên 0-10 tuổi vào ngày khời hành, ưu đãi áp dụng cho công dân Việt Nam",
+        selectedSeat: [],
     },
     student: {
         label: "Sinh viên",
@@ -46,6 +48,7 @@ var defaultUserData = {
         numberType: 12,
         description:
             "Ưu đãi áp dụng cho sinh viên Việt Nam có đem theo Thẻ Sinh viên khi đi tàu",
+        selectedSeat: [],
     },
     seniors: {
         label: "Người cao tuổi",
@@ -54,6 +57,7 @@ var defaultUserData = {
         proportion: 85,
         numberType: 13,
         description: "Từ 60 tuổi trở lên vào ngày khởi hành",
+        selectedSeat: [],
     },
     unionMember: {
         label: "Công đoàn viên",
@@ -63,6 +67,7 @@ var defaultUserData = {
         numberType: 25,
         description:
             "Ưu đãi áp dụng cho công dân Việt Nam có đem theo Thẻ Đoàn vien hợp lệ",
+        selectedSeat: [],
     },
     totalUsers: 1,
 };
