@@ -64,9 +64,9 @@
         padding-left: 20px;
     }
 
-    .badge {
+    /* .badge {
         display: none;
-    }
+    } */
 
     .mb-1 .text-bg-success {
         display: none;

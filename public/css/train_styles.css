@@ -924,6 +924,17 @@
 .container-steps-train .wrap-steps-train {
     width: 100%;
     display: flex;
+    flex-direction: column
+}
+
+.container-list-user-chooose .item-user-choose {
+    cursor: pointer;
+}
+
+.container-list-user-chooose .item-user-choose.active {
+    background-color: white;
+    border: #0056b3 1px solid;
+    color: #000;
 }
 
 .wrap-steps-train .left-steps-train {
@@ -1026,6 +1037,11 @@
 
 .right-steps-train .wrap-coach-train span {
     font-size: 16px;
+}
+
+.right-steps-train .seat.active {
+    background-color: #aaaaaa;
+    border-radius: 8px;
 }
 
 .right-steps-train .wrap-coach-train {
