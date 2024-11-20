@@ -15,7 +15,8 @@
         ])
     </div>
     <div class="wrap-filter my-5">
-        <div class="sbay-widget-search"></div>
+        {{-- <div class="sbay-widget-search"></div> --}}
+        <?php include(public_path('planeWidget.php')); ?>
     </div>
 </div>
 @endsection
@@ -23,15 +24,15 @@
 <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
 <script type="text/javascript">  
-    var sbay_result_url = 'https://demo.sanwp.com/wpdemo/wltg/flight/?Request=';
-    var sbay_domain_connect = window.location.hostname;//'bun1.sbay.com.vn';
-    (function () {
-        var sbay_script_document = document.createElement("script");
-        sbay_script_document.type = "text/javascript"; sbay_script_document.async = true;
-        sbay_script_document.src =  "https://flight.sbaygroup.com/widget-search-flight.js";
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(sbay_script_document, s);
-    })();
+    // var sbay_result_url = 'https://demo.sanwp.com/wpdemo/wltg/flight/?Request=';
+    // var sbay_domain_connect = window.location.hostname;//'bun1.sbay.com.vn';
+    // (function () {
+    //     var sbay_script_document = document.createElement("script");
+    //     sbay_script_document.type = "text/javascript"; sbay_script_document.async = true;
+    //     sbay_script_document.src =  "https://flight.sbaygroup.com/widget-search-flight.js";
+    //     var s = document.getElementsByTagName("script")[0];
+    //     s.parentNode.insertBefore(sbay_script_document, s);
+    // })();
     
     // data load search component
     // #bus
