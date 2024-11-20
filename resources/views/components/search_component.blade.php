@@ -8,7 +8,7 @@
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button"
             role="tab" aria-controls="pills-plane" aria-selected="false"><i class="fa fa-plane"
-                aria-hidden="true"></i> <span>Máy bay</span></button>
+                aria-hidden="true"></i> <span> <a href="{{route('route.search.plane')}}">Máy bay</a></span></button>
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 3 ? 'active' : '' }}" id="pills-train-tab" data-bs-toggle="pill"
@@ -103,79 +103,8 @@
         </div>
     </div>
     <div class="tab-pane fade" id="pills-plane" role="tabpanel" aria-labelledby="pills-plane-tab" tabindex="0">
-    <div class="ant-row-flex search-widget-inner-content">
-            <div class="left-ant-row-flex">
-                <div class="wrap-left-ant-row-flex" style="position: relative;">
-                    <div class="departure-plane-flex flex-sum-left">
-                        <div class="custom-input-col custom-plane-from-input-col">
-                            <div class="custom-select-wrapper custom-plane-from-select-wrapper">
-                                <div class="custom-select-container custom-plane-from-select">
-                                    <div class="custom-input-container">
-                                        <div class="custom-icon-container">
-                                            <img class="custom-pickup-icon"
-                                                src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg"
-                                                alt="pickup-icon" width="24" height="24">
-                                        </div>
-                                        <div class="custom-input-section">
-                                            <input type="text" id="plane_from_input" placeholder="Nơi Xuất Phát"
-                                                data-testid="SearchWidget.plane_from"
-                                                data-id="SearchWidget.plane_from">
-                                        </div>
-                                    </div>
-                                    <ul class="custom-dropdown-menu plane-dropdown-menu">
-                                        <li class="custom-dropdown-item-group ">
-                                            <div class="custom-dropdown-item-group-title">Thành phố sân bay phổ
-                                                biến</div>
-                                            <ul class="custom-dropdown-item-list" id="dropdown_list_plane_from"></ul>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="custom-swap-container" id="plane_swap_button">
-                            <div class="custom-switch-icon-container">
-                                <i class="fa fa-exchange" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="destination-plane-flex flex-sum-left">
-                        <div class="custom-input-col custom-plane-to-input-col">
-                            <div class="custom-select-wrapper custom-plane-to-select-wrapper">
-                                <div class="custom-select-container custom-plane-to-select">
-                                    <div class="custom-input-container">
-                                        <div class="custom-icon-container">
-                                            <i class="fa-solid fa-location-dot"></i>
-                                        </div>
-                                        <div class="custom-input-section">
-                                            <input type="text" id="plane_to_input" placeholder="Nơi Đến"
-                                                data-testid="SearchWidget.plane_to" data-id="SearchWidget.plane_to">
-                                        </div>
-                                    </div>
-                                    <ul class="custom-dropdown-menu plane-dropdown-menu">
-                                        <li class="custom-dropdown-item-group">
-                                            <div class="custom-dropdown-item-group-title">Thành phố sân bay phổ
-                                                biến</div>
-                                            <ul class="custom-dropdown-item-list" id="dropdown_list_plane_to">
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="departure-plane-date flex-sum-left">
-                        <i class="fa fa-calendar" aria-hidden="true"></i> <input type="date" name=""
-                            value="{{ $params->dateTo ?? '' }}" class="date-input" placeholder="">
-                    </div>
-                    <div class="departure-plane-date-right flex-sum-left">
-                        <i class="fa fa-plus" aria-hidden="true"></i> <input type="text" name=""
-                            class="date-input" placeholder="Thêm ngày về">
-                    </div>
-                </div>
-            </div>
-            <div class="right-search-widget-inner-content">
-                <button>Tìm kiếm</button>
-            </div>
+        <div class="ant-row-flex search-widget-inner-content">
+            {{-- @include('plane.plane_template') --}}
         </div>
     </div>
     <div class="tab-pane fade {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel"

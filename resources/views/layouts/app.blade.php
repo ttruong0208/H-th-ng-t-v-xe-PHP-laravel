@@ -42,15 +42,13 @@
     </div>
 
     @include('layouts.footer')
-    <script>
-        // Hàm mở/đóng menu
-        function toggleMenuFilter() {
-            const sidebar = document.getElementById("sidebar-filter");
-            sidebar.classList.toggle("active-filter");
-        }
-        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-    </script>
+    @if (!Request::is('/'))
+        <div id="modal_loading">
+            <svg class="spinner" height="65px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+            </svg>
+        </div>
+    @endif
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
@@ -59,6 +57,21 @@
     @stack('page-scripts')
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
+    <script>
+        // Hàm mở/đóng menu
+        function toggleMenuFilter() {
+            const sidebar = document.getElementById("sidebar-filter");
+            sidebar.classList.toggle("active-filter");
+        }
+        $(document).on({
+            ajaxStart: function() {
+                $('#modal_loading').css('display', 'flex').addClass('is-visible'); // Hiển thị và thêm class
+            },
+            ajaxStop: function() {
+                $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
+            }
+        });
+    </script>
 </body>
 
 </html>

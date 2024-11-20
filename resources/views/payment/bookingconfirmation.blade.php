@@ -14,7 +14,7 @@
                     lại</a>
             </div>
             <!-- Main content layout -->
-            <div class="main-content d-flex gap-3">
+            <div class="main-content d-flex gap-3 ">
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
