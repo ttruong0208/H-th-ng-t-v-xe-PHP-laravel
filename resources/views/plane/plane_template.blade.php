@@ -27,7 +27,7 @@
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
     <script>
         // URL của proxy Laravel
-        var sbay_result_url = 'http://127.0.0.1:8000/planeWidget.php?Request=';
+        var sbay_result_url = 'https://vexere.sbaygroup.com/planeWidget.php?Request=';
         // var sbay_result_url = '/proxy-url?url=' + encodeURIComponent('https://demo.sanwp.com/wpdemo/wltg/flight/?Request=');
         var sbay_domain_connect = window.location.hostname;
 
