@@ -519,7 +519,7 @@ class RouteController extends Controller
 
         // Tính tổng số chuyến đi cho tất cả trang
         $totalAll = $res_routes['total']; // Lấy tổng từ phản hồi
-        // get slider 
+        // get slider
         $sliders = Slider::take(5)->get();
 
         return response()->json([
@@ -601,7 +601,7 @@ class RouteController extends Controller
             'params' => (object)([]),
         ]);
     }
-    
+
     public function getSeatMap(Request $request)
     {
         $seatInfo = $request->all();
