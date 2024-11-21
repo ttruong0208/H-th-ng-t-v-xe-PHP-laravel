@@ -9,8 +9,6 @@
     <input name="train_id" type="hidden" value="{{ (int) $route['train_id'] }}">
     <input name="physical_train_id" type="hidden" value="{{ (int) $route['physical_train_id'] }}">
 
-
-
     <div class="card-body-train">
         <div class="wizard-step-train active-train" id="step-{{ $key }}">
             <div class="trust-message-train">
@@ -50,9 +48,16 @@
                 @endforeach
             </div>
         </div>
-        <div class="container-steps-train" id="template-seat-{{ $route['train_id'] }}">
-            {{-- Load template here  --}}
-            <p class="fw-bold">Vui lòng chọn khoang tàu</p>
+        <div class="row mt-2 mb-2">
+            <div class="col-md-4 col-sm-12">
+                <ol class="list-group list-group-numbered list-group-item-action container-list-user-chooose">
+                    {{-- Load user type  --}}
+                </ol>
+            </div>
+            <div class="col-md-8 col-sm-12 container-steps-train" id="template-seat-{{ $route['train_id'] }}">
+                {{-- Load template here  --}}
+                <p class="fw-bold">Vui lòng chọn khoang tàu</p>
+            </div>
         </div>
     </div>
 </div>

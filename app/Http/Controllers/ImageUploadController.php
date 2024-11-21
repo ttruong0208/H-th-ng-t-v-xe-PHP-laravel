@@ -61,7 +61,6 @@ class ImageUploadController extends Controller
     {
         try {
             $data = $request->all();
-            dd('xxx');
             $slider = Slider::find($data['id']);
             $file = $data['file'];
 

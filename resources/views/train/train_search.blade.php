@@ -33,7 +33,7 @@
                         <div class="radio-group sort-options">
                             <label class="radio-wrapper checked">
                                 <span class="radio checked">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -42,7 +42,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="fare:asc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="fare:asc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -51,7 +51,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="fare:desc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="fare:desc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -60,7 +60,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:asc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:asc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -69,7 +69,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourGo:desc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:desc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -78,7 +78,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:asc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:asc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -87,7 +87,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input type="radio" name="radio-date-time" class="radio-input" value="hourCome:desc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:desc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -107,7 +107,7 @@
                                 <div class="filter-group filter-times">
                                     <div class="filter-header-container">
                                         <p class="filter-label">Giờ đi</p>
-                                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                        <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                     </div>
                                     <div class="filter-content">
                                         <div class="d-flex filter-time">
@@ -136,7 +136,7 @@
                                 <div class="filter-group filter-times">
                                     <div class="filter-header-container">
                                         <p class="filter-label">Giờ đến</p>
-                                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                        <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                     </div>
                                     <div class="filter-content">
                                         <div class="d-flex filter-time">
@@ -164,22 +164,19 @@
                             <div class="filter-group filter-price">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Giá vé</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="custom-group-info">
                                         <div class="custom-slider-container">
                                             <div class="custom-slider">
                                                 <div class="custom-slider-rail"></div>
-                                                <div class="custom-slider-track custom-slider-track-1"
-                                                    style="left: 0%; width: 100%;"></div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-1"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="0" style="left: 0%;">
+                                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                                    style="left: 0%;" tabindex="0">
                                                 </div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-2"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="2000000" style="left: 100%;">
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
+                                                    role="slider" style="left: 100%;" tabindex="0">
                                                 </div>
                                             </div>
                                         </div>
@@ -193,43 +190,41 @@
                             <div class="filter-group filter-seat-type">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Loại ghế / giường</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="group-items-b">
-                                        <label class="Filter_ACSeater ant-checkbox-wrapper-b"
-                                            style="margin: 10px; display:flex">
+                                        <label class="Filter_ACSeater ant-checkbox-wrapper-b" style="margin: 10px; display:flex">
                                             <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value=""
-                                                    id="allSeats">
+                                                <input class="ant-checkbox-input-b" id="allSeats" type="checkbox" value="">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Tất cả</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NGC">
+                                                <input class="ant-checkbox-input-b" type="checkbox" value="NGC">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Ngồi cứng</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NGM">
+                                                <input class="ant-checkbox-input-b" type="checkbox" value="NGM">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Ngồi mềm</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NAC">
+                                                <input class="ant-checkbox-input-b" type="checkbox" value="NAC">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Nằm khoang 4</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input type="checkbox" class="ant-checkbox-input-b" value="NAM">
+                                                <input class="ant-checkbox-input-b" type="checkbox" value="NAM">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Nằm khoang 6</span>
@@ -254,7 +249,7 @@
         </div>
     </div>
     <!-- Modal cảnh báo -->
-    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
+    <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
@@ -270,8 +265,25 @@
             </div>
         </div>
     </div>
+    <!-- Modal cảnh báo phải huỷ vé -->
+    <div aria-labelledby="modals-duplicate" class="modal fade" id="modals-duplicate" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="modals-duplicate">Thông báo</h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mt-2 mb-2">Vui lòng huỷ ghế đã chọn trước khi chọn vị trí mới</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <!-- Modal cảnh báo -->
-    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-min" tabindex="-1">
+    <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-min" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
@@ -315,30 +327,32 @@
     <script src="{{ asset('js/search_component.js') }}"></script>
 
     <script>
-        // lọc//
-        function openFilterModal() {
-            document.getElementById("filterModal").style.display = "block";
-        }
+        function resetSelectedSeatStore() {
+            const userData = JSON.parse(localStorage.getItem('selectedUser'));
 
-        function closeFilterModal() {
-            document.getElementById("filterModal").style.display = "none";
-        }
-
-        function openSortModal() {
-            document.getElementById("sortModal").style.display = "block";
-        }
-
-        function closeSortModal() {
-            document.getElementById("sortModal").style.display = "none";
-        }
-
-        window.onclick = function(event) {
-            if (event.target == document.getElementById("filterModal")) {
-                closeFilterModal();
-            } else if (event.target == document.getElementById("sortModal")) {
-                closeSortModal();
+            if (userData) {
+                Object.keys(userData).forEach(key => {
+                    if (userData[key]?.selectedSeat !== undefined) {
+                        userData[key].selectedSeat = Array.isArray(userData[key].selectedSeat) ? [] : {};
+                    }
+                });
+                localStorage.setItem('selectedUser', JSON.stringify(userData));
+                // console.log('Đã cập nhật dữ liệu:', userData);
+            } else {
+                console.log('Không tìm thấy dữ liệu trong localStorage.');
             }
         }
+
+        // Bắt sự kiện reload trang
+        window.addEventListener('beforeunload', (event) => {
+            if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+                localStorage.removeItem('listSeatChoosed');
+            }
+            resetSelectedSeatStore();
+        });
+
+        // Bắt sự kiện back và forward
+        window.addEventListener('popstate', resetSelectedSeatStore);
 
         $("#pills-train-tab").on("click", function(e) {
             let trainTo = localStorage.getItem("train_select_to");
@@ -441,7 +455,7 @@
 
             // action select train
             $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {
-                localStorage.removeItem('listSeatChoosed');
+                // localStorage.removeItem('listSeatChoosed');
                 let carriage = $(this);
                 $(".wrap-coupon-train").removeClass('active');
                 carriage.addClass('active');
@@ -452,30 +466,25 @@
 
                 let carriageId = carriage.data('physical-carriage-id');
                 console.log(trainId, carriageId);
-                $(`.card-body-train #template-seat-${trainId}`).html(`
-                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
-                        <div class="spinner-grow" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                `);
-                // /api/info/tau-hoa/seat-map
-                $.ajax({
-                    url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
-                    type: 'POST',
-                    data: {
-                        trainId,
-                        carriageId,
-                        _token: $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
-                    },
-                    error: function(xhr, status, error) {
-                        alert('Đã xảy ra lỗi: ' + error);
-                    }
-                });
 
+                // Tìm phần tử không có `data-carriage-number` và đặt trạng thái active
+                const itemNotData = $(`.item-user-choose:not([data-carriage-number])`).first();
+
+                if (itemNotData.length > 0) {
+                    $('.item-user-choose').removeClass('active');
+                    itemNotData.addClass('active');
+                } else {
+                    // Nếu tất cả đều có `data-carriage-number`, xử lý phần tử đầu tiên với `data-carriage-number` khớp
+                    const itemFirst = $(`.item-user-choose[data-carriage-number="${carriageNumber}"]`).first();
+
+                    if (itemFirst.length > 0) {
+                        $('.item-user-choose').removeClass('active');
+                        itemFirst.addClass('active');
+                        itemFirst.find('.seat-container').addClass('active');
+                    }
+                }
+
+                loadSeatMap(trainId, carriageNumber, carriageType, carriageName, carriageId);
             });
 
             $('[id^="ticket-step-collapse-"]').on('hidden.bs.collapse', function() {
@@ -485,6 +494,43 @@
                 loadSeatEl.html('<p class="fw-bold">Vui lòng chọn khoang tàu</p>');
             });
         });
+
+        function loadSeatMap(trainId, carriageNumber, carriageType, carriageName, carriageId) {
+            $(`.card-body-train #template-seat-${trainId}`).html(`
+                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
+                        <div class="spinner-grow" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                `);
+            // /api/info/tau-hoa/seat-map
+            $.ajax({
+                url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
+                type: 'POST',
+                data: {
+                    trainId,
+                    carriageId,
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+                    // Add tooltips
+                    $(`.card-body-train #template-seat-${trainId} [data-bs-toggle="tooltip"]`).each(function() {
+                        new bootstrap.Tooltip(this);
+                    });
+
+                    const activeUserItem = $('.item-user-choose.active');
+                    if (activeUserItem) {
+                        let seat = $(`.card-body-train #template-seat-${trainId}`).find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
+                        seat.addClass('active');
+                        seat.find('.seat-container').addClass('seat-selected');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert('Đã xảy ra lỗi: ' + error);
+                }
+            });
+        }
 
         document.addEventListener('DOMContentLoaded', function() {
             // Lấy tất cả các phần tử carousel
@@ -540,8 +586,21 @@
             if (targetSelector.includes('ticket-step-collapse')) {
                 $currentCollapse.on('shown.bs.collapse', function() {
                     button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
+                    let containerList = $currentCollapse.find(".container-list-user-chooose");
+                    // console.log(containerList);
+                    resetSelectedSeatStore();
+                    handleRenderTypeUser(containerList);
                 });
                 $currentCollapse.on('hidden.bs.collapse', function() {
+                    $('.right-total-train').text("");
+                    $('.left-seat-train').text("");
+                    $('.right-total-amount-train').addClass('d-none');
+
+                    const container = $('.container-list-user-chooose');
+                    container.empty(); // Xóa danh sách cũ
+
+                    let listSeatChoosed = {};
+                    localStorage.removeItem('listSeatChoosed');
                     button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
                 });
             }
@@ -638,6 +697,300 @@
                 minimumFractionDigits: 3,
                 maximumFractionDigits: 3
             }) + 'đ';
+        }
+
+        // Choose item location seat
+        $('.container-steps-train').on('click', '.seat-container', function() {
+            let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
+            const bookingCode = $('.wrap-steps-train').data('booking-code');
+            let seatItem = $(this);
+            if ($(this).data('disabled') === 'true') return;
+            const seatCode = seatItem.data('seat-code');
+            const seatFare = parseInt(seatItem.data('fare-seat'));
+            const fullCode = seatItem.data('full-code');
+            const seatType = seatItem.data('seat-type');
+            const seatTypeId = seatItem.data('seat-type-id');
+            const carriageNumber = seatItem.data('carriage-number');
+            const carriageTypeApp = seatItem.data('carriage-type-app');
+            const carriageNameApp = seatItem.data('carriage-name-app');
+            const ticketId = seatItem.data('ticket-id');
+            const physicalSeatId = seatItem.data('physical-seat-id');
+            const physicalCarriageId = seatItem.data('physical-carriage-id');
+            const discountDepartureStation = $('input[name="discount_departure_station"]').val();
+            const discountArrivalStation = $('input[name="discount_arrival_station"]').val();
+            const trainNumber = $('input[name="train_number"]').val();
+            const pickupTime = $('input[name="pickup_time"]').val();
+            const pickupDate = $('input[name="pickup_date"]').val();
+            const departureDate = $('input[name="departure_date"]').val();
+            const pickupDateCode = $('input[name="pickup_date_code"]').val();
+            const trainId = $('input[name="train_id"]').val();
+            const physicalTrainId = $('input[name="physical_train_id"]').val();
+
+            const startPoint = localStorage.getItem("train_select_from");
+            const endPoint = localStorage.getItem("train_select_to");
+
+            if (seatItem.hasClass('seat-selected')) {
+                delete listSeatChoosed[ticketId];
+                seatItem.removeClass('seat-selected');
+                localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
+                updateTotalAndSeats();
+
+                const currentIndex = $('.item-user-choose.active').data('user-index');
+                const currentUser = $('.item-user-choose.active').data('user-key');
+
+                userPresent[currentUser].selectedSeat = userPresent[currentUser].selectedSeat.filter(
+                    seat => seat.index !== currentIndex
+                );
+
+                const activeItem = $(`.item-user-choose[data-user-key="${currentUser}"][data-user-index="${currentIndex}"]`);
+                activeItem.removeAttr('data-ticket-id');
+                activeItem.removeAttr('data-train-id');
+                activeItem.removeAttr('data-carriage-number');
+                activeItem.removeAttr('data-carriage-type');
+                activeItem.removeAttr('data-carriage-name');
+                activeItem.removeAttr('data-carriage-id');
+
+                activeItem.find('.seat-info-status').text(`Chưa chọn ghế`);
+                activeItem.find('.carriage-info').hide();
+                localStorage.setItem('selectedUser', JSON.stringify(userPresent));
+                // Cannot delete this func
+                // const seatData = {
+                //     ticketId: ticketId,
+                //     bookingCode: bookingCode,
+                //     trainId,
+                //     physicalSeatId: physicalSeatId,
+                //     physicalCarriageId: physicalCarriageId,
+                //     physicalTrainId
+                // };
+                // $.ajax({
+                //     url: `/api/booking/release-seat`,
+                //     type: 'POST',
+                //     data: {
+                //         seat: seatData,
+                //         _token: $('meta[name="csrf-token"]').attr('content')
+                //     },
+                //     success: function(response) {
+                //         if (response.error) {
+                //             alert('Đã xảy ra lỗi: ' + response.error);
+                //         }
+                //         if (response.lockSeat.status !== 1) {
+                //             alert("Huỷ khoá ghế bị lỗi, Vui lòng liên hệ hỗ trợ");
+                //         } else {
+                //             console.log(response);
+                //             delete listSeatChoosed[seatCode];
+                //             seatItem.removeClass('seat-selected');
+                //         }
+                //     },
+                //     error: function(xhr, status, error) {
+                //         alert('Đã xảy ra lỗi: ' + error);
+                //     }
+                // });
+
+            } else {
+                if (Object.keys(listSeatChoosed).length < $('.item-user-choose').length) {
+                    const activeUserItem = $('.item-user-choose.active');
+                    const selectedKey = activeUserItem.attr('data-user-key');
+                    const selectedTicketId = activeUserItem.attr('data-ticket-id');
+                    const selectedType = activeUserItem.attr('data-number-type');
+
+                    const seatData = {
+                        from: startPoint,
+                        seatCode,
+                        to: endPoint,
+                        fareSeat: seatFare,
+                        fullCode: fullCode,
+                        seatType: seatType,
+                        seatTypeId: seatTypeId,
+                        carriageNumber: carriageNumber,
+                        type: selectedType,
+                        custommerType: activeUserItem.data('customer-type'),
+                        proportion: activeUserItem.data('proportion'),
+                        ticketId: ticketId,
+                        physicalSeatId: physicalSeatId,
+                        physicalCarriageId: physicalCarriageId,
+                        bookingCode: bookingCode,
+                        carriageTypeApp,
+                        carriageNameApp,
+                        discountDepartureStation,
+                        discountArrivalStation,
+                        trainNumber,
+                        pickupTime,
+                        pickupDate,
+                        departureDate,
+                        pickupDateCode,
+                        trainId,
+                        physicalTrainId
+                    };
+                    // Check duplicate seat item selected
+                    const existingSeat = Object.keys(listSeatChoosed).find(
+                        key => key == selectedTicketId
+                    );
+
+                    if (existingSeat) {
+                        $('#modals-duplicate').modal('show');
+                        return 0;
+                    } else {
+                        listSeatChoosed[ticketId] = seatData;
+                        $.ajax({
+                            url: `/api/discount/tau-hoa`,
+                            type: 'POST',
+                            data: {
+                                seat: seatData,
+                                _token: $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                if (response.error) {
+                                    alert('Đã xảy ra lỗi: ' + response.error);
+                                } else {
+                                    // Get discount value & signature
+                                    if (response && response.discount_calculation) {
+                                        seatData.signature = response.discount_calculation.signature;
+                                        seatData.discountFare = (response.discount_calculation.train_fare != seatData.fareSeat) ? response
+                                            .discount_calculation.train_fare : seatData.fareSeat;
+                                    }
+                                    // Update UI
+                                    seatItem.addClass('seat-selected');
+                                    localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
+                                    updateTotalAndSeats();
+
+                                    // // console.log(listSeatChoosed);
+                                    const currentIndex = $('.item-user-choose.active').data('user-index');
+                                    const currentUser = $('.item-user-choose.active').data('user-key');
+
+                                    if (userPresent[currentUser]) {
+                                        const newSeat = {
+                                            index: currentIndex,
+                                            seatCode,
+                                            carriage: seatData.carriageNumber,
+                                            fare: seatData.discountFare,
+                                            ticketId: seatData.ticketId,
+                                        };
+                                        userPresent[currentUser].selectedSeat.push(newSeat);
+                                    }
+                                    // Lưu ghế đã chọn vào `userPresent`
+                                    // console.log(userPresent);
+                                    const activeItem = $(`.item-user-choose[data-user-key="${currentUser}"][data-user-index="${currentIndex}"]`);
+                                    console.log("Full code", fullCode);
+                                    // Set data reload page
+                                    activeItem.attr('data-ticket-id', ticketId);
+                                    activeItem.attr('data-train-id', trainId);
+                                    activeItem.attr('data-carriage-number', carriageNumber);
+                                    activeItem.attr('data-carriage-type', carriageTypeApp);
+                                    activeItem.attr('data-carriage-name', carriageNameApp);
+                                    activeItem.attr('data-carriage-id', physicalCarriageId);
+                                    // Change text
+                                    activeItem.find('.seat-info-status').text(`Ghế ${seatCode}`);
+                                    activeItem.find('.carriage-info').show().text(`Toa ${carriageNumber}`);
+                                    localStorage.setItem('selectedUser', JSON.stringify(userPresent));
+                                    // Active class to item
+                                    changeActiveSeat(activeItem);
+                                    // // Xử lý chuyển sang người dùng tiếp theo
+                                    const listIndex = $('.item-user-choose').index($('.item-user-choose.active'));
+                                    const nextIndex = listIndex + 1;
+                                    if (nextIndex < $('.item-user-choose').length) {
+                                        // Nếu có người tiếp theo, chuyển active sang người đó
+                                        $('.item-user-choose').removeClass('active');
+                                        $('.item-user-choose').eq(nextIndex).addClass('active');
+                                        changeActiveSeat($('.item-user-choose').eq(nextIndex));
+                                    } else {
+                                        // Trường hợp nhảy đến người cuối cùng
+                                    }
+                                    // console.log(`Ghế ${seatCode} đã được chọn cho user: ${currentUser}`);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                alert('Đã xảy ra lỗi: ' + error);
+                            }
+                        });
+                    }
+                } else {
+                    $('#modals-warning').modal('show');
+                }
+            }
+        });
+        // Total fare
+        function updateTotalAndSeats() {
+            let total = 0;
+            let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
+            const selectedSeats = Object.keys(listSeatChoosed);
+            const seatValues = Object.values(listSeatChoosed);
+            const seatNumbers = seatValues
+                .map(seat => `${seat.seatCode}-Toa ${seat.carriageNumber}`)
+                .join(', '); // Nối các ghế bằng dấu ','
+            // Tính tổng giá
+            total = seatValues.reduce((sum, seat) => sum + seat.discountFare, 0);
+
+            let totalStr = total.toLocaleString('vi-VN', {
+                style: 'decimal',
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            }) + 'đ';
+
+            if (selectedSeats.length > 0) {
+                $('.right-total-amount-train').removeClass('d-none').addClass('d-flex');
+                $('.right-total-train').text(totalStr);
+                $('.left-seat-train').text(seatNumbers);
+            } else {
+                $('.right-total-amount-train').addClass('d-none');
+            }
+        }
+
+        function handleRenderTypeUser(selector = $(".container-list-user-chooose")) {
+            const container = selector;
+            container.empty(); // Xóa danh sách cũ
+            for (const key in userPresent) {
+                if (!userPresent[key].selectedSeat) {
+                    userPresent[key].selectedSeat = []; // Dữ liệu ghế ban đầu
+                }
+
+                const userType = userPresent[key];
+                for (let index = 0; index < userType.valuePrefix; index++) {
+                    let count = index + 1;
+                    const dataHTML = `
+                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose"
+                        data-user-index="${index}"
+                        data-user-key="${key}"
+                        data-number-type="${userType.numberType}-${count}"
+                        data-proportion="${userType.proportion}"
+                        data-customer-type="${userType.dataCustomerType}">
+                        <div class="ms-2 me-auto">
+                            <div class="fw-bold title-seat">${userType.label} ${count}</div>
+                            <span class="seat-info-status">Chưa chọn ghế</span>
+                        </div>
+                        <span class="badge bg-primary rounded-pill carriage-info"></span>
+                    </li>`;
+                    selector.append(dataHTML);
+                }
+            }
+            selector.find('.item-user-choose').first().addClass('active');
+        }
+        // onClick in item user type
+        $('.container-list-user-chooose').on('click', '.item-user-choose', function() {
+            // Cập nhật trạng thái active
+            $('.item-user-choose').removeClass('active');
+            $(this).addClass('active');
+            let carriageNumber = $(this).attr('data-carriage-number');
+            let trainId = $(this).attr('data-train-id');
+            let carriageTypeApp = $(this).attr('data-carriage-type');
+            let carriageNameApp = $(this).attr('data-carriage-name');
+            let physicalCarriageId = $(this).attr('data-carriage-id');
+
+            if (carriageNumber && carriageTypeApp && carriageNameApp && physicalCarriageId) {
+                if ($(".wrap-steps-train").attr('data-carriage-number') != carriageNumber) {
+                    $(".wrap-coupon-train").removeClass('active');
+                    $(`.wrap-coupon-train[data-carriage-number=${carriageNumber}]`).addClass('active');
+                    loadSeatMap(trainId, carriageNumber, carriageTypeApp, carriageNameApp, physicalCarriageId);
+                }
+                changeActiveSeat($(this));
+            }
+        });
+        // add class active seat
+        function changeActiveSeat(element) {
+            $(".wrap-steps-train .seat").removeClass('active');
+            let ticketId = element.attr('data-ticket-id');
+            let seat = $(".wrap-steps-train").find(`.seat[data-ticket-id="${ticketId}"]`);
+            seat.addClass('active');
+            seat.find('.seat-container').addClass('seat-selected');
         }
     </script>
 
