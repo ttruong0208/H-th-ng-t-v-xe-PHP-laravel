@@ -255,25 +255,28 @@
         localStorage.removeItem('selectedUser');
 
         function handleChangeStatusBooking(order_code, status) {
-            console.log(order_code, status);
-            $.ajax({
-                    url: '{{ route('booking.train.update') }}',
-                    type: 'POST',
-                    data: {
-                        status: status,
-                        order_code: order_code
-                    },
+            fetch('{{ route('booking.train.update') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Đảm bảo rằng bạn đang gửi token CSRF để tránh lỗi CSRF
+                },
+                body: JSON.stringify({
+                    status: status,
+                    order_code: order_code
                 })
-                .done((data) => {
-                    if (data.code == 200) {
-                        localStorage.removeItem("countdownEndTime");
-                        window.location.href = data.url;
-                        // console.log(data.url);
-
-                    } else {
-                        console.info(data.message);
-                    }
-                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code == 200) {
+                    localStorage.removeItem("countdownEndTime");
+                    window.location.href = data.url;
+                    // console.log(data.url);
+                } else {
+                    console.info(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
         }
 
         // tự động check thanh toán 10s/1 lần
