@@ -40,6 +40,7 @@ body {
     -webkit-box-align: center;
     align-items: center;
     max-width: 400px;
+    margin: unset !important;
 }
 
 .right-header {
@@ -1437,4 +1438,32 @@ a {
     border-radius: 50%; 
     overflow: hidden; 
     object-fit: cover; 
+}
+
+#plane_template .nav-tabs{
+    display: none;
+}
+
+body .material-icons-wrapper.md-20{
+    margin: unset !important;
+}
+
+#plane_template .container{
+    max-width: 1062px;
+}
+
+#plane_template .fl{
+    width: -webkit-fill-available !important;
+}
+
+#plane_template{
+    font-family: emoji !important;
+}
+
+#plane_template .lb-input-month{
+    right: 0px !important;
+}
+
+#plane_template .mr15{
+    margin-right: 0px !important;
 }
