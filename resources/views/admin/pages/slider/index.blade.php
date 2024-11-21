@@ -48,8 +48,8 @@
                                                 <td>
                                                     <div class="col-xl-6 p-1" >
                                                         <div class="text-center">
-                                                            <a type="submit" class="btn btn-primary waves-effect waves-light btn-sm Image_change" name="btn_register_1">Thay đổi</a>
-                                                            <a type="submit" class="btn btn-danger waves-effect waves-light btn-sm Delete_image" id="btn_del_1" >Xóa</a>
+                                                            <a type="submit" class="btn btn-primary waves-effect waves-light btn-sm Image_change my-2" name="btn_register_1">Thay đổi</a>
+                                                            <a type="submit" class="btn btn-danger waves-effect waves-light btn-sm Delete_image my-2" id="btn_del_1" >Xóa</a>
                                                         </div>
                                                     </div>
                                                 </td>
