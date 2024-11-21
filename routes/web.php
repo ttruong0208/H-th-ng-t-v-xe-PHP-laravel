@@ -91,7 +91,53 @@ Route::prefix('/route-search')->group(function () {
     Route::get('/tau-hoa', [RouteController::class, 'trainRouteSearch'])->name('route.search.train');
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
     Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
+    Route::get('/plane-rs', function () {
+        return view('plane.plane_result');
+    })->name('route.search.planeResult');
+
 });
+
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Request;
+
+// Proxy cho file script
+Route::get('/proxy-script', function () {
+    $scriptUrl = 'https://flight.sbaygroup.com/widget-search-flight.js';
+
+    try {
+        $response = Http::get($scriptUrl);
+        // Thay thế nội dung URL trong script
+        $content = str_replace(
+            'https://flight.sbaygroup.com',
+            '/proxy-url?url=https://flight.sbaygroup.com',
+            $response->body()
+        );
+
+        return response($content, $response->status())
+            ->header('Content-Type', 'application/javascript');
+    } catch (\Exception $e) {
+        return response("Error fetching script: " . $e->getMessage(), 500);
+    }
+});
+
+// Proxy để gọi các URL khác
+Route::get('/proxy-url', function (Request $request) {
+    $targetUrl = $request->query('url');
+
+    if (!$targetUrl) {
+        return response("Missing URL parameter.", 400);
+    }
+
+    try {
+        $response = Http::get($targetUrl);
+
+        return response($response->body(), $response->status())
+            ->header('Content-Type', $response->header('Content-Type', 'application/json'));
+    } catch (\Exception $e) {
+        return response("Error fetching URL: " . $e->getMessage(), 500);
+    }
+});
+
 
 
 Route::any('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
