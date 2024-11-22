@@ -1,116 +1,97 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi Tiết Đặt Vé Của Bạn - Đại Lý Vé Xe</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            color: #333;
-            background-color: #fff7e6;
-            line-height: 1.8;
-        }
-        .container {
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 30px;
-            background-color: #fff;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border: 2px solid #ffd700;
-        }
-        .header {
-            text-align: center;
-            padding-bottom: 20px;
-        }
-        .header img {
-            width: 120px;
-        }
-        h1 {
-            color: #d4af37;
-            margin-bottom: 20px;
-            font-size: 1.8em;
-        }
-        .section-title {
-            font-size: 1.4em;
-            margin: 20px 0 10px;
-            color: #d4af37;
-            border-bottom: 2px solid #ffd700;
-            padding-bottom: 5px;
-        }
-        .info-item {
-            margin: 15px 0;
-            padding: 15px;
-            background: #fff2cc;
-            border-left: 5px solid #ffd700;
-            border-radius: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .label {
-            font-weight: bold;
-            color: #555;
-        }
-        .value {
-            color: #000;
-            font-size: 1.1em;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 0.95em;
-            color: #555;
-        }
-        .contact-button {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            background-color: #ffd700;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .contact-button:hover {
-            background-color: #d4af37;
-        }
-    </style>
-</head>
-<body>
+<body
+    style="margin: 0; padding: 0; font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #333333; background-color: #f0f0f0;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%"
+        style="max-width: 600px; margin: 20px auto; background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); overflow: hidden;">
+        <!-- Header -->
+        <tr>
+            <td style="padding: 20px; background-color: {{ $data[0]['status'] == 'Đã hủy' ? '#898989' : '#FFCC00' }}; text-align: center; color: #ffffff;">
+                <h1 style="margin: 0; font-size: 28px; font-weight: bold;">SBAY</h1>
+                <p style="margin: 5px 0 0; font-size: 18px;">THÔNG TIN ĐẶT VÉ</p>
+            </td>
+        </tr>
+        <!-- Body -->
+        <tr>
+            <td style="padding: 20px;">
+                <p style="text-align: center; font-size: 16px; margin-bottom: 20px;">Cảm ơn bạn đã đặt vé qua dịch vụ của chúng tôi.<br>Chúc bạn có chuyến đi vui vẻ!</p>
 
-<div class="container">
-    <div class="header">
-        <img src="{{ asset('images/logo-svexere.svg')}}"alt="logo"> >
-        <h1>Chi Tiết Đặt Vé Của Bạn</h1>
-    </div>
+                <!-- Thông tin chuyến tàu -->
+                <table border="0" cellpadding="10" cellspacing="0" width="100%"
+                    style="margin-bottom: 20px; background-color: #f9f9f9; border-radius: 5px;">
+                    <tr>
+                        <td colspan="2" style="font-size: 18px; font-weight: bold; color: #4a90e2;">🚌 THÔNG TIN CHUYẾN</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 40%; font-weight: bold;">Mã đặt chỗ:</td>
+                        <td>{{ $data[0]['booking_id'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Trạng thái:</td>
+                        <td>{{ $data[0]['description'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Điểm khởi hành:</td>
+                        <td>{{ $data[0]['from'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Điểm đến:</td>
+                        <td>{{ $data[0]['to'] }}</td>
+                    </tr>
+                </table>
 
-    <div class="section-title">Thông Tin Đặt Vé</div>
-    <div class="info-item"><span class="label">Mã Booking:</span> <span class="value">{{ $data[0]['booking_id'] }}</span></div>
-    <div class="info-item"><span class="label">Mã Đặt Chỗ:</span> <span class="value">{{ $data[0]['code'] }}</span></div>
-    <div class="info-item"><span class="label">Trạng Thái:</span> <span class="value">{{ $data[0]['description'] }}</span></div>
-    <div class="info-item"><span class="label">Số Ghế:</span> <span class="value">{{ $data[0]['seats'] }}</span></div>
-    <div class="info-item"><span class="label">Giá Vé:</span> <span class="value">{{ number_format($data[0]['fare'], 0, ',', '.') }} VND</span></div>
-    <div class="info-item"><span class="label">Tổng Giá:</span> <span class="value">{{ number_format($data[0]['amount_booking'], 0, ',', '.') }} VND</span></div>
-    <div class="info-item"><span class="label">Điểm Khởi Hành:</span> <span class="value">{{ $data[0]['from'] }}</span></div>
-    <div class="info-item"><span class="label">Điểm Đến:</span> <span class="value">{{ $data[0]['to'] }}</span></div>
+                <!-- Thông tin vé -->
+                <table border="0" cellpadding="10" cellspacing="0" width="100%"
+                    style="margin-bottom: 20px; background-color: #f9f9f9; border-radius: 5px;">
+                    <tr>
+                        <td colspan="2" style="font-size: 18px; font-weight: bold; color: #4a90e2;">🎫 THÔNG TIN VÉ</td>
+                    </tr>
+                    <tr>
+                        <td style="width: 40%; font-weight: bold;">Số ghế:</td>
+                        <td>{{ $data[0]['seats'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Giá vé:</td>
+                        <td>{{ formatCurrency($data[0]['fare']) }} </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Tổng giá:</td>
+                        <td>{{ formatCurrency($data[0]['amount_booking']) }}</td>
+                    </tr>
+                </table>
 
-    <div class="section-title">Thông Tin Khách Hàng</div>
-    <div class="info-item"><span class="label">Tên Khách Hàng:</span> <span class="value">{{ $data[0]['customer']['name'] }}</span></div>
-    <div class="info-item"><span class="label">Số Điện Thoại:</span> <span class="value">{{ $data[0]['customer']['phone'] }}</span></div>
-    <div class="info-item"><span class="label">Email:</span> <span class="value">{{ $data[0]['customer']['email'] }}</span></div>
-    <div class="info-item"><span class="label">Giờ Đón:</span> <span class="value">{{ $data[0]['ticket']['detail_info'][0]['pickup_time'] }}</span></div>
-    <div class="info-item"><span class="label">Điểm Trả Khách:</span> <span class="value">{{ $data[0]['ticket']['detail_info'][0]['drop_off_info'] }}</span></div>
-
-    <div class="footer">
-        Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi!<br>
-        Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi.
-        <div>
-            <a href="https://example.com/contact" class="contact-button">Liên Hệ Chúng Tôi</a>
-        </div>
-    </div>
-</div>
-
+                <!-- Thông tin khách hàng -->
+                <table border="0" cellpadding="10" cellspacing="0" width="100%"
+                    style="margin-bottom: 20px; background-color: #f9f9f9; border-radius: 5px;">
+                    <tr>
+                        <td colspan="2" style="font-size: 18px; font-weight: bold; color: #4a90e2;">🚌 THÔNG TIN CHUYẾN </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 40%; font-weight: bold;">Mã đặt chỗ:</td>
+                        <td>{{ $data[0]['booking_id'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Trạng thái:</td>
+                        <td>{{ $data[0]['description'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Điểm khởi hành:</td>
+                        <td>{{ $data[0]['from'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Điểm đến:</td>
+                        <td>{{ $data[0]['to'] }}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Thời gian đón:</td>
+                        <td>{{ formatDateTime($data[0]['pickup_time'])}}</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+        <!-- Footer -->
+        <tr>
+            <td style="padding: 20px; text-align: center; background-color: #f0f0f0; font-size: 14px; color: #555555;">
+                Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi. Nếu bạn có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi qua email hoặc số điện thoại hỗ trợ.
+            </td>
+        </tr>
+    </table>
 </body>
-</html>
