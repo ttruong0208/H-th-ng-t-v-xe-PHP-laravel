@@ -1094,7 +1094,18 @@
     }
 }
 
+@media (max-width: 850px) {
+    #plane_template .container{
+        width: 100%;
+    }
+    #plane_template .lb-input-month{
+       position: relative;
+       margin: unset;
+    }
+}
+
 @media (max-width: 1045px) {
+   
     .slider-handle {
         width: 15px !important;
         height: 15px !important;
@@ -1125,6 +1136,12 @@
         display: block;
     }
 
+}
+
+@media (max-width: 1150px) {
+    #plane_template .container{
+        width: 100%;
+    }
 }
 
 @media (max-width: 1400px) {
