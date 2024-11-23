@@ -8,7 +8,7 @@
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button"
             role="tab" aria-controls="pills-plane" aria-selected="false"><i class="fa fa-plane"
-                aria-hidden="true"></i> <span> <a href="{{route('route.search.plane')}}">Máy bay</a></span></button>
+                aria-hidden="true"></i> <span>Máy bay</span></button>
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 3 ? 'active' : '' }}" id="pills-train-tab" data-bs-toggle="pill"
@@ -239,4 +239,44 @@
 </div>
 @push('page-scripts')
 <script src="{{ asset('js/search_train_user.js') }}"></script>
+<script>
+    $(document).ready(function() {
+        $('#pills-plane-tab').click((event) => {
+            // Lấy path hiện tại
+            event.preventDefault();
+            var currentPath = window.location.pathname;
+
+            // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
+            if (currentPath === '/route-search/may-bay') {
+                return;
+            } else {
+                window.location.href = '/route-search/may-bay';
+            }
+        });
+
+        // 
+        $('#pills-train-tab').click((event) => {
+            event.preventDefault();
+            // Lấy path hiện tại
+            var currentPath = window.location.pathname;
+
+            // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
+            if (currentPath === '/route-search/may-bay') {
+                window.location.href = '/route-search/tau-hoa';
+            }
+        });
+        
+        // 
+        $('#pills-bus-tab').click((event) => {
+            event.preventDefault();
+            // Lấy path hiện tại
+            var currentPath = window.location.pathname;
+
+            // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
+            if (currentPath === '/route-search/may-bay') {
+                window.location.href = '/route-search/xe-khach';
+            }
+        });
+    })
+</script>
 @endpush

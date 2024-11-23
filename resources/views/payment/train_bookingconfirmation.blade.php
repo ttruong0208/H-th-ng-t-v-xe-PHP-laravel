@@ -83,7 +83,7 @@
                                                 <select class="form-select seat-select" id="seat-{{ $seatId }}" name="passengers[{{ $i }}][seat]">
                                                     @foreach ($seatList as $key => $seatOption)
                                                         <option {{ $key == $seatId ? 'selected' : '' }} value="{{ $key }}">
-                                                            (Ghế {{ $key }} - Toa {{ $seatOption['carriageNumber'] }})
+                                                            (Ghế {{ $seatOption['seatCode'] }} - Toa {{ $seatOption['carriageNumber'] }})
                                                         </option>
                                                     @endforeach
                                                 </select>
@@ -508,6 +508,7 @@
 
             $('#btn_back').on('click', function(){
                 localStorage.removeItem("countdownEndTimeTrain");
+                localStorage.removeItem("listSeatChoosed");
                 window.history.back();
             })
 
@@ -530,6 +531,7 @@
                 if (timeLeft <= 0) {
                     $('#time_train_left').text("Đã hết thời gian!");
                     localStorage.removeItem("countdownEndTimeTrain");
+                    localStorage.removeItem("listSeatChoosed");
                     clearInterval(interval);
                     window.history.back();
                 } else {

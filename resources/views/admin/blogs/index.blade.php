@@ -95,9 +95,9 @@
                             <a href="{{ route('admin.blogs.edit', $post->id) }}" class="hover:text-info">
                                 <img src="{{ asset('/template/admin/assets/images/icons/ic_edit.svg') }} " alt="Icon">
                             </a>
-                            <button class="hover:text-primary detailModal" data-id="{{ $post->id }}">
-                                <img src="{{ asset('/template/admin/assets/images/icons/ic_detail.svg') }} " alt="Icon">
-                            </button>
+                            <a href="{{ route('blog.content', ['slug' => $post->slug]) }}" class="hover:text-info">
+                                <img src="{{ asset('/template/admin/assets/images/icons/ic_detail.svg') }}" alt="Icon">
+                            </a>
                             <button class="hover:text-danger deleteModal" data-id="{{ $post->id }}">
                                 <img src="{{ asset('/template/admin/assets/images/icons/ic_delete_1.svg') }} " alt="Icon">
                             </button>
@@ -128,7 +128,7 @@
             <p class="badge capitalize badge-outline-primary" id="modal-type" style="margin-right:10px;">danh mục</p>
             <div class="flex items-center justify-center" id="statusBadge">
                 Trạng thái
-            </div>
+            </div><img src="http://127.0.0.1:8000/template/admin/assets/images/icons/ic_detail.svg " alt="Icon">
         </div>
         <img id="modal-image" src="https://via.placeholder.com/800x400" alt="Blog Image" class="w-full h-auto rounded-lg my-3">
         <div id="modal-content">Nội dung sẽ hiển thị ở đây.</div>

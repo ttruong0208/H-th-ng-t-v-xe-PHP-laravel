@@ -370,14 +370,16 @@ class BookingController extends Controller
             ], 500);
         }
         $seatMaps = [];
-        // Toa tàu
-        $seatInfo['carriages'] = json_decode($seatInfo['carriages'], true);
         // Vị trí đón trả, thời gian
         $seatInfo['segments'] = json_decode($seatInfo['segments'], true);
         // List ghế
         $seatInfo['seatList'] = $this->refactorSeats($seatInfo);
-        // dd($seatInfo);
         $uniqueCarriageIds = array_unique(array_column($seatInfo['seatList'], 'physicalCarriageId'));
+         // Toa tàu
+        $seatInfo['carriages'] = array_filter(json_decode($seatInfo['carriages'], true), function ($carriage) use ($uniqueCarriageIds) {
+            return in_array($carriage['physical_carriage_id'], $uniqueCarriageIds);
+        });
+        // dd($seatInfo['carriages']);
         $urlSeatMap = $this->route_url . "/v2/agent/train/seat_map";
         foreach ($uniqueCarriageIds as $carriageId) {
             $res = Http::withToken($token)->post($urlSeatMap, [
