@@ -101,7 +101,7 @@
 
 /* tab content*/
 .tab-content {
-    max-height: calc(100vh - 200px);
+    max-height: calc(100vh - 185px);
     overflow-y: auto;
 }
 
@@ -217,6 +217,11 @@
     transition: background-color 0.3s ease;
 }
 
+.navigation-button-custom.nav-link.active {
+    background:none;
+    border: 2px #0d6efd solid;
+}
+
 .navigation-button-custom-active {
     color: #fff;
 }
@@ -226,12 +231,12 @@
     scroll-behavior: smooth;
     overflow: auto;
     padding-bottom: 10px;
-
+    flex-wrap: nowrap;
 }
 
 .coupon-container-train .locomotive {
     width: 90px;
-    height: 92px;
+    /* height: 92px; */
     min-width: 94px;
     background-color: #c8c8c9;
     padding: 10px;
@@ -345,7 +350,7 @@
     display: flex;
     text-align: center;
     overflow: auto;
-    width: 500px;
+    /* width: 500px; */
 }
 
 .wrap-coach-train .coach-train {

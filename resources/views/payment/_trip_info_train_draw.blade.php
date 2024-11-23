@@ -2,7 +2,7 @@
 <!-- Chi tiết chuyến đi-->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="tripDetailsRight" aria-labelledby="tripDetailsRightLabel"
     style="width: 560px;">
-    <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+    <div class="d-flex flex-row align-items-center" style="min-height: 72px; padding: 16px; background-color: rgb(254 175 68);">
         <div class="pointer text-white" style="width: 24px; height: 24px;" data-bs-dismiss="offcanvas" aria-label="Close">
             <i class="fa-solid fa-angle-left p-1"></i>
         </div>
@@ -67,7 +67,7 @@
                                 // Nhóm các ghế theo carriageNumber
                                 $groupedSeats = [];
                                 foreach ($seatList as $id => $ticket) {
-                                    $groupedSeats[$ticket['carriageNumber']][] = $id;
+                                    $groupedSeats[$ticket['carriageNumber']][] = $ticket['seatCode'];
                                 }
                             @endphp
 
@@ -91,7 +91,7 @@
                     <div class="w-100">
                         <div class="d-flex justify-content-between w-100 pointer">
                             <p class="fw-normal text-nowrap mb-0" style="line-height: 20px; letter-spacing: 0px;">
-                                Mã ghế/ giường
+                                Mã vé
                             </p>
                             <div class="d-flex align-items-center gap-sm-1 pointer">
                                 <p class="fw-bold mb-0" style="font-size: 14px; line-height: 20px; letter-spacing: 0px">
@@ -107,12 +107,12 @@
                                 @foreach ($seatList as $id => $ticket)
                                     <p class="fw-normal mb-0"
                                         style="line-height: 20px; letter-spacing: 0px;font-size: 14px;">
-                                        Toa {{ $ticket['carriageNumber'] }}: Ghế {{ $id }},
+                                        Toa {{ $ticket['carriageNumber'] }}: Ghế {{ $ticket['seatCode'] }},
                                     </p>
                                 @endforeach
                             </div>
                         </div>
-                        <div class="overflow-auto d-flex flex-row coupon-container-train pt-2 pb-2"
+                        <div class="coupon-container-train pt-2 pb-2 mb-2 nav nav-pills"
                             style="width: 500px">
                             <div class="locomotive">
                                 <div class="boxTrain"> </div>
@@ -120,12 +120,14 @@
                             </div>
                             {{-- Khoang tau  --}}
                             @foreach ($carriages as $i => $carriage)
-                                <div class="wrap-coupon-train" id="template-seat-train-{{ $i }}"
+                                <div class="wrap-coupon-train nav-item" id="template-seat-train-{{ $i }}"
                                     data-id="{{ $carriage['carriage_number'] }}"
                                     data-physical-train-id="{{ $i }}"
                                     data-physical-carriage-id="{{ $carriage['physical_carriage_id'] }}">
                                     <button id="button-step-custom-1-{{ $i }}"
-                                        class="navigation-button-custom" data-key="{{ $i }}" data-step="1">
+                                        class="navigation-button-custom nav-link @if($loop->first) active @endif" data-key="{{ $i }}" data-step="1"
+                                        data-bs-toggle="tab" data-bs-target="#carriage-{{ $carriage['physical_carriage_id'] }}"
+                                        aria-selected="{{ $i== 0 ? "true" : "false"}}">
                                         <div class="carriage-train">
                                             <div class="border-coupon-train ">
                                                 <div class="flex-coupon-train">
@@ -147,167 +149,148 @@
                                 </div>
                             @endforeach
                         </div>
-                        @foreach ($seatMaps as $trainId => $seatMap)
-                            @if (!empty($seatMap['data']) && isset($seatMap['data']['coach_seat_template']))
-                                <div class="wrap-steps-train">
-                                    {{-- List template seat  --}}
-                                    <div class="right-steps-train">
-                                        <div class="mt-3 border border-1 rounded-3 p-2">
-                                            <div class="wrap-coach-train">
-                                                @if (count($seatMap['data']['coach_seat_template']) > 0)
-                                                    @foreach ($seatMap['data']['coach_seat_template'] as $i => $val)
-                                                        <div class="coach-train">
-                                                            <table>
-                                                                <tbody>
-                                                                    <tr class="coach-row-train">
-                                                                        {{ $val['coach_name'] }}
-                                                                    </tr>
-                                                                    @for ($row = 1; $row <= $val['row_num']; $row++)
-                                                                        <tr class="coach-row-train">
-                                                                            @for ($col = 1; $col <= $val['col_num']; $col++)
-                                                                                @php
-                                                                                    // Tìm ghế tại vị trí hàng và cột tương ứng'
-                                                                                    $seat = collect($val['seats'])->firstWhere(function ($s) use (
-                                                                                        $row,
-                                                                                        $col,
-                                                                                    ) {
-                                                                                        return $s['row_num'] == $row && $s['col_num'] == $col;
-                                                                                    });
-                                                                                @endphp
-                                                                                @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL' && !isset($seat['train_data']))
-                                                                                    <td class="seat">
-                                                                                        <div class="seat-choose-item seat-container seat-unavailable"
-                                                                                            data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                                            {{-- {!! renderSeat('', 'unselected') !!} --}}
+                        <div class="tab-content" id="nav-carriage">
+                            @foreach ($seatMaps as $trainId => $seatMap)
+                                <div class="tab-pane fade @if($loop->first) show active @endif" id="carriage-{{$trainId}}" role="tabpanel" aria-labelledby="carriage-{{$trainId}}" tabindex="0">
+                                    @if (!empty($seatMap['data']) && isset($seatMap['data']['coach_seat_template']))
+                                        <div class="wrap-steps-train">
+                                            {{-- List template seat  --}}
+                                            <div class="right-steps-train">
+                                                <div class="border border-1 rounded-3 p-2">
+                                                    <div class="wrap-coach-train">
+                                                        @if (count($seatMap['data']['coach_seat_template']) > 0)
+                                                            @foreach ($seatMap['data']['coach_seat_template'] as $i => $val)
+                                                                <div class="coach-train">
+                                                                    <table>
+                                                                        <tbody>
+                                                                            <tr class="coach-row-train">
+                                                                                {{ $val['coach_name'] }}
+                                                                            </tr>
+                                                                            @for ($row = 1; $row <= $val['row_num']; $row++)
+                                                                                <tr class="coach-row-train">
+                                                                                    @for ($col = 1; $col <= $val['col_num']; $col++)
+                                                                                        @php
+                                                                                            // Tìm ghế tại vị trí hàng và cột tương ứng'
+                                                                                            $seat = collect($val['seats'])->firstWhere(function ($s) use (
+                                                                                                $row,
+                                                                                                $col,
+                                                                                            ) {
+                                                                                                return $s['row_num'] == $row && $s['col_num'] == $col;
+                                                                                            });
+                                                                                        @endphp
+                                                                                        @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL' && !isset($seat['train_data']))
+                                                                                            <td class="seat">
+                                                                                                <div class="seat-choose-item seat-container seat-unavailable"
+                                                                                                    data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                                                                    {{-- {!! renderSeat('', 'unselected') !!} --}}
+                                                                                                    <td class="train-hl"></td>
+                                                                                                </div>
+                                                                                            </td>
+                                                                                        @elseif ($seat['is_available'] == false && $seat['seat_code'] == 'HL')
                                                                                             <td class="train-hl"></td>
+                                                                                        @elseif($seat)
+                                                                                            @if (in_array($seat['train_data']['ticket_id'], array_keys($seatList)))
+                                                                                                <td class="seat">
+                                                                                                    <div class="seat-choose-item seat-container seat-selected"
+                                                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                                                                        {!! renderSeat(1, $seat['seat_code']) !!}
+                                                                                                    </div>
+                                                                                                </td>
+                                                                                            @else
+                                                                                                <td class="seat">
+                                                                                                    <div class="seat-choose-item seat-container"
+                                                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                                                                        {!! renderSeat('', $seat['seat_code']) !!}
+                                                                                                    </div>
+                                                                                                </td>
+                                                                                            @endif
+                                                                                        @else
+                                                                                            <td class="seat">
+                                                                                                <div class="seat-choose-item  seat-none"
+                                                                                                    data-disabled="true"
+                                                                                                    style="background-color: transparent;">
+                                                                                                    <!-- Trường hợp không có ghế -->
+                                                                                                </div>
+                                                                                            </td>
+                                                                                        @endif
+                                                                                    @endfor
+                                                                                </tr>
+                                                                            @endfor
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            @endforeach
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @elseif (count($seatMap['data']) > 1 && !isset($seatMap['data']['coach_seat_template']))
+                                        <div class="wrap-steps-train">
+                                            {{-- List template seat  --}}
+                                            <div class="right-steps-train scroll-carriage">
+                                                <div class="wrap-shipSeat">
+                                                    @foreach ($seatMap['data'] as $i => $carriage)
+                                                        <div class="shipSeat gap-3 mb-3 border border-1 rounded-3 p-2">
+                                                            <div class="d-flex align-self-center fw-bold">Khoang
+                                                                {{ $i + 1 }}</div>
+                                                            <div class="bg-secondary-subtle p-4 align-self-center rounded">
+                                                                @foreach ($carriage as $y => $seats)
+                                                                    <div class=" d-flex gap-5 align-items-center">
+                                                                        @foreach ($seats as $seat)
+                                                                            @if (isset($seat['is_available']) && $seat['is_available'] == false)
+                                                                                <td class="seat">
+                                                                                    <div class="seat-choose-item seat-container"
+                                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                                                        {!! renderSeat(3, 'unselected') !!}
+                                                                                    </div>
+                                                                                </td>
+                                                                            @elseif($seat)
+                                                                                @if (in_array($seat['train_data']['ticket_id'], array_keys($seatList)))
+                                                                                    <td class="seat">
+                                                                                        <div class="seat-choose-item seat-container seat-selected"
+                                                                                            data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                                                            data-full-code="{{ $seat['full_code'] }}"
+                                                                                            data-seat-code="{{ $seat['seat_code'] }}">
+                                                                                            {!! renderSeat(3, $seat['seat_code']) !!}
                                                                                         </div>
                                                                                     </td>
-                                                                                @elseif ($seat['is_available'] == false && $seat['seat_code'] == 'HL')
-                                                                                    <td class="train-hl"></td>
-                                                                                @elseif($seat)
-                                                                                    @if (in_array($seat['seat_code'], array_keys($seatList)))
-                                                                                        <td class="seat">
-                                                                                            <div class="seat-choose-item seat-container seat-selected"
-                                                                                                data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                                                {!! renderSeat(1, $seat['seat_code']) !!}
-                                                                                            </div>
-                                                                                        </td>
-                                                                                    @else
-                                                                                        <td class="seat">
-                                                                                            <div class="seat-choose-item seat-container"
-                                                                                                data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                                                {!! renderSeat('', $seat['seat_code']) !!}
-                                                                                            </div>
-                                                                                        </td>
-                                                                                    @endif
                                                                                 @else
                                                                                     <td class="seat">
-                                                                                        <div class="seat-choose-item  seat-none"
-                                                                                            data-disabled="true"
-                                                                                            style="background-color: transparent;">
-                                                                                            <!-- Trường hợp không có ghế -->
+                                                                                        <div class="seat-choose-item seat-container"
+                                                                                            data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                                                            data-full-code="{{ $seat['full_code'] }}"
+                                                                                            data-seat-code="{{ $seat['seat_code'] }}"
+                                                                                            {{-- data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}" --}}>
+                                                                                            {!! renderSeat(3, $seat['seat_code']) !!}
                                                                                         </div>
                                                                                     </td>
                                                                                 @endif
-                                                                            @endfor
-                                                                        </tr>
-                                                                    @endfor
-                                                                </tbody>
-                                                            </table>
-                                                        </div>
-                                                    @endforeach
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @elseif (count($seatMap['data']) > 1 && !isset($seatMap['data']['coach_seat_template']))
-                                <div class="wrap-steps-train">
-                                    <div class="left-steps-train">
-                                        <div class="seat-groups-train">
-                                            <div class="note-train">Chú thích</div>
-                                            {{-- List type seat train --}}
-                                            <div class="seat-info-train">
-                                                {!! renderSeat(3, 'unselected') !!}
-                                                <span class="seat-name">Ghế không bán</span>
-                                            </div>
-                                            <div class="seat-info-train">
-                                                {!! renderSeat(3, 'selected') !!}
-                                                <span class="seat-name">Đang chọn</span>
-                                            </div>
-                                            <div class="seat-info-train">
-                                                {!! renderSeat(3) !!}
-                                                <span class="seat-name">
-                                                    <div class="seat-name-group">Ghế trống</div>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- List template seat  --}}
-                                    <div class="right-steps-train scroll-carriage">
-                                        <div class="mt-3">
-                                            <div class="wrap-shipSeat">
-                                                @foreach ($seatMap['data'] as $i => $carriage)
-                                                    <div class="shipSeat gap-3 mb-3 border border-1 rounded-3 p-2">
-                                                        <div class="d-flex align-self-center fw-bold">Khoang
-                                                            {{ $i + 1 }}</div>
-                                                        <div class="bg-secondary-subtle p-4 align-self-center rounded">
-                                                            @foreach ($carriage as $y => $seats)
-                                                                <div class=" d-flex gap-5 align-items-center">
-                                                                    @foreach ($seats as $seat)
-                                                                        @if (isset($seat['is_available']) && $seat['is_available'] == false)
-                                                                            <td class="seat">
-                                                                                <div class="seat-choose-item seat-container"
-                                                                                    data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                                    {!! renderSeat(3, 'unselected') !!}
-                                                                                </div>
-                                                                            </td>
-                                                                        @elseif($seat)
-                                                                            @if (in_array($seat['seat_code'], array_keys($seatList)))
-                                                                                <td class="seat">
-                                                                                    <div class="seat-choose-item seat-container seat-selected"
-                                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                                        data-full-code="{{ $seat['full_code'] }}"
-                                                                                        data-seat-code="{{ $seat['seat_code'] }}">
-                                                                                        {!! renderSeat(1, $seat['seat_code']) !!}
-                                                                                    </div>
-                                                                                </td>
                                                                             @else
                                                                                 <td class="seat">
-                                                                                    <div class="seat-choose-item seat-container"
-                                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                                        data-full-code="{{ $seat['full_code'] }}"
-                                                                                        data-seat-code="{{ $seat['seat_code'] }}"
-                                                                                        {{-- data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}" --}}>
-                                                                                        {!! renderSeat(3, $seat['seat_code']) !!}
+                                                                                    <div class="seat-choose-item  seat-none"
+                                                                                        data-disabled="true"
+                                                                                        style="background-color: transparent;">
+                                                                                        <!-- Trường hợp không có ghế -->
                                                                                     </div>
                                                                                 </td>
                                                                             @endif
-                                                                        @else
-                                                                            <td class="seat">
-                                                                                <div class="seat-choose-item  seat-none"
-                                                                                    data-disabled="true"
-                                                                                    style="background-color: transparent;">
-                                                                                    <!-- Trường hợp không có ghế -->
-                                                                                </div>
-                                                                            </td>
-                                                                        @endif
-                                                                    @endforeach
-                                                                    <p>Tầng {{ $y + 1 }}</p>
-                                                                </div>
-                                                            @endforeach
+                                                                        @endforeach
+                                                                        <p>Tầng {{ $y + 1 }}</p>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                @endforeach
+                                                    @endforeach
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @else
+                                        <div class="fw-bold">Chưa có dữ liệu</div>
+                                    @endif
                                 </div>
-                            @else
-                                <div class="fw-bold">Chưa có dữ liệu</div>
-                            @endif
-                        @endforeach
-
+                            @endforeach
+                        </div>
                     </div>
                     <div class="w-100">
                         <div class="d-flex justify-content-between w-100 pointer" id="totalAmountModal">
