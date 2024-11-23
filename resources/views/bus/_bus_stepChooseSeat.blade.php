@@ -224,9 +224,6 @@
                                     <p class="text-pick-up-point-arrange">
                                         Sắp xếp theo
                                     </p>
-                                    <p class="text-pick-up-point-arrange">
-                                        Xem điểm đón gần bạn nhất?
-                                    </p>
                                 </div>
                                 <div class="value-container">
                                     <select class="form-select filter-drop-pickup" id="select_pickup"
@@ -236,12 +233,6 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-address-button">
-                                        <span id="displayAddress" class="address-container">
-                                            <p class="text-pick-up-point-arrange text-pick-up-point-maps"
-                                                style="margin-left: 31px;">
-                                                Nhập địa chỉ tại đây
-                                            </p>
-                                        </span>
                                         <span id="changeLink" class="change-link text-pick-up-point-maps"
                                             style="display: none;">Thay đổi</span>
                                     </button>
@@ -322,9 +313,6 @@
                                     <p class="text-pick-up-point-arrange">
                                         Sắp xếp theo
                                     </p>
-                                    <p class="text-pick-up-point-arrange">
-                                        Xem điểm đón gần bạn nhất?
-                                    </p>
                                 </div>
                                 <div class="value-container">
                                     <select class="form-select filter-drop-pickup" id="dropoff_point"
@@ -334,12 +322,6 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-dropoff-button" style=" justify-content: flex-end;">
-                                        <span id="displayDropoffAddress" class="address-container">
-                                            <p class="text-drop-off-point-arrange text-drop-off-point-maps text-decoration-underline "
-                                                style="margin-left: 31px;">
-                                                Nhập địa chỉ tại đây
-                                            </p>
-                                        </span>
                                         <span id="changeDropoffLink" class="change-link text-drop-off-point-maps"
                                             style="display: none;margin-left: 10px;">Thay đổi</span>
                                     </button>

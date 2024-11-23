@@ -299,8 +299,8 @@
 }
 
 .btn-booking-l {
-    background: rgb(255, 199, 0) !important;
-    color: rgb(72, 72, 72);
+    background: #f37539 !important;
+    color: #fff !important;
     font-weight: 500;
     border-radius: 2px !important;
     border: none;
@@ -309,6 +309,7 @@
     margin-left: 10px;
     border: 0px !important;
     line-height: 18px;
+
 }
 
 .ant-btn-link-l {
@@ -374,7 +375,7 @@
 
 .bus-name-l button {
     border-radius: 2px;
-    background: rgb(36, 116, 229);
+    background: #f37539 !important;
     color: white;
     font-size: 14px;
     padding: 0px 8px;
@@ -449,7 +450,7 @@
 }
 
 .text-chooseeTrip {
-    color: #000;
+    color: #fff;
     font-weight: bold;
 }
 
@@ -635,7 +636,7 @@
 
 .train-name-l button {
     border-radius: 2px;
-    background: rgb(36, 116, 229);
+    background: #f37539 !important;
     color: white;
     font-size: 14px;
     padding: 0px 8px;
@@ -1243,7 +1244,7 @@
     display: inline;
     height: 40px;
     min-width: 120px;
-    background: rgb(0, 96, 196);
+    background: #f37539;
     color: #fff;
     border-radius: 3px;
     border: 0px;
@@ -1265,7 +1266,7 @@
 .total-amount-train .right-total-amount-train button {
     display: inline;
     height: 34px;
-    background: rgb(0, 96, 196);
+    background: #f37539;
     color: #fff;
     border-radius: 3px;
     border: 0px;
@@ -1471,9 +1472,6 @@
 .d-flex-pointer{
     align-items: center !important;
 }
-
-
-
 
 .carriage-details {
     display: none;
