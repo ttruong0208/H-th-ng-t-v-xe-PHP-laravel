@@ -835,7 +835,7 @@ class BookingController extends Controller
                 $booking->status = $statusConfig['pending'];
                 $booking->save();
                 $data = $this->getInfoBookingsTrain($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
+                // Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
         }

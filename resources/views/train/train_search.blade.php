@@ -947,7 +947,7 @@
                 for (let index = 0; index < userType.valuePrefix; index++) {
                     let count = index + 1;
                     const dataHTML = `
-                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose"
+                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose mt-4"
                         data-user-index="${index}"
                         data-user-key="${key}"
                         data-number-type="${userType.numberType}-${count}"
