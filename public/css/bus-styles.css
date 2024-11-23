@@ -296,14 +296,14 @@
 }
 
 .btn-booking-l {
-    background: rgb(255, 199, 0) !important;
-    color: rgb(72, 72, 72);
+    background: #f37539 !important;
+    color: #fff !important;
     font-weight: 500;
     border-radius: 2px !important;
     border: none;
     padding: 8px 10px !important;
     height: 35px;
-    margin-left: 10px;
+    margin-left: 10px; 
     border: 0px !important;
     line-height: 18px;
 }
@@ -374,7 +374,7 @@
 
 .bus-name-l button {
     border-radius: 2px;
-    background: rgb(36, 116, 229);
+    background: #f37539 !important;
     color: white;
     font-size: 14px;
     padding: 0px 8px;
@@ -1100,7 +1100,7 @@
 .right-total-amount button {
     display: inline;
     height: 34px;
-    background: rgb(0, 96, 196);
+    background: #f37539;
     color: #fff;
     border-radius: 3px;
     border: 0px;
@@ -1359,7 +1359,7 @@
 .left-total-amount button {
     display: inline;
     height: 34px;
-    background: rgb(0, 96, 196);
+    background: #f37539;
     color: #fff;
     border-radius: 3px;
     border: 0px;

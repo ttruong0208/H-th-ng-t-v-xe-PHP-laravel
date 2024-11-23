@@ -26,7 +26,7 @@ body {
     display: flex;
     -webkit-box-align: center;
     align-items: center;
-    background-image: linear-gradient(to right top, #ffa07a, #ffb57d, #ffcb85, #ffe093, #fdf4a5);
+    background: #f37539;
     padding: 16px 20px;
     -webkit-box-pack: justify;
     justify-content: space-between;
@@ -528,11 +528,12 @@ html [type="button"] {
     height: 100%;
     padding: 12px 32px;
     border-radius: 8px;
-    background: rgb(255, 211, 51);
+    background: #f37539;
     text-transform: unset;
     font-size: 17px;
     font-weight: bold;
     border: 0px;
+    color: #fff;
 }
 
 .flex-sum-left {
@@ -1053,8 +1054,7 @@ a {
 
 
 .footer {
-    /* background-image: linear-gradient(to right top, #ffa07a, #ffb57d, #ffcb85, #ffe093, #fdf4a5); */
-    background-image: linear-gradient(to left bottom, #ffa07a, #ffb57d, #ffcb85, #ffe093, #fdf4a5);
+    background: #f37539;
     padding-top: 80px;
     padding-bottom: 40px;
     text-shadow: 0px 5px 5px #999999;
