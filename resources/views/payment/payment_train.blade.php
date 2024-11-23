@@ -103,7 +103,6 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- Phần Bảo Hiểm -->
                     @if (isset($baohiem))
                         <hr>
@@ -149,8 +148,6 @@
                         </div>
                         <hr>
                     @endif
-                    {{-- Các phương thưc thanh toán khác  --}}
-
                 </div>
             </div>
             <div class="col-md-4 thongtin-chuyendi-thanhtoan">
@@ -180,6 +177,7 @@
                         @foreach ($data_order['passengers'] as $passenger)
                             <div class="border-top">
                                 <p><strong>Hành khách: </strong>{{ $passenger['name'] }}</p>
+                                <p><strong>Ngày sinh: </strong>{{ $passenger['birthday'] }}</p>
                                 <p><strong>Số CMND/CCCD: </strong>{{ $passenger['identification'] ?? "" }}</p>
                             </div>
                         @endforeach

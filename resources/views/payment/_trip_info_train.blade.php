@@ -1,6 +1,6 @@
 <style>
 .flex-column-wrap{
-    margin: auto; 
+    margin: auto;
 }
 
 .flex-column-wrap p{
@@ -25,7 +25,7 @@
             @foreach ($seatList as $id => $ticket)
                 <div class="d-flex justify-content-between">
                     <div class="label color--darkness">{{ nameTrainSeat($ticket['type']) }} (Toa
-                        {{ $ticket['carriageNumber'] }} - Ghế {{ $id }})
+                        {{ $ticket['carriageNumber'] }} - Ghế {{ $ticket['seatCode'] }})
                         {{-- <span class="badge bg-primary rounded-pill">{{ $ticket['proportion'] != "100" ? (100 - (int)$ticket['proportion']). "%" : "" }}</span> --}}
                     </div>
                     <div class="text-end">
@@ -73,8 +73,9 @@
                             @php
                                 // Nhóm các ghế theo carriageNumber
                                 $groupedSeats = [];
+                                // dd($seatList);
                                 foreach ($seatList as $id => $ticket) {
-                                    $groupedSeats[$ticket['carriageNumber']][] = $id;
+                                    $groupedSeats[$ticket['carriageNumber']][] = $ticket['seatCode'];
                                 }
                             @endphp
 
@@ -87,55 +88,7 @@
                             @endforeach
                         </div>
                     </div>
-                    {{-- <div class="d-flex position-relative w-100">
-                        <div class="mx-auto d-grid w-100">
-                            <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeRight"
-                                aria-controls="changeRight">
-                                <div class="d-flex flex-column justify-content-between">
-                                    <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
-                                        <p class="fw-bold mb-0">{{ $segments['pickup_time'] }} {{formatDateTime($segments['pickup_date'], '(d/m)')}}</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex flex-column justify-content-between">
-                                    <div class="d-flex flex-column justify-content-between mx-auto"
-                                        style="padding: 0px 16px 4px; width: 44px;">
-                                        <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg"
-                                            alt="pickup-icon" width="12" height="12">
-                                    </div>
-                                </div>
-                                <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                    <div class="d-flex flex-column w-100 flex-column-wrap">
-                                        <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $departure_place }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- end row -->
-                            <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas" data-bs-target="#changeLeft"
-                                aria-controls="changeLeft">
-                                <div class="d-flex flex-column justify-content-between">
-                                    <div class="text-nowrap mx-auto text-center" style="min-width: 100px;">
-                                        <p class="fw-bold mb-0">{{ $segments['dropoff_time'] }} {{formatDateTime($segments['dropoff_date'], '(d/m)')}}</p>
-                                    </div>
-                                </div>
-                                <div class="d-flex flex-column justify-content-between">
-                                    <div class="d-flex" style="min-height: 24px;">
-                                        <div class="d-flex flex-column justify-content-between mx-auto"
-                                            style="padding: 4px 16px 16px;">
-                                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/dropoff_semantic_negative_12dp.svg"
-                                                alt="dropoff-icon" width="12" height="12">
-                                        </div>
-                                        <div class="border-end border-light" style="border-width: 1px;"></div>
-                                        <div class="border-start border-light" style="border-width: 1px;"></div>
-                                    </div>
-                                </div>
-                                <div class="d-flex gap-2 mx-auto justify-content-between w-100">
-                                    <div class="d-flex flex-column w-100 flex-column-wrap">
-                                        <p class="fw-bold mb-1 lh-1" style="font-size: 12px;">Ga {{ $arrival_place }}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
+
                     <div class="div-pointer-new">
                         <div class="left-pointer-new">
                             <p class="fw-bold mb-0">{{ $segments['pickup_time'] }} {{formatDateTime($segments['pickup_date'], '(d/m)')}}</p>

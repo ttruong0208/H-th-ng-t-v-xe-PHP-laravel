@@ -43,7 +43,7 @@
                                                             return $s['row_num'] == $row && $s['col_num'] == $col;
                                                         });
                                                     @endphp
-                                                    @if (isset($seat['is_available']) && $seat['is_available'] == false && $seat['seat_code'] !== 'HL')
+                                                    @if (isset($seat['is_available']) && $seat['is_available'] == true && isset($seat['train_data']) && $seat['train_data']['status']['status'] != 3)
                                                         <td class="seat">
                                                             <div class="seat-choose-item seat-container seat-unavailable"
                                                                 data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
@@ -52,7 +52,7 @@
                                                         </td>
                                                     @elseif ($seat['is_available'] == false && $seat['seat_code'] === 'HL' && !isset($seat['train_data']))
                                                         <td class="train-hl"></td>
-                                                    @elseif($seat && isset($seat['train_data']) && $seat['train_data']['status']['status'] == 3)
+                                                    @elseif(isset($seat['is_available']) && $seat['is_available'] == true && isset($seat['train_data']) && $seat['train_data']['status']['status'] == 3)
                                                         <td class="seat" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip"
                                                             data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
                                                             <div class="seat-choose-item seat-container" data-carriage-name-app="{{ $carriageNameApp ?? 0 }}"
