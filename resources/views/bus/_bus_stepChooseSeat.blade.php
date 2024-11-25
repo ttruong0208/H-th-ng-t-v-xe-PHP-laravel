@@ -213,9 +213,6 @@
                                     <p class="text-pick-up-point-arrange">
                                         Sắp xếp theo
                                     </p>
-                                    <p class="text-pick-up-point-arrange">
-                                        Xem điểm đón gần bạn nhất?
-                                    </p>
                                 </div>
                                 <div class="value-container">
                                     <select class="form-select filter-drop-pickup" id="select_pickup" name="select_pickup">
@@ -224,12 +221,8 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-address-button">
-                                        <span class="address-container" id="displayAddress">
-                                            <p class="text-pick-up-point-arrange text-pick-up-point-maps" style="margin-left: 31px;">
-                                                Nhập địa chỉ tại đây
-                                            </p>
-                                        </span>
-                                        <span class="change-link text-pick-up-point-maps" id="changeLink" style="display: none;">Thay đổi</span>
+                                        <span id="changeLink" class="change-link text-pick-up-point-maps"
+                                            style="display: none;">Thay đổi</span>
                                     </button>
                                 </div>
                             </div>
@@ -296,9 +289,6 @@
                                     <p class="text-pick-up-point-arrange">
                                         Sắp xếp theo
                                     </p>
-                                    <p class="text-pick-up-point-arrange">
-                                        Xem điểm đón gần bạn nhất?
-                                    </p>
                                 </div>
                                 <div class="value-container">
                                     <select class="form-select filter-drop-pickup" id="dropoff_point" name="dropoff_point">
@@ -307,12 +297,8 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-dropoff-button" style=" justify-content: flex-end;">
-                                        <span class="address-container" id="displayDropoffAddress">
-                                            <p class="text-drop-off-point-arrange text-drop-off-point-maps text-decoration-underline " style="margin-left: 31px;">
-                                                Nhập địa chỉ tại đây
-                                            </p>
-                                        </span>
-                                        <span class="change-link text-drop-off-point-maps" id="changeDropoffLink" style="display: none;margin-left: 10px;">Thay đổi</span>
+                                        <span id="changeDropoffLink" class="change-link text-drop-off-point-maps"
+                                            style="display: none;margin-left: 10px;">Thay đổi</span>
                                     </button>
                                 </div>
                             </div>
