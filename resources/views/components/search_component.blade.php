@@ -185,7 +185,7 @@
                     <div class="departure-train-date-right flex-sum-left">
                         <i class="fa fa-plus" aria-hidden="true"></i>
                         <input type="text" id="train_date_from" class="date-input date-add-train"
-                            placeholder="Thêm ngày về">
+                            placeholder="Thêm ngày về" disabled>
                     </div>
                 </div>
             </div>
@@ -254,7 +254,7 @@
             }
         });
 
-        // 
+        //
         $('#pills-train-tab').click((event) => {
             event.preventDefault();
             // Lấy path hiện tại
@@ -265,8 +265,8 @@
                 window.location.href = '/route-search/tau-hoa';
             }
         });
-        
-        // 
+
+        //
         $('#pills-bus-tab').click((event) => {
             event.preventDefault();
             // Lấy path hiện tại

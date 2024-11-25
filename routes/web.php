@@ -20,6 +20,7 @@ use App\Http\Controllers\PaymentController;
 // use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
+use Illuminate\Support\Facades\Cache;
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -38,7 +39,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit/{id}', [UserController::class, 'edit'])->name('admin.user.edit');
         Route::put('/update/{id}', [UserController::class, 'update'])->name('admin.user.update');
         Route::delete('/delete/{id}', [UserController::class, 'delete'])->name('admin.user.delete');
-        Route::get('/show/{id}',[UserController::class,'show']);
+        Route::get('/show/{id}', [UserController::class, 'show']);
     });
 
     Route::prefix('/blogs')->group(function () {
@@ -71,7 +72,7 @@ Route::prefix('/admin')->group(function () {
         Route::get('/get-data-table/{type}', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');
         Route::get('/get-data-transaction-table', [AdminBookingController::class, 'showDataTransactionsTable'])->name('admin.booking.dataTransactionTable');
         Route::get('/bus/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.detail');
-        Route::get('train/{id}',[AdminBookingController::class,'showTrain']);
+        Route::get('train/{id}', [AdminBookingController::class, 'showTrain']);
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
     });
@@ -91,10 +92,6 @@ Route::prefix('/route-search')->group(function () {
     Route::get('/tau-hoa', [RouteController::class, 'trainRouteSearch'])->name('route.search.train');
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
     Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
-    Route::get('/plane-rs', function () {
-        return view('plane.plane_result');
-    })->name('route.search.planeResult');
-
 });
 
 use Illuminate\Support\Facades\Http;
@@ -128,14 +125,16 @@ Route::get('/proxy-url', function (Request $request) {
         return response("Missing URL parameter.", 400);
     }
 
-    try {
-        $response = Http::get($targetUrl);
-
-        return response($response->body(), $response->status())
-            ->header('Content-Type', $response->header('Content-Type', 'application/json'));
-    } catch (\Exception $e) {
-        return response("Error fetching URL: " . $e->getMessage(), 500);
-    }
+    $cacheKey = 'proxy_url_' . md5($targetUrl);
+    return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($targetUrl) {
+        try {
+            $response = Http::get($targetUrl);
+            return response($response->body(), $response->status())
+                ->header('Content-Type', $response->header('Content-Type', 'application/json'));
+        } catch (\Exception $e) {
+            return response("Error fetching URL: " . $e->getMessage(), 500);
+        }
+    });
 });
 
 
