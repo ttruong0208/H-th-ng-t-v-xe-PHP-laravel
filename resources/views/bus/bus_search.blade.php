@@ -3,15 +3,14 @@
 @section('styles')
 
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{{ asset('css/air-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/search-styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bus-styles.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bus-mobile.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
-        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="{{ asset('css/loading.css') }}">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/search-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/bus-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/bus-mobile.css') }}" rel="stylesheet">
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
+        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
+    <link href="{{ asset('css/loading.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -33,33 +32,27 @@
                         </div>
                         <div class="radio-group sort-options">
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="defaul" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="rating:desc" checked>
+                                <input checked class="form-check-input array_filter-radio" id="defaul" name="opt_array" type="radio" value="rating:desc">
                                 <label class="form-check-label ms-2" for="defaul">Mặc định</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="timeAsc" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="time:asc">
+                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc">
                                 <label class="form-check-label ms-2" for="timeAsc">Giờ đi sớm nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="timeDesc" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="time:desc">
+                                <input class="form-check-input array_filter-radio" id="timeDesc" name="opt_array" type="radio" value="time:desc">
                                 <label class="form-check-label ms-2" for="timeDesc">Giờ đi muộn nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="ratingDesc" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="rating:desc">
+                                <input class="form-check-input array_filter-radio" id="ratingDesc" name="opt_array" type="radio" value="rating:desc">
                                 <label class="form-check-label ms-2" for="ratingDesc">Đánh giá cao nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="fareAsc" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="fare:asc">
+                                <input class="form-check-input array_filter-radio" id="fareAsc" name="opt_array" type="radio" value="fare:asc">
                                 <label class="form-check-label ms-2" for="fareAsc">Giá tăng dần</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input type="radio" id="fareDesc" class="form-check-input array_filter-radio"
-                                    name="opt_array" value="fare:desc">
+                                <input class="form-check-input array_filter-radio" id="fareDesc" name="opt_array" type="radio" value="fare:desc">
                                 <label class="form-check-label ms-2" for="fareDesc">Giá giảm dần</label>
                             </div>
                         </div>
@@ -74,7 +67,7 @@
                                 <div class="filter-group filter-times">
                                     <div class="filter-header-container">
                                         <p class="filter-label">Giờ đi</p>
-                                        <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                        <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                     </div>
                                     <div class="filter-content">
                                         <div class="slider-container">
@@ -82,11 +75,11 @@
                                                 <div class="slider-rail"></div>
                                                 <div class="slider-track" style="left: 0%; width: 100%;"></div>
                                                 <div class="slider-step"></div>
-                                                <div tabindex="0" class="slider-handle slider-handle-1" style="left: 0%;"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0" class="slider-handle slider-handle-1" role="slider" style="left: 0%;"
+                                                    tabindex="0">
                                                 </div>
-                                                <div tabindex="0" class="slider-handle slider-handle-2" style="left: 100%;"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider"
+                                                    style="left: 100%;" tabindex="0">
                                                 </div>
                                                 <div class="slider-mark"></div>
                                             </div>
@@ -94,14 +87,12 @@
                                         <div class="input-group">
                                             <div class="input-item">
                                                 <p class="input-label">Từ</p>
-                                                <input type="text" value="00:00" class="input-time from-time"
-                                                    id="fromTime">
+                                                <input class="input-time from-time" id="fromTime" type="text" value="00:00">
                                             </div>
                                             <div class="divider"></div>
                                             <div class="input-item">
                                                 <p class="input-label">Đến</p>
-                                                <input type="text" value="24:00" class="input-time to-time"
-                                                    id="toTime">
+                                                <input class="input-time to-time" id="toTime" type="text" value="24:00">
                                             </div>
                                         </div>
                                     </div>
@@ -110,17 +101,15 @@
                             <div class="filter-group filter-operator">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Nhà xe</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-nhaxe">
-                                    <input class="ant-input inputText" id="companySearchInput"
-                                        placeholder="Tìm trong danh sách công ty" type="text" value="">
+                                    <input class="ant-input inputText" id="companySearchInput" placeholder="Tìm trong danh sách công ty" type="text" value="">
                                     <div class="checkbox-group" id="companyList">
                                         @foreach ($list_company_count as $companyId => $companyData)
                                             <label class="checkbox-item list-search_filter">
                                                 <span class="checkbox-wrapper">
-                                                    <input type="checkbox" class="checkbox-input select_company"
-                                                        value="{{ $companyData['id'] }}">
+                                                    <input class="checkbox-input select_company" type="checkbox" value="{{ $companyData['id'] }}">
                                                     <span class="checkbox-inner"></span>
                                                 </span>
                                                 <span>{{ $companyData['name'] }} ({{ $companyData['count'] }})</span>
@@ -132,22 +121,19 @@
                             <div class="filter-group filter-price">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Giá vé</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="custom-group-info">
                                         <div class="custom-slider-container">
                                             <div class="custom-slider">
                                                 <div class="custom-slider-rail"></div>
-                                                <div class="custom-slider-track custom-slider-track-1"
-                                                    style="left: 0%; width: 100%;"></div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-1"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="0" style="left: 0%;">
+                                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                                    style="left: 0%;" tabindex="0">
                                                 </div>
-                                                <div tabindex="0" class="custom-slider-handle custom-slider-handle-2"
-                                                    role="slider" aria-valuemin="0" aria-valuemax="2000000"
-                                                    aria-valuenow="2000000" style="left: 100%;"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
+                                                    role="slider" style="left: 100%;" tabindex="0"></div>
                                             </div>
                                         </div>
                                         <div class="custom-value-info custom-value-left">0&nbsp;₫</div>
@@ -158,11 +144,10 @@
                             <div class="filter-group filter-operator">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Điểm đón</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-nhaxe">
-                                    <input class="ant-input inputText" id="ppSearchInput" placeholder="Tìm trong danh sách"
-                                        type="text" value="">
+                                    <input class="ant-input inputText" id="ppSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="ppDistrictList">
                                         <ul class="cus-tree">
                                             @foreach ($list_pp_districts as $districtName => $info)
@@ -170,8 +155,7 @@
                                                     <div class="d-flex align-items-center">
                                                         <span class="tree-switcher show-pp_district_name">
                                                             <i class="cusicon tree-switcher-icon">
-                                                                <svg viewBox="0 0 1024 1024" width="1em" height="1em"
-                                                                    fill="currentColor" aria-hidden="true">
+                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
                                                                     <path
                                                                         d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                                     </path>
@@ -179,9 +163,7 @@
                                                             </i>
                                                         </span>
                                                         <span class="tree-checkbox">
-                                                            <input type="checkbox"
-                                                                class="form-check-input tree-checkbox-inner select_pp_district"
-                                                                value="{{ $districtName }}">
+                                                            <input class="form-check-input tree-checkbox-inner select_pp_district" type="checkbox" value="{{ $districtName }}">
                                                         </span>
                                                         <span class="tree-content district-name" for="pp_district">
                                                             {{ $districtName }} ({{ $info['count'] }})
@@ -192,8 +174,7 @@
                                                         @foreach ($info['names']->unique() as $name => $count)
                                                             <li class="tree-treenode-switcher d-flex">
                                                                 <span class="tree-checkbox">
-                                                                    <input type="checkbox"
-                                                                        class="form-check-input tree-checkbox-inner select_pp_district_name"
+                                                                    <input class="form-check-input tree-checkbox-inner select_pp_district_name" type="checkbox"
                                                                         value="{{ $name }}">
                                                                 </span>
                                                                 <span class="tree-content district-name">
@@ -211,11 +192,10 @@
                             <div class="filter-group filter-dropoff">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Điểm trả</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-diemtra">
-                                    <input class="ant-input inputText" id="dpSearchInput" placeholder="Tìm trong danh sách"
-                                        type="text" value="">
+                                    <input class="ant-input inputText" id="dpSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="dpDistrictList">
                                         <ul class="cus-tree">
                                             @foreach ($list_dp_districts as $districtName => $info)
@@ -223,8 +203,7 @@
                                                     <div class="d-flex align-items-center">
                                                         <span class="tree-switcher show-dp_district_name">
                                                             <i class="cusicon tree-switcher-icon">
-                                                                <svg viewBox="0 0 1024 1024" width="1em" height="1em"
-                                                                    fill="currentColor" aria-hidden="true">
+                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
                                                                     <path
                                                                         d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                                     </path>
@@ -232,9 +211,7 @@
                                                             </i>
                                                         </span>
                                                         <span class="tree-checkbox">
-                                                            <input type="checkbox"
-                                                                class="form-check-input tree-checkbox-inner select_dp_district"
-                                                                value="{{ $districtName }}">
+                                                            <input class="form-check-input tree-checkbox-inner select_dp_district" type="checkbox" value="{{ $districtName }}">
                                                         </span>
                                                         <span class="tree-content district-name" for="pp_district">
                                                             {{ $districtName }} ({{ $info['count'] }})
@@ -245,8 +222,7 @@
                                                         @foreach ($info['names']->unique() as $name => $count)
                                                             <li class="tree-treenode-switcher d-flex">
                                                                 <span class="tree-checkbox">
-                                                                    <input type="checkbox"
-                                                                        class="form-check-input tree-checkbox-inner select_dp_district_name"
+                                                                    <input class="form-check-input tree-checkbox-inner select_dp_district_name" type="checkbox"
                                                                         value="{{ $name }}">
                                                                 </span>
                                                                 <span class="tree-content district-name">
@@ -264,25 +240,21 @@
                             <div class="filter-group filter-seats">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Vị trí ghế</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="filter-item-n">
                                         <div class="filter-item-content-n">
                                             <p class="base__Body02-sc-1tvbuqk-23 gymsWw color--darkness">Số ghế trống</p>
                                             <div class="quantity-input-n">
-                                                <button disabled="" type="button"
-                                                    class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj"
-                                                    id="seat_decrease">
-                                                    <i class="fa fa-minus-square" aria-hidden="true"></i>
+                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj" disabled="" id="seat_decrease" type="button">
+                                                    <i aria-hidden="true" class="fa fa-minus-square"></i>
                                                 </button>
                                                 <div class="quantity-value-n">
                                                     <p class="color--darkness" id="quantity-value">1</p>
                                                 </div>
-                                                <button type="button"
-                                                    class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj"
-                                                    id="seat_increase">
-                                                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj" id="seat_increase" type="button">
+                                                    <i aria-hidden="true" class="fa fa-plus-circle"></i>
                                                 </button>
                                             </div>
                                         </div>
@@ -293,17 +265,15 @@
                             <div class="filter-group filter-bus-type">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Loại xe</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-diemtra">
-                                    <input class="ant-input inputText" placeholder="Tìm trong danh sách"
-                                        id="vehicle_typeSearchInput" type="text" value="">
+                                    <input class="ant-input inputText" id="vehicle_typeSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="checkbox-group" id="list_vehicle_typeList">
                                         @foreach ($list_vehicle_type as $vehicleType => $count)
                                             <label class="checkbox-item list-search_filter">
                                                 <span class="ant-checkbox-n">
-                                                    <input type="checkbox" class="ant-checkbox-input-n"
-                                                        value="{{ $vehicleType }}">
+                                                    <input class="ant-checkbox-input-n" type="checkbox" value="{{ $vehicleType }}">
                                                     <span class="ant-checkbox-inner-n"></span>
                                                 </span>
                                                 <span>{{ $vehicleType }} ({{ $count }})</span>
@@ -316,7 +286,7 @@
                             <div class="filter-group filter-seat-type">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Loại ghế / giường</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="group-items-b">
@@ -324,8 +294,7 @@
                                             @foreach ($data['seat_types'] as $seat_type)
                                                 <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                                     <span class="ant-checkbox-b">
-                                                        <input type="checkbox" class="ant-checkbox-input-b selectSeat_type"
-                                                            value="{{ $seat_type }}">
+                                                        <input class="ant-checkbox-input-b selectSeat_type" type="checkbox" value="{{ $seat_type }}">
                                                         <span class="ant-checkbox-inner-b"></span>
                                                     </span>
                                                     <span>{{ $seat_group }} ({{ $data['count'] }})</span>
@@ -339,7 +308,7 @@
                             <div class="filter-group filter-rating">
                                 <div class="filter-header-container">
                                     <p class="filter-label">Đánh giá</p>
-                                    <div class="expand-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></div>
+                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
                                     <div class="groupItems">
@@ -349,8 +318,7 @@
                                             <span class="fa fa-star"></span>
                                             <span class="fa fa-star"></span>
                                             <span class="fa fa-star"></span>
-                                            <span style="color: rgb(20, 20, 20);">trở lên (<span
-                                                    id="rating-count">1</span>)</span>
+                                            <span style="color: rgb(20, 20, 20);">trở lên (<span id="rating-count">1</span>)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -374,76 +342,66 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa --}}
-        <div class="modal fade" id="modals-warning" tabindex="-1" aria-labelledby="modals-warningLabel"
-            aria-hidden="true">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button type="button" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="conent-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn chỉ được đặt tối đa 3 ghế cho mỗi lần đặt</div>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đã hiểu</button>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                     </div>
                 </div>
             </div>
         </div>
         {{-- Modal thông báo tối thiểu --}}
-        <div class="modal fade" id="modals-warning-no" tabindex="-1" aria-labelledby="modals-warningLabel"
-            aria-hidden="true">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button type="button" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="conent-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn ít nhất một ghế để tiếp tục</div>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đã hiểu</button>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Modal HTML -->
-        <div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalLabel"
-            aria-hidden="true">
+        <div aria-hidden="true" aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="addressModalLabel">Nhập địa chỉ</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                     </div>
                     <div class="modal-body">
                         <!-- Input for searching address -->
-                        <input id="addressInput" type="text" class="form-control" placeholder="Nhập địa chỉ"
-                            oninput="searchAddress()" />
+                        <input class="form-control" id="addressInput" oninput="searchAddress()" placeholder="Nhập địa chỉ" type="text" />
                         <!-- List of suggested addresses -->
-                        <ul id="addressList" class="list-group mt-3"></ul>
+                        <ul class="list-group mt-3" id="addressList"></ul>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đóng</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="modal fade" id="dropoffModal" tabindex="-1" aria-labelledby="dropoffModalLabel"
-            aria-hidden="true">
+        <div aria-hidden="true" aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="dropoffModalLabel">Chọn Điểm Trả</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                     </div>
                     <div class="modal-body">
-                        <input type="text" id="dropoffInput" class="form-control" placeholder="Nhập địa chỉ"
-                            oninput="searchDropoffAddress()" />
-                        <ul id="dropoffList" class="list-group mt-2"></ul> <!-- Danh sách kết quả -->
+                        <input class="form-control" id="dropoffInput" oninput="searchDropoffAddress()" placeholder="Nhập địa chỉ" type="text" />
+                        <ul class="list-group mt-2" id="dropoffList"></ul> <!-- Danh sách kết quả -->
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đóng</button>
                     </div>
                 </div>
             </div>
@@ -454,8 +412,7 @@
         <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-            integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ=="
-            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script>
             // data load search component
             // list data areas
@@ -1071,7 +1028,7 @@
                                                 0) {
                                                 const randomSeat = dataSeats[
                                                     Math.floor(Math
-                                                    .random() * dataSeats
+                                                        .random() * dataSeats
                                                         .length)];
                                                 let seatCode = randomSeat
                                                     .seatCode;
@@ -1114,7 +1071,7 @@
 
                     $currentCollapse.on('hidden.bs.collapse', function() {
                         parent.html(
-                        `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
+                            `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
                         $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(`
                         <div class="loading-wrap">
                             <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
@@ -1600,9 +1557,29 @@
                     }
                 }
             }
+
+            // Lazyload map
+            function loadMap(index, latitude, longitude, tagName = "mapContainer") {
+                const container = document.getElementById(tagName + index);
+                const iframeExists = container.querySelector('iframe');
+                if (!iframeExists) {
+                    // Tạo iframe Google Maps
+                    const iframe = document.createElement('iframe');
+                    iframe.setAttribute('class', 'gmap_iframe');
+                    iframe.setAttribute('frameborder', '0');
+                    iframe.setAttribute('scrolling', 'no');
+                    iframe.setAttribute('marginheight', '0');
+                    iframe.setAttribute('marginwidth', '0');
+                    iframe.setAttribute(
+                        'src',
+                        `https://maps.google.com/maps?width=524&height=500&hl=en&q=${latitude},${longitude}&t=&z=13&ie=UTF8&iwloc=B&output=embed`
+                    );
+                    container.appendChild(iframe);
+                }
+            }
+
         </script>
         <script src="{{ asset('js/search_component.js') }}"></script>
         <script src="{{ asset('js/bus_route_filter.js') }}"></script>
-        <script>
-        </script>
+        <script></script>
     @endpush

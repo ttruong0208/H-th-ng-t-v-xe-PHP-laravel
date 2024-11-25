@@ -18,9 +18,9 @@ body {
 }
 .post-content img {
     max-width: 100%;
-    height: auto; 
+    height: auto;
     display: block;
-    margin: 0 auto; 
+    margin: 0 auto;
 }
 .total-header {
     display: flex;
@@ -1039,6 +1039,7 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
+    height: 500px;
 }
 
 .gmap_canvas {
@@ -1431,13 +1432,13 @@ a {
     width: 100px;
     height: 100px;
 }
-        
+
 .profile-icon {
-    width: 32px; 
-    height: 32px; 
-    border-radius: 50%; 
-    overflow: hidden; 
-    object-fit: cover; 
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    object-fit: cover;
 }
 
 #plane_template .nav-tabs{

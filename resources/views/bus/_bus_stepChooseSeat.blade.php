@@ -1,6 +1,6 @@
 @if ($config != 'CALLING')
     <div class="card card-body card-body-new">
-        <div id="step1-{{ $keyId }}" class="wizard-step active step-bus1">
+        <div class="wizard-step active step-bus1" id="step1-{{ $keyId }}">
             <div class="wrap-card-body">
                 <div class="steps-container">
                     <div class="step step-active">
@@ -42,8 +42,7 @@
                                         <div class="seat-name-group">Ghế trống</div>
                                         <div class="seat-original">
                                             <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
-                                            <span
-                                                class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span>
+                                            <span class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span>
                                         </div>
                                     </span>
                                 </div>
@@ -91,38 +90,28 @@
                                                         @for ($col = 1; $col <= $coach['num_cols']; $col++)
                                                             @php
                                                                 // Tìm ghế tại vị trí hàng và cột tương ứng
-                                                                $seat = collect($coach['seats'])->firstWhere(function (
-                                                                    $s,
-                                                                ) use ($row, $col) {
-                                                                    return $s['row_num'] == $row &&
-                                                                        $s['col_num'] == $col;
+                                                                $seat = collect($coach['seats'])->firstWhere(function ($s) use ($row, $col) {
+                                                                    return $s['row_num'] == $row && $s['col_num'] == $col;
                                                                 });
 
                                                             @endphp
                                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                                 <td class="seat">
-                                                                    <div class="seat-choose-item seat-container"
-                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected') !!}
                                                                     </div>
                                                                 </td>
                                                             @elseif ($seat)
                                                                 <td class="seat">
-                                                                    <div class="seat-choose-item seat-container"
-                                                                        data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                        data-full-code="{{ $seat['full_code'] }}"
-                                                                        data-seat-code="{{ $seat['seat_code'] }}"
-                                                                        data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}"
-                                                                        data-seat-groups=@json($seat['seat_groups'] ?? [])
-                                                                        >
+                                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                                        data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}" data-full-code="{{ $seat['full_code'] }}"
+                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups=@json($seat['seat_groups'] ?? [])>
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code']) !!}
                                                                     </div>
                                                                 </td>
                                                             @else
                                                                 <td class="seat">
-                                                                    <div class="seat-choose-item  seat-none"
-                                                                        data-disabled="true"
-                                                                        style="background-color: transparent;">
+                                                                    <div class="seat-choose-item  seat-none" data-disabled="true" style="background-color: transparent;">
                                                                         <!-- Trường hợp không có ghế -->
                                                                     </div>
                                                                 </td>
@@ -137,39 +126,39 @@
                             @endforeach
                         @else
                             {{-- @if (isset($seatData)) --}}
-                                <div class="online-note-selection">
-                                    <div class="title">
-                                        <div class="d-flex flex-row justify-content-between">
-                                            <p class="p-0 m-0">Số lượng khách</p>
-                                            <div class="content">{{$seatMap['vehicle']['seat_type'] !== 1 ? "Giường" : "Ghế"}} còn trống: {{ $seatMap ? $seatMap['total_available_seats'] : "Không" }} </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="seat-group-selection">
-                                        <div class="d-flex flex-row align-items-center">
-                                            {!! renderSeat($seatMap['vehicle']['seat_type'],'') !!}
-                                            <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($seatMap['fare']) }}</div>
-                                        </div>
-                                        <div class="unique-quantity-input" data-seats="{{ $allSeatData }}" data-key="{{ $keyId }}" data-unchoosable="{{ $unchoosable }}" >
-                                            <i class="fas fa-minus-circle unique-sub-icon"></i>
-                                            <span id="unique-quantity" data-max-value={{ $seatMap['total_bookable_seats'] }}>0</span>
-                                            <i class="fas fa-plus-circle unique-plus-icon"></i>
-                                        </div>
+                            <div class="online-note-selection">
+                                <div class="title">
+                                    <div class="d-flex flex-row justify-content-between">
+                                        <p class="p-0 m-0">Số lượng khách</p>
+                                        <div class="content">{{ $seatMap['vehicle']['seat_type'] !== 1 ? 'Giường' : 'Ghế' }} còn trống:
+                                            {{ $seatMap ? $seatMap['total_available_seats'] : 'Không' }} </div>
                                     </div>
                                 </div>
+
+                                <div class="seat-group-selection">
+                                    <div class="d-flex flex-row align-items-center">
+                                        {!! renderSeat($seatMap['vehicle']['seat_type'], '') !!}
+                                        <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($seatMap['fare']) }}</div>
+                                    </div>
+                                    <div class="unique-quantity-input" data-key="{{ $keyId }}" data-seats="{{ $allSeatData }}" data-unchoosable="{{ $unchoosable }}">
+                                        <i class="fas fa-minus-circle unique-sub-icon"></i>
+                                        <span data-max-value={{ $seatMap['total_bookable_seats'] }} id="unique-quantity">0</span>
+                                        <i class="fas fa-plus-circle unique-plus-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
                             {{-- @endif --}}
                         @endif
                     </div>
                 </div>
             </div>
-            <div class="modal fade" id="exampleModal" aria-hidden="true">
+            <div class="modal fade" id="exampleModal">
                 <div class="modal-dialog modal-dialog-new">
                     <div class="modal-content">
                         <div class="wrap-content">
                             <h6 class="modal-title fs-5" id="exampleModalLabel">Mã
                                 giường</h6>
-                            <button type="button" class="btn-close btn-modal-content" data-bs-dismiss="modal"
-                                aria-label="Close"></button>
+                            <button aria-label="Close" class="btn-close btn-modal-content" data-bs-dismiss="modal" type="button"></button>
                         </div>
                         <div class="text-modal">
                             <p>Đây là giường có thể nằm tối đa 2 khách.<br>
@@ -185,13 +174,13 @@
                                 <p class="text-chosen-b">650.000đ</p>
                             </div>
                         </div>
-                        <button type="button" class="ant-btn button-confirmchoose-chair"><span>Xác
+                        <button class="ant-btn button-confirmchoose-chair" type="button"><span>Xác
                                 nhận</span></button>
                     </div>
                 </div>
             </div>
         </div>
-        <div id="step2-{{ $keyId }}" class="wizard-step step-bus2">
+        <div class="wizard-step step-bus2" id="step2-{{ $keyId }}">
             <div class="wrap-card-body">
                 <div class="steps-container">
                     <div class="step step-active">
@@ -226,9 +215,8 @@
                                     </p>
                                 </div>
                                 <div class="value-container">
-                                    <select class="form-select filter-drop-pickup" id="select_pickup"
-                                        name="select_pickup">
-                                        <option value="1" selected>Sớm nhất</option>
+                                    <select class="form-select filter-drop-pickup" id="select_pickup" name="select_pickup">
+                                        <option selected value="1">Sớm nhất</option>
                                         <option value="2">Trễ nhất</option>
                                         <option value="3">Gần nhất</option>
                                     </select>
@@ -255,46 +243,34 @@
                                     style="border: 1px solid rgb(192, 192, 192); display: none;"></textarea>
                             </div> --}}
                                 @foreach ($pickupPoints as $index => $point)
-                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}"
-                                        data-point-id="{{ $point['point_id'] }}">
-                                        <input class="form-check-input" type="radio"
-                                            name="rdioCheckDrop-{{ $keyId }}"
-                                            value="{{ $point['point_id'] }}" data-name="{{ $point['name'] }}"
-                                            id="rdioCheckDrop-{{ $keyId }}"
-                                            {{ $index == 0 ? 'checked' : '' }}>
+                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                            id="rdioCheckDrop-{{ $keyId }}" name="rdioCheckDrop-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
                                         <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
                                         </div>
-                                        <label class="form-check-label-title"
-                                            for="rdioCheckDrop-{{ $keyId }}">{{ $point['name'] }},
+                                        <label class="form-check-label-title" for="rdioCheckDrop-{{ $keyId }}">{{ $point['name'] }},
                                             {{ $point['areaDetail']['city_name'] }}</label>
                                         <!-- Modal Trigger -->
                                         <small>
                                             <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                            <a href="#" data-bs-toggle="modal"
-                                                data-bs-target="#mapModal{{ $index }}">Bản đồ</a>
+                                            <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
+                                                onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}')">Bản
+                                                đồ</a>
                                         </small>
                                         <!-- Modal Structure -->
-                                        <div class="modal fade" id="mapModal{{ $index }}" tabindex="-1"
-                                            aria-labelledby="mapModalLabel{{ $index }}" aria-hidden="true">
+                                        <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
                                             <div class="modal-dialog modal-lg">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h5 class="modal-title-map text-center"
-                                                            id="mapModalLabel{{ $index }}">
+                                                        <h5 class="modal-title-map text-center" id="mapModalLabel{{ $index }}">
                                                             {{ $point['name'] }},
                                                             {{ $point['areaDetail']['city_name'] }}
                                                         </h5>
-                                                        <button type="button" class="btn-close"
-                                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <!-- Google Map -->
-                                                        <div class="mapouter">
-                                                            <div class="gmap_canvas">
-                                                                <iframe class="gmap_iframe" frameborder="0"
-                                                                    scrolling="no" marginheight="0" marginwidth="0"
-                                                                    src="https://maps.google.com/maps?width=524&height=500&hl=en&q={{ $point['areaDetail']['latitude'] }}+{{ $point['areaDetail']['longitude'] }}&t=&z=13&ie=UTF8&iwloc=B&output=embed"></iframe>
-                                                            </div>
+                                                        <!-- Map Container -->
+                                                        <div class="mapouter" id="mapContainer{{ $index }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -315,9 +291,8 @@
                                     </p>
                                 </div>
                                 <div class="value-container">
-                                    <select class="form-select filter-drop-pickup" id="dropoff_point"
-                                        name="dropoff_point">
-                                        <option value="1" selected>Sớm nhất</option>
+                                    <select class="form-select filter-drop-pickup" id="dropoff_point" name="dropoff_point">
+                                        <option selected value="1">Sớm nhất</option>
                                         <option value="2">Trễ nhất</option>
                                         <option value="3">Gần nhất</option>
                                     </select>
@@ -329,47 +304,35 @@
                             </div>
                             <div class="container-group-items-pick-up-point" id="items-dropoff-point">
                                 @foreach ($dropOffPoints as $index => $point)
-                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}"
-                                        data-point-id="{{ $point['point_id'] }}">
-                                        <input class="form-check-input" type="radio"
-                                            name="rdioCheckTransfer-{{ $keyId }}"
-                                            value="{{ $point['point_id'] }}"
-                                            id="rdioCheckTransfer-{{ $keyId }}"
-                                            data-name="{{ $point['name'] }}" {{ $index == 0 ? 'checked' : '' }}>
+                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                            id="rdioCheckTransfer-{{ $keyId }}" name="rdioCheckTransfer-{{ $keyId }}" type="radio"
+                                            value="{{ $point['point_id'] }}">
                                         <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
                                         </div>
-                                        <label class="form-check-label-title"
-                                            for="rdioCheckTransfer-{{ $keyId }}">{{ $point['name'] }},
+                                        <label class="form-check-label-title" for="rdioCheckTransfer-{{ $keyId }}">{{ $point['name'] }},
                                             {{ $point['areaDetail']['city_name'] }}</label>
                                         <!-- Modal Trigger -->
                                         <small>
                                             <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                            <a href="#" data-bs-toggle="modal"
-                                                data-bs-target="#mapModalDrop{{ $index }}">Bản đồ</a>
+                                            <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
+                                                onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">Bản
+                                                đồ</a>
                                         </small>
                                         <!-- Modal Structure -->
-                                        <div class="modal fade" id="mapModalDrop{{ $index }}" tabindex="-1"
-                                            aria-labelledby="mapModalLabelDrop{{ $index }}"
-                                            aria-hidden="true">
+                                        <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}" tabindex="-1">
                                             <div class="modal-dialog modal-lg">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h5 class="modal-title-map text-center"
-                                                            id="mapModalLabelDrop{{ $index }}">
+                                                        <h5 class="modal-title-map text-center" id="mapModalLabelDrop{{ $index }}">
                                                             {{ $point['name'] }},
                                                             {{ $point['areaDetail']['city_name'] }}
                                                         </h5>
-                                                        <button type="button" class="btn-close"
-                                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <!-- Google Map -->
-                                                        <div class="mapouter">
-                                                            <div class="gmap_canvas">
-                                                                <iframe class="gmap_iframe" frameborder="0"
-                                                                    scrolling="no" marginheight="0" marginwidth="0"
-                                                                    src="https://maps.google.com/maps?width=524&height=500&hl=en&q={{ $point['areaDetail']['latitude'] }}+{{ $point['areaDetail']['longitude'] }}&t=&z=13&ie=UTF8&iwloc=B&output=embed"></iframe>
-                                                            </div>
+                                                        <!-- Map Container -->
+                                                        <div class="mapouter" id="mapContainerDrop{{ $index }}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -385,44 +348,37 @@
         </div>
         <div class="total-amount">
             <div class="left-total-amount d-flex align-items-center">
-                <button type="button" class="ant-btn-primary back-step me-1"><span><i
-                            class="fa-solid fa-arrow-left"></i> Quay lại</span></button>
+                <button class="ant-btn-primary back-step me-1" type="button"><span><i class="fa-solid fa-arrow-left"></i> Quay lại</span></button>
                 {{-- load list seat choosed --}}
                 <div class="left-total code-seat-choosed"></div>
             </div>
             <div class="right-total-amount d-flex align-items-center">
                 {{-- Load fate total seatchoosed --}}
                 <div class="fare-total"></div>
-                <button type="button" class="ant-btn-primary next-step"><span>Tiếp tục <i
-                            class="fa-solid fa-arrow-right"></i></span></button>
-                <button type="button" class="ant-btn-success confirm-step"><span>Xác nhận <i
-                            class="fa-regular fa-circle-check"></i></span></button>
+                <button class="ant-btn-primary next-step" type="button"><span>Tiếp tục <i class="fa-solid fa-arrow-right"></i></span></button>
+                <button class="ant-btn-success confirm-step" type="button"><span>Xác nhận <i class="fa-regular fa-circle-check"></i></span></button>
             </div>
         </div>
 
         {{-- Modal search Address --}}
         <!-- Button trigger modal -->
-        <button type="button" class="hidden" data-bs-toggle="modal" id="btn_show_modal_search_address"
-            data-bs-target="#modalSearchAddress">
+        <button class="hidden" data-bs-target="#modalSearchAddress" data-bs-toggle="modal" id="btn_show_modal_search_address" type="button">
             Launch demo modal
         </button>
 
         <!-- Modal -->
-        <div class="modal fade" id="modalSearchAddress" tabindex="-1" aria-labelledby="exampleModalLabel"
-            aria-hidden="true">
+        <div aria-labelledby="exampleModalLabel" class="modal fade" id="modalSearchAddress" tabindex="-1">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">Tìm kiếm địa chỉ</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                     </div>
                     <div class="modal-body">
                         <div>
                             <small class="text-primary">*Nhập địa chỉ điểm đến của bạn để sử dụng tiêu chí sắp xếp
                                 này</small>
-                            <input type="text" class="form-control mt-2 mb-2" id="address_input"
-                                placeholder="03 Đinh Thị Hòa, An Hải Bắc, Sơn Trà, Đà Nẵng">
+                            <input class="form-control mt-2 mb-2" id="address_input" placeholder="03 Đinh Thị Hòa, An Hải Bắc, Sơn Trà, Đà Nẵng" type="text">
                             <div>
                                 <p class="text-decoration-underline text-primary">Dùng vị trí hiện tại của bạn</p>
                             </div>
@@ -441,30 +397,30 @@
     <!-- Content not found -->
     <div class="card card-body card-body-new">
         <div class="card card-body card-body-new">
-            <div id="step1-{{ $keyId }}" class="wizard-step active step-bus1">
+            <div class="wizard-step active step-bus1" id="step1-{{ $keyId }}">
                 <div class="trust-message">
                     <p class="trust-message-text"><i class="fa-solid fa-headset"></i> Gọi điện thoại tổng đài nhà xe để đặt vé</p>
                 </div>
                 <div class="wrap-card-body w-100">
                     <div class="seat-groups">
-                    <div class="note">Thông tin liên hệ</div>
-                    <div class="row w-100">
-                        <div class="col-6">
-                            <div class="fw-bold">{{ $companyData['name'] }}</div>
-                        </div>
-                        <div class="col-6">
-                            <div class="list-group list-group-flush">
-                                @foreach ($hotline as $val)
-                                    <a class="list-group-item list-group-item-action"><i class="fa-solid fa-phone me-1"></i>{{$val}}</a>
-                                @endforeach
-                              </div>
+                        <div class="note">Thông tin liên hệ</div>
+                        <div class="row w-100">
+                            <div class="col-6">
+                                <div class="fw-bold">{{ $companyData['name'] }}</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="list-group list-group-flush">
+                                    @foreach ($hotline as $val)
+                                        <a class="list-group-item list-group-item-action"><i class="fa-solid fa-phone me-1"></i>{{ $val }}</a>
+                                    @endforeach
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
-    </div>
 @endif
 @push('page-scripts')
     <script>
