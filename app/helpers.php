@@ -97,6 +97,7 @@ function renderRatingStars($rating)
 function renderSeat($type = "default", $action = "default", $status = "default", $color = "default",  $on = false)
 {
     $typeMapping = [
+        0 => "helm",
         2 => 'bed',
         3 => 'bed',
         7 => 'couple',
@@ -168,7 +169,7 @@ function renderSeat($type = "default", $action = "default", $status = "default",
     $styleRec = ($color !== "default") ? 'style="stroke: ' . $color . ';"' : '';
 
     if ($type === 'helm') {
-        return '<div class="' . ($on ? "seat-choose-item " : "") . '">' . $config[$type]['svg'] . '</div>';
+        return '<div class="helm">' . $config[$type]['svg'] . '</div>';
     }
 
     $svg = '<svg width="' . $config[$type]['width'] . '" height="' . $config[$type]['height'] . '" viewBox="' . $config[$type]['viewBox'] . '" fill="none" xmlns="http://www.w3.org/2000/svg">';

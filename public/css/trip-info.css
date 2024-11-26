@@ -14,8 +14,8 @@
 }
 
 .seat-selected svg rect {
-    stroke: rgb(39, 174, 96);
-    fill: rgb(139, 229, 176);
+    stroke: rgb(39, 174, 96) !important;
+    fill: rgb(139, 229, 176) !important;
 }
 
 .seat-selected svg .icon-selected {

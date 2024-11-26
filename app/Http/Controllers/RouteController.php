@@ -413,6 +413,239 @@ class RouteController extends Controller
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
+
+        $json = '{
+            "message": "Success",
+            "data": {
+                "departure_time": "07:00 26-09-2019",
+                "name": "Limousine 21 Cabin VIP",
+                "max_total_seats": 6,
+                "is_hide_pickup_version_english": 1,
+                "type": 1,
+                "fare": 400000,
+                "eating_fare": 0,
+                "is_eat_commission": 0,
+                "eating_note": "",
+                "total_seats": "27",
+                "total_available_seats": 20,
+                "num_coaches": 2,
+                "from_area": "1780|16|7PVD|VP 7 Phạm Văn Đồng",
+                "to_area": "70718|16|SPA|VP Sapa",
+                "company_id": "80",
+                "total_stage": 3,
+                "pickup_at_departure": 1,
+                "pickup_points": [
+                    {
+                        "id": 0,
+                        "point_id": 1780,
+                        "name": "VP 7 Phạm Văn Đồng",
+                        "english_name": "7 Pham Van Dong Office",
+                        "english_address": "7 Pham Van Dong Street",
+                        "address": "Số 7 Phạm Văn Đồng",
+                        "index": 0,
+                        "near_by": "",
+                        "is_vxr_display": true,
+                        "time": 0,
+                        "real_time": "07:00 26-09-2019",
+                        "note": "",
+                        "surcharge": 0,
+                        "surcharge_description": "Operator",
+                        "surcharge_type": 1,
+                        "english_note": null,
+                        "unfixed_point": 0,
+                        "min_customer": null
+                    }
+                ],
+                "pickup_enable": 0,
+                "pickup_min_customers": 0,
+                "pickup_list_detail": {
+                    "is_hide_version_english": true
+                },
+                "transfer_enable": 1,
+                "transfer_points": [],
+                "transfer_min_customers": 0,
+                "transfer_list_detail": {},
+                "drop_off_at_arrive_enable": 1,
+                "drop_off_points_at_arrive": [
+                    {
+                        "id": 0,
+                        "point_id": 70718,
+                        "name": "VP Sapa",
+                        "english_name": "Sapa Office",
+                        "english_address": "No 571 Dien Bien Phu Street",
+                        "address": "Số 571 Điện Biên Phủ",
+                        "index": 0,
+                        "near_by": "",
+                        "is_vxr_display": true,
+                        "time": 370,
+                        "real_time": "13:10 26-09-2019",
+                        "note": "",
+                        "surcharge": 0,
+                        "surcharge_description": "Operator",
+                        "surcharge_type": 1,
+                        "english_note": null,
+                        "unfixed_point": 0,
+                        "min_customer": null
+                    }
+                ],
+                "drop_off_at_arrive_list_detail": {
+                    "is_hide_version_english": true
+                },
+                "transfer_at_arrive_enable": 1,
+                "transfer_points_at_arrive": [
+                    {
+                        "id": 26879,
+                        "point_id": 148519,
+                        "name": "Thị trấn Sapa",
+                        "english_name": "Sapa Town",
+                        "english_address": "Sapa Town",
+                        "address": "Thị trấn Sapa",
+                        "index": 0,
+                        "near_by": "",
+                        "is_vxr_display": true,
+                        "time": 370,
+                        "real_time": "13:10 26-09-2019",
+                        "note": "",
+                        "surcharge": 0,
+                        "surcharge_description": "Operator",
+                        "surcharge_type": 1,
+                        "english_note": "",
+                        "unfixed_point": 1,
+                        "min_customer": 0
+                    }
+                ],
+                "transfer_at_arrive_note": "Trả quanh thị trấn Sapa",
+                "transfer_at_arrive_required": 0,
+                "transfer_at_arrive_min_customers": 0,
+                "transfer_at_arrive_list_detail": {
+                    "transfer_required": false,
+                    "note": "Trả quanh thị trấn Sapa",
+                    "type": 2,
+                    "min_customer": 0,
+                    "name": "trung chuyển trả tại sapa",
+                    "hidden": 0,
+                    "hidden_bms": 0,
+                    "status": 1,
+                    "pickup_time_for_print": 0,
+                    "transfer_time_for_print": 0,
+                    "phone_numbers": ""
+                },
+                "search_from": 24,
+                "search_to": 38,
+                "deposit_selling": 0,
+                "coach_seat_template": [
+                    {
+                        "coach_num": 1,
+                        "coach_name": "Tầng 1",
+                        "num_rows": 6,
+                        "num_cols": 2,
+                        "seats": [
+                            {
+                                "seat_type": 2,
+                                "seat_code": "A1",
+                                "row_num": 2,
+                                "col_num": 1,
+                                "full_code": "A1|1|2|1",
+                                "row_span": 1,
+                                "col_span": 1,
+                                "seat_group": "CABIN ĐÔI",
+                                "seat_group_english": "DOUBLE",
+                                "is_available": true,
+                                "is_locked_seat": false,
+                                "fare": 650000,
+                                "seat_color": "#0E7F3D",
+                                "fares": {
+                                    "original": 700000,
+                                    "operator_discount": 50000,
+                                    "vexere_discount": 0
+                                }
+                            },
+                            {
+                                "seat_type": 2,
+                                "seat_code": "A1",
+                                "row_num": 2,
+                                "col_num": 1,
+                                "full_code": "A1|1|2|1",
+                                "row_span": 1,
+                                "col_span": 1,
+                                "seat_group": "CABIN ĐÔI",
+                                "seat_group_english": "DOUBLE",
+                                "is_available": true,
+                                "is_locked_seat": false,
+                                "fare": 650000,
+                                "seat_color": "#0E7F3D",
+                                "fares": {
+                                    "original": 700000,
+                                    "operator_discount": 50000,
+                                    "vexere_discount": 0
+                                },
+                                "seat_groups": [
+                                    {
+                                        "seat_group_code": "DOI",
+                                        "seat_group_id": 1234,
+                                        "seat_group": "Giường đôi",
+                                        "seat_group_english": "Double bed",
+                                        "fare": 600000,
+                                        "seat_color": "#FF0000",
+                                        "fares": {
+                                            "original": 700000,
+                                            "operator_discount": 100000,
+                                            "vexere_discount": 0
+                                        }
+                                    },
+                                    {
+                                        "seat_group_code": "DON",
+                                        "seat_group_id": 5678,
+                                        "seat_group": "Giường đơn",
+                                        "seat_group_english": "Single bed",
+                                        "fare": 300000,
+                                        "seat_color": "#00FF00",
+                                        "fares": {
+                                            "original": 350000,
+                                            "operator_discount": 50000,
+                                            "vexere_discount": 0
+                                        }
+                                    }
+                                ]
+                            },
+                        ]
+                    },
+                ],
+                "vehicle": {
+                    "seat_type": 2,
+                    "quality": 2,
+                    "number": "",
+                    "phone": "",
+                    "driver": "",
+                    "assistant": ""
+                },
+                "trip_note": "",
+                "trip_note_modified": "",
+                "trip_description": "6:00TND-6:10TKC-6:30GP",
+                "trip_drivers": {},
+                "config_note": "",
+                "receive_ticket_time": null,
+                "using_eticket": true,
+                "is_full_trip": true,
+                "must_call_before_booking": 0,
+                "is_cooperate": 1,
+                "is_difficult": 0,
+                "discount_info": {
+                    "id": "27046",
+                    "name": "Tri ân khách hàng",
+                    "apply": "operator"
+                }
+            }
+        }';
+
+
+        // Chuyển đổi JSON thành PHP Array
+        $data = json_decode($json, true);
+        dd($data);
+
+
+
+
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -425,7 +658,13 @@ class RouteController extends Controller
                 }
             }
         }
-        // dd($seatMap);
+
+        // Get chu thich
+        if (isset($seatMap['stage_fares'])) {
+            $idFrom = explode('|', $seatMap['from_area'])[0];
+            $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
+        }
+
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
@@ -439,6 +678,7 @@ class RouteController extends Controller
                 "transferPoints" => $seatMap['transfer_points_at_arrive'] ?? [],
                 "dropOffPoints" => $seatMap['drop_off_points_at_arrive'] ?? [],
                 "seatMap" => $seatMap,
+                "seatGroupFare" => $seatGroupFare,
                 "keyId" => $keyId,
             ])->render(),
         ]);
