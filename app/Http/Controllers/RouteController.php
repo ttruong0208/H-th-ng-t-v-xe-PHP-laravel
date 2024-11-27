@@ -413,6 +413,8 @@ class RouteController extends Controller
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
+        // dd($seatMap);
+
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -425,7 +427,13 @@ class RouteController extends Controller
                 }
             }
         }
-        // dd($seatMap);
+
+        // Get chu thich
+        if (isset($seatMap['stage_fares'])) {
+            $idFrom = explode('|', $seatMap['from_area'])[0];
+            $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
+        }
+
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
@@ -439,6 +447,7 @@ class RouteController extends Controller
                 "transferPoints" => $seatMap['transfer_points_at_arrive'] ?? [],
                 "dropOffPoints" => $seatMap['drop_off_points_at_arrive'] ?? [],
                 "seatMap" => $seatMap,
+                "seatGroupFare" => $seatGroupFare ?? [],
                 "keyId" => $keyId,
             ])->render(),
         ]);

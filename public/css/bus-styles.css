@@ -303,7 +303,7 @@
     border: none;
     padding: 8px 10px !important;
     height: 35px;
-    margin-left: 10px; 
+    margin-left: 10px;
     border: 0px !important;
     line-height: 18px;
 }
@@ -1933,12 +1933,12 @@ body h6 {
 }
 
 .seat-selected svg rect {
-    stroke: rgb(39, 174, 96);
-    fill: rgb(139, 229, 176);
+    stroke: rgb(39, 174, 96) !important;
+    fill: rgb(139, 229, 176) !important;
 }
 
 .seat-selected svg .icon-selected {
-    stroke: rgb(39, 174, 96);
+    stroke: rgb(39, 174, 96) !important;
 }
 
 .seat-end svg rect {
@@ -1974,6 +1974,12 @@ body h6 {
 
 .wrap-coach span {
     font-size: 16px;
+}
+
+.wrap-coach .helm {
+    display: flex;
+    margin-bottom: 4px;
+    padding-left: 4.5px;
 }
 
 .coach-row .seat .modal-choose-chair {

@@ -30,7 +30,7 @@
                                 <div class="note">Chú thích</div>
                                 <div class="seat-info">
                                     {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected') !!}
-                                    <span class="seat-name">Ghế không bán</span>
+                                    <span class="seat-name">Đã bán</span>
                                 </div>
                                 <div class="seat-info">
                                     {!! renderSeat($seatMap['vehicle']['seat_type'], 'selected') !!}
@@ -41,32 +41,37 @@
                                     <span class="seat-name">
                                         <div class="seat-name-group">Ghế trống</div>
                                         <div class="seat-original">
+                                            @if (!empty($seatGroupFare))
+                                                @foreach ($seatGroupFare['group_fares'] as $fare)
+                                                    <strong>{{ formatCurrency($fare) }}</strong><br>
+                                                @endforeach
+                                            @else
+                                                <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
+                                            @endif
+                                            {{-- <span class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span> --}}
+                                        </div>
+                                    </span>
+                                </div>
+                                {{-- <div class="seat-info">
+                                    {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-discount') !!}
+                                    <span class="seat-name">
+                                        <div class="seat-name-group">Ghế trống</div>
+                                        <div class="seat-original">
                                             <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
                                             <span class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span>
                                         </div>
                                     </span>
                                 </div>
-                                {{-- <div class="seat-info">
-                            {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-discount') !!}
-                            <span class="seat-name">
-                                <div class="seat-name-group">Ghế trống</div>
-                                <div class="seat-original">
-                                    <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
-                            <span
-                                class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original'])}}</span>
-                        </div>
-                        </span>
-                    </div> --}}
-                                {{-- <div class="seat-info"> --}}
-                                {{-- {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-group') !!} --}}
-                                {{-- <span class="seat-name">
-                                <div class="seat-name-group">CABIN ĐÔI</div>
-                                <div class="seat-original">
-                                    <strong>495,000đ</strong>
-                                    <span class="seat-fare-original">550,000đ</span>
-                                </div>
-                            </span> --}}
-                                {{-- </div> --}}
+                                <div class="seat-info">
+                                    {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-group') !!}
+                                    <span class="seat-name">
+                                        <div class="seat-name-group">CABIN ĐÔI</div>
+                                        <div class="seat-original">
+                                            <strong>495,000đ</strong>
+                                            <span class="seat-fare-original">550,000đ</span>
+                                        </div>
+                                    </span>
+                                </div> --}}
                             </div>
                         @else
                             <div class="seat-note">
@@ -85,6 +90,13 @@
                                     <div class="coach">
                                         <table>
                                             <tbody>
+                                                <tr class="coach-row">
+                                                    @if ($i == 0)
+                                                        <div class="seat-thumbnail-helm">
+                                                            {!! renderSeat(0) !!}
+                                                        </div>
+                                                    @endif
+                                                </tr>
                                                 @for ($row = 1; $row <= $coach['num_rows']; $row++)
                                                     <tr class="coach-row">
                                                         @for ($col = 1; $col <= $coach['num_cols']; $col++)
@@ -93,21 +105,51 @@
                                                                 $seat = collect($coach['seats'])->firstWhere(function ($s) use ($row, $col) {
                                                                     return $s['row_num'] == $row && $s['col_num'] == $col;
                                                                 });
-
                                                             @endphp
                                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                                 <td class="seat">
                                                                     <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected') !!}
+                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', '') !!}
                                                                     </div>
                                                                 </td>
                                                             @elseif ($seat)
                                                                 <td class="seat">
-                                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                                    <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}"
+                                                                            data-bs-toggle="modal" @endif
+                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                         data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}" data-full-code="{{ $seat['full_code'] }}"
-                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups=@json($seat['seat_groups'] ?? [])>
-                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code']) !!}
+                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups='@json($seat['seat_groups'] ?? [])'>
+                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
+                                                                    @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
+                                                                        <div class="modal fade" id="seat-group-{{ $seat['seat_code'] }}">
+                                                                            <div class="modal-dialog modal-dialog-new">
+                                                                                <div class="modal-content">
+                                                                                    <div class="wrap-content">
+                                                                                        <h6 class="modal-title fs-5">Mã giường: {{ $seat['seat_code'] }}</h6>
+                                                                                        <button aria-label="close" class="btn-close btn-modal-content btn-close-group"
+                                                                                            data-bs-dismiss="modal" type="button"></button>
+                                                                                    </div>
+                                                                                    <div class="text-modal text-left">
+                                                                                        <p class="text-start">Đây là giường có thể nằm tối đa 2 khách.<br>
+                                                                                            Giá vé sẽ tương ứng với số lượng khách.</p>
+                                                                                    </div>
+                                                                                    <div class="group-chosen mb-2">
+                                                                                        <ul class="list-group list-group-horizontal border-0 w-100">
+                                                                                            @foreach ($seat['seat_groups'] as $i => $val)
+                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}"
+                                                                                                    data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] }}">
+                                                                                                    <p class="text-chosen-t">{{ $val['seat_group'] }}</p>
+                                                                                                    <p class="text-chosen-b">{{ formatCurrency($val['fare']) }}</p>
+                                                                                                </li>
+                                                                                            @endforeach
+                                                                                        </ul>
+                                                                                    </div>
+                                                                                    <button class="btn btn-primary btn-confirm-seat" type="button"><span>Xác nhận</span></button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    @endif
                                                                 </td>
                                                             @else
                                                                 <td class="seat">
@@ -149,33 +191,6 @@
                             </div>
                             {{-- @endif --}}
                         @endif
-                    </div>
-                </div>
-            </div>
-            <div class="modal fade" id="exampleModal">
-                <div class="modal-dialog modal-dialog-new">
-                    <div class="modal-content">
-                        <div class="wrap-content">
-                            <h6 class="modal-title fs-5" id="exampleModalLabel">Mã
-                                giường</h6>
-                            <button aria-label="Close" class="btn-close btn-modal-content" data-bs-dismiss="modal" type="button"></button>
-                        </div>
-                        <div class="text-modal">
-                            <p>Đây là giường có thể nằm tối đa 2 khách.<br>
-                                Giá vé sẽ tương ứng với số lượng khách.</p>
-                        </div>
-                        <div class="group-chosen">
-                            <div class="left-group-chosen">
-                                <p class="text-chosen-t">CABIN ĐÔI (2 Khách) (Tổng dưới 160kg)</p>
-                                <p class="text-chosen-b">850.000đ</p>
-                            </div>
-                            <div class="right-group-chosen">
-                                <p class="text-chosen-t">CABIN ĐƠN (1 Khách)</p>
-                                <p class="text-chosen-b">650.000đ</p>
-                            </div>
-                        </div>
-                        <button class="ant-btn button-confirmchoose-chair" type="button"><span>Xác
-                                nhận</span></button>
                     </div>
                 </div>
             </div>
@@ -221,8 +236,7 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-address-button">
-                                        <span id="changeLink" class="change-link text-pick-up-point-maps"
-                                            style="display: none;">Thay đổi</span>
+                                        <span class="change-link text-pick-up-point-maps" id="changeLink" style="display: none;">Thay đổi</span>
                                     </button>
                                 </div>
                             </div>
@@ -243,40 +257,45 @@
                                     style="border: 1px solid rgb(192, 192, 192); display: none;"></textarea>
                             </div> --}}
                                 @foreach ($pickupPoints as $index => $point)
-                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
-                                        <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
-                                            id="rdioCheckDrop-{{ $keyId }}" name="rdioCheckDrop-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
-                                        <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
-                                        </div>
-                                        <label class="form-check-label-title" for="rdioCheckDrop-{{ $keyId }}">{{ $point['name'] }},
-                                            {{ $point['areaDetail']['city_name'] }}</label>
-                                        <!-- Modal Trigger -->
-                                        <small>
-                                            <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                            <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
-                                                onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}')">Bản
-                                                đồ</a>
-                                        </small>
-                                        <!-- Modal Structure -->
-                                        <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
-                                            <div class="modal-dialog modal-lg">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title-map text-center" id="mapModalLabel{{ $index }}">
-                                                            {{ $point['name'] }},
-                                                            {{ $point['areaDetail']['city_name'] }}
-                                                        </h5>
-                                                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <!-- Map Container -->
-                                                        <div class="mapouter" id="mapContainer{{ $index }}">
+                                    @if (isset($point['areaDetail']))
+                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                                id="rdioCheckDrop-{{ $keyId }}" name="rdioCheckDrop-{{ $keyId }}" type="radio"
+                                                value="{{ $point['point_id'] }}">
+                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
+                                            </div>
+                                            <label class="form-check-label-title" for="rdioCheckDrop-{{ $keyId }}">{{ $point['name'] }},
+                                                {{ $point['areaDetail']['city_name'] }}</label>
+                                            <!-- Modal Trigger -->
+                                            <small>
+                                                <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
+                                                <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
+                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}')">Bản
+                                                    đồ</a>
+                                            </small>
+                                            <!-- Modal Structure -->
+                                            <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
+                                                <div class="modal-dialog modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title-map text-center" id="mapModalLabel{{ $index }}">
+                                                                {{ $point['name'] }},
+                                                                {{ $point['areaDetail']['city_name'] }}
+                                                            </h5>
+                                                            <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <!-- Map Container -->
+                                                            <div class="mapouter" id="mapContainer{{ $index }}">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @else
+                                        <div>{{ $point['note'] }}</div>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -297,48 +316,52 @@
                                         <option value="3">Gần nhất</option>
                                     </select>
                                     <button class="custom-dropoff-button" style=" justify-content: flex-end;">
-                                        <span id="changeDropoffLink" class="change-link text-drop-off-point-maps"
-                                            style="display: none;margin-left: 10px;">Thay đổi</span>
+                                        <span class="change-link text-drop-off-point-maps" id="changeDropoffLink" style="display: none;margin-left: 10px;">Thay đổi</span>
                                     </button>
                                 </div>
                             </div>
                             <div class="container-group-items-pick-up-point" id="items-dropoff-point">
                                 @foreach ($dropOffPoints as $index => $point)
-                                    <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
-                                        <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
-                                            id="rdioCheckTransfer-{{ $keyId }}" name="rdioCheckTransfer-{{ $keyId }}" type="radio"
-                                            value="{{ $point['point_id'] }}">
-                                        <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
-                                        </div>
-                                        <label class="form-check-label-title" for="rdioCheckTransfer-{{ $keyId }}">{{ $point['name'] }},
-                                            {{ $point['areaDetail']['city_name'] }}</label>
-                                        <!-- Modal Trigger -->
-                                        <small>
-                                            <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                            <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
-                                                onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">Bản
-                                                đồ</a>
-                                        </small>
-                                        <!-- Modal Structure -->
-                                        <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}" tabindex="-1">
-                                            <div class="modal-dialog modal-lg">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title-map text-center" id="mapModalLabelDrop{{ $index }}">
-                                                            {{ $point['name'] }},
-                                                            {{ $point['areaDetail']['city_name'] }}
-                                                        </h5>
-                                                        <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <!-- Map Container -->
-                                                        <div class="mapouter" id="mapContainerDrop{{ $index }}">
+                                    @if (isset($point['areaDetail']))
+                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                                id="rdioCheckTransfer-{{ $keyId }}" name="rdioCheckTransfer-{{ $keyId }}" type="radio"
+                                                value="{{ $point['point_id'] }}">
+                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
+                                            </div>
+                                            <label class="form-check-label-title" for="rdioCheckTransfer-{{ $keyId }}">{{ $point['name'] }},
+                                                {{ $point['areaDetail']['city_name'] }}</label>
+                                            <!-- Modal Trigger -->
+                                            <small>
+                                                <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
+                                                <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
+                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">Bản
+                                                    đồ</a>
+                                            </small>
+                                            <!-- Modal Structure -->
+                                            <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}"
+                                                tabindex="-1">
+                                                <div class="modal-dialog modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title-map text-center" id="mapModalLabelDrop{{ $index }}">
+                                                                {{ $point['name'] }},
+                                                                {{ $point['areaDetail']['city_name'] }}
+                                                            </h5>
+                                                            <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <!-- Map Container -->
+                                                            <div class="mapouter" id="mapContainerDrop{{ $index }}">
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    @else
+                                        <div>{{ $point['note'] }}</div>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>

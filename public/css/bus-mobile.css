@@ -1,7 +1,7 @@
 @media (max-width: 1040px) {
-    .seat-available{
+    /* .seat-available{
         margin-top: 10px;
-    }
+    } */
     .carousel.slide{
         margin-bottom: 10px;
         padding: 0px 2%;
@@ -174,11 +174,11 @@
         transform: scale(1);
         transition: transform 0.3s ease;
     }
-    .seat-available {
+    /* .seat-available {
         margin-bottom: 10px;
         transition: transform 0.3s ease;
         font-size: 12px;
-    }
+    } */
     .location-route-svg-l {
         margin-left: -55px;
     }
