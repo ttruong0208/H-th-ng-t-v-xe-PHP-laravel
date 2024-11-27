@@ -14,7 +14,6 @@
 @endsection
 
 @section('content')
-
     <div id="airlinetickets">
         <div class="container-airlinetickets">
             @include('components.search_component', [
@@ -406,475 +405,509 @@
                 </div>
             </div>
         </div>
-    @endsection
+    </div>
+@endsection
 
-    @push('page-scripts')
-        <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-            integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-        <script>
-            // data load search component
-            // list data areas
-            const busCities = @json($list_areas ?? []);
-            const dateTo = @json($params->dateTo ?? '');
-            const dateFrom = @json($params->dateFrom ?? '');
-            // #train
-            const trainStations = @json($list_areas_train ?? []);
-            const dateToTrain = @json($params->dateToTrain ?? '');
-            const dateFromTrain = @json($params->dateFromTrain ?? '');
-        </script>
-        <script>
-            function openFilterModal() {
-                alert("Filter modal opened!");
+@push('page-scripts')
+    <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
+        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        // data load search component
+        // list data areas
+        const busCities = @json($list_areas ?? []);
+        const dateTo = @json($params->dateTo ?? '');
+        const dateFrom = @json($params->dateFrom ?? '');
+        // #train
+        const trainStations = @json($list_areas_train ?? []);
+        const dateToTrain = @json($params->dateToTrain ?? '');
+        const dateFromTrain = @json($params->dateFromTrain ?? '');
+    </script>
+    <script>
+        function openFilterModal() {
+            alert("Filter modal opened!");
+        }
+
+        function openSortModal() {
+            alert("Sort modal opened!");
+        }
+
+        $("#pills-bus-tab").on("click", function(e) {
+            let busTo = localStorage.getItem("bus_select_to");
+            let busFrom = localStorage.getItem("bus_select_from");
+            let dateTo = localStorage.getItem("bus_date_to");
+            let dateFrom = localStorage.getItem("bus_date_from");
+            let data = {
+                bus_from: busFrom,
+                bus_to: busTo,
+                date_from: dateFrom,
+                date_to: dateTo,
+            };
+            let url = "/route-search/xe-khach?q=";
+            let queryString = $.param(data);
+            url += "&" + queryString;
+            window.location.href = url;
+        });
+
+        $("#pills-train-tab").on("click", function(e) {
+            let trainTo = localStorage.getItem("train_select_to");
+            let trainFrom = localStorage.getItem("train_select_from");
+            let dateTo = localStorage.getItem("train_date_to");
+            let dateFrom = localStorage.getItem("train_date_from");
+            let data = {
+                train_from: trainFrom,
+                train_to: trainTo,
+                date_from: dateFrom,
+                date_to: dateTo,
+            };
+            let url = "/route-search/tau-hoa?q=";
+            let queryString = $.param(data);
+            url += "&" + queryString;
+            window.location.href = url;
+        });
+
+        let urlCurrent = window.location.href;
+
+        function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
+            $('.wrap-filter .right-filter').html(
+                `<div class='container loading-wrap-page'>@include('components._loading')</div>`);
+            let data = {
+                "bus_to": localStorage.getItem('bus_select_to'),
+                "bus_from": localStorage.getItem('bus_select_from'),
+                "date_to": localStorage.getItem('bus_date_to'),
+                "date_from": localStorage.getItem('bus_date_from'),
+                "page": localStorage.getItem('pageNumber') ?? pageNumber,
             }
-
-            function openSortModal() {
-                alert("Sort modal opened!");
-            }
-
-            $("#pills-bus-tab").on("click", function(e) {
-                let busTo = localStorage.getItem("bus_select_to");
-                let busFrom = localStorage.getItem("bus_select_from");
-                let dateTo = localStorage.getItem("bus_date_to");
-                let dateFrom = localStorage.getItem("bus_date_from");
-                let data = {
-                    bus_from: busFrom,
-                    bus_to: busTo,
-                    date_from: dateFrom,
-                    date_to: dateTo,
-                };
-                let url = "/route-search/xe-khach?q=";
-                let queryString = $.param(data);
-                url += "&" + queryString;
-                window.location.href = url;
-            });
-
-            $("#pills-train-tab").on("click", function(e) {
-                let trainTo = localStorage.getItem("train_select_to");
-                let trainFrom = localStorage.getItem("train_select_from");
-                let dateTo = localStorage.getItem("train_date_to");
-                let dateFrom = localStorage.getItem("train_date_from");
-                let data = {
-                    train_from: trainFrom,
-                    train_to: trainTo,
-                    date_from: dateFrom,
-                    date_to: dateTo,
-                };
-                let url = "/route-search/tau-hoa?q=";
-                let queryString = $.param(data);
-                url += "&" + queryString;
-                window.location.href = url;
-            });
-
-            let urlCurrent = window.location.href;
-
-            function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
-                $('.wrap-filter .right-filter').html(
-                    `<div class='container loading-wrap-page'>@include('components._loading')</div>`);
-                let data = {
-                    "bus_to": localStorage.getItem('bus_select_to'),
-                    "bus_from": localStorage.getItem('bus_select_from'),
-                    "date_to": localStorage.getItem('bus_date_to'),
-                    "date_from": localStorage.getItem('bus_date_from'),
-                    "page": localStorage.getItem('pageNumber') ?? pageNumber,
-                }
-                $.ajax({
-                    url: '/api/search/xe-khach',
-                    data: data,
-                }).done((data) => {
-                    $('.wrap-filter .right-filter').html(data.dataHTML);
-                })
-            }
-            loadDataSearchBus();
-
-            $("#bus_search").click(() => {
-                loadDataSearchBus()
+            $.ajax({
+                url: '/api/search/xe-khach',
+                data: data,
+            }).done((data) => {
+                $('.wrap-filter .right-filter').html(data.dataHTML);
             })
+        }
+        loadDataSearchBus();
 
-            $("#bus_date_from").change(function() {
-                alert("The text has been changed.");
+        $("#bus_search").click(() => {
+            loadDataSearchBus()
+        })
+
+        $("#bus_date_from").change(function() {
+            alert("The text has been changed.");
+        });
+
+
+        $(document).ready(function() {
+            // Chọn hành khách
+            const searchContainer = $('.search-container');
+            const passengerSelection = $('.passenger-selection');
+            const passengerContent = $('.passenger-content');
+
+            searchContainer.on('click', function(event) {
+                event.stopPropagation();
+                passengerSelection.toggle();
             });
 
+            passengerContent.on('click', function(event) {
+                event.stopPropagation();
+            });
 
-            $(document).ready(function() {
-                // Chọn hành khách
-                const searchContainer = $('.search-container');
-                const passengerSelection = $('.passenger-selection');
-                const passengerContent = $('.passenger-content');
+            const increaseButtons = $('.increase');
+            const decreaseButtons = $('.decrease');
+            const applyBtn = $('.apply-btn');
+            const passengerInfo = $('.passenger-info');
 
-                searchContainer.on('click', function(event) {
-                    event.stopPropagation();
-                    passengerSelection.toggle();
-                });
+            increaseButtons.on('click', function(event) {
+                event.stopPropagation();
+                const numberElement = $(this).prev('.number');
+                let number = parseInt(numberElement.text());
+                numberElement.text(++number);
+                updatePassengerInfo();
+            });
 
-                passengerContent.on('click', function(event) {
-                    event.stopPropagation();
-                });
-
-                const increaseButtons = $('.increase');
-                const decreaseButtons = $('.decrease');
-                const applyBtn = $('.apply-btn');
-                const passengerInfo = $('.passenger-info');
-
-                increaseButtons.on('click', function(event) {
-                    event.stopPropagation();
-                    const numberElement = $(this).prev('.number');
-                    let number = parseInt(numberElement.text());
-                    numberElement.text(++number);
+            decreaseButtons.on('click', function(event) {
+                event.stopPropagation();
+                const numberElement = $(this).next('.number');
+                let number = parseInt(numberElement.text());
+                if (number > 0) {
+                    numberElement.text(--number);
                     updatePassengerInfo();
-                });
-
-                decreaseButtons.on('click', function(event) {
-                    event.stopPropagation();
-                    const numberElement = $(this).next('.number');
-                    let number = parseInt(numberElement.text());
-                    if (number > 0) {
-                        numberElement.text(--number);
-                        updatePassengerInfo();
-                    }
-                });
-
-                applyBtn.on('click', function() {
-                    passengerSelection.hide();
-                });
-
-                $(document).on('click', function(event) {
-                    if (!searchContainer.is(event.target) && searchContainer.has(event.target).length === 0) {
-                        passengerSelection.hide();
-                    }
-                });
-
-                function updatePassengerInfo() {
-                    const numbers = $('.number');
-                    let totalPassengers = 0;
-                    numbers.each(function() {
-                        totalPassengers += parseInt($(this).text());
-                    });
-                    passengerInfo.text(`${totalPassengers} Hành khách`);
                 }
-                // Lấy hạng ghế
-                const searchSeatContainer = $('.seat-search-container');
-                const seatSelectionDropdown = $('.seat-selection-dropdown');
-                const seatOptionItems = $('.seat-option-item');
-                const seatInfoText = $('.seat-info-text');
-                const seatCheckIcons = $('.seat-check-icon');
-
-                searchSeatContainer.on('click', function(event) {
-                    event.stopPropagation();
-                    seatSelectionDropdown.toggle();
-                });
-
-                seatOptionItems.on('click', function() {
-                    seatInfoText.text($(this).find('.seat-option-title').text());
-                    seatCheckIcons.hide();
-                    $(this).find('.seat-check-icon').show();
-                    seatSelectionDropdown.hide();
-                });
-
-                $(document).on('click', function(event) {
-                    if (!searchSeatContainer.is(event.target) && searchSeatContainer.has(event.target)
-                        .length === 0) {
-                        seatSelectionDropdown.hide();
-                    }
-                });
-                // Sắp xếp
-                const radioWrappers = $('.radio-wrapper');
-                radioWrappers.on('click', function() {
-                    radioWrappers.removeClass('checked');
-                    $(this).addClass('checked');
-                    $(this).find('.radio-input').prop('checked', true);
-                });
-
-                // ------------- Filter -------------//
-                // Lọc btn
-                const filterHeaders = $('.filter-header-container');
-
-                filterHeaders.on('click', function() {
-                    const filterContent = $(this).next();
-                    const expandIcon = $(this).find('.expand-icon i');
-
-                    if (filterContent.is(':visible')) {
-                        filterContent.hide();
-                        expandIcon.attr('class', 'fa fa-angle-down');
-                    } else {
-                        filterContent.show();
-                        expandIcon.attr('class', 'fa fa-angle-up');
-                    }
-                });
-                // Điểm đón
-                const switchers = $('.custom-tree-switcher');
-                const checkboxes = $('.custom-tree-checkbox');
-
-                switchers.on('click', function() {
-                    const node = $(this).closest('.custom-tree-node');
-                    node.toggleClass('custom-tree-node_open');
-                });
-
-                checkboxes.on('click', function() {
-                    $(this).toggleClass('checked');
-                });
-                // Điểm trả
-                $('.custom-tree-switcher').on('click', function() {
-                    $(this).toggleClass('custom-tree-switcher_close custom-tree-switcher_open');
-                });
-
-                $('.custom-tree-checkbox').on('click', function() {
-                    $(this).toggleClass('checked');
-                });
-
-                $('.custom-tree-title').on('click', function() {
-                    $(this).parent().find('.custom-tree-switcher').toggleClass(
-                        'custom-tree-switcher_close custom-tree-switcher_open');
-                });
-                // Tieu chi
-                $('.checkbox-group-n .ant-checkbox-n').on('click', function() {
-                    const checkboxInput = $(this).find('.ant-checkbox-input-n');
-                    checkboxInput.prop('checked', !checkboxInput.prop('checked'));
-                    $(this).find('.ant-checkbox-inner-n').toggleClass('checked');
-                });
-                // Vi tri ghe
-                $('.increase-n').on('click', function() {
-                    let $valueElement = $(this).siblings('.quantity-value-n').find('.quantity-value-text-n');
-                    let currentValue = parseInt($valueElement.text());
-                    $valueElement.text(currentValue + 1);
-                    $(this).siblings('.decrease-n').removeAttr('disabled');
-                });
-
-                $('.decrease-n').on('click', function() {
-                    let $valueElement = $(this).siblings('.quantity-value-n').find('.quantity-value-text-n');
-                    let currentValue = parseInt($valueElement.text());
-                    if (currentValue > 1) {
-                        $valueElement.text(currentValue - 1);
-                    }
-                    if (parseInt($valueElement.text()) === 1) {
-                        $(this).attr('disabled', 'disabled');
-                    }
-                });
-
-                // Handle checkbox state
-                $('.ant-checkbox-input-n').on('change', function() {
-                    $(this).siblings('.ant-checkbox-inner-n').toggleClass('checked-n', this.checked);
-                });
-                // Loại xe
-                $('.ant-checkbox-input-n').on('change', function() {
-                    $(this).siblings('.ant-checkbox-inner-n').toggleClass('checked-n', this.checked);
-                });
-                // Loại ghế
-                $('.ant-checkbox-input-b').on('change', function() {
-                    $(this).siblings('.ant-checkbox-inner-b').toggleClass('checked-b', this.checked);
-                });
-                // Quay lại - tiep tuc btn
-                $('.modal-choose-chair').click(function() {
-                    $('#exampleModal').modal('show');
-                });
-
-                function toggleTextarea12() {
-                    if ($('#flexRadioDefault1').is(':checked')) {
-                        $('#transferAddress').show();
-                    } else {
-                        $('#transferAddress').hide();
-                    }
-                }
-
-                $('#flexRadioDefault1, #flexRadioDefault2').on('change', toggleTextarea12);
-                toggleTextarea12();
-
-                function toggleTextarea34() {
-                    if ($('#flexRadioDefault4').is(':checked')) {
-                        $('#transferAddress1').show();
-                    } else {
-                        $('#transferAddress1').hide();
-                    }
-                }
-
-                $('#flexRadioDefault3, #flexRadioDefault4').on('change', toggleTextarea34);
-                toggleTextarea34();
             });
 
-            $(document).ready(function() {
-                // Click popup gg map by lat & lon
-                $('.list-distance-item').on('click', function() {
-                    const lat = $(this).data('map-lat');
-                    const lon = $(this).data('map-lon');
-                    const googleMapsUrl =
-                        `https://www.google.com/maps/search/${lat}+${lon}/@${lat},${lon},17z?entry=ttu`;
-                    window.open(googleMapsUrl, '_blank');
+            applyBtn.on('click', function() {
+                passengerSelection.hide();
+            });
+
+            $(document).on('click', function(event) {
+                if (!searchContainer.is(event.target) && searchContainer.has(event.target).length === 0) {
+                    passengerSelection.hide();
+                }
+            });
+
+            function updatePassengerInfo() {
+                const numbers = $('.number');
+                let totalPassengers = 0;
+                numbers.each(function() {
+                    totalPassengers += parseInt($(this).text());
                 });
-                // Rating tab
-                $('.wrap-filter').on('click', '.nav-link.rating-tab', function() {
-                    let companyId = $(this).data('company-id');
-                    const url = `/api/info/xe-khach/${companyId}/reviews`;
-                    // console.log(url);
-                    fetch(url, {
-                            method: 'GET',
-                        })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok ' + response.statusText);
-                            }
-                            return response.json();
-                        })
-                        .then(data => {
-                            // console.log(data);
-                            $($(this).attr('data-bs-target')).html(data.dataHTML);
+                passengerInfo.text(`${totalPassengers} Hành khách`);
+            }
+            // Lấy hạng ghế
+            const searchSeatContainer = $('.seat-search-container');
+            const seatSelectionDropdown = $('.seat-selection-dropdown');
+            const seatOptionItems = $('.seat-option-item');
+            const seatInfoText = $('.seat-info-text');
+            const seatCheckIcons = $('.seat-check-icon');
 
-                        })
-                        .catch(error => {
-                            console.error('Eror:', error);
-                        });
-                });
+            searchSeatContainer.on('click', function(event) {
+                event.stopPropagation();
+                seatSelectionDropdown.toggle();
+            });
 
-                // Image tab
-                $('.wrap-filter').on('click', '.nav-link.image-tab', function() {
-                    let companyId = $(this).data('company-id');
-                    let key = $(this).data('key');
-                    const url = `/api/images/xe-khach/${companyId}?key=${key}`;
-                    fetch(url, {
-                            method: 'GET',
-                        })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok ' + response.statusText);
-                            }
-                            return response.json();
-                        })
-                        .then(data => {
-                            // console.log(data);
-                            $($(this).attr('data-bs-target')).html(data.dataHTML);
+            seatOptionItems.on('click', function() {
+                seatInfoText.text($(this).find('.seat-option-title').text());
+                seatCheckIcons.hide();
+                $(this).find('.seat-check-icon').show();
+                seatSelectionDropdown.hide();
+            });
 
-                        })
-                        .catch(error => {
-                            console.error('Eror:', error);
-                        });
-                });
+            $(document).on('click', function(event) {
+                if (!searchSeatContainer.is(event.target) && searchSeatContainer.has(event.target)
+                    .length === 0) {
+                    seatSelectionDropdown.hide();
+                }
+            });
+            // Sắp xếp
+            const radioWrappers = $('.radio-wrapper');
+            radioWrappers.on('click', function() {
+                radioWrappers.removeClass('checked');
+                $(this).addClass('checked');
+                $(this).find('.radio-input').prop('checked', true);
+            });
 
-                $('.wrap-filter').on('click', '.nav-link.policy-tab', function() {
-                    let tripCode = $(this).data('trip-code');
-                    let seatTemplateId = $(this).data('seat-template-id');
-                    const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}`;
-                    // console.log(url);
-                    fetch(url, {
-                            method: 'GET',
-                        })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error('Network response was not ok ' + response.statusText);
-                            }
-                            return response.json();
-                        })
-                        .then(data => {
-                            // console.log(data);
-                            $($(this).attr('data-bs-target')).html(data.dataHTML);
+            // ------------- Filter -------------//
+            // Lọc btn
+            const filterHeaders = $('.filter-header-container');
 
-                        })
-                        .catch(error => {
-                            console.error('Eror:', error);
-                        });
-                });
+            filterHeaders.on('click', function() {
+                const filterContent = $(this).next();
+                const expandIcon = $(this).find('.expand-icon i');
 
-                let proxies = {};
-                let listSeatChoosed = {};
-                let totalFare = 0;
-                let unchoosable = 0;
-                let config = "";
+                if (filterContent.is(':visible')) {
+                    filterContent.hide();
+                    expandIcon.attr('class', 'fa fa-angle-down');
+                } else {
+                    filterContent.show();
+                    expandIcon.attr('class', 'fa fa-angle-up');
+                }
+            });
+            // Điểm đón
+            const switchers = $('.custom-tree-switcher');
+            const checkboxes = $('.custom-tree-checkbox');
 
-                function createProxyForSeatChoosed(keyId) {
-                    return new Proxy({}, {
-                        set(target = targetData, property, value) {
-                            if (Object.keys(target).length >= 3) {
-                                if (unchoosable != 1) {
-                                    let seatChoose = $(
-                                        `.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-full-code="${value.fullCode}"]`
-                                    ).find('.seat-thumbnail');
-                                    seatChoose.removeClass('seat-selected');
-                                }
-                                // Hiển thị modal cảnh báo
-                                $(`#modals-warning`).modal('show');
-                                return true;
-                            }
+            switchers.on('click', function() {
+                const node = $(this).closest('.custom-tree-node');
+                node.toggleClass('custom-tree-node_open');
+            });
 
-                            target[property] = value;
-                            this.updateUI(target, keyId);
-                            return true;
-                        },
-                        deleteProperty(target, property) {
-                            delete target[property];
-                            this.updateUI(target, keyId);
-                            return true;
-                        },
-                        updateUI(target, keyId) {
-                            let seatCodes = Object.keys(target);
-                            let seatCodesString = seatCodes.join(', ');
+            checkboxes.on('click', function() {
+                $(this).toggleClass('checked');
+            });
+            // Điểm trả
+            $('.custom-tree-switcher').on('click', function() {
+                $(this).toggleClass('custom-tree-switcher_close custom-tree-switcher_open');
+            });
 
-                            totalFare = seatCodes.reduce((total, seatCode) => {
-                                return total + (target[seatCode].fareSeat || 0);
-                            }, 0);
-                            let formattedTotalFare = new Intl.NumberFormat('vi-VN').format(totalFare) + 'đ';
-                            if (seatCodes.length > 0) {
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).hide();
-                                if (unchoosable != 1) {
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                        .html(`Ghế: <div class="right-total">${seatCodesString}</div>`);
-                                } else {
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                        .html(`Ghế: <div class="right-total">${seatCodes.length} Khách</div>`);
-                                }
+            $('.custom-tree-checkbox').on('click', function() {
+                $(this).toggleClass('checked');
+            });
 
-                                $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
-                                    .html(`Tổng cộng: <div class="right-total">${formattedTotalFare}</div>`);
-                            } else {
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
-                                $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                    .html(``);
-                                $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
-                                    .html(``);
-                            }
+            $('.custom-tree-title').on('click', function() {
+                $(this).parent().find('.custom-tree-switcher').toggleClass(
+                    'custom-tree-switcher_close custom-tree-switcher_open');
+            });
+            // Tieu chi
+            $('.checkbox-group-n .ant-checkbox-n').on('click', function() {
+                const checkboxInput = $(this).find('.ant-checkbox-input-n');
+                checkboxInput.prop('checked', !checkboxInput.prop('checked'));
+                $(this).find('.ant-checkbox-inner-n').toggleClass('checked');
+            });
+            // Vi tri ghe
+            $('.increase-n').on('click', function() {
+                let $valueElement = $(this).siblings('.quantity-value-n').find('.quantity-value-text-n');
+                let currentValue = parseInt($valueElement.text());
+                $valueElement.text(currentValue + 1);
+                $(this).siblings('.decrease-n').removeAttr('disabled');
+            });
+
+            $('.decrease-n').on('click', function() {
+                let $valueElement = $(this).siblings('.quantity-value-n').find('.quantity-value-text-n');
+                let currentValue = parseInt($valueElement.text());
+                if (currentValue > 1) {
+                    $valueElement.text(currentValue - 1);
+                }
+                if (parseInt($valueElement.text()) === 1) {
+                    $(this).attr('disabled', 'disabled');
+                }
+            });
+
+            // Handle checkbox state
+            $('.ant-checkbox-input-n').on('change', function() {
+                $(this).siblings('.ant-checkbox-inner-n').toggleClass('checked-n', this.checked);
+            });
+            // Loại xe
+            $('.ant-checkbox-input-n').on('change', function() {
+                $(this).siblings('.ant-checkbox-inner-n').toggleClass('checked-n', this.checked);
+            });
+            // Loại ghế
+            $('.ant-checkbox-input-b').on('change', function() {
+                $(this).siblings('.ant-checkbox-inner-b').toggleClass('checked-b', this.checked);
+            });
+            // Quay lại - tiep tuc btn
+            $('.modal-choose-chair').click(function() {
+                $('#exampleModal').modal('show');
+            });
+
+            function toggleTextarea12() {
+                if ($('#flexRadioDefault1').is(':checked')) {
+                    $('#transferAddress').show();
+                } else {
+                    $('#transferAddress').hide();
+                }
+            }
+
+            $('#flexRadioDefault1, #flexRadioDefault2').on('change', toggleTextarea12);
+            toggleTextarea12();
+
+            function toggleTextarea34() {
+                if ($('#flexRadioDefault4').is(':checked')) {
+                    $('#transferAddress1').show();
+                } else {
+                    $('#transferAddress1').hide();
+                }
+            }
+
+            $('#flexRadioDefault3, #flexRadioDefault4').on('change', toggleTextarea34);
+            toggleTextarea34();
+        });
+
+        $(document).ready(function() {
+            // Click popup gg map by lat & lon
+            $('.list-distance-item').on('click', function() {
+                const lat = $(this).data('map-lat');
+                const lon = $(this).data('map-lon');
+                const googleMapsUrl =
+                    `https://www.google.com/maps/search/${lat}+${lon}/@${lat},${lon},17z?entry=ttu`;
+                window.open(googleMapsUrl, '_blank');
+            });
+            // Rating tab
+            $('.wrap-filter').on('click', '.nav-link.rating-tab', function() {
+                let companyId = $(this).data('company-id');
+                const url = `/api/info/xe-khach/${companyId}/reviews`;
+                // console.log(url);
+                fetch(url, {
+                        method: 'GET',
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok ' + response.statusText);
                         }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // console.log(data);
+                        $($(this).attr('data-bs-target')).html(data.dataHTML);
+
+                    })
+                    .catch(error => {
+                        console.error('Eror:', error);
                     });
+            });
+
+            // Image tab
+            $('.wrap-filter').on('click', '.nav-link.image-tab', function() {
+                let companyId = $(this).data('company-id');
+                let key = $(this).data('key');
+                const url = `/api/images/xe-khach/${companyId}?key=${key}`;
+                fetch(url, {
+                        method: 'GET',
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok ' + response.statusText);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // console.log(data);
+                        $($(this).attr('data-bs-target')).html(data.dataHTML);
+
+                    })
+                    .catch(error => {
+                        console.error('Eror:', error);
+                    });
+            });
+
+            $('.wrap-filter').on('click', '.nav-link.policy-tab', function() {
+                let tripCode = $(this).data('trip-code');
+                let seatTemplateId = $(this).data('seat-template-id');
+                const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}`;
+                // console.log(url);
+                fetch(url, {
+                        method: 'GET',
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok ' + response.statusText);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        // console.log(data);
+                        $($(this).attr('data-bs-target')).html(data.dataHTML);
+
+                    })
+                    .catch(error => {
+                        console.error('Eror:', error);
+                    });
+            });
+
+            let proxies = {};
+            let listSeatChoosed = {};
+            let totalFare = 0;
+            let unchoosable = 0;
+            let config = "";
+
+            function createProxyForSeatChoosed(keyId) {
+                return new Proxy({}, {
+                    set(target = targetData, property, value) {
+                        if (Object.keys(target).length >= 3) {
+                            if (unchoosable != 1) {
+                                let seatChoose = $(
+                                    `.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-full-code="${value.fullCode}"]`
+                                ).find('.seat-thumbnail');
+                                seatChoose.removeClass('seat-selected');
+                            }
+                            // Hiển thị modal cảnh báo
+                            $(`#modals-warning`).modal('show');
+                            return true;
+                        }
+
+                        target[property] = value;
+                        this.updateUI(target, keyId);
+                        return true;
+                    },
+                    deleteProperty(target, property) {
+                        delete target[property];
+                        this.updateUI(target, keyId);
+                        return true;
+                    },
+                    updateUI(target, keyId) {
+                        let seatCodes = Object.keys(target);
+                        let seatCodesString = seatCodes.join(', ');
+
+                        totalFare = seatCodes.reduce((total, seatCode) => {
+                            return total + (target[seatCode].fareSeat || 0);
+                        }, 0);
+                        let formattedTotalFare = new Intl.NumberFormat('vi-VN').format(totalFare) + 'đ';
+                        if (seatCodes.length > 0) {
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).hide();
+                            if (unchoosable != 1) {
+                                $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                                    .html(`Ghế: <div class="right-total">${seatCodesString}</div>`);
+                            } else {
+                                $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                                    .html(`Ghế: <div class="right-total">${seatCodes.length} Khách</div>`);
+                            }
+
+                            $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
+                                .html(`Tổng cộng: <div class="right-total">${formattedTotalFare}</div>`);
+                        } else {
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
+                            $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                                .html(``);
+                            $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
+                                .html(``);
+                        }
+                    }
+                });
+            }
+
+            // Sự kiện click cho btn-booking-l.ticket-step
+            $('.wrap-filter').on('click', '.btn-booking-l.ticket-step', function() {
+                let parent = $(this);
+                parent.html("<span>Đóng</span>");
+                config = $(this).data('config');
+                unchoosable = $(this).data('unchoosable');
+                let keyId = $(this).data('key');
+                let companyId = $(this).data('company-id') ?? 'none';
+                let target = $(this).data('bs-target'); // ID của collapse cần mở
+                let $currentCollapse = $(target);
+
+                $('.collapse.ticket-step-collapse.show').not(target).collapse('hide');
+                $currentCollapse.off('shown.bs.collapse');
+                $currentCollapse.collapse('toggle');
+
+                if (!proxies[keyId]) {
+                    proxies[keyId] = createProxyForSeatChoosed(keyId);
                 }
 
-                // Sự kiện click cho btn-booking-l.ticket-step
-                $('.wrap-filter').on('click', '.btn-booking-l.ticket-step', function() {
-                    let parent = $(this);
-                    parent.html("<span>Đóng</span>");
-                    config = $(this).data('config');
-                    unchoosable = $(this).data('unchoosable');
-                    let keyId = $(this).data('key');
-                    let companyId = $(this).data('company-id') ?? 'none';
-                    let target = $(this).data('bs-target'); // ID của collapse cần mở
-                    let $currentCollapse = $(target);
-                    $('.collapse.ticket-step-collapse.show').not(target).collapse('hide');
-                    $currentCollapse.off('shown.bs.collapse');
-                    $currentCollapse.collapse('toggle');
+                let tripCode = $(this).data('trip-code');
+                $currentCollapse.on('shown.bs.collapse', function() {
+                    const url = `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
+                    console.log(url);
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        dataType: 'json',
+                        success: function(data) {
+                            $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
+                            $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
+                                .on('click', function() {
+                                    let elThumb = $(this).children('.seat-thumbnail');
+                                    const seatCode = $(this).data('seat-code');
+                                    const fullCode = $(this).data('full-code');
+                                    const seatGroups = $(this).data('seat-groups');
 
-                    if (!proxies[keyId]) {
-                        proxies[keyId] = createProxyForSeatChoosed(keyId);
-                    }
+                                    if (seatGroups && seatGroups.length > 0) {
+                                        $(".right-steps-content").on("click", ".right-group-chosen", function() {
+                                            const modalId = $(this).closest(".modal").attr("id");
+                                            const $ul = $(`#${modalId} .list-group`);
+                                            $ul.find(".right-group-chosen").removeClass("active");
+                                            $(this).addClass("active");
+                                        });
 
-                    let tripCode = $(this).data('trip-code');
-                    $currentCollapse.on('shown.bs.collapse', function() {
-                        const url =
-                            `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
-                        console.log(url);
-                        $.ajax({
-                            url: url,
-                            method: 'GET',
-                            dataType: 'json',
-                            success: function(data) {
-                                $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`)
-                                    .html(data.dataHTML);
+                                        $(".right-steps-content").on("click", ".btn-close-group", function() {
+                                            elThumb.removeClass("seat-selected");
+                                            delete proxies[keyId][seatCode];
+                                        });
 
-                                $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
-                                    .on('click', function() {
-                                        let elThumb = $(this).children(
-                                            '.seat-thumbnail');
+                                        // Sự kiện click vào nút "Xác nhận"
+                                        $(".right-steps-content").on("click", ".btn-confirm-seat", function() {
+                                            // Xác định modal hiện tại từ `id`
+                                            elThumb.addClass("seat-selected");
+                                            const modalId = $(this).closest(".modal").attr("id");
+                                            const activeItem = $(`#${modalId} .right-group-chosen.active`);
+
+                                            if (activeItem.length > 0) {
+                                                const selectedCode = activeItem.data("code");
+                                                const selectedFare = activeItem.data("fare");
+                                                proxies[keyId][seatCode] = {
+                                                    fullCode: `${fullCode}|${selectedCode}`,
+                                                    fareSeat: selectedFare,
+                                                    seatCode: seatCode,
+                                                };
+                                                $(this).closest(".modal").modal('hide');
+                                            } else {
+                                                alert("Vui lòng chọn một mục trước khi xác nhận!");
+                                            }
+                                        });
+                                    } else {
                                         elThumb.toggleClass("seat-selected");
-                                        const seatCode = $(this).data('seat-code');
-
                                         if (elThumb.hasClass("seat-selected")) {
                                             proxies[keyId][seatCode] = {
-                                                fullCode: $(this).data('full-code'),
+                                                fullCode: fullCode,
                                                 fareSeat: $(this).data('fare-seat'),
                                                 seatCode: seatCode,
                                             };
@@ -882,197 +915,153 @@
                                             delete proxies[keyId][seatCode];
                                         }
                                         console.log(proxies[keyId]);
-
-                                    });
-
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                    .hide();
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                    .hide();
-
-                                $(`#item-bus-${keyId} .next-step`).on('click', function() {
-                                    if (Object.keys(proxies[keyId]).length > 0) {
-                                        $(`.ticket-step-collapse #step1-${keyId}`)
-                                            .removeClass('active');
-                                        $(`.ticket-step-collapse #step2-${keyId}`)
-                                            .addClass('active');
-                                        $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                            .show();
-                                        $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                            .show();
-                                        $(this).hide();
-                                    } else {
-                                        $(`#modals-warning-no`).modal('show');
                                     }
-
                                 });
 
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).hide();
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
 
-                                $(`#item-bus-${keyId} .confirm-step`).on("click",
-                                    function() {
-                                        const checkDropElement = $(
-                                            `input[name='rdioCheckDrop-${keyId}']:checked`
-                                        );
-                                        const checkTransferElement = $(
-                                            `input[name='rdioCheckTransfer-${keyId}']:checked`
-                                        );
+                            $(`#item-bus-${keyId} .next-step`).on('click', function() {
+                                if (Object.keys(proxies[keyId]).length > 0) {
+                                    $(`.ticket-step-collapse #step1-${keyId}`).removeClass('active');
+                                    $(`.ticket-step-collapse #step2-${keyId}`).addClass('active');
+                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).show();
+                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).show();
+                                    $(this).hide();
+                                } else {
+                                    $(`#modals-warning-no`).modal('show');
+                                }
+                            });
 
-                                        const checkDropValue = checkDropElement.val(),
-                                            checkDropName = checkDropElement.data(
-                                                'name');
+                            $(`#item-bus-${keyId} .confirm-step`).on("click", function() {
+                                const checkDropElement = $(`input[name='rdioCheckDrop-${keyId}']:checked`);
+                                const checkTransferElement = $(`input[name='rdioCheckTransfer-${keyId}']:checked`);
 
-                                        const checkTransferValue = checkTransferElement
-                                            .val(),
-                                            checkTransferName = checkTransferElement
-                                            .data('name');
-                                        const seats = Object.assign({}, proxies[keyId]);
-                                        const fullCodeVal = Object.values(seats).map(
-                                            seat => seat.fullCode);
-                                        const dataSeat = {
-                                            trip_code: tripCode,
-                                            unchoosable: unchoosable,
-                                            seat: fullCodeVal.join(', '),
-                                            seatData: JSON.stringify({
-                                                seatList: seats,
-                                                totalFare
-                                            }),
-                                            pickup: checkDropName,
-                                            pickup_id: checkDropValue,
-                                            drop_off_info: checkTransferName,
-                                            drop_off_point_id: checkTransferValue,
-                                        }
+                                const checkDropValue = checkDropElement.val()
+                                const checkDropName = checkDropElement.data('name');
 
-                                        const form = $('<form>', {
-                                            method: 'POST',
-                                            action: '/bookingconfirmation/ve-xe-khach'
-                                        });
+                                const checkTransferValue = checkTransferElement.val();
+                                const checkTransferName = checkTransferElement.data('name');
+                                const seats = Object.assign({}, proxies[keyId]);
+                                const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
+                                const dataSeat = {
+                                    trip_code: tripCode,
+                                    unchoosable: unchoosable,
+                                    seat: fullCodeVal.join(', '),
+                                    seatData: JSON.stringify({
+                                        seatList: seats,
+                                        totalFare
+                                    }),
+                                    pickup: checkDropName,
+                                    pickup_id: checkDropValue,
+                                    drop_off_info: checkTransferName,
+                                    drop_off_point_id: checkTransferValue,
+                                }
 
-                                        $.each(dataSeat, function(key, value) {
-                                            form.append($('<input>', {
-                                                type: 'hidden',
-                                                name: key,
-                                                value: value
-                                            }));
-                                        });
-
-                                        const csrfToken = $('meta[name="csrf-token"]')
-                                            .attr('content');
-                                        form.append($('<input>', {
-                                            type: 'hidden',
-                                            name: '_token',
-                                            value: csrfToken
-                                        }));
-                                        // console.log("tripCode: ", dataSeat);
-                                        form.appendTo('body').submit();
-                                    })
-
-                                $(`#item-bus-${keyId} .back-step`).on('click', function() {
-                                    $(`.ticket-step-collapse #step2-${keyId}`)
-                                        .removeClass('active');
-                                    $(`.ticket-step-collapse #step1-${keyId}`)
-                                        .addClass('active');
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                        .hide();
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.next-step`)
-                                        .show();
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                        .hide();
+                                const form = $('<form>', {
+                                    method: 'POST',
+                                    action: '/bookingconfirmation/ve-xe-khach'
                                 });
 
-                                $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`)
-                                    .each(function() {
-                                        const $quantity = $(this).find(
-                                            '#unique-quantity');
-                                        const $subIcon = $(this).find(
-                                            '.unique-sub-icon');
-                                        const $plusIcon = $(this).find(
-                                            '.unique-plus-icon');
-                                        const wrapQuantity = $(this).find(
-                                            '.unique-quantity-input');
-                                        let dataSeats = wrapQuantity.data('seats');
-                                        let keyId = wrapQuantity.data('key');
-                                        unchoosable = wrapQuantity.data('unchoosable');
+                                $.each(dataSeat, function(key, value) {
+                                    form.append($('<input>', {
+                                        type: 'hidden',
+                                        name: key,
+                                        value: value
+                                    }));
+                                });
 
-                                        // Khởi tạo proxy nếu chưa có
-                                        if (!proxies[keyId]) {
-                                            proxies[keyId] = createProxyForSeatChoosed(
-                                                keyId);
+                                const csrfToken = $('meta[name="csrf-token"]')
+                                    .attr('content');
+                                form.append($('<input>', {
+                                    type: 'hidden',
+                                    name: '_token',
+                                    value: csrfToken
+                                }));
+                                // console.log("tripCode: ", dataSeat);
+                                form.appendTo('body').submit();
+                            })
+
+                            $(`#item-bus-${keyId} .back-step`).on('click', function() {
+                                $(`.ticket-step-collapse #step2-${keyId}`).removeClass('active');
+                                $(`.ticket-step-collapse #step1-${keyId}`).addClass('active');
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).hide();
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.next-step`).show();
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
+                            });
+
+                            $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).each(function() {
+                                const $quantity = $(this).find('#unique-quantity');
+                                const $subIcon = $(this).find('.unique-sub-icon');
+                                const $plusIcon = $(this).find('.unique-plus-icon');
+                                const wrapQuantity = $(this).find('.unique-quantity-input');
+                                let dataSeats = wrapQuantity.data('seats');
+                                let keyId = wrapQuantity.data('key');
+                                unchoosable = wrapQuantity.data('unchoosable');
+
+                                // Khởi tạo proxy nếu chưa có
+                                if (!proxies[keyId]) {
+                                    proxies[keyId] = createProxyForSeatChoosed(keyId);
+                                }
+
+                                // Hàm cập nhật số lượng hiển thị dựa trên proxy
+                                function updateQuantityDisplay() {
+                                    $quantity.text(Object.keys(proxies[keyId]).length);
+                                }
+
+                                // Sự kiện click giảm số lượng
+                                $subIcon.off('click').on('click', function() {
+                                    let currentValue = Object.keys(proxies[keyId]).length;
+                                    if (currentValue > 0) {
+                                        let seatCodes = Object.keys(proxies[keyId]);
+                                        delete proxies[keyId][seatCodes.pop()]; // Xóa phần tử cuối cùng
+                                        updateQuantityDisplay();
+                                        // console.log(proxies[keyId]);
+                                    }
+                                });
+
+                                // Sự kiện click tăng số lượng
+                                $plusIcon.off('click').on('click', function() {
+                                    let currentValue = Object.keys(proxies[keyId]).length;
+                                    if (dataSeats && dataSeats.length > 0) {
+                                        const randomSeat = dataSeats[Math.floor(Math.random() * dataSeats.length)];
+                                        let seatCode = randomSeat.seatCode;
+                                        let fullCode = randomSeat.fullCode;
+                                        let fareSeat = randomSeat.fareSeat;
+
+                                        if (currentValue < 3) {
+                                            proxies[keyId][seatCode] = {
+                                                fullCode: fullCode,
+                                                fareSeat: fareSeat,
+                                                seatCode: seatCode,
+                                            };
+                                            updateQuantityDisplay();
+                                        } else {
+                                            $(`#modals-warning`).modal('show');
                                         }
+                                    }
+                                    // console.log(proxies[keyId]);
+                                });
+                            });
 
-                                        // Hàm cập nhật số lượng hiển thị dựa trên proxy
-                                        function updateQuantityDisplay() {
-                                            $quantity.text(Object.keys(proxies[keyId])
-                                                .length);
-                                        }
+                            // Scroll into view
+                            document.querySelector(`.ticket-step-collapse #step1-${keyId}`)
+                                .scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                        },
+                        error: function(jqXHR, textStatus, errorThrown) {
+                            console.error('Error:', textStatus, errorThrown);
+                        }
+                    });
 
-                                        // Sự kiện click giảm số lượng
-                                        $subIcon.off('click').on('click', function() {
-                                            let currentValue = Object.keys(
-                                                proxies[keyId]).length;
-                                            if (currentValue > 0) {
-                                                let seatCodes = Object.keys(
-                                                    proxies[keyId]);
-                                                delete proxies[keyId][seatCodes
-                                                    .pop()
-                                                ]; // Xóa phần tử cuối cùng
-                                                updateQuantityDisplay();
-                                                // console.log(proxies[keyId]);
-                                            }
-                                        });
+                })
 
-                                        // Sự kiện click tăng số lượng
-                                        $plusIcon.off('click').on('click', function() {
-                                            let currentValue = Object.keys(
-                                                proxies[keyId]).length;
-                                            if (dataSeats && dataSeats.length >
-                                                0) {
-                                                const randomSeat = dataSeats[
-                                                    Math.floor(Math
-                                                        .random() * dataSeats
-                                                        .length)];
-                                                let seatCode = randomSeat
-                                                    .seatCode;
-                                                let fullCode = randomSeat
-                                                    .fullCode;
-                                                let fareSeat = randomSeat
-                                                    .fareSeat;
-
-                                                if (currentValue < 3) {
-                                                    proxies[keyId][seatCode] = {
-                                                        fullCode: fullCode,
-                                                        fareSeat: fareSeat,
-                                                        seatCode: seatCode,
-                                                    };
-                                                    updateQuantityDisplay();
-                                                } else {
-                                                    $(`#modals-warning`).modal(
-                                                        'show');
-                                                }
-                                            }
-                                            // console.log(proxies[keyId]);
-                                        });
-                                    });
-
-
-                                // Scroll into view
-                                document.querySelector(
-                                        `.ticket-step-collapse #step1-${keyId}`)
-                                    .scrollIntoView({
-                                        behavior: 'smooth',
-                                        block: 'start'
-                                    });
-                            },
-                            error: function(jqXHR, textStatus, errorThrown) {
-                                console.error('Error:', textStatus, errorThrown);
-                            }
-                        });
-
-                    })
-
-                    $currentCollapse.on('hidden.bs.collapse', function() {
-                        parent.html(
-                            `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
-                        $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(`
+                $currentCollapse.on('hidden.bs.collapse', function() {
+                    parent.html(
+                        `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
+                    $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(`
                         <div class="loading-wrap">
                             <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
                                 <g fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
@@ -1099,487 +1088,460 @@
                                 </g>
                             </svg>
                         </div>`);
-                        $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`).html(``);
-                        $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
-                        $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
-                            .off('click');
-                        listSeatChoosed = {};
-                        delete proxies[keyId];
-                        // console.log(`Proxy for keyId ${keyId} has been removed.`);
-                    });
-
+                    $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`).html(``);
+                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
+                    $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
+                        .off('click');
+                    listSeatChoosed = {};
+                    delete proxies[keyId];
+                    // console.log(`Proxy for keyId ${keyId} has been removed.`);
                 });
 
             });
-            // lọc//
-            function openFilterModal() {
 
-                document.getElementById("filterModal").style.display = "block";
+        });
+        // //////Giờ đi//
+        $(document).ready(function() {
+            const minValue = 0; // Tương ứng với 00:00
+            const maxValue = 24; // Tương ứng với 24:00
+
+            function convertValueToTime(value) {
+                let hours = Math.floor(value);
+                let minutes = Math.floor((value - hours) * 60);
+                if (minutes < 10) minutes = "0" + minutes;
+                return hours + ":" + minutes;
             }
 
-            function closeFilterModal() {
-                document.getElementById("filterModal").style.display = "none";
+            function convertTimeToValue(time) {
+                let parts = time.split(":");
+                return parseInt(parts[0]) + parseInt(parts[1]) / 60;
             }
 
-            function openSortModal() {
-                document.getElementById("sortModal").style.display = "block";
-            }
+            function updateSliderHandle(handle, value) {
+                const percentage = (value / maxValue) * 100;
+                $(handle).css('left', percentage + '%');
+                $(handle).attr('aria-valuenow', value);
 
-            function closeSortModal() {
-                document.getElementById("sortModal").style.display = "none";
-            }
+                const startValue = parseFloat($('.travel-slider-handle-start').attr('aria-valuenow'));
+                const endValue = parseFloat($('.travel-slider-handle-end').attr('aria-valuenow'));
 
-            window.onclick = function(event) {
-                if (event.target == document.getElementById("filterModal")) {
-                    closeFilterModal();
-                } else if (event.target == document.getElementById("sortModal")) {
-                    closeSortModal();
-                }
-            }
-            // //////Giờ đi//
-            $(document).ready(function() {
-                const minValue = 0; // Tương ứng với 00:00
-                const maxValue = 24; // Tương ứng với 24:00
-
-                function convertValueToTime(value) {
-                    let hours = Math.floor(value);
-                    let minutes = Math.floor((value - hours) * 60);
-                    if (minutes < 10) minutes = "0" + minutes;
-                    return hours + ":" + minutes;
-                }
-
-                function convertTimeToValue(time) {
-                    let parts = time.split(":");
-                    return parseInt(parts[0]) + parseInt(parts[1]) / 60;
-                }
-
-                function updateSliderHandle(handle, value) {
-                    const percentage = (value / maxValue) * 100;
-                    $(handle).css('left', percentage + '%');
-                    $(handle).attr('aria-valuenow', value);
-
-                    const startValue = parseFloat($('.travel-slider-handle-start').attr('aria-valuenow'));
-                    const endValue = parseFloat($('.travel-slider-handle-end').attr('aria-valuenow'));
-
-                    // Phần đã chọn (màu xanh)
-                    $('.travel-slider-active').css({
-                        'left': (startValue / maxValue) * 100 + '%',
-                        'width': ((endValue - startValue) / maxValue) * 100 + '%'
-                    });
-
-                    // Đặt lại phần chưa chọn thành màu xám
-                    $('.travel-slider').css('background-color', '#d3d3d3'); // Màu xám nhạt cho phần chưa được chọn
-                }
-
-                function updateTimeInput(input, value) {
-                    $(input).val(convertValueToTime(value));
-                }
-
-                function setupSlider(handle, otherHandle, input) {
-                    let isDragging = false;
-
-                    function startDragging(e) {
-                        isDragging = true;
-                        e.preventDefault();
-                    }
-
-                    function stopDragging() {
-                        isDragging = false;
-                    }
-
-                    function handleDragging(e) {
-                        if (!isDragging) return;
-
-                        const sliderWidth = $('.travel-slider').width();
-                        const offsetLeft = $('.travel-slider').offset().left;
-                        let clientX = e.clientX || e.touches[0].clientX;
-                        let value = ((clientX - offsetLeft) / sliderWidth) * maxValue;
-
-                        if (value < minValue) value = minValue;
-                        if (value > maxValue) value = maxValue;
-
-                        const otherValue = parseFloat($(otherHandle).attr('aria-valuenow'));
-                        if ($(handle).hasClass('travel-slider-handle-start') && value >= otherValue) {
-                            value = otherValue - 0.5;
-                        }
-                        if ($(handle).hasClass('travel-slider-handle-end') && value <= otherValue) {
-                            value = otherValue + 0.5;
-                        }
-
-                        updateSliderHandle(handle, value);
-                        updateTimeInput(input, value);
-                    }
-
-                    $(handle).on('mousedown touchstart', startDragging);
-                    $(document).on('mousemove touchmove', function(e) {
-                        handleDragging(e);
-                        if (isDragging) {
-                            e.preventDefault(); // Chỉ ngăn cuộn khi đang kéo
-                        }
-                    });
-                    $(document).on('mouseup touchend', stopDragging);
-                }
-                setupSlider('.travel-slider-handle-start', '.travel-slider-handle-end', '.travel-start-time');
-                setupSlider('.travel-slider-handle-end', '.travel-slider-handle-start', '.travel-end-time');
-
-                // Khởi tạo giá trị ban đầu và cập nhật màu sắc khi trang tải
-                updateSliderHandle('.travel-slider-handle-start', minValue);
-                updateSliderHandle('.travel-slider-handle-end', maxValue);
-
-                $('.travel-start-time').on('change', function() {
-                    let value = convertTimeToValue($(this).val());
-                    if (value < minValue) value = minValue;
-                    if (value > maxValue) value = maxValue;
-                    updateSliderHandle('.travel-slider-handle-start', value);
+                // Phần đã chọn (màu xanh)
+                $('.travel-slider-active').css({
+                    'left': (startValue / maxValue) * 100 + '%',
+                    'width': ((endValue - startValue) / maxValue) * 100 + '%'
                 });
 
-                $('.travel-end-time').on('change', function() {
-                    let value = convertTimeToValue($(this).val());
+                // Đặt lại phần chưa chọn thành màu xám
+                $('.travel-slider').css('background-color', '#d3d3d3'); // Màu xám nhạt cho phần chưa được chọn
+            }
+
+            function updateTimeInput(input, value) {
+                $(input).val(convertValueToTime(value));
+            }
+
+            function setupSlider(handle, otherHandle, input) {
+                let isDragging = false;
+
+                function startDragging(e) {
+                    isDragging = true;
+                    e.preventDefault();
+                }
+
+                function stopDragging() {
+                    isDragging = false;
+                }
+
+                function handleDragging(e) {
+                    if (!isDragging) return;
+
+                    const sliderWidth = $('.travel-slider').width();
+                    const offsetLeft = $('.travel-slider').offset().left;
+                    let clientX = e.clientX || e.touches[0].clientX;
+                    let value = ((clientX - offsetLeft) / sliderWidth) * maxValue;
+
                     if (value < minValue) value = minValue;
                     if (value > maxValue) value = maxValue;
-                    updateSliderHandle('.travel-slider-handle-end', value);
+
+                    const otherValue = parseFloat($(otherHandle).attr('aria-valuenow'));
+                    if ($(handle).hasClass('travel-slider-handle-start') && value >= otherValue) {
+                        value = otherValue - 0.5;
+                    }
+                    if ($(handle).hasClass('travel-slider-handle-end') && value <= otherValue) {
+                        value = otherValue + 0.5;
+                    }
+
+                    updateSliderHandle(handle, value);
+                    updateTimeInput(input, value);
+                }
+
+                $(handle).on('mousedown touchstart', startDragging);
+                $(document).on('mousemove touchmove', function(e) {
+                    handleDragging(e);
+                    if (isDragging) {
+                        e.preventDefault(); // Chỉ ngăn cuộn khi đang kéo
+                    }
                 });
+                $(document).on('mouseup touchend', stopDragging);
+            }
+            setupSlider('.travel-slider-handle-start', '.travel-slider-handle-end', '.travel-start-time');
+            setupSlider('.travel-slider-handle-end', '.travel-slider-handle-start', '.travel-end-time');
+
+            // Khởi tạo giá trị ban đầu và cập nhật màu sắc khi trang tải
+            updateSliderHandle('.travel-slider-handle-start', minValue);
+            updateSliderHandle('.travel-slider-handle-end', maxValue);
+
+            $('.travel-start-time').on('change', function() {
+                let value = convertTimeToValue($(this).val());
+                if (value < minValue) value = minValue;
+                if (value > maxValue) value = maxValue;
+                updateSliderHandle('.travel-slider-handle-start', value);
             });
 
-
-            //sắp xếp//
-            function openSortModal() {
-                document.getElementById("sortModal").style.display = "block";
-            }
-
-            function closeSortModal() {
-                document.getElementById("sortModal").style.display = "none";
-            }
-
-            window.onclick = function(event) {
-                if (event.target == document.getElementById("sortModal")) {
-                    closeSortModal();
-                }
-            }
-            // ////giá vé////
-            $(document).ready(function() {
-                const minValue = 0; // Giá trị tối thiểu (0 đ)
-                const maxValue = 2000000; // Giá trị tối đa (2,000,000 đ)
-
-                function updateSliderHandle(handle, value) {
-                    const percentage = (value / maxValue) * 100;
-                    $(handle).css('left', percentage + '%');
-                    $(handle).attr('aria-valuenow', value);
-
-                    // Cập nhật thanh màu xanh cho phần giá trị đã chọn
-                    const startValue = parseFloat($('.ticket-slider-handle-start').attr('aria-valuenow'));
-                    const endValue = parseFloat($('.ticket-slider-handle-end').attr('aria-valuenow'));
-                    $('.ticket-slider-track').css({
-                        'left': (startValue / maxValue) * 100 + '%',
-                        'width': ((endValue - startValue) / maxValue) * 100 + '%'
-                    });
-                }
-
-                function updatePriceInput(input, value) {
-                    value = Math.round(value); // Rounding the value to the nearest integer
-                    $(input).text(value.toLocaleString() + ' đ');
-                }
-
-                function setupSlider(handle, otherHandle, input) {
-                    let isDragging = false;
-
-                    function startDragging(e) {
-                        isDragging = true;
-                        e.preventDefault();
-                    }
-
-                    function stopDragging() {
-                        isDragging = false;
-                    }
-
-                    function handleDragging(e) {
-                        if (!isDragging) return;
-
-                        const sliderOffset = $('.ticket-slider').offset();
-                        const sliderWidth = $('.ticket-slider').width();
-                        const sliderHeight = $('.ticket-slider').height();
-                        let clientX = e.clientX || e.touches[0].clientX;
-                        let clientY = e.clientY || e.touches[0].clientY;
-
-                        // Tính toán giá trị dựa trên vị trí của chuột/touch
-                        let xValue = ((clientX - sliderOffset.left) / sliderWidth) * maxValue;
-                        let yValue = ((clientY - sliderOffset.top) / sliderHeight) * maxValue;
-
-                        xValue = Math.min(maxValue, Math.max(minValue, xValue));
-                        yValue = Math.min(maxValue, Math.max(minValue, yValue));
-
-                        // Điều chỉnh giá trị dựa trên loại handle (bắt đầu hoặc kết thúc)
-                        const otherValue = parseFloat($(otherHandle).attr('aria-valuenow'));
-                        if ($(handle).hasClass('ticket-slider-handle-start')) {
-                            if (xValue >= otherValue) xValue = otherValue -
-                                1000; // Giảm 1000 đ để đảm bảo không chồng lấn
-                            updateSliderHandle(handle, xValue);
-                            updatePriceInput(input, xValue);
-                        } else {
-                            if (xValue <= otherValue) xValue = otherValue +
-                                1000; // Tăng 1000 đ để đảm bảo không chồng lấn
-                            updateSliderHandle(handle, xValue);
-                            updatePriceInput(input, xValue);
-                        }
-                    }
-
-                    $(handle).on('mousedown touchstart', startDragging);
-                    $(document).on('mousemove touchmove', handleDragging);
-                    $(document).on('mouseup touchend', stopDragging);
-                }
-                setupSlider('.ticket-slider-handle-start', '.ticket-slider-handle-end', '.ticket-value-left');
-                setupSlider('.ticket-slider-handle-end', '.ticket-slider-handle-start', '.ticket-value-right');
-
-                // Cập nhật giá trị khi người dùng thay đổi giá trị nhập vào
-                $('.ticket-value-left').on('change', function() {
-                    let value = parseFloat($(this).text().replace(/\D/g, '')); // Loại bỏ ký tự không phải số
-                    if (value < minValue) value = minValue;
-                    if (value > maxValue) value = maxValue;
-                    updateSliderHandle('.ticket-slider-handle-start', value);
-                    updatePriceInput('.ticket-value-left', value);
-                });
-
-                $('.ticket-value-right').on('change', function() {
-                    let value = parseFloat($(this).text().replace(/\D/g, '')); // Loại bỏ ký tự không phải số
-                    if (value < minValue) value = minValue;
-                    if (value > maxValue) value = maxValue;
-                    updateSliderHandle('.ticket-slider-handle-end', value);
-                    updatePriceInput('.ticket-value-right', value);
-                });
+            $('.travel-end-time').on('change', function() {
+                let value = convertTimeToValue($(this).val());
+                if (value < minValue) value = minValue;
+                if (value > maxValue) value = maxValue;
+                updateSliderHandle('.travel-slider-handle-end', value);
             });
-        </script>
-        <script>
-            let addressModal;
-            let dropoffModal;
-            let API_KEY = "{{ config('services.tomtom.api_key') }}";
-            document.addEventListener('DOMContentLoaded', function() {
-                setupEventListeners();
-                updateSelectedAddress();
-                updateSelectedDropoffAddress();
+        });
+
+
+        //sắp xếp//
+        function openSortModal() {
+            document.getElementById("sortModal").style.display = "block";
+        }
+
+        function closeSortModal() {
+            document.getElementById("sortModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById("sortModal")) {
+                closeSortModal();
+            }
+        }
+        // ////giá vé////
+        $(document).ready(function() {
+            const minValue = 0; // Giá trị tối thiểu (0 đ)
+            const maxValue = 2000000; // Giá trị tối đa (2,000,000 đ)
+
+            function updateSliderHandle(handle, value) {
+                const percentage = (value / maxValue) * 100;
+                $(handle).css('left', percentage + '%');
+                $(handle).attr('aria-valuenow', value);
+
+                // Cập nhật thanh màu xanh cho phần giá trị đã chọn
+                const startValue = parseFloat($('.ticket-slider-handle-start').attr('aria-valuenow'));
+                const endValue = parseFloat($('.ticket-slider-handle-end').attr('aria-valuenow'));
+                $('.ticket-slider-track').css({
+                    'left': (startValue / maxValue) * 100 + '%',
+                    'width': ((endValue - startValue) / maxValue) * 100 + '%'
+                });
+            }
+
+            function updatePriceInput(input, value) {
+                value = Math.round(value); // Rounding the value to the nearest integer
+                $(input).text(value.toLocaleString() + ' đ');
+            }
+
+            function setupSlider(handle, otherHandle, input) {
+                let isDragging = false;
+
+                function startDragging(e) {
+                    isDragging = true;
+                    e.preventDefault();
+                }
+
+                function stopDragging() {
+                    isDragging = false;
+                }
+
+                function handleDragging(e) {
+                    if (!isDragging) return;
+
+                    const sliderOffset = $('.ticket-slider').offset();
+                    const sliderWidth = $('.ticket-slider').width();
+                    const sliderHeight = $('.ticket-slider').height();
+                    let clientX = e.clientX || e.touches[0].clientX;
+                    let clientY = e.clientY || e.touches[0].clientY;
+
+                    // Tính toán giá trị dựa trên vị trí của chuột/touch
+                    let xValue = ((clientX - sliderOffset.left) / sliderWidth) * maxValue;
+                    let yValue = ((clientY - sliderOffset.top) / sliderHeight) * maxValue;
+
+                    xValue = Math.min(maxValue, Math.max(minValue, xValue));
+                    yValue = Math.min(maxValue, Math.max(minValue, yValue));
+
+                    // Điều chỉnh giá trị dựa trên loại handle (bắt đầu hoặc kết thúc)
+                    const otherValue = parseFloat($(otherHandle).attr('aria-valuenow'));
+                    if ($(handle).hasClass('ticket-slider-handle-start')) {
+                        if (xValue >= otherValue) xValue = otherValue -
+                            1000; // Giảm 1000 đ để đảm bảo không chồng lấn
+                        updateSliderHandle(handle, xValue);
+                        updatePriceInput(input, xValue);
+                    } else {
+                        if (xValue <= otherValue) xValue = otherValue +
+                            1000; // Tăng 1000 đ để đảm bảo không chồng lấn
+                        updateSliderHandle(handle, xValue);
+                        updatePriceInput(input, xValue);
+                    }
+                }
+
+                $(handle).on('mousedown touchstart', startDragging);
+                $(document).on('mousemove touchmove', handleDragging);
+                $(document).on('mouseup touchend', stopDragging);
+            }
+            setupSlider('.ticket-slider-handle-start', '.ticket-slider-handle-end', '.ticket-value-left');
+            setupSlider('.ticket-slider-handle-end', '.ticket-slider-handle-start', '.ticket-value-right');
+
+            // Cập nhật giá trị khi người dùng thay đổi giá trị nhập vào
+            $('.ticket-value-left').on('change', function() {
+                let value = parseFloat($(this).text().replace(/\D/g, '')); // Loại bỏ ký tự không phải số
+                if (value < minValue) value = minValue;
+                if (value > maxValue) value = maxValue;
+                updateSliderHandle('.ticket-slider-handle-start', value);
+                updatePriceInput('.ticket-value-left', value);
             });
 
-            function setupEventListeners() {
-                document.body.addEventListener('click', function(event) {
-                    if (event.target.matches('.text-pick-up-point-maps')) {
-                        const addressModalElement = document.querySelector('#addressModal');
-                        if (addressModalElement) {
-                            addressModal = new bootstrap.Modal(addressModalElement);
-                            addressModal.show();
+            $('.ticket-value-right').on('change', function() {
+                let value = parseFloat($(this).text().replace(/\D/g, '')); // Loại bỏ ký tự không phải số
+                if (value < minValue) value = minValue;
+                if (value > maxValue) value = maxValue;
+                updateSliderHandle('.ticket-slider-handle-end', value);
+                updatePriceInput('.ticket-value-right', value);
+            });
+        });
+    </script>
+    <script>
+        let addressModal;
+        let dropoffModal;
+        let API_KEY = "{{ config('services.tomtom.api_key') }}";
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updateSelectedAddress();
+            updateSelectedDropoffAddress();
+        });
+
+        function setupEventListeners() {
+            document.body.addEventListener('click', function(event) {
+                if (event.target.matches('.text-pick-up-point-maps')) {
+                    const addressModalElement = document.querySelector('#addressModal');
+                    if (addressModalElement) {
+                        addressModal = new bootstrap.Modal(addressModalElement);
+                        addressModal.show();
+                    }
+                }
+                if (event.target.matches('.text-drop-off-point-maps')) {
+                    const dropoffModalElement = document.querySelector('#dropoffModal');
+                    if (dropoffModalElement) {
+                        dropoffModal = new bootstrap.Modal(dropoffModalElement);
+                        dropoffModal.show();
+                    }
+                }
+            });
+            document.body.addEventListener('input', function(event) {
+                if (event.target.matches('#addressInput')) {
+                    searchAddress();
+                }
+                if (event.target.matches('#dropoffInput')) {
+                    searchDropoffAddress();
+                }
+            });
+        }
+
+        function searchAddress() {
+            const input = document.querySelector('#addressInput').value.trim();
+            const addressList = document.querySelector('#addressList');
+            addressList.innerHTML = '';
+
+            if (input.length > 0 && API_KEY) {
+                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
+                fetch(apiUrl)
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                        return response.json();
+                    })
+                    .then(data => {
+                        const results = data.results;
+                        if (results.length > 0) {
+                            results.forEach(result => {
+                                const address = result.address.freeformAddress;
+                                const li = document.createElement('li');
+                                li.className = 'list-group-item';
+                                li.textContent = address;
+                                li.onclick = () => {
+                                    localStorage.setItem('selectedAddress', address);
+                                    alert(`Địa chỉ đã chọn: ${address}`);
+                                    addressModal.hide();
+                                    updateSelectedAddress();
+                                };
+                                addressList.appendChild(li);
+                            });
                         }
-                    }
-                    if (event.target.matches('.text-drop-off-point-maps')) {
-                        const dropoffModalElement = document.querySelector('#dropoffModal');
-                        if (dropoffModalElement) {
-                            dropoffModal = new bootstrap.Modal(dropoffModalElement);
-                            dropoffModal.show();
+                    })
+            }
+        }
+
+        function searchDropoffAddress() {
+            const input = document.querySelector('#dropoffInput').value.trim();
+            const dropoffList = document.querySelector('#dropoffList');
+            dropoffList.innerHTML = '';
+            if (input.length > 0 && API_KEY) {
+                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
+
+                fetch(apiUrl)
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                        return response.json();
+                    })
+                    .then(data => {
+
+                        const results = data.results;
+                        if (results.length > 0) {
+                            results.forEach(result => {
+                                const address = result.address.freeformAddress;
+                                const li = document.createElement('li');
+                                li.className = 'list-group-item';
+                                li.textContent = address;
+                                li.onclick = () => {
+                                    localStorage.setItem('selectedDropoffAddress', address);
+                                    alert(`Điểm trả đã chọn: ${address}`);
+                                    dropoffModal.hide();
+                                    updateSelectedDropoffAddress();
+                                };
+                                dropoffList.appendChild(li);
+                            });
                         }
-                    }
-                });
-                document.body.addEventListener('input', function(event) {
-                    if (event.target.matches('#addressInput')) {
-                        searchAddress();
-                    }
-                    if (event.target.matches('#dropoffInput')) {
-                        searchDropoffAddress();
-                    }
-                });
+                    })
             }
+        }
 
-            function searchAddress() {
-                const input = document.querySelector('#addressInput').value.trim();
-                const addressList = document.querySelector('#addressList');
-                addressList.innerHTML = '';
+        function createNoResultsFoundMessage(listElement) {
+            const li = document.createElement('li');
+            li.className = 'list-group-item';
+            li.textContent = 'Không tìm thấy địa chỉ nào.';
+            listElement.appendChild(li);
+        }
 
-                if (input.length > 0 && API_KEY) {
-                    const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
-                    fetch(apiUrl)
-                        .then(response => {
-                            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                            return response.json();
-                        })
-                        .then(data => {
-                            const results = data.results;
-                            if (results.length > 0) {
-                                results.forEach(result => {
-                                    const address = result.address.freeformAddress;
-                                    const li = document.createElement('li');
-                                    li.className = 'list-group-item';
-                                    li.textContent = address;
-                                    li.onclick = () => {
-                                        localStorage.setItem('selectedAddress', address);
-                                        alert(`Địa chỉ đã chọn: ${address}`);
-                                        addressModal.hide();
-                                        updateSelectedAddress();
-                                    };
-                                    addressList.appendChild(li);
-                                });
-                            }
-                        })
+        function updateSelectedAddress() {
+            const savedAddress = localStorage.getItem('selectedAddress');
+            const displayAddressElement = document.querySelector('#displayAddress');
+            const changeLinkElement = document.querySelector('#changeLink');
+
+            if (displayAddressElement) {
+                const p = displayAddressElement.querySelector('p');
+                if (p) {
+                    p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
+                    if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
                 }
             }
+        }
 
-            function searchDropoffAddress() {
-                const input = document.querySelector('#dropoffInput').value.trim();
-                const dropoffList = document.querySelector('#dropoffList');
-                dropoffList.innerHTML = '';
-                if (input.length > 0 && API_KEY) {
-                    const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
+        function updateSelectedDropoffAddress() {
+            const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
+            const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
+            const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
 
-                    fetch(apiUrl)
-                        .then(response => {
-                            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                            return response.json();
-                        })
-                        .then(data => {
-
-                            const results = data.results;
-                            if (results.length > 0) {
-                                results.forEach(result => {
-                                    const address = result.address.freeformAddress;
-                                    const li = document.createElement('li');
-                                    li.className = 'list-group-item';
-                                    li.textContent = address;
-                                    li.onclick = () => {
-                                        localStorage.setItem('selectedDropoffAddress', address);
-                                        alert(`Điểm trả đã chọn: ${address}`);
-                                        dropoffModal.hide();
-                                        updateSelectedDropoffAddress();
-                                    };
-                                    dropoffList.appendChild(li);
-                                });
-                            }
-                        })
+            if (displayDropoffAddressElement) {
+                const p = displayDropoffAddressElement.querySelector('p');
+                if (p) {
+                    p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
+                    if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
+                        'none';
                 }
             }
+        }
 
-            function createNoResultsFoundMessage(listElement) {
-                const li = document.createElement('li');
-                li.className = 'list-group-item';
-                li.textContent = 'Không tìm thấy địa chỉ nào.';
-                listElement.appendChild(li);
+        function searchDropoffAddress() {
+            const input = document.querySelector('#dropoffInput').value.trim();
+            const dropoffList = document.querySelector('#dropoffList');
+            dropoffList.innerHTML = '';
+            if (input.length > 0 && API_KEY) {
+                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
+
+                fetch(apiUrl)
+                    .then(response => {
+                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                        return response.json();
+                    })
+                    .then(data => {
+
+                        const results = data.results;
+                        if (results.length > 0) {
+                            results.forEach(result => {
+                                const address = result.address.freeformAddress;
+                                const li = document.createElement('li');
+                                li.className = 'list-group-item';
+                                li.textContent = address;
+                                li.onclick = () => {
+                                    localStorage.setItem('selectedDropoffAddress', address);
+                                    alert(`Điểm trả đã chọn: ${address}`);
+                                    dropoffModal.hide();
+                                    updateSelectedDropoffAddress();
+                                };
+                                dropoffList.appendChild(li);
+                            });
+                        }
+                    })
             }
+        }
 
-            function updateSelectedAddress() {
-                const savedAddress = localStorage.getItem('selectedAddress');
-                const displayAddressElement = document.querySelector('#displayAddress');
-                const changeLinkElement = document.querySelector('#changeLink');
+        function createNoResultsFoundMessage(listElement) {
+            const li = document.createElement('li');
+            li.className = 'list-group-item';
+            li.textContent = 'Không tìm thấy địa chỉ nào.';
+            listElement.appendChild(li);
+        }
 
-                if (displayAddressElement) {
-                    const p = displayAddressElement.querySelector('p');
-                    if (p) {
-                        p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
-                        if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
-                    }
+        function updateSelectedAddress() {
+            const savedAddress = localStorage.getItem('selectedAddress');
+            const displayAddressElement = document.querySelector('#displayAddress');
+            const changeLinkElement = document.querySelector('#changeLink');
+
+            if (displayAddressElement) {
+                const p = displayAddressElement.querySelector('p');
+                if (p) {
+                    p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
+                    if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
                 }
             }
+        }
 
-            function updateSelectedDropoffAddress() {
-                const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
-                const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
-                const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
+        function updateSelectedDropoffAddress() {
+            const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
+            const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
+            const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
 
-                if (displayDropoffAddressElement) {
-                    const p = displayDropoffAddressElement.querySelector('p');
-                    if (p) {
-                        p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
-                        if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
-                            'none';
-                    }
+            if (displayDropoffAddressElement) {
+                const p = displayDropoffAddressElement.querySelector('p');
+                if (p) {
+                    p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
+                    if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
+                        'none';
                 }
             }
+        }
 
-            function searchDropoffAddress() {
-                const input = document.querySelector('#dropoffInput').value.trim();
-                const dropoffList = document.querySelector('#dropoffList');
-                dropoffList.innerHTML = '';
-                if (input.length > 0 && API_KEY) {
-                    const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
-
-                    fetch(apiUrl)
-                        .then(response => {
-                            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                            return response.json();
-                        })
-                        .then(data => {
-
-                            const results = data.results;
-                            if (results.length > 0) {
-                                results.forEach(result => {
-                                    const address = result.address.freeformAddress;
-                                    const li = document.createElement('li');
-                                    li.className = 'list-group-item';
-                                    li.textContent = address;
-                                    li.onclick = () => {
-                                        localStorage.setItem('selectedDropoffAddress', address);
-                                        alert(`Điểm trả đã chọn: ${address}`);
-                                        dropoffModal.hide();
-                                        updateSelectedDropoffAddress();
-                                    };
-                                    dropoffList.appendChild(li);
-                                });
-                            }
-                        })
-                }
+        // Lazyload map
+        function loadMap(index, latitude, longitude, tagName = "mapContainer") {
+            const container = document.getElementById(tagName + index);
+            const iframeExists = container.querySelector('iframe');
+            if (!iframeExists) {
+                // Tạo iframe Google Maps
+                const iframe = document.createElement('iframe');
+                iframe.setAttribute('class', 'gmap_iframe');
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('scrolling', 'no');
+                iframe.setAttribute('marginheight', '0');
+                iframe.setAttribute('marginwidth', '0');
+                iframe.setAttribute(
+                    'src',
+                    `https://maps.google.com/maps?width=524&height=500&hl=en&q=${latitude},${longitude}&t=&z=13&ie=UTF8&iwloc=B&output=embed`
+                );
+                container.appendChild(iframe);
             }
-
-            function createNoResultsFoundMessage(listElement) {
-                const li = document.createElement('li');
-                li.className = 'list-group-item';
-                li.textContent = 'Không tìm thấy địa chỉ nào.';
-                listElement.appendChild(li);
-            }
-
-            function updateSelectedAddress() {
-                const savedAddress = localStorage.getItem('selectedAddress');
-                const displayAddressElement = document.querySelector('#displayAddress');
-                const changeLinkElement = document.querySelector('#changeLink');
-
-                if (displayAddressElement) {
-                    const p = displayAddressElement.querySelector('p');
-                    if (p) {
-                        p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
-                        if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
-                    }
-                }
-            }
-
-            function updateSelectedDropoffAddress() {
-                const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
-                const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
-                const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
-
-                if (displayDropoffAddressElement) {
-                    const p = displayDropoffAddressElement.querySelector('p');
-                    if (p) {
-                        p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
-                        if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
-                            'none';
-                    }
-                }
-            }
-
-            // Lazyload map
-            function loadMap(index, latitude, longitude, tagName = "mapContainer") {
-                const container = document.getElementById(tagName + index);
-                const iframeExists = container.querySelector('iframe');
-                if (!iframeExists) {
-                    // Tạo iframe Google Maps
-                    const iframe = document.createElement('iframe');
-                    iframe.setAttribute('class', 'gmap_iframe');
-                    iframe.setAttribute('frameborder', '0');
-                    iframe.setAttribute('scrolling', 'no');
-                    iframe.setAttribute('marginheight', '0');
-                    iframe.setAttribute('marginwidth', '0');
-                    iframe.setAttribute(
-                        'src',
-                        `https://maps.google.com/maps?width=524&height=500&hl=en&q=${latitude},${longitude}&t=&z=13&ie=UTF8&iwloc=B&output=embed`
-                    );
-                    container.appendChild(iframe);
-                }
-            }
-
-        </script>
-        <script src="{{ asset('js/search_component.js') }}"></script>
-        <script src="{{ asset('js/bus_route_filter.js') }}"></script>
-        <script></script>
-    @endpush
+        }
+    </script>
+    <script src="{{ asset('js/search_component.js') }}"></script>
+    <script src="{{ asset('js/bus_route_filter.js') }}"></script>
+@endpush

@@ -41,7 +41,7 @@
                                     <span class="seat-name">
                                         <div class="seat-name-group">Ghế trống</div>
                                         <div class="seat-original">
-                                            @if (isset($seatGroupFare))
+                                            @if (!empty($seatGroupFare))
                                                 @foreach ($seatGroupFare['group_fares'] as $fare)
                                                     <strong>{{ formatCurrency($fare) }}</strong><br>
                                                 @endforeach
@@ -109,16 +109,47 @@
                                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                                 <td class="seat">
                                                                     <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
-                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', "") !!}
+                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', '') !!}
                                                                     </div>
                                                                 </td>
                                                             @elseif ($seat)
                                                                 <td class="seat">
-                                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
+                                                                    <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}"
+                                                                            data-bs-toggle="modal" @endif
+                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                                         data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}" data-full-code="{{ $seat['full_code'] }}"
-                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups=@json($seat['seat_groups'] ?? [])>
-                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], "default" ,$seat['seat_color'] ?? '') !!}
+                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups='@json($seat['seat_groups'] ?? [])'>
+                                                                        {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
+                                                                    @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
+                                                                        <div class="modal fade" id="seat-group-{{ $seat['seat_code'] }}">
+                                                                            <div class="modal-dialog modal-dialog-new">
+                                                                                <div class="modal-content">
+                                                                                    <div class="wrap-content">
+                                                                                        <h6 class="modal-title fs-5">Mã giường: {{ $seat['seat_code'] }}</h6>
+                                                                                        <button aria-label="close" class="btn-close btn-modal-content btn-close-group"
+                                                                                            data-bs-dismiss="modal" type="button"></button>
+                                                                                    </div>
+                                                                                    <div class="text-modal text-left">
+                                                                                        <p class="text-start">Đây là giường có thể nằm tối đa 2 khách.<br>
+                                                                                            Giá vé sẽ tương ứng với số lượng khách.</p>
+                                                                                    </div>
+                                                                                    <div class="group-chosen mb-2">
+                                                                                        <ul class="list-group list-group-horizontal border-0 w-100">
+                                                                                            @foreach ($seat['seat_groups'] as $i => $val)
+                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}"
+                                                                                                    data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] }}">
+                                                                                                    <p class="text-chosen-t">{{ $val['seat_group'] }}</p>
+                                                                                                    <p class="text-chosen-b">{{ formatCurrency($val['fare']) }}</p>
+                                                                                                </li>
+                                                                                            @endforeach
+                                                                                        </ul>
+                                                                                    </div>
+                                                                                    <button class="btn btn-primary btn-confirm-seat" type="button"><span>Xác nhận</span></button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    @endif
                                                                 </td>
                                                             @else
                                                                 <td class="seat">
@@ -160,33 +191,6 @@
                             </div>
                             {{-- @endif --}}
                         @endif
-                    </div>
-                </div>
-            </div>
-            <div class="modal fade" id="exampleModal">
-                <div class="modal-dialog modal-dialog-new">
-                    <div class="modal-content">
-                        <div class="wrap-content">
-                            <h6 class="modal-title fs-5" id="exampleModalLabel">Mã
-                                giường</h6>
-                            <button aria-label="Close" class="btn-close btn-modal-content" data-bs-dismiss="modal" type="button"></button>
-                        </div>
-                        <div class="text-modal">
-                            <p>Đây là giường có thể nằm tối đa 2 khách.<br>
-                                Giá vé sẽ tương ứng với số lượng khách.</p>
-                        </div>
-                        <div class="group-chosen">
-                            <div class="left-group-chosen">
-                                <p class="text-chosen-t">CABIN ĐÔI (2 Khách) (Tổng dưới 160kg)</p>
-                                <p class="text-chosen-b">850.000đ</p>
-                            </div>
-                            <div class="right-group-chosen">
-                                <p class="text-chosen-t">CABIN ĐƠN (1 Khách)</p>
-                                <p class="text-chosen-b">650.000đ</p>
-                            </div>
-                        </div>
-                        <button class="ant-btn button-confirmchoose-chair" type="button"><span>Xác
-                                nhận</span></button>
                     </div>
                 </div>
             </div>
