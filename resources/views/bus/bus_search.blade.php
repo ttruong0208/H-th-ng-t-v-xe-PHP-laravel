@@ -871,20 +871,20 @@
                                     const seatGroups = $(this).data('seat-groups');
 
                                     if (seatGroups && seatGroups.length > 0) {
-                                        $(".right-steps-content").on("click", ".right-group-chosen", function() {
+                                        $(".right-steps-content").off("click", ".right-group-chosen").on("click", ".right-group-chosen", function() {
                                             const modalId = $(this).closest(".modal").attr("id");
                                             const $ul = $(`#${modalId} .list-group`);
                                             $ul.find(".right-group-chosen").removeClass("active");
                                             $(this).addClass("active");
                                         });
 
-                                        $(".right-steps-content").on("click", ".btn-close-group", function() {
+                                        $(".right-steps-content").off("click", ".btn-close-group").on("click", ".btn-close-group", function() {
                                             elThumb.removeClass("seat-selected");
                                             delete proxies[keyId][seatCode];
                                         });
 
                                         // Sự kiện click vào nút "Xác nhận"
-                                        $(".right-steps-content").on("click", ".btn-confirm-seat", function() {
+                                        $(".right-steps-content").off("click", ".btn-confirm-seat").on("click", ".btn-confirm-seat", function() {
                                             // Xác định modal hiện tại từ `id`
                                             elThumb.addClass("seat-selected");
                                             const modalId = $(this).closest(".modal").attr("id");
@@ -898,6 +898,8 @@
                                                     fareSeat: selectedFare,
                                                     seatCode: seatCode,
                                                 };
+                                                console.log(proxies[keyId]);
+
                                                 $(this).closest(".modal").modal('hide');
                                             } else {
                                                 alert("Vui lòng chọn một mục trước khi xác nhận!");
