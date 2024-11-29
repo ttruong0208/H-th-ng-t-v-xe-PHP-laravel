@@ -437,6 +437,7 @@ class RouteController extends Controller
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
+            'maxSeatChoosed' => $seatMap['max_total_seats'] ?? 3,
             'dataHTML' => view('bus._bus_stepChooseSeat', [
                 'config' => $config,
                 'unchoosable' => (int)$unchoosable,

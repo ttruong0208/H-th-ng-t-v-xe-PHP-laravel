@@ -346,7 +346,7 @@
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
                         <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
-                        <div class="conent-warning fw-bold">Thông báo</div>
+                        <div class="label-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn chỉ được đặt tối đa 3 ghế cho mỗi lần đặt</div>
                         <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                     </div>
@@ -778,11 +778,12 @@
             let totalFare = 0;
             let unchoosable = 0;
             let config = "";
+            let maxSeatChoosed = 3;
 
             function createProxyForSeatChoosed(keyId) {
                 return new Proxy({}, {
                     set(target = targetData, property, value) {
-                        if (Object.keys(target).length >= 3) {
+                        if (Object.keys(target).length >= maxSeatChoosed) {
                             if (unchoosable != 1) {
                                 let seatChoose = $(
                                     `.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-full-code="${value.fullCode}"]`
@@ -862,6 +863,8 @@
                         method: 'GET',
                         dataType: 'json',
                         success: function(data) {
+                            maxSeatChoosed = data.maxSeatChoosed;
+                            $(`#modals-warning`).find('.conent-warning').html(`Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`);
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
                             $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
                                 .on('click', function() {
@@ -899,7 +902,6 @@
                                                     seatCode: seatCode,
                                                 };
                                                 console.log(proxies[keyId]);
-
                                                 $(this).closest(".modal").modal('hide');
                                             } else {
                                                 alert("Vui lòng chọn một mục trước khi xác nhận!");
