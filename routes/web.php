@@ -93,6 +93,7 @@ Route::prefix('/route-search')->group(function () {
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
     Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
 });
+Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'])->name('bus.list.search');
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
@@ -174,3 +175,8 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
+
+Route::get('/all-sessions', function () {
+    $allSessions = session()->all();  // Lấy tất cả session
+    return response()->json($allSessions);  // Trả về kết quả dưới dạng JSON
+});

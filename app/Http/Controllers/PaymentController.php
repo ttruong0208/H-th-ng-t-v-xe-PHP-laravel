@@ -11,6 +11,9 @@ class PaymentController extends Controller
 {
     public function showPaymentPage()
     {
+        if (session('info_booking') == null) {
+            return redirect()->back();
+        }
         $bookingData = json_decode(session('info_booking')['data']);
         // Trả về view `payments.payment`
         $response = Http::post('https://api.vietqr.io/v2/generate', [
