@@ -299,6 +299,61 @@
             </div>
         </div>
     </div>
+    {{-- {{ dd(session('seat_info'))}} --}}
+    @if (session('seat_info'))
+        {{-- Popup show ticker --}}
+        <div class="payment-info">
+            <button class="close-btn border-0" data-bs-target="#modals_cancel_ticker" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
+                <span>&times;</span>
+            </button>
+
+            <div class="p-3">
+                <a href="{{ route('booking.train') }}">
+                    <!-- Payment timer -->
+                    <div class="popup_title d-flex align-items-center mb-2">
+                        <div>
+                            <div class="me-2">Thời gian thanh toán còn</div>
+                            <div class="payment-time fw-bold" id="time_train_left">14:04</div>
+                        </div>
+                        <div class="amount">{{ formatCurrency((int) session('seat_info')['total_fare'] * 1000) }}</div>
+                    </div>
+
+                    <!-- Route info -->
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="route-icon me-3">
+                                <i class="fa-solid fa-train"></i>
+                            </div>
+                            <div class="popup_body">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-infomation-2 fw-bold me-2">{{ session('seat_info')['name'] }}</span>
+                                </div>
+                                <div class="text-muted">{{ session('seat_info')['segments']['pickup_time'] }} | {{ formatDateTime(session('seat_info')['segments']['pickup_date'], "d-m-Y") }}</div>
+                            </div>
+                        </div>
+                        <div><i class="fa fa-chevron-right transition-all"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        {{-- Modal thông báo hủy ticker --}}
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-2">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Cảnh báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay tiếp tục thanh toán để hoàn tất đặt vé.</div>
+                        <div class="d-flex ">
+                            <button class="btn btn-secondary w-100 mx-1" onclick="releaseSeat(this)" type="button">Hủy đơn hàng</button>
+                            <a class="w-100 mx-1" href="{{ route('booking.train') }}"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh
+                                    toán</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @push('page-scripts')
@@ -614,6 +669,8 @@
         // Submit form data
         function navigateStep(direction, key) {
             let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
+            let countdownTrain = JSON.parse(localStorage.getItem('countdownEndTimeTrain'));
+            let isBooking = {{ count(session('seat_info') ?? [])}}
             const selectedSeats = Object.keys(listSeatChoosed);
 
             // Hiển thị cảnh báo nếu không có ghế nào được chọn
@@ -621,6 +678,12 @@
                 $('#modals-warning-min').modal('show');
                 return; // Dừng nếu không có ghế nào được chọn
             }
+
+            if (countdownTrain && isBooking > 0) {
+                $('#modals_cancel_ticker').modal('show');
+                return; // Dừng nếu không có ghế nào được chọn
+            }
+
             let carriages = $(`#item-train-${key}`).data('carriages');
             let segments = $(`#item-train-${key}`).data('segments');
             let name = $(`#item-train-${key}`).data('train-name');
@@ -947,7 +1010,7 @@
                 for (let index = 0; index < userType.valuePrefix; index++) {
                     let count = index + 1;
                     const dataHTML = `
-                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose mt-4"
+                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose"
                         data-user-index="${index}"
                         data-user-key="${key}"
                         data-number-type="${userType.numberType}-${count}"

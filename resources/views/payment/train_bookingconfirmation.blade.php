@@ -10,8 +10,8 @@
         <div class="container  mx-auto flex-column flex gap-3" style="padding: 20px 0px;">
             <!-- Back button and image -->
             <div class="d-flex align-items-center mb-3">
-                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
-                <a id="btn_back" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay lại</a>
+                <img alt="" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg">
+                <a class="fw-medium mb-0 text-decoration-none  " id="btn_back" style="font-size: 14px;">Quay lại</a>
             </div>
             <div class="main-content d-flex gap-3 main-content-thanhtoan">
                 <!-- Left section -->
@@ -109,6 +109,7 @@
                             <input name="train_id" type="hidden" value="{{ $train_id }}">
                             <input name="pickup_date" type="hidden" value="{{ $pickup_date }}">
                             <input name="name" type="hidden" value="{{ $name }}">
+                            <input name="ticket_ids" type="hidden" value="{{ $ticketIds }}">
                             <input name="data" type="hidden" value="{{ json_encode(['seatMaps' => $seatMaps, 'carriages' => $carriages, 'segments' => $segments]) }}">
 
                             <!-- Tên người đặt & giới tính -->
@@ -150,8 +151,7 @@
                             </div>
 
                             <!-- Lưu ý thông tin liên hệ -->
-                            <div class="d-flex align-items-center p-2 rounded-2"
-                                style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
+                            <div class="d-flex align-items-center p-2 rounded-2" style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
                                 <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng
                                     và liên hệ khi cần thiết.</p>
@@ -506,7 +506,7 @@
                 }
             });
 
-            $('#btn_back').on('click', function(){
+            $('#btn_back').on('click', function() {
                 localStorage.removeItem("countdownEndTimeTrain");
                 localStorage.removeItem("listSeatChoosed");
                 window.history.back();
@@ -520,30 +520,6 @@
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
             });
-
-            // count down
-            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
-            let endTime = localStorage.getItem("countdownEndTimeTrain") || (Date.now() + countdownDuration);
-            localStorage.setItem("countdownEndTimeTrain", endTime);
-
-            function updateCountdown() {
-                let timeLeft = endTime - Date.now();
-                if (timeLeft <= 0) {
-                    $('#time_train_left').text("Đã hết thời gian!");
-                    localStorage.removeItem("countdownEndTimeTrain");
-                    localStorage.removeItem("listSeatChoosed");
-                    clearInterval(interval);
-                    window.history.back();
-                } else {
-                    let minutes = Math.floor(timeLeft / 60000);
-                    let seconds = Math.floor((timeLeft % 60000) / 1000);
-                    seconds = seconds < 10 ? '0' + seconds : seconds;
-                    $('#time_train_left').text(`${minutes}:${seconds}`);
-                }
-            }
-
-            var interval = setInterval(updateCountdown, 1000);
-            updateCountdown();
         });
 
         $(document).ready(function() {

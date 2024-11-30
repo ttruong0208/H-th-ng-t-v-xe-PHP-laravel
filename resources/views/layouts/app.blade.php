@@ -58,6 +58,83 @@
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     <script>
+        function releaseSeat(el) {
+            var originalButtonText = $(el).html();
+            $(el).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...');
+            $.ajax({
+                url: '/train/release-seat',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    console.log(response);
+                    if (response.data) {
+                        console.log('Ghế đã được hủy thành công:', response);
+                        localStorage.removeItem("listSeatChoosed");
+                        localStorage.removeItem("countdownEndTimeTrain");
+                        location.reload();
+                    } else {
+                        console.error('Lỗi khi hủy ghế:', response.error);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    // Xử lý khi có lỗi xảy ra
+                    console.error('Lỗi khi hủy ghế:', error);
+                    alert('Không thể hủy ghế. Vui lòng thử lại.');
+                },
+                complete: function() {
+                    $(el).html(originalButtonText);
+                }
+            });
+        }
+        // count down Train
+        $(document).ready(function() {
+            // Lấy endTime từ localStorage
+            let endTime = localStorage.getItem("countdownEndTimeTrain");
+            // Hàm cập nhật thời gian đếm ngược
+            function updateCountdown() {
+                const timeLeft = endTime - Date.now();
+                console.log("timeLeft:", timeLeft);
+                console.log("Date.now():", Date.now());
+
+                if (timeLeft <= 0) {
+                    $('#time_train_left').text("Đã hết thời gian!");
+                    localStorage.removeItem("countdownEndTimeTrain");
+                    localStorage.removeItem("listSeatChoosed");
+                    clearInterval(window.interval);
+                    // window.location.href = '{{ route('home') }}'; // Nếu cần chuyển trang sau khi hết thời gian
+                } else {
+                    const minutes = Math.floor(timeLeft / 60000);
+                    const seconds = String(Math.floor((timeLeft % 60000) / 1000)).padStart(2, '0');
+                    $('#time_train_left').text(`${minutes}:${seconds}`);
+                }
+            }
+
+            // Kiểm tra nếu trang hiện tại là trang booking
+            const isBooking = window.location.href === '{{ route('booking.train') }}';
+            console.log("Is Booking Page:", isBooking);
+
+            if (isBooking) {
+                // Nếu là trang booking và chưa có endTime trong localStorage, tạo mới
+                if (endTime === null) {
+                    const countdownDuration = 10 * 60 * 1000;
+                    endTime = Date.now() + countdownDuration;
+                    localStorage.setItem("countdownEndTimeTrain", endTime);
+                    console.log("New endTime created:", endTime);
+                }
+
+                window.interval = setInterval(updateCountdown, 1000);
+                updateCountdown();
+            } else if (endTime) {
+                // Nếu không phải trang booking và có endTime trong localStorage, tiếp tục đếm ngược
+                if (!window.interval) {
+                    window.interval = setInterval(updateCountdown, 1000);
+                    updateCountdown();
+                }
+            }
+        });
+
         // Hàm mở/đóng menu
         function toggleMenuFilter() {
             const sidebar = document.getElementById("sidebar-filter");

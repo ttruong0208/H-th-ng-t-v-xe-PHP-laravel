@@ -284,7 +284,7 @@
 
 
         $(document).ready(function() {
-            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
+            const countdownDuration = 15 * 60 * 1000; // 10 phút (tính bằng milliseconds)
             let endTime = sessionStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
             sessionStorage.setItem("countdownEndTime", endTime);
 

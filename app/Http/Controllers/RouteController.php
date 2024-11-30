@@ -5,13 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\View\View;
 use App\Helpers\helpers;
 use App\Models\Banner;
-use Carbon\Carbon;
-use Illuminate\Routing\Route;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\BlogPostModel;
 use App\Models\Slider;
@@ -552,8 +547,7 @@ class RouteController extends Controller
         ], 200);
     }
 
-
-    // TRAIN
+    /* -----------------------  TRAIN FUNC  -------------------------------- */
     public function trainRouteSearch(Request $request)
     {
         $trainTo = $request->query('train_to', '');
@@ -566,7 +560,7 @@ class RouteController extends Controller
         if (!$token) {
             return response()->json(['error' => 'Failed to retrieve token.'], 500);
         }
-        $all_area = $this->getAllRoute($token);
+        $train_area = $this->getAllRoute($token, "train");
         $urlRoute = $this->route_url . '/v2/agent/train/route?from=' . $trainFrom . '&to=' . $trainTo . '&time=' . $dateTo . '&quantity=' . $quantity;
         // Apply filters
         $queryParams = [
@@ -580,7 +574,7 @@ class RouteController extends Controller
             }
         }
 
-        $train_stations_list = collect($all_area['train']->get('train_stations_list'));
+        $train_stations_list = collect($train_area->get('train_stations_list'));
         // Lấy thông tin điểm đón và điểm xả
         $params = (object)([
             'trainFrom' => (object)$train_stations_list->where('station_code', $trainFrom)->first(),
@@ -592,7 +586,7 @@ class RouteController extends Controller
         $list_routes = Helpers::getDataApi($token, $urlRoute);
         // dd($list_routes);
         return view("train.train_search", [
-            "list_areas" => $all_area['bus'],
+            "list_areas" => [],
             "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'list_routes_train' => $list_routes,
             'list_areas_train' => $train_stations_list,
