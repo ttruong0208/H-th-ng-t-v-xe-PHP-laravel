@@ -212,7 +212,7 @@ class BookingController extends Controller
                     'Content-Type' => 'application/x-www-form-urlencoded',
                 ],
                 'form_params' => [
-                    'code' => $order_code,
+                    'code' => $booking->code,
                 ],
             ]);
             $responseBody = json_decode($response->getBody(), true);
@@ -301,6 +301,7 @@ class BookingController extends Controller
 
     private function updateSessionAndRespond($status, $message, $url, $code = 200)
     {
+        session()->forget('info_booking');  // Xóa session 'info_booking'
         session(['order_status' => $status]);
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);
     }

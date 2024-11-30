@@ -195,11 +195,11 @@
                         {{ formatCurrency(session('order_price')) }} <span id="toggle-arrow" class="arrow">^</span></p>
                 </div>
                 <div class="d-flex justify-content-center align-items-center w-75">
-                    <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3"
+                    <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
                         onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
-                    <button class="btn mt-2 custom-payment-button"
+                    <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
                         onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
                         <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
@@ -242,7 +242,19 @@
 @push('page-scripts')
     <script>
         function handleChangeStatusBooking(order_code, status) {
-            console.log(order_code, status);
+            if (status == '{{ config('apps.common.status_booking.pending') }}') {
+                $('#btn_payment_pending').attr('disabled', true).html(` 
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
+                $('#btn_payment_cancel').attr('disabled', true).html(` 
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            }
             fetch('{{ route('booking.update') }}', {
                 method: 'POST',
                 headers: {
@@ -259,6 +271,8 @@
                 if (data.code == 200) {
                     localStorage.removeItem("countdownEndTime");
                     window.location.href = data.url;
+                    $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
+                    $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
                 } else {
                     console.info(data.message);
                 }
@@ -289,7 +303,7 @@
                     let minutes = Math.floor(timeLeft / 60000);
                     let seconds = Math.floor((timeLeft % 60000) / 1000);
                     seconds = seconds < 10 ? '0' + seconds : seconds;
-                    $('#timer').text(`${minutes}:${seconds}`);
+                    $('#timer')?.text(`${minutes}:${seconds}`);
                 }
             }
 
