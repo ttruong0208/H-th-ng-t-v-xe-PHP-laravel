@@ -50,6 +50,11 @@
 }
 
 @media (max-width: 576px) {
+    .logo-header img{
+        width: 100%;
+        max-width: 116px;
+        max-height: 44px;
+    }
     .container {
         width: auto !important;
         padding: 10px !important;

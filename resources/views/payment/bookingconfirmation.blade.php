@@ -212,7 +212,7 @@
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
                             <button type="submit" id="submitButton" class="btn fw-bold rounded-3 w-100"
-                                style="color: rgb(44, 44, 44);background: rgb(255, 211, 51); border-color: rgb(255, 211, 51); height: 48px; line-height: 24px; white-space: nowrap;">
+                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;">
                                 <span>Thanh toán</span>
                             </button>
                         </div>

@@ -4,7 +4,7 @@
             <button class="menu-button-filter" id="menuButton" onclick="toggleMenuFilter()">☰</button>
             <div class="logo-header">
                 <a href="/">
-                    <img src="{{ asset('images/logo-svexere.svg') }}" alt="logo">
+                    <img src="{{ asset('images/logo-sbay.jpg') }}" alt="logo">
                 </a>
             </div>
             <div class="slogan-header">

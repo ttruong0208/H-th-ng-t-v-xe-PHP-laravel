@@ -884,7 +884,7 @@ html [type="button"] {
 
 
 body #main-content {
-    min-height: calc(100vh - 100px);
+    min-height: calc(100vh - 200px);
 }
 
 .content-vexere {
@@ -1059,6 +1059,7 @@ a {
     padding-top: 80px;
     padding-bottom: 40px;
     text-shadow: 0px 5px 5px #999999;
+    background-color: #f37539 !important;
 }
 
 @media only screen and (max-width:768px) {
@@ -1105,7 +1106,7 @@ a {
 }
 
 .footer .single_footer ul li a:hover {
-    color: #ff3666;
+    color: #edfa00;
 }
 
 .footer .single_footer_address ul li {
@@ -1266,7 +1267,7 @@ a {
     font-size: 17px;
     cursor: pointer;
     background-color: transparent;
-    color: #000;
+    color: #fff;
     border: none;
     top: 10px;
     left: 10px;
@@ -1450,7 +1451,7 @@ body .material-icons-wrapper.md-20{
 }
 
 #plane_template .container{
-    max-width: 1062px;
+    max-width: 1056px;
 }
 
 #plane_template .fl{
@@ -1459,6 +1460,8 @@ body .material-icons-wrapper.md-20{
 
 #plane_template{
     font-family: emoji !important;
+    margin-top: 20px;
+    font-family: var(--bs-body-font-family) !important;
 }
 
 #plane_template .lb-input-month{
@@ -1467,4 +1470,39 @@ body .material-icons-wrapper.md-20{
 
 #plane_template .mr15{
     margin-right: 0px !important;
+}
+
+#plane_template .nav-airline li{
+   margin: 0px 10px !important;
+}
+
+#plane_template .nav-airline .nav-link{
+    padding: 8px 17px !important;
+}
+
+#plane_template .styled-checkbox + label{
+    text-transform: initial !important;
+    font-weight: 600 !important;
+}
+
+#plane_template .nav-airline .fa-plane{
+    font-size: 20px !important;
+}
+
+.my-top1{
+    margin-top: 2px;
+}
+
+#plane_template .title-pane{
+    background-color: #f37539 !important;
+}
+
+#plane_template .tab-content>.tab-pane{
+    border: 5px solid #fff !important;
+}
+
+.logo-header img{
+    width: 100%;
+    max-width: 100px;
+    max-height: 150px;
 }
