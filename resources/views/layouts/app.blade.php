@@ -58,11 +58,156 @@
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     <script>
+
+        // Func btn cancel
+        function cancelProcess(el, type) {
+            var originalButtonText = $(el).html();
+            $(el).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...');
+            if (type == 'booking') {
+                releaseSeat(el);
+            } else if (type == 'payment') {
+                handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+            }
+        }
+        // Payment
+        function handleChangeStatusBooking(order_code, status) {
+            fetch('{{ route('booking.train.update') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        status: status,
+                        order_code: order_code
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code == 200) {
+                        localStorage.removeItem("t_p_train");
+                        window.location.href = data.url;
+                        // console.log(data.url);
+                    } else {
+                        console.info(data.message);
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        // Booking
+        function releaseSeat(el) {
+            $.ajax({
+                url: '/train/release-seat',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    console.log(response);
+                    if (response.data) {
+                        console.log('Ghế đã được hủy thành công:', response);
+                        localStorage.removeItem("listSeatChoosed");
+                        localStorage.removeItem("t_b_train");
+                        location.reload();
+                    } else {
+                        console.error('Lỗi khi hủy ghế:', response.error);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    // Xử lý khi có lỗi xảy ra
+                    console.error('Lỗi khi hủy ghế:', error);
+                    alert('Không thể hủy ghế. Vui lòng thử lại.');
+                },
+                complete: function() {
+                    $(el).html(originalButtonText);
+                }
+            });
+        }
+        // count down Train
+        function initializeCountdown(storageKey, selectors, onCountdownEnd) {
+            const countdownDuration = 10 * 60 * 1000;
+            let endTime = localStorage.getItem(storageKey);
+
+            // Nếu chưa có `endTime`, tạo mới và lưu vào localStorage
+            if (!endTime) {
+                endTime = Date.now() + countdownDuration;
+                localStorage.setItem(storageKey, endTime);
+            }
+
+            // Hàm cập nhật thời gian đếm ngược
+            function updateCountdown() {
+                const timeLeft = endTime - Date.now();
+
+                if (timeLeft <= 0) {
+                    $(selectors).text("Đã hết thời gian!");
+                    localStorage.removeItem(storageKey);
+                    clearInterval(window[storageKey + "_interval"]); // Dừng bộ đếm
+                    if (typeof onCountdownEnd === "function") {
+                        onCountdownEnd(); // Gọi callback xử lý khi hết giờ
+                    }
+                } else {
+                    const minutes = Math.floor(timeLeft / 60000);
+                    const seconds = String(Math.floor((timeLeft % 60000) / 1000)).padStart(2, '0');
+                    $(selectors).text(`${minutes}:${seconds}`);
+                }
+            }
+
+            // Bắt đầu đếm ngược
+            if (!window[storageKey + "_interval"]) {
+                window[storageKey + "_interval"] = setInterval(updateCountdown, 1000);
+                updateCountdown();
+            }
+        }
+
+        const isBooking = window.location.href === '{{ route('booking.train') }}';
+        const isPayment = window.location.href === '{{ route('payment.train') }}';
+
+        if (isBooking) {
+            initializeCountdown(
+                "t_b_train",
+                "#time_train_left",
+                function() {
+                    // Callback khi hết giờ trên trang Booking
+                    releaseSeat();
+                    window.location.href = '{{ route('home') }}';
+                }
+            );
+        } else if (isPayment) {
+            initializeCountdown(
+                "t_p_train",
+                "#timer",
+                function() {
+                    // Callback khi hết giờ trên trang Payment
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                }
+            );
+        } else if (localStorage.getItem("t_b_train")) {
+            // Nếu không phải trang Booking nhưng có endTime trong localStorage
+            initializeCountdown(
+                "t_b_train",
+                "#time_train_left",
+                function() {
+                    releaseSeat(); // Hủy ghế
+                    window.location.href = '{{ route('home') }}';
+                }
+            );
+        } else if (localStorage.getItem("t_p_train")) {
+            // Nếu không phải trang Payment nhưng có endTime trong localStorage
+            initializeCountdown(
+                "t_p_train",
+                "#timer",
+                function() {
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                }
+            );
+        }
+
         // Hàm mở/đóng menu
         function toggleMenuFilter() {
             const sidebar = document.getElementById("sidebar-filter");
             sidebar.classList.toggle("active-filter");
         }
+
         $(document).on({
             ajaxStart: function() {
                 $('#modal_loading').css('display', 'flex').addClass('is-visible'); // Hiển thị và thêm class
