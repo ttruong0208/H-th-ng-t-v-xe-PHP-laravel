@@ -1093,7 +1093,7 @@
 .right-total {
     display: inline;
     color: rgb(0, 96, 196);
-    font-weight: bold;
+    font-weight: 600;
     margin-right: 8px;
 }
 
@@ -1105,6 +1105,7 @@
     border-radius: 3px;
     border: 0px;
     padding: 0px 15px;
+    min-width: 111px;
 }
 
 .modal-content {
@@ -1364,6 +1365,7 @@
     border-radius: 3px;
     border: 0px;
     padding: 0px 15px;
+    min-width: 103px;
 }
 
 .left-total-amount span {

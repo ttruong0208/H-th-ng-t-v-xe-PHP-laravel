@@ -14,7 +14,7 @@
                 'key' => 2,
             ])
         </div>
-        <div class="wrap-filter my-5">
+        <div class="wrap-filter my-top1">
             <div class="sbay-widget-search"></div>
             <?php
 
