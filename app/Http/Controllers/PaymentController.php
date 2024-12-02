@@ -66,6 +66,7 @@ class PaymentController extends Controller
 
     public function showPaymentResult($order_code)
     {
+        session()->forget('train_booking');
         $infoBooking = Booking::where(['order_code' => $order_code])->first();
         return view('payment.payment-result', compact('infoBooking'));
     }

@@ -299,11 +299,10 @@
             </div>
         </div>
     </div>
-    {{-- {{ dd(session('seat_info'))}} --}}
     @if (session('seat_info'))
         {{-- Popup show ticker --}}
         <div class="payment-info">
-            <button class="close-btn border-0" data-bs-target="#modals_cancel_ticker" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
+            <button class="close-btn border-0" data-bs-target="#modal-cancel-seats" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
                 <span>&times;</span>
             </button>
 
@@ -313,7 +312,7 @@
                     <div class="popup_title d-flex align-items-center mb-2">
                         <div>
                             <div class="me-2">Thời gian thanh toán còn</div>
-                            <div class="payment-time fw-bold" id="time_train_left">14:04</div>
+                            <div class="payment-time fw-bold" id="time_train_left">00:00</div>
                         </div>
                         <div class="amount">{{ formatCurrency((int) session('seat_info')['total_fare'] * 1000) }}</div>
                     </div>
@@ -328,7 +327,8 @@
                                 <div class="d-flex align-items-center">
                                     <span class="text-infomation-2 fw-bold me-2">{{ session('seat_info')['name'] }}</span>
                                 </div>
-                                <div class="text-muted">{{ session('seat_info')['segments']['pickup_time'] }} | {{ formatDateTime(session('seat_info')['segments']['pickup_date'], "d-m-Y") }}</div>
+                                <div class="text-muted">{{ session('seat_info')['segments']['pickup_time'] }} |
+                                    {{ formatDateTime(session('seat_info')['segments']['pickup_date'], 'd-m-Y') }}</div>
                             </div>
                         </div>
                         <div><i class="fa fa-chevron-right transition-all"></i></div>
@@ -336,18 +336,65 @@
                 </a>
             </div>
         </div>
-        {{-- Modal thông báo hủy ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+    @endif
+    {{-- {{ dd(session('train_booking'))}} --}}
+
+    @if (session('train_booking'))
+        {{-- Popup show ticker --}}
+        <div class="payment-info">
+            <button class="close-btn border-0" data-bs-target="#modal-cancel-seats" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
+                <span>&times;</span>
+            </button>
+
+            <div class="p-3">
+                <a href="{{ route('payment.train') }}">
+                    <!-- Payment timer -->
+                    <div class="popup_title d-flex align-items-center mb-2">
+                        <div>
+                            <div class="me-2">Thời gian thanh toán còn</div>
+                            <div class="payment-time fw-bold" id="timer">00:00</div>
+                        </div>
+                        <div class="amount">{{ formatCurrency((int) session('train_booking')['order_price']) }}</div>
+                    </div>
+
+                    <!-- Route info -->
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="route-icon me-3">
+                                <i class="fa-solid fa-train"></i>
+                            </div>
+                            <div class="popup_body">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-infomation-2 fw-bold me-2">{{ session('train_booking')['data_order']['name'] }}</span>
+                                </div>
+                                <div class="text-muted">{{ session('train_booking')['data_order']['data']['segments']['pickup_time'] }} |
+                                    {{ formatDateTime(session('train_booking')['data_order']['data']['segments']['pickup_date'], 'd-m-Y') }}</div>
+                            </div>
+                        </div>
+                        <div><i class="fa fa-chevron-right transition-all"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    @endif
+    @if (session('seat_info') || session('train_booking'))
+        {{-- Modal thông báo huỷ --}}
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modal-cancel-seats" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content p-2">
                     <div class="d-flex flex-column position-relative">
                         <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="label-warning fw-bold">Cảnh báo</div>
-                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay tiếp tục thanh toán để hoàn tất đặt vé.</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">
+                            Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay tiếp tục thanh toán để hoàn tất đặt vé.
+                            {!! session('train_booking') ? '<br><b>(Vé tàu chưa hỗ trợ huỷ vé trực tuyến vui lòng huỷ vé tại ga tàu)</b>' : '' !!}
+                        </div>
                         <div class="d-flex ">
-                            <button class="btn btn-secondary w-100 mx-1" onclick="releaseSeat(this)" type="button">Hủy đơn hàng</button>
-                            <a class="w-100 mx-1" href="{{ route('booking.train') }}"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh
-                                    toán</button></a>
+                            <button class="btn btn-secondary w-100 mx-1" id="#btn-cancel-seats" onclick="cancelProcess(this, '{{ session('seat_info') ? 'booking' : 'payment' }}')"
+                                type="button">Hủy đơn hàng</button>
+                            <a class="w-100 mx-1" href="{{ session('seat_info') ? route('booking.train') : route('payment.train') }}">
+                                <button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -558,6 +605,7 @@
                         </div>
                     </div>
                 `);
+
             // /api/info/tau-hoa/seat-map
             $.ajax({
                 url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
@@ -669,8 +717,10 @@
         // Submit form data
         function navigateStep(direction, key) {
             let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
-            let countdownTrain = JSON.parse(localStorage.getItem('countdownEndTimeTrain'));
-            let isBooking = {{ count(session('seat_info') ?? [])}}
+            let countdownBookingTrain = JSON.parse(localStorage.getItem('t_b_train'));
+            let countdownPaymentTrain = JSON.parse(localStorage.getItem('t_p_train'));
+            let isBooking = {{ count(session('seat_info') ?? []) }};
+            let isPayment = {{ count(session('train_booking') ?? []) }};
             const selectedSeats = Object.keys(listSeatChoosed);
 
             // Hiển thị cảnh báo nếu không có ghế nào được chọn
@@ -679,9 +729,9 @@
                 return; // Dừng nếu không có ghế nào được chọn
             }
 
-            if (countdownTrain && isBooking > 0) {
-                $('#modals_cancel_ticker').modal('show');
-                return; // Dừng nếu không có ghế nào được chọn
+            if ((countdownBookingTrain && isBooking > 0) || (countdownPaymentTrain && isPayment > 0)) {
+                $('#modal-cancel-seats').modal('show');
+                return;
             }
 
             let carriages = $(`#item-train-${key}`).data('carriages');
@@ -816,38 +866,6 @@
                 activeItem.find('.seat-info-status').text(`Chưa chọn ghế`);
                 activeItem.find('.carriage-info').hide();
                 localStorage.setItem('selectedUser', JSON.stringify(userPresent));
-                // Cannot delete this func
-                // const seatData = {
-                //     ticketId: ticketId,
-                //     bookingCode: bookingCode,
-                //     trainId,
-                //     physicalSeatId: physicalSeatId,
-                //     physicalCarriageId: physicalCarriageId,
-                //     physicalTrainId
-                // };
-                // $.ajax({
-                //     url: `/api/booking/release-seat`,
-                //     type: 'POST',
-                //     data: {
-                //         seat: seatData,
-                //         _token: $('meta[name="csrf-token"]').attr('content')
-                //     },
-                //     success: function(response) {
-                //         if (response.error) {
-                //             alert('Đã xảy ra lỗi: ' + response.error);
-                //         }
-                //         if (response.lockSeat.status !== 1) {
-                //             alert("Huỷ khoá ghế bị lỗi, Vui lòng liên hệ hỗ trợ");
-                //         } else {
-                //             console.log(response);
-                //             delete listSeatChoosed[seatCode];
-                //             seatItem.removeClass('seat-selected');
-                //         }
-                //     },
-                //     error: function(xhr, status, error) {
-                //         alert('Đã xảy ra lỗi: ' + error);
-                //     }
-                // });
 
             } else {
                 if (Object.keys(listSeatChoosed).length < $('.item-user-choose').length) {

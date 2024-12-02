@@ -25,10 +25,14 @@
                             </div>
                             <img class="confetti-background"
                                 src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png" alt="">
-                            <h4 class="font-weight-bold">Vé đã bị hủy</h4>
-                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a
+                            <h4 class="font-weight-bold">Vé đã bị hủy {{$infoBooking['type'] == 1 ? "trên hệ thống" : ""}}</h4>
+                            @if ($infoBooking['type'] == 1)
+                                <p class="mb-0 position-relative">Vé tàu <b>chưa hỗ trợ huỷ vé trực tuyến.</b> Quý khách vui lòng huỷ vé tại ga tàu.</p>
+                            @else
+                                <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a
                                     href="https://mail.google.com/" target="_blank"
                                     class="text-white"><strong>{{ $infoBooking['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                            @endif
                         </div>
                     </div>
                 @elseif(session('order_status') == config('apps.common.status_booking.pending'))

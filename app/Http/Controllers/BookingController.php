@@ -790,7 +790,7 @@ class BookingController extends Controller
 
     public function updateBookingTrainStatus(Request $request)
     {
-        $check_memo =  "276128.301124.081530.CHU%20THI%20NGA%20chuyen%20tien"; // $request->order_code; // truyền vào order_code
+        $check_memo =  $request->order_code; // truyền vào order_code
         $check_type = "deposit";    // chỉ lấy giao dịch nhận
         $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
 
@@ -808,10 +808,10 @@ class BookingController extends Controller
         if ($status == $statusConfig['cancel']) {
             $this->releaseBooking($orderCode);
             $booking = Booking::where('order_code', $orderCode)->first();
-            if ($booking) {
-                $data = $this->getInfoBookingsTrain($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
-            }
+            // if ($booking) {
+            //     $data = $this->getInfoBookingsTrain($booking->booking_code);
+            //     Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
+            // }
             return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ

@@ -507,17 +507,16 @@
             });
 
             $('#btn_back').on('click', function() {
-                localStorage.removeItem("countdownEndTimeTrain");
                 localStorage.removeItem("listSeatChoosed");
                 window.history.back();
             })
 
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
-                    localStorage.removeItem("countdownEndTimeTrain");
+                    localStorage.removeItem("t_b_train");
                     $('#bookingForm').submit();
                 } else {
-                    console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
+                    console.log("Form không hợp lệ");
                 }
             });
         });
