@@ -4,11 +4,11 @@
             <button class="menu-button-filter" id="menuButton" onclick="toggleMenuFilter()">☰</button>
             <div class="logo-header">
                 <a href="/">
-                    <img src="{{ asset('images/logo-sbay.jpg') }}" alt="logo">
+                    <img src="{{ asset('images/logosbay.png') }}" alt="logo">
                 </a>
             </div>
             <div class="slogan-header">
-                Một tấm vé không chỉ là chuyến đi, mà là cả hành trình trải nghiệm
+                <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1> 
             </div>
         </div>
         <ul class="right-header nav">
@@ -91,6 +91,7 @@
         </div>
     </div>
 </div>
+
 @auth
     @php
         $user = Auth::user();

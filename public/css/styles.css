@@ -1502,7 +1502,16 @@ body .material-icons-wrapper.md-20{
 }
 
 .logo-header img{
-    width: 100%;
-    max-width: 100px;
-    max-height: 150px;
+    width: 100% !important;
+    max-width: 80px !important;
+    max-height: 150px !important;
+}
+
+.slogan-header h1{
+    font-size: 15px;
+    margin-bottom: 0rem;
+}
+
+.copyright h3{
+    font-size: 16px;
 }
