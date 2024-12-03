@@ -94,6 +94,52 @@
                 })
                 .catch(error => console.error('Error:', error));
         }
+
+        function handleChangeStatusBookingBus(order_code, status) {
+            if (status == '{{ config('apps.common.status_booking.pending') }}') {
+                $('#btn_payment_pending').attr('disabled', true).html(` 
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
+                $('#btn_payment_cancel').attr('disabled', true).html(` 
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            }
+            fetch('{{ route('booking.update') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    status: status,
+                    order_code: order_code
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code == 200) {
+                    localStorage.removeItem("countdownEndTime");
+                    clearInterval(intervalBookingBus);
+                    if (isPaymentInBus) {
+                        window.location.href = data.url;
+                        clearInterval(intervalBookingBus);
+                        $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
+                        $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    console.info(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+        
         // Booking
         function releaseSeat(el) {
             $.ajax({
@@ -161,6 +207,7 @@
 
         const isBooking = window.location.href === '{{ route('booking.train') }}';
         const isPayment = window.location.href === '{{ route('payment.train') }}';
+        const isPaymentInBus = window.location.href === '{{ route('payment') }}';
 
         if (isBooking) {
             initializeCountdown(
@@ -181,6 +228,15 @@
                     handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
                 }
             );
+        } else if (isPaymentInBus) {
+            initializeCountdown(
+                "countdownEndTime",
+                "#timer",
+                function() {
+                    // Callback khi hết giờ trên trang Payment
+                    handleChangeStatusBookingBus('{{ session('order_code') ?? "" }}', 5);
+                }
+            );
         } else if (localStorage.getItem("t_b_train")) {
             // Nếu không phải trang Booking nhưng có endTime trong localStorage
             initializeCountdown(
@@ -198,6 +254,15 @@
                 "#timer",
                 function() {
                     handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                }
+            );
+        } else if (localStorage.getItem("countdownEndTime")) {
+            // Nếu không phải trang Payment nhưng có endTime trong localStorage
+            initializeCountdown(
+                "countdownEndTime",
+                "#timer",
+                function() {
+                    handleChangeStatusBooking('{{ session('order_code') ?? "" }}', 5);
                 }
             );
         }

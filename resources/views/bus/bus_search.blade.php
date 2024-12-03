@@ -453,7 +453,7 @@
                 <div class="popup_title d-flex align-items-center mb-2">
                     <div>
                         <div class="me-2">Thời gian thanh toán còn</div>
-                        <div class="payment-time fw-bold">14:04</div>
+                        <div class="payment-time fw-bold"><span id="timer">10:00</span></div>
                     </div>
                     <div class="amount">{{ formatCurrency(session('info_booking')['price']) }}</div>
                 </div>
@@ -462,21 +462,20 @@
                 <div class="d-flex align-items-center justify-content-between">
                     <div class="d-flex align-items-center">
                         <div class="route-icon me-3">
-                            <i class="bi bi-bus-front"></i>
+                            <i class="fa-solid fa-bus-simple"></i>
                         </div>
                         <div class="popup_body">
-                            <div class="d-flex align-items-center">
-                                <span class="text-infomation fw-bold me-2">Hà Nội</span>
-                                <span>→</span>
-                                <span class="text-infomation fw-bold ms-2">Đà Nẵng</span>
-                            </div>
                             @php
-                                dd(json_decode(session('info_booking')['data']));
-                                $departureTime = session('info_booking')['data']['departure_time'];
+                                $data = json_decode(session('info_booking')['data'], true);
                             @endphp
+                            <div class="d-flex align-items-center">
+                                <span class="text-infomation fw-bold me-2" title="{{$data['seatInfo']['pickup']}}">{{$data['seatInfo']['pickup']}}</span>
+                                <span>→</span>
+                                <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                            </div>
 
                             <div class="text-muted">
-                                {{ formatDate($departureTime) }}
+                                {{ $data['selectedPickupPoint']['real_time'] }}
                             </div>
                         </div>
                     </div>

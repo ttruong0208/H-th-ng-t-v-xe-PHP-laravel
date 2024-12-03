@@ -196,11 +196,11 @@
                 </div>
                 <div class="d-flex justify-content-center align-items-center w-75">
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
-                        onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
                     <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
-                        onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
                         <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
                 </div>
@@ -241,75 +241,11 @@
 
 @push('page-scripts')
     <script>
-        function handleChangeStatusBooking(order_code, status) {
-            if (status == '{{ config('apps.common.status_booking.pending') }}') {
-                $('#btn_payment_pending').attr('disabled', true).html(` 
-                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
-                </svg>
-                `);
-            } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
-                $('#btn_payment_cancel').attr('disabled', true).html(` 
-                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
-                </svg>
-                `);
-            }
-            fetch('{{ route('booking.update') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify({
-                    status: status,
-                    order_code: order_code
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.code == 200) {
-                    localStorage.removeItem("countdownEndTime");
-                    window.location.href = data.url;
-                    $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
-                    $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
-                } else {
-                    console.info(data.message);
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        }
-
 
         // tự động check thanh toán 10s/1 lần
-        setInterval(() => {
-            handleChangeStatusBooking('{{ session('order_code') }}', 1)
+        let intervalBookingBus = setInterval(() => {
+            handleChangeStatusBookingBus('{{ session('order_code') }}', 1)
         }, 10000);
-
-
-        $(document).ready(function() {
-            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
-            let endTime = localStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
-            localStorage.setItem("countdownEndTime", endTime);
-
-            function updateCountdown() {
-                let timeLeft = endTime - Date.now();
-                if (timeLeft <= 0) {
-                    $('#timer').text("Đã hết thời gian!");
-                    localStorage.removeItem("countdownEndTime");
-                    clearInterval(interval);
-                    handleChangeStatusBooking('{{ session('order_code') }}', 5) // hết 10p thì update hủy booking
-                } else {
-                    let minutes = Math.floor(timeLeft / 60000);
-                    let seconds = Math.floor((timeLeft % 60000) / 1000);
-                    seconds = seconds < 10 ? '0' + seconds : seconds;
-                    $('#timer')?.text(`${minutes}:${seconds}`);
-                }
-            }
-
-            var interval = setInterval(updateCountdown, 1000);
-            updateCountdown();
-        });
 
         document.addEventListener('DOMContentLoaded', () => {
             const toggleButton = document.getElementById('toggleSeatInfo');
