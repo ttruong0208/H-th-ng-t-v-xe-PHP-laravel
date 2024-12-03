@@ -18,6 +18,7 @@
     <meta property="og:url" content="https://sbaygroup.com/">
     <meta property="og:image" content="https://sbaygroup.com/images/logosbay.png">
     <meta property="og:type" content="website">
+    <meta content="{{ csrf_token() }}" name="csrf-token">
     <link rel="canonical" href="https://sbaygroup.com/"/>
     <link href="{{ asset('css/styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}" rel="stylesheet">
