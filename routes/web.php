@@ -171,8 +171,3 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
-
-Route::get('/all-sessions', function () {
-    $allSessions = session()->all();  // Lấy tất cả session
-    return response()->json($allSessions);  // Trả về kết quả dưới dạng JSON
-});
