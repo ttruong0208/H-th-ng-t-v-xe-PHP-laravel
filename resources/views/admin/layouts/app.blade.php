@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     {{-- csrf token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}"> 
-    <title>SbayVeXe | @yield('title', 'Title page')</title>
+    <title>Sbaygroup | @yield('title', 'Title page')</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('/template/admin/assets/imges/logo.png') }}">
     {{-- font family: Nunito, sans-serif; --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

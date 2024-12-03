@@ -4,20 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>SbayVeXe | @yield('title', 'Trang chủ')</title>
+    <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
+    
+    <!-- Meta tag cho SEO -->
+    <meta name="title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta name="description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re ">
 
-    <meta content="tieu de" name="title" />
-    <meta content="mo ta" name="description" />
-    <meta content="tu khoa tim kiem 1, tu khoa tim kiem 2,... " name="keywords" />
-
-    <meta content="tieu de" property="og:title">
-    <meta content="mo ta" property="og:description" />
-    <meta content="tu khoa tim kiem 1, tu khoa tim kiem 2,... " property="og:keywords">
-    <meta content="url san pham" property="og:url">
-    <meta content="hinh anh" property="og:image">
-    <meta content="website" property="og:type" />
-    <meta content="{{ csrf_token() }}" name="csrf-token">
-
+    <!-- Meta tag cho chia sẻ mạng xã hội -->
+    <meta property="og:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta property="og:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta property="og:keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re">
+    <meta property="og:url" content="https://sbaygroup.com/">
+    <meta property="og:image" content="https://sbaygroup.com/images/logosbay.png">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://sbaygroup.com/"/>
     <link href="{{ asset('css/styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}" rel="stylesheet">
@@ -25,6 +26,12 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
 
+    <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
+    <meta name="twitter:card" content="https://sbaygroup.com/images/logosbay.png">
+    <meta name="twitter:site" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="twitter:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta name="twitter:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="twitter:image" content="https://sbaygroup.com/images/logosbay.png">
     {{-- icon --}}
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     {{-- slim select --}}
