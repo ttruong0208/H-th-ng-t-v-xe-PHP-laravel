@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
+use function PHPUnit\Framework\isEmpty;
+
 class BookingController extends Controller
 {
     private $main_url;
@@ -33,6 +35,21 @@ class BookingController extends Controller
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
+
+    function getSelectedPointById(&$points, $id, $name = "") {
+        foreach ($points as &$point) {
+            if ($point['point_id'] ?? null == $id) {
+                if (!empty($name)) {
+                    $point['address'] = $name;
+                    $point['areaDetail']['address'] = $name;
+                }
+                return $point;
+            }
+        }
+        return null;
+    }
+
+
     public function index(Request $request)
     {
         $seatInfo = $request->all();
@@ -48,24 +65,30 @@ class BookingController extends Controller
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
         $pickup_points = $seatMap['pickup_points'];
-        $transfer_points = $seatMap['transfer_points_at_arrive'];
+        $transfer_points = $seatMap['transfer_points'];
         $drop_points = $seatMap['drop_off_points_at_arrive'];
+        $transfer_arrive_points = $seatMap['transfer_points_at_arrive'];
+
 
         $selectedPickupPoint = [];
         $selectedDropPoint = [];
+        $selectedTranferPoint = [];
+        $selectedTranferArrivePoint = [];
 
-        foreach ($pickup_points as $point) {
-            if (isset($point['point_id']) && $point['point_id'] == $seatInfo['pickup_id']) {
-                $selectedPickupPoint = $point;
-            }
+        if (isset($seatInfo['pickup_id'])) {
+            $selectedPickupPoint = $this->getSelectedPointById($pickup_points, $seatInfo['pickup_id']);
+        } else {
+            $selectedTranferPoint = $this->getSelectedPointById($transfer_points, $seatInfo['transfer_id'], $seatInfo['transfer']);
         }
 
-        foreach ($drop_points as $point) {
-            if (isset($point['point_id']) && $point['point_id'] == $seatInfo['drop_off_point_id']) {
-                $selectedDropPoint = $point;
-            }
+        // Lọc điểm drop hoặc transfer-arrive
+        if (isset($seatInfo['drop_off_point_id'])) {
+            $selectedDropPoint = $this->getSelectedPointById($drop_points, $seatInfo['drop_off_point_id']);
+        } else {
+            $selectedTranferArrivePoint = $this->getSelectedPointById($transfer_arrive_points, $seatInfo['arrive_transfer_id'], $seatInfo['drop_off_transfer_info']);
         }
-        // dd($selectedDropPoint, $selectedPickupPoint);
+
+        // dd($transfer_points, $selectedPickupPoint);
         $seatData = json_decode($request->input('seatData'), true);
 
         $data = [
@@ -75,8 +98,11 @@ class BookingController extends Controller
             'pickup_points' => $pickup_points,
             'transfer_points' => $transfer_points,
             'drop_points' => $drop_points,
+            'transfer_points_at_arrive' => $transfer_arrive_points,
             'selectedPickupPoint' => $selectedPickupPoint,
+            'selectedTranferPoint' => $selectedTranferPoint,
             'selectedDropPoint' => $selectedDropPoint,
+            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
             'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
         ];
         // dd($data);
@@ -87,8 +113,11 @@ class BookingController extends Controller
             'pickup_points' => $pickup_points,
             'transfer_points' => $transfer_points,
             'drop_points' => $drop_points,
+            'transfer_points_at_arrive' => $transfer_arrive_points,
             'selectedPickupPoint' => $selectedPickupPoint,
+            'selectedTranferPoint' => $selectedTranferPoint,
             'selectedDropPoint' => $selectedDropPoint,
+            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
             'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
             'data' => json_encode($data),
         ]);

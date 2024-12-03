@@ -573,6 +573,7 @@
 .image-tab .mySwiper .swiper-slide-thumb-active {
     opacity: 1;
 }
+
 .policy-tab .timeline-policy {
     height: 50px;
 }
@@ -675,7 +676,7 @@
     align-items: center;
 }
 
-.image-tab .carousel-item .lg-item > img {
+.image-tab .carousel-item .lg-item>img {
     margin: 2px;
     padding: 4px;
     height: 500px;
@@ -720,6 +721,7 @@
     max-width: 90%;
     margin: auto;
 }
+
 .floating-container {
     display: none;
 }
@@ -727,42 +729,51 @@
 .pagination .page-item {
     padding: 2px;
 }
+
 .facility-description {
     padding: 12px;
     background: rgb(245, 245, 245);
 }
+
 .facility-description .img-name {
     display: flex;
     -webkit-box-align: center;
     align-items: center;
 }
+
 .facility-description .img-name img {
     width: 32px;
     height: 32px;
     margin-right: 4px;
 }
+
 .facility-description .img-name .name {
     color: rgb(0, 0, 0);
 }
+
 .facility-description .description {
     font-size: 14px;
     padding-top: 12px;
     white-space: pre-line;
 }
+
 .line-utilities {
     height: 1px;
     background: rgb(192, 192, 192);
     width: 100%;
 }
+
 .ticket-detail-contentTab .tab-pane.utilities-tab {
     padding: 4px 0;
 }
+
 .utilities-default {
     display: flex;
     flex-wrap: wrap;
     padding: 12px 0;
     gap: 10px;
 }
+
 .utilities-default .icon-text {
     font-size: 16px;
     color: rgb(0, 0, 0);
@@ -772,6 +783,7 @@
     align-items: center;
     min-width: 25%;
 }
+
 .utilities-default .icon-text i {
     color: #2474e5;
 }
@@ -1334,6 +1346,16 @@
     font-size: 12px;
 }
 
+.form-check .transfer-address,
+.form-check .invalid-feedback {
+    display: none;
+}
+
+.form-check .radio-point:checked~.transfer-address,
+.form-check .radio-point:checked~.invalid-feedback {
+    display: block;
+}
+
 .form-check-label-title {
     color: rgb(72, 72, 72);
     font-weight: 600;
@@ -1841,6 +1863,7 @@ body h6 {
     display: flex;
     flex-direction: column;
 }
+
 .left-step-bus1 {
     min-width: 33%;
 }
@@ -1848,9 +1871,11 @@ body h6 {
 .left-step-bus2 {
     width: 50%;
 }
+
 .right-step-bus2 {
     width: 55%;
 }
+
 .right-steps-content {
     width: 60%;
     display: flex;
@@ -2119,6 +2144,7 @@ body h6 {
     margin-left: 4px;
     text-decoration: underline;
 }
+
 .text-drop-off-point-maps {
     color: #000;
 }
@@ -2145,6 +2171,7 @@ body h6 {
     display: inline-block;
     line-height: unset;
 }
+
 .value-container button {
     display: flex;
     flex-direction: row;
@@ -2153,6 +2180,7 @@ body h6 {
     margin: 0px;
     background-color: transparent;
 }
+
 .address-container {
     max-width: 150px;
     overflow: hidden;
@@ -2162,6 +2190,7 @@ body h6 {
     vertical-align: middle;
     font-size: 13px;
 }
+
 .change-link {
     margin-left: 10px;
     color: blue;
@@ -2169,6 +2198,7 @@ body h6 {
     cursor: pointer;
     font-weight: bold;
 }
+
 .custom-dropoff-button {
     display: flex;
     align-items: center;
@@ -2204,6 +2234,7 @@ body h6 {
     box-sizing: border-box;
     cursor: pointer;
 }
+
 #changeLink {
     text-decoration: underline;
     color: rgb(36, 116, 229) !important;
@@ -2214,6 +2245,7 @@ body h6 {
     text-overflow: ellipsis;
     overflow: hidden;
 }
+
 #changeDropoffLink {
     text-decoration: underline;
     color: rgb(36, 116, 229) !important;
@@ -2232,6 +2264,7 @@ body h6 {
     white-space: nowrap;
     margin-left: auto;
 }
+
 .container-wrap-pick-up-point {
     background-color: rgb(247, 247, 247) !important;
     display: flex;
@@ -2243,6 +2276,7 @@ body h6 {
     margin-left: 4px;
     text-decoration: underline;
 }
+
 .text-drop-off-point-maps {
     color: #000;
 }
@@ -2269,6 +2303,7 @@ body h6 {
     display: inline-block;
     line-height: unset;
 }
+
 .value-container button {
     display: flex;
     flex-direction: row;
@@ -2277,6 +2312,7 @@ body h6 {
     margin: 0px;
     background-color: transparent;
 }
+
 .address-container {
     max-width: 150px;
     overflow: hidden;
@@ -2286,6 +2322,7 @@ body h6 {
     vertical-align: middle;
     font-size: 13px;
 }
+
 .change-link {
     margin-left: 10px;
     color: blue;
@@ -2293,6 +2330,7 @@ body h6 {
     cursor: pointer;
     font-weight: bold;
 }
+
 .custom-dropoff-button {
     display: flex;
     align-items: center;
@@ -2328,11 +2366,13 @@ body h6 {
     box-sizing: border-box;
     cursor: pointer;
 }
+
 /* filter */
 .array_filter-radio {
     width: 20px;
     height: 20px;
 }
+
 /* star rating */
 .checked_rating {
     color: orange;
@@ -2344,6 +2384,7 @@ body h6 {
     max-height: 208px;
     overflow-x: auto;
 }
+
 .cus-tree {
     box-sizing: border-box;
     color: rgba(0, 0, 0, 0.65);
@@ -2352,6 +2393,7 @@ body h6 {
     margin: 0;
     padding: 0;
 }
+
 .tree-treenode-switcher {
     margin: 0;
     padding: 4px 0;
@@ -2368,6 +2410,7 @@ li span.tree-switcher {
     height: 24px;
     cursor: pointer;
 }
+
 .cusicon {
     display: flex;
     align-items: center;
@@ -2375,10 +2418,12 @@ li span.tree-switcher {
     width: 100%;
     height: 100%;
 }
+
 .tree-switcher-icon svg {
     transform: rotate(-90deg);
     transition: transform 0.3s;
 }
+
 .tree-checkbox {
     display: flex;
     align-items: center;
@@ -2386,12 +2431,14 @@ li span.tree-switcher {
     margin-right: 0.3rem;
     padding: 0 !important;
 }
+
 .tree-checkbox-inner {
     width: 20px;
     height: 20px;
     border: 1px solid black;
     transition: border-color 0.3s ease;
 }
+
 .tree-checkbox-inner::after {
     content: '';
     display: none;
@@ -2402,6 +2449,7 @@ li span.tree-switcher {
     position: absolute;
     transform: rotate(45deg);
 }
+
 .tree-content {
     padding: 0 5px;
     color: rgba(0, 0, 0, 0.65);
@@ -2409,17 +2457,20 @@ li span.tree-switcher {
     cursor: pointer;
     transition: all 0.3s;
 }
+
 .tree-child-tree {
     margin-top: 0.5rem;
     margin-left: 3rem;
     list-style: none;
     padding-left: 0;
 }
-.button-infor-train{
+
+.button-infor-train {
     margin-left: 4px;
-    border:none;
+    border: none;
     text-decoration: underline;
 }
+
 .trip-Results {
     display: flex;
     -webkit-box-pack: justify;
@@ -2427,19 +2478,22 @@ li span.tree-switcher {
     -webkit-box-align: center;
     align-items: center;
 }
+
 .trip-Results .result-trips-container {
-    margin-bottom:20px;
+    margin-bottom: 20px;
     display: flex;
     -webkit-box-align: center;
     align-items: center;
     gap: 5px;
 }
+
 .trip-Results-br {
     font-size: 24px;
     font-weight: 700;
     line-height: 32px;
     margin-bottom: 0px;
 }
+
 .trip-Results .result-trips-container .text-result-number {
     font-weight: 700;
     font-size: 24px;
@@ -2464,6 +2518,7 @@ li span.tree-switcher {
     margin-left: 47px;
     /* object-fit: contain; */
 }
+
 .right-filter #carousel-ads .carousel-control-prev,
 .right-filter #carousel-ads .carousel-control-next {
     position: absolute;
@@ -2479,9 +2534,11 @@ li span.tree-switcher {
 .right-filter #carousel-ads .carousel-control-prev {
     left: 18px;
 }
+
 .right-filter #carousel-ads .carousel-control-next {
     right: 18px;
 }
+
 .right-filter #carousel-ads .carousel-control-prev:hover,
 .right-filter #carousel-ads .carousel-control-next:hover,
 .right-filter #carousel-ads .carousel-control-prev:focus,
@@ -2492,6 +2549,7 @@ li span.tree-switcher {
     background-color: white;
     outline: none;
 }
+
 .right-filter #carousel-ads .carousel-indicators {
     display: none;
 }
@@ -2502,12 +2560,14 @@ li span.tree-switcher {
     .right-filter #carousel-ads .carousel-inner img {
         margin: 0%;
         width: 100%;
-        height:  100%;
+        height: 100%;
     }
+
     .right-filter #carousel-ads .carousel-indicators {
         display: flex;
         top: 78%;
     }
+
     .right-filter #carousel-ads .carousel-control-prev,
     .right-filter #carousel-ads .carousel-control-next {
         display: none;
