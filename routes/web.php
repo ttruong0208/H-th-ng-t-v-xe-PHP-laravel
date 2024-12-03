@@ -93,6 +93,7 @@ Route::prefix('/route-search')->group(function () {
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
     Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
 });
+Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'])->name('bus.list.search');
 
 // Proxy cho file script
 Route::get('/proxy-script', function () {
