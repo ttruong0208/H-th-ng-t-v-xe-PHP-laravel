@@ -267,6 +267,25 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal cảnh báo chọn người dùng khác  -->
+    <div class="modal fade" id="modals-warning-choosed" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Thông báo</h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mt-2 mb-2">Ghế đã được chọn rồi. Vui lòng huỷ ghế để chọn lại</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal cảnh báo phải huỷ vé -->
     <div aria-labelledby="modals-duplicate" class="modal fade" id="modals-duplicate" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
@@ -381,7 +400,7 @@
     @endif
     @if (session('seat_info') || session('train_booking'))
         {{-- Modal thông báo huỷ --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modal-cancel-seats" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modal-cancel-seats" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content p-2">
                     <div class="d-flex flex-column position-relative">
@@ -623,12 +642,17 @@
                     $(`.card-body-train #template-seat-${trainId} [data-bs-toggle="tooltip"]`).each(function() {
                         new bootstrap.Tooltip(this);
                     });
-
-                    const activeUserItem = $('.item-user-choose.active');
-                    if (activeUserItem) {
-                        let seat = $(`.card-body-train #template-seat-${trainId}`).find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
-                        seat.addClass('active');
-                        seat.find('.seat-container').addClass('seat-selected');
+                    // Load map seat active theo ul item active
+                    const activeUserItems = $(`.item-user-choose[data-carriage-id=${carriageId}]`);
+                    if (activeUserItems.length > 0) {
+                        activeUserItems.each(function() {
+                            let activeUserItem = $(this);
+                            let seat = $(`.card-body-train #template-seat-${trainId}`).find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
+                            if (activeUserItem.hasClass('active')) {
+                                seat.addClass('active');
+                            }
+                            seat.find('.seat-container').addClass('seat-selected');
+                        });
                     }
                 },
                 error: function(xhr, status, error) {
@@ -844,7 +868,12 @@
             const startPoint = localStorage.getItem("train_select_from");
             const endPoint = localStorage.getItem("train_select_to");
 
+            const warpSeatItem = seatItem.closest(".seat");
             if (seatItem.hasClass('seat-selected')) {
+                if (!warpSeatItem.hasClass('active')) {
+                    $('#modals-warning-choosed').modal('show');
+                    return;
+                }
                 delete listSeatChoosed[ticketId];
                 seatItem.removeClass('seat-selected');
                 localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
@@ -973,8 +1002,18 @@
                                     if (nextIndex < $('.item-user-choose').length) {
                                         // Nếu có người tiếp theo, chuyển active sang người đó
                                         $('.item-user-choose').removeClass('active');
-                                        $('.item-user-choose').eq(nextIndex).addClass('active');
-                                        changeActiveSeat($('.item-user-choose').eq(nextIndex));
+                                        const nextActiveItem = $('.item-user-choose').eq(nextIndex);
+
+                                        nextActiveItem.addClass('active');
+                                        changeActiveSeat(nextActiveItem);
+                                        // Load bảng ghế cho người dùng tiếp theo nếu người dùng đó đã chọn ghế
+                                        if (nextActiveItem.attr("data-carriage-id") && nextActiveItem.attr("data-carriage-id") != physicalCarriageId) {
+                                            loadSeatMap(nextActiveItem.attr('data-train-id'),
+                                                nextActiveItem.attr('data-carriage-number'),
+                                                nextActiveItem.attr('data-carriage-type'),
+                                                nextActiveItem.attr('data-carriage-name'),
+                                                nextActiveItem.attr('data-carriage-id'));
+                                        }
                                     } else {
                                         // Trường hợp nhảy đến người cuối cùng
                                     }
