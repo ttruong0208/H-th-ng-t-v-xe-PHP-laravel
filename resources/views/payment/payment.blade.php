@@ -6,13 +6,6 @@
 @endsection
 
 @section('content')
-    @php
-        $dataSeat = [];
-        if (isset(session('info_booking')['data'])) {
-            $dataSeat = json_decode(session('info_booking')['data'], true);
-        }
-        // dd($dataSeat['selectedDropPoint']['real_time'])
-    @endphp
     <div class="container mt-5">
         <div class="countdown-timer">
             <div>

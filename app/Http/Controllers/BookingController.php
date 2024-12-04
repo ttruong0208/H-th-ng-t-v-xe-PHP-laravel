@@ -36,7 +36,8 @@ class BookingController extends Controller
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
 
-    function getSelectedPointById(&$points, $id, $name = "") {
+    function getSelectedPointById(&$points, $id, $name = "")
+    {
         foreach ($points as &$point) {
             if ($point['point_id'] ?? null == $id) {
                 if (!empty($name)) {
@@ -127,11 +128,49 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
+        // Update transfer address point
+        $dataDecode = json_decode($data_booking['data'], true);
+        if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
+            $dataDecode['selectedTranferPoint']['address'] = $data_booking['transfer'];
+            $dataDecode['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
+            $dataDecode['seatInfo']['transfer'] = $data_booking['transfer'];
+        }
+
+        if (!isset($data_booking['drop_off_info']) && isset($data_booking['drop_off_transfer_info'])) {
+            $dataDecode['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecode['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecode['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
+        }
+        $data_booking['data'] = json_encode($dataDecode);
         try {
             // Post api
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid();
             $client = new Client();
+            $dataReserve = [
+                'trip_code' => $request->trip_code,
+                'seats' => $request->seats,
+                'customer_phone' => $request->customer_phone,
+                'customer_name' => $request->customer_name,
+                'customer_email' => $request->customer_email,
+            ];
+
+            if (isset($request->pickup)) {
+                $dataReserve['pickup'] = $request->pickup;
+                $dataReserve['pickup_id'] = $request->pickup_id;
+            } else {
+                $dataReserve['transfer'] = $request->transfer;
+                $dataReserve['transfer_id'] = $request->transfer_id;
+            }
+
+            if (isset($request->drop_off_info)) {
+                $dataReserve['drop_off_info'] = $request->drop_off_info;
+                $dataReserve['drop_off_point_id'] = $request->drop_off_point_id;
+            } else {
+                $dataReserve['drop_off_transfer_info'] = $request->drop_off_transfer_info;
+                $dataReserve['arrive_transfer_id'] = $request->arrive_transfer_id;
+            }
+
             $response = $client->post($this->main_url . '/v3/booking/reserve', [
                 'headers' => [
                     'Postman-Token' => (string) $uniqueToken,
@@ -139,16 +178,7 @@ class BookingController extends Controller
                     'Authorization' => 'Bearer ' .  $token,
                     'Content-Type' => 'application/x-www-form-urlencoded',
                 ],
-                'form_params' => [
-                    'trip_code' => $request->trip_code,
-                    'seats' => $request->seats,
-                    'customer_phone' => $request->customer_phone,
-                    'customer_name' => $request->customer_name,
-                    'customer_email' => $request->customer_email,
-                    'pickup_id' =>  $request->pickup_id,
-                    'drop_off_info' => $request->drop_off_info,
-                    'drop_off_point_id' => $request->drop_off_point_id,
-                ],
+                'form_params' => $dataReserve,
             ]);
             $responseBody = json_decode($response->getBody(), true);
 
@@ -163,10 +193,10 @@ class BookingController extends Controller
                 'code'              => $responseBody['data']['code'],
                 'booking_code'      => $responseBody['data']['booking_code'],
                 'tickets'           => implode(',', $responseBody['data']['tickets']),
-                'price'             => $request->price,
-                'pickup_id'         => $request->pickup_id,
-                'drop_off_info'     => $request->drop_off_info,
-                'drop_off_point_id' => $request->drop_off_point_id,
+                'price'             => (int) $request->price,
+                'pickup_id'         => $request->pickup_id ?? $request->transfer_id, // Chung cho 2 trường hợp có trung chuyển điểm đón và k có
+                'drop_off_info'     => $request->drop_off_info ?? $request->drop_off_transfer_info, // Chung cho 2 trường hợp có trung chuyển điểm trả và k có
+                'drop_off_point_id' => $request->drop_off_point_id ?? $request->arrive_transfer_id,
                 'status'            => config('apps.common.status_booking.reserve'),
             ]);
 
@@ -181,6 +211,7 @@ class BookingController extends Controller
                 'info_booking' => $data_booking,
                 // 'data_booking' => $data_booking['data'],
             ]);
+
             return redirect()->route('payment');
         } catch (RequestException $e) {
             if ($e->hasResponse()) {

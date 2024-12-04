@@ -440,11 +440,12 @@
                 const readTime = pickupInput.data('real-time');
                 const address = pickupInput.attr('data-address');
 
-                if($('input[name="pickup_id"]')) {
+                if($('input[name="pickup_id"]').length > 0) {
                     $('input[name="pickup"]').val(name);
                     $('input[name="pickup_id"]').val(selectedValue);
                 } else {
-                    $('input[name="transfer"]').val(name);
+                    var addressParts = address.split(',');
+                    $('input[name="transfer"]').val(addressParts[0]);
                     $('input[name="transfer_id"]').val(selectedValue);
                 }
 
@@ -461,11 +462,12 @@
                 const readTime = dropInput.data('real-time');
                 const address = dropInput.attr('data-address');
 
-                if($('input[name="drop_off_info"]')) {
+                if($('input[name="drop_off_info"]').length > 0) {
                     $('input[name="drop_off_info"]').val(selectedValue);
                     $('input[name="drop_off_point_id"]').val(name);
                 } else {
-                    $('input[name="drop_off_transfer_info"]').val(name);
+                    var addressParts = address.split(',');
+                    $('input[name="drop_off_transfer_info"]').val(addressParts[0]);
                     $('input[name="arrive_transfer_id"]').val(selectedValue);
                 }
 
