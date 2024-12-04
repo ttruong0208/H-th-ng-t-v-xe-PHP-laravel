@@ -188,12 +188,12 @@
                         {{ formatCurrency(session('order_price')) }} <span id="toggle-arrow" class="arrow">^</span></p>
                 </div>
                 <div class="d-flex justify-content-center align-items-center w-75">
-                    <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3"
-                        onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
+                    <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
-                    <button class="btn mt-2 custom-payment-button"
-                        onclick="handleChangeStatusBooking('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
+                    <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
                         <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
                 </div>
@@ -234,61 +234,11 @@
 
 @push('page-scripts')
     <script>
-        function handleChangeStatusBooking(order_code, status) {
-            console.log(order_code, status);
-            fetch('{{ route('booking.update') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify({
-                    status: status,
-                    order_code: order_code
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.code == 200) {
-                    localStorage.removeItem("countdownEndTime");
-                    window.location.href = data.url;
-                } else {
-                    console.info(data.message);
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        }
-
 
         // tự động check thanh toán 10s/1 lần
-        setInterval(() => {
-            handleChangeStatusBooking('{{ session('order_code') }}', 1)
+        let intervalBookingBus = setInterval(() => {
+            handleChangeStatusBookingBus('{{ session('order_code') }}', 1)
         }, 10000);
-
-
-        $(document).ready(function() {
-            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
-            let endTime = localStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
-            localStorage.setItem("countdownEndTime", endTime);
-
-            function updateCountdown() {
-                let timeLeft = endTime - Date.now();
-                if (timeLeft <= 0) {
-                    $('#timer').text("Đã hết thời gian!");
-                    localStorage.removeItem("countdownEndTime");
-                    clearInterval(interval);
-                    handleChangeStatusBooking('{{ session('order_code') }}', 5) // hết 10p thì update hủy booking
-                } else {
-                    let minutes = Math.floor(timeLeft / 60000);
-                    let seconds = Math.floor((timeLeft % 60000) / 1000);
-                    seconds = seconds < 10 ? '0' + seconds : seconds;
-                    $('#timer').text(`${minutes}:${seconds}`);
-                }
-            }
-
-            var interval = setInterval(updateCountdown, 1000);
-            updateCountdown();
-        });
 
         document.addEventListener('DOMContentLoaded', () => {
             const toggleButton = document.getElementById('toggleSeatInfo');

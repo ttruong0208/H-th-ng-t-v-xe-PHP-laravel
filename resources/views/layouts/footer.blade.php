@@ -6,11 +6,31 @@
                     <div class="single_footer">
                         <h4>DỊCH VỤ</h4>
                         <ul>
-                            <li><a href="#">Vé xe khách</a></li>
-                            <li><a href="#">Vé tàu lửa</a></li>
-                            <li><a href="#">Vé máy bay</a></li>
-                            <li><a href="#">Tour du lịch</a></li>
-                            <li><a href="#">Khách sạn</a></li>
+                            <li>
+                                <h6>
+                                    <a href="">Vé xe khách</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Vé tàu lửa</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Vé máy bay</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Tour du lịch</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Khách sạn</a>
+                                </h6>
+                            </li>
                         </ul>
                     </div>
                 </div><!--- END COL -->
@@ -18,11 +38,31 @@
                     <div class="single_footer single_footer_address">
                         <h4>XEM THÊM</h4>
                         <ul>
-                            <li><a href="#">Tìm chuyến xe</a></li>
-                            <li><a href="#">Đặt vé hôm nay</a></li>
-                            <li><a href="#">Vé máy bay </a></li>
-                            <li><a href="#">Dịch vụ cho thuê xe</a></li>
-                            <li><a href="#">Phòng khách sạn</a></li>
+                            <li>
+                                <h6>
+                                    <a href="">Tìm chuyến xe</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Đặt vé hôm nay</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Vé máy bay</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Dịch vụ cho thuê xe</a>
+                                </h6>
+                            </li>
+                            <li>
+                                <h6>
+                                    <a href="">Phòng khách sạn</a>
+                                </h6>
+                            </li>
                         </ul>
                     </div>
                 </div><!--- END COL -->
@@ -52,8 +92,8 @@
 
                     <div class="copyright">
                         <h2>CÔNG TY CỔ PHẦN SBAY TRAVEL</h2>
-                        <p>Địa chỉ:  25 An Cư 1, Phường An Hải Bắc, Quận Sơn Trà, TP. Đà Nẵng</p>
-                        <p>Giấy chứng nhận ĐKKD số 0402253378 do sở kế hoạch đầu tư Thành Phố Đà Nẵng cấp ngày 29/10/2024</p>
+                        <h3>Địa chỉ:  25 An Cư 1, Phường An Hải Bắc, Quận Sơn Trà, TP. Đà Nẵng</h3>
+                        <h3>Giấy chứng nhận ĐKKD số 0402253378 do sở kế hoạch đầu tư Thành Phố Đà Nẵng cấp ngày 29/10/2024</h3>
                         <p>Copyright © 2024 <a href="#">Sbaygroup.com.vn</a></p>
                     </div>
                 </div><!--- END COL -->

@@ -406,6 +406,85 @@
             </div>
         </div>
     </div>
+    @if (session('info_booking'))
+    {{-- Modal thông báo đang có ticker --}}
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="d-flex flex-column position-relative">
+                    <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                    <div class="label-warning fw-bold">Bạn đang có vé chờ thanh toán!</div>
+                    <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn đặt vé mới thì phải thanh toán để hoàn tất đặt vé hoặc hủy vé cũ.</div>
+                   <div class="d-flex ">
+                        <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{session('order_code')}}')" type="button">Hủy đơn hàng</button>
+                        <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Modal thông báo hủy ticker --}}
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="d-flex flex-column position-relative">
+                    <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                    <div class="label-warning fw-bold">Hủy vé đang chờ thanh toán?</div>
+                    <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay thanh toán để hoàn tất đặt vé.</div>
+                   <div class="d-flex ">
+                        <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{session('order_code')}}')" type="button">Hủy đơn hàng</button>
+                        <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Popup show ticker --}}
+    <div class="payment-info">
+        <button type="button" class="close-btn border-0" id="btn_close_popup_ticker"
+        {{-- onclick="this.parentElement.style.display='none';" --}}
+        >
+            <span>&times;</span>
+        </button>
+
+        <div class="p-3">
+            <a href="{{ route('payment') }}">
+                <!-- Payment timer -->
+                <div class="popup_title d-flex align-items-center mb-2">
+                    <div>
+                        <div class="me-2">Thời gian thanh toán còn</div>
+                        <div class="payment-time fw-bold"><span id="timer">10:00</span></div>
+                    </div>
+                    <div class="amount">{{ formatCurrency(session('info_booking')['price']) }}</div>
+                </div>
+
+                <!-- Route info -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="route-icon me-3">
+                            <i class="fa-solid fa-bus-simple"></i>
+                        </div>
+                        <div class="popup_body">
+                            @php
+                                $data = json_decode(session('info_booking')['data'], true);
+                            @endphp
+                            <div class="d-flex align-items-center">
+                                <span class="text-infomation fw-bold me-2" title="{{$data['seatInfo']['pickup']}}">{{$data['seatInfo']['pickup']}}</span>
+                                <span>→</span>
+                                <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                            </div>
+
+                            <div class="text-muted">
+                                {{ $data['selectedPickupPoint']['real_time'] }}
+                            </div>
+                        </div>
+                    </div>
+                    <div><i class="fa fa-chevron-right transition-all"></i></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    @endif
 @endsection
 
 @push('page-scripts')
@@ -414,6 +493,50 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
+        $("#check_session").click(() => {
+            const session_info = @json(session('info_booking', null));
+
+            if (session_info) {
+                console.log('Có session_info:', session_info);
+                $(`#modals_confirm_ticker`).modal('show');
+            } else {
+                console.log('Không có session');
+            }
+        })
+        function handelChangeTicker (order_code) {
+            $('.btn_payment_cancel').attr('disabled', true).html(`
+                <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+            </svg>
+            `);
+            fetch('{{ route('booking.update') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    status: '{{ config('apps.common.status_booking.cancel') }}',
+                    order_code: order_code
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code == 200) {
+                    localStorage.removeItem("countdownEndTime");
+                    $('#bus_search').click();
+                    $('.btn_payment_cancel').attr('disabled', false).text('Hủy đơn hàng');
+                    $('.payment-info').css('display', 'none');
+                    $('#modals_cancel_ticker').modal('hide');
+                } else {
+                    console.info(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+        $("#btn_close_popup_ticker").on("click", function(){
+            $(`#modals_cancel_ticker`).modal('show');
+        })
         // data load search component
         // list data areas
         const busCities = @json($list_areas ?? []);
@@ -952,6 +1075,23 @@
                             });
 
                             $(`#item-bus-${keyId} .confirm-step`).on("click", function(e) {
+                                const session_info = @json(session('info_booking', null));
+
+                                if (session_info) {
+                                    $(`#modals_cancel_ticker`).modal('show');
+                                    return false;
+                                } else {
+                                    console.log('Không có session');
+                                }
+
+                                const checkDropElement = $(`input[name='rdioCheckDrop-${keyId}']:checked`);
+                                const checkTransferElement = $(`input[name='rdioCheckTransfer-${keyId}']:checked`);
+
+                                const checkDropValue = checkDropElement.val()
+                                const checkDropName = checkDropElement.data('name');
+
+                                const checkTransferValue = checkTransferElement.val();
+                                const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
                                 const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
                                 let dataSeat = {

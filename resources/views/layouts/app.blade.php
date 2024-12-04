@@ -4,20 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>SbayVeXe | @yield('title', 'Trang chủ')</title>
+    <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
 
-    <meta content="tieu de" name="title" />
-    <meta content="mo ta" name="description" />
-    <meta content="tu khoa tim kiem 1, tu khoa tim kiem 2,... " name="keywords" />
+    <!-- Meta tag cho SEO -->
+    <meta name="title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta name="description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re ">
 
-    <meta content="tieu de" property="og:title">
-    <meta content="mo ta" property="og:description" />
-    <meta content="tu khoa tim kiem 1, tu khoa tim kiem 2,... " property="og:keywords">
-    <meta content="url san pham" property="og:url">
-    <meta content="hinh anh" property="og:image">
-    <meta content="website" property="og:type" />
+    <!-- Meta tag cho chia sẻ mạng xã hội -->
+    <meta property="og:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta property="og:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta property="og:keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re">
+    <meta property="og:url" content="https://sbaygroup.com/">
+    <meta property="og:image" content="https://sbaygroup.com/images/logosbay.png">
+    <meta property="og:type" content="website">
     <meta content="{{ csrf_token() }}" name="csrf-token">
-
+    <link rel="canonical" href="https://sbaygroup.com/"/>
     <link href="{{ asset('css/styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}" rel="stylesheet">
@@ -25,6 +27,12 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
 
+    <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
+    <meta name="twitter:card" content="https://sbaygroup.com/images/logosbay.png">
+    <meta name="twitter:site" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="twitter:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
+    <meta name="twitter:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
+    <meta name="twitter:image" content="https://sbaygroup.com/images/logosbay.png">
     {{-- icon --}}
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     {{-- slim select --}}
@@ -94,6 +102,52 @@
                 })
                 .catch(error => console.error('Error:', error));
         }
+
+        function handleChangeStatusBookingBus(order_code, status) {
+            if (status == '{{ config('apps.common.status_booking.pending') }}') {
+                $('#btn_payment_pending').attr('disabled', true).html(`
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
+                $('#btn_payment_cancel').attr('disabled', true).html(`
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+            }
+            fetch('{{ route('booking.update') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    status: status,
+                    order_code: order_code
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code == 200) {
+                    localStorage.removeItem("countdownEndTime");
+                    clearInterval(intervalBookingBus);
+                    if (isPaymentInBus) {
+                        window.location.href = data.url;
+                        clearInterval(intervalBookingBus);
+                        $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
+                        $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
+                    } else {
+                        location.reload();
+                    }
+                } else {
+                    console.info(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
         // Booking
         function releaseSeat(el) {
             $.ajax({
@@ -161,6 +215,7 @@
 
         const isBooking = window.location.href === '{{ route('booking.train') }}';
         const isPayment = window.location.href === '{{ route('payment.train') }}';
+        const isPaymentInBus = window.location.href === '{{ route('payment') }}';
 
         if (isBooking) {
             initializeCountdown(
@@ -181,6 +236,15 @@
                     handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
                 }
             );
+        } else if (isPaymentInBus) {
+            initializeCountdown(
+                "countdownEndTime",
+                "#timer",
+                function() {
+                    // Callback khi hết giờ trên trang Payment
+                    handleChangeStatusBookingBus('{{ session('order_code') ?? "" }}', 5);
+                }
+            );
         } else if (localStorage.getItem("t_b_train")) {
             // Nếu không phải trang Booking nhưng có endTime trong localStorage
             initializeCountdown(
@@ -198,6 +262,15 @@
                 "#timer",
                 function() {
                     handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                }
+            );
+        } else if (localStorage.getItem("countdownEndTime")) {
+            // Nếu không phải trang Payment nhưng có endTime trong localStorage
+            initializeCountdown(
+                "countdownEndTime",
+                "#timer",
+                function() {
+                    handleChangeStatusBooking('{{ session('order_code') ?? "" }}', 5);
                 }
             );
         }

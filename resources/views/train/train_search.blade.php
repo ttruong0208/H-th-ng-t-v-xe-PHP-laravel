@@ -248,6 +248,8 @@
             </div>
         </div>
     </div>
+
+    @include('components._modal_warning')
     <!-- Modal cảnh báo -->
     <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">

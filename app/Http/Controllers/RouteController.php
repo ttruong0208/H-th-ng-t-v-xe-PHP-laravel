@@ -333,8 +333,8 @@ class RouteController extends Controller
         $urlCancel = $this->main_url . "/v3/cancellation/policy?trip_code=" . $tripCode;
         $urlPolicy = $this->main_url . "/v3/company_policy/config_detail?seat_template_id=" . $seatTemplateMap . "&trip_code=" . $tripCode;
 
-        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
-        $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
+        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 259200, false, true); // Cache 3 Ngày
+        $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 259200, false, true); // Cache 3 Ngày
 
         return response()->json([
             "message" => "success",
