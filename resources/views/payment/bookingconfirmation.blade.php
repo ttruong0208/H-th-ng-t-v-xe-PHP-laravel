@@ -440,7 +440,7 @@
                 const readTime = pickupInput.data('real-time');
                 const address = pickupInput.attr('data-address');
 
-                if($('input[name="pickup_id"]').length > 0) {
+                if ($('input[name="pickup_id"]').length > 0) {
                     $('input[name="pickup"]').val(name);
                     $('input[name="pickup_id"]').val(selectedValue);
                 } else {
@@ -462,7 +462,7 @@
                 const readTime = dropInput.data('real-time');
                 const address = dropInput.attr('data-address');
 
-                if($('input[name="drop_off_info"]').length > 0) {
+                if ($('input[name="drop_off_info"]').length > 0) {
                     $('input[name="drop_off_info"]').val(selectedValue);
                     $('input[name="drop_off_point_id"]').val(name);
                 } else {
@@ -504,7 +504,13 @@
                 var targetId = $(this).data('target');
 
                 var key = $(this).data('key');
-                var address = $(this).closest('.offcanvas').find('.transfer-address').val();
+                var addressInput = $(this).closest('.offcanvas').find('.transfer-address');
+                var address = addressInput.val().trim();
+
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
 
                 var targetInput = $('#' + targetId);
                 if (targetInput) {
@@ -520,8 +526,16 @@
                 var offcanvas = bootstrap.Offcanvas.getInstance($(this).closest('.offcanvas')[0]);
                 offcanvas.hide();
             });
-
-
+            // Validation input address transfer
+            $(".address-points .transfer-address").on('input', function(event) {
+                var addressInput = $(this);
+                var address = addressInput.val().trim();
+                addressInput.siblings('.text-danger').text("");
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
+            });
         });
     </script>
 @endpush

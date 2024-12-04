@@ -383,7 +383,7 @@
                 @if ($point['unfixed_point'] == 1)
                     <!-- Thay đổi vị trí trung chuyển -->
                     <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPoint-{{ $key }}"
-                        style="border-radius: 16px 16px 0 0;height: 250px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                        style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
                         <div class="offcanvas-header d-flex w-100 justify-content-center">
                             <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
                         </div>
@@ -556,7 +556,7 @@
                 @if ($point['unfixed_point'] == 1)
                     <!-- Thay đổi vị trí trung chuyển -->
                     <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressArrivePoint-{{ $key }}"
-                        style="border-radius: 16px 16px 0 0;height: 250px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                        style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
                         <div class="offcanvas-header d-flex w-100 justify-content-center">
                             <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
                         </div>
