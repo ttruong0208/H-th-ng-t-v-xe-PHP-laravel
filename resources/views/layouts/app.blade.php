@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
-    
+
     <!-- Meta tag cho SEO -->
     <meta name="title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
     <meta name="description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
@@ -105,13 +105,13 @@
 
         function handleChangeStatusBookingBus(order_code, status) {
             if (status == '{{ config('apps.common.status_booking.pending') }}') {
-                $('#btn_payment_pending').attr('disabled', true).html(` 
+                $('#btn_payment_pending').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
                 `);
             } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
-                $('#btn_payment_cancel').attr('disabled', true).html(` 
+                $('#btn_payment_cancel').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
@@ -147,7 +147,7 @@
             })
             .catch(error => console.error('Error:', error));
         }
-        
+
         // Booking
         function releaseSeat(el) {
             $.ajax({

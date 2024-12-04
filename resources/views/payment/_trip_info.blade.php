@@ -72,7 +72,7 @@
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
                                             <p class="fw-bold mb-0 time-pickup">
-                                                {{formatDateTime($selectedPickupPoint['real_time'], "H:i (d/m)")}}
+                                                {{ formatDateTime($selectedPickupPoint['real_time'] ?? $selectedTranferPoint['real_time'], "H:i (d/m)")}}
                                             </p>
                                         </div>
                                     </div>
@@ -94,11 +94,11 @@
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                         <div class="d-flex flex-column w-100  flex-column-wrap">
                                             <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
-                                                {{$selectedPickupPoint['areaDetail']['state_name']}}
+                                                {{$selectedPickupPoint['areaDetail']['state_name'] ?? $selectedTranferPoint['areaDetail']['state_name']}}
                                             </p>
                                             <p class="text-muted mb-0 address-pickup"
                                                 style="font-size: 10px; line-height: 12px;">
-                                                {{$selectedPickupPoint['areaDetail']['address']}}, {{$selectedPickupPoint['areaDetail']['city_name']}}
+                                                {{$selectedPickupPoint['areaDetail']['address'] ?? $selectedTranferPoint['areaDetail']['address']}}, {{$selectedPickupPoint['areaDetail']['city_name'] ?? $selectedTranferPoint['areaDetail']['city_name']}}
                                             </p>
                                         </div>
                                         <div class="d-flex justify-content-center text-nowrap">
@@ -114,7 +114,7 @@
                                     <div class="d-flex flex-column justify-content-between">
                                         <div class="text-nowrap mx-auto text-center">
                                             <p class="fw-bold mb-0 time-drop">
-                                                {{formatDateTime($selectedDropPoint['real_time'], "H:i (d/m)")}}
+                                                {{formatDateTime($selectedDropPoint['real_time'] ?? $selectedTranferArrivePoint['real_time'], "H:i (d/m)")}}
                                             </p>
                                         </div>
                                     </div>
@@ -136,11 +136,11 @@
                                     <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                         <div class="d-flex flex-column w-100 flex-column-wrap">
                                             <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
-                                                {{$selectedDropPoint['areaDetail']['state_name']}}
+                                                {{$selectedDropPoint['areaDetail']['state_name'] ?? $selectedTranferArrivePoint['areaDetail']['state_name']}}
                                             </p>
                                             <p class="text-muted mb-0 address-drop"
                                                 style="font-size: 10px; line-height: 12px;">
-                                                {{$selectedDropPoint['areaDetail']['address']}}, {{$selectedDropPoint['areaDetail']['city_name']}}
+                                                {{$selectedDropPoint['areaDetail']['address'] ?? $selectedTranferArrivePoint['areaDetail']['address']}}, {{ $selectedDropPoint['areaDetail']['city_name'] ?? $selectedTranferArrivePoint['areaDetail']['city_name']}}
                                             </p>
                                         </div>
                                         <div class="d-flex justify-content-center text-nowrap">

@@ -423,7 +423,7 @@ class RouteController extends Controller
             }
         }
 
-        // Get chu thich
+        // Get chú thích ghế
         if (isset($seatMap['stage_fares'])) {
             $idFrom = explode('|', $seatMap['from_area'])[0];
             $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
@@ -440,8 +440,9 @@ class RouteController extends Controller
                 'allSeatData' => json_encode($allSeatData),
                 'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
                 "pickupPoints" => $seatMap['pickup_points'] ?? [],
-                "transferPoints" => $seatMap['transfer_points_at_arrive'] ?? [],
+                "transferPoints" => $seatMap['transfer_points'] ?? [],
                 "dropOffPoints" => $seatMap['drop_off_points_at_arrive'] ?? [],
+                "transferArrivePoints" => $seatMap['transfer_points_at_arrive'] ?? [],
                 "seatMap" => $seatMap,
                 "seatGroupFare" => $seatGroupFare ?? [],
                 "keyId" => $keyId,
