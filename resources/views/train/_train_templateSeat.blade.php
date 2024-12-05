@@ -124,7 +124,7 @@
                                         @foreach ($seats as $seat)
                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                 <div class="seat mt-2">
-                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                    <div class="seat-choose-item seat-container p-1" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
                                                         {!! renderSeat(3, 'unselected') !!}
                                                     </div>
                                                 </div>

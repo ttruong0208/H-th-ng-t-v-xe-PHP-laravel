@@ -517,6 +517,7 @@
             // Show/Hide collapse seats template
             $('.ticket-step-collapse').on('shown.bs.collapse', function() {
                 let targetId = $(this).attr('id');
+                $(this).find(".wrap-coupon-train").removeClass('active');
                 let button = $('button[data-bs-target="#' + targetId + '"]')[0];
                 button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
                 handleRenderTypeUser($(this).find(".container-list-user-chooose"));
@@ -642,14 +643,8 @@
         });
 
         function loadSeatMap(trainId, carriageNumber, carriageType, carriageName, carriageId) {
-            $(`.card-body-train #template-seat-${trainId}`).html(`
-                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
-                        <div class="spinner-grow" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                `);
-
+            let cardBodyTrainEl = $(`.ticket-step-collapse.collapse.show`).find(`.card-body-train .container-steps-train`);
+            cardBodyTrainEl.html("");
             // /api/info/tau-hoa/seat-map
             $.ajax({
                 url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
@@ -659,8 +654,17 @@
                     carriageId,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
+                beforeSend: function() {
+                    cardBodyTrainEl.html(`
+                        <div class="d-flex w-100 h-100 justify-content-center align-items-center">
+                            <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    `);
+                },
                 success: function(response) {
-                    $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+                    cardBodyTrainEl.html(response.dataHTML);
                     // Add tooltips
                     $(`.card-body-train #template-seat-${trainId} [data-bs-toggle="tooltip"]`).each(function() {
                         new bootstrap.Tooltip(this);
@@ -670,12 +674,20 @@
                     if (activeUserItems.length > 0) {
                         activeUserItems.each(function() {
                             let activeUserItem = $(this);
-                            let seat = $(`.card-body-train #template-seat-${trainId}`).find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
+                            let seat = cardBodyTrainEl.find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
                             if (activeUserItem.hasClass('active')) {
                                 seat.addClass('active');
                             }
                             seat.find('.seat-container').addClass('seat-selected');
+                            // scroll to view seat
+                            if (seat.length > 0) {
+                                seat[0].scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'center'
+                                });
+                            }
                         });
+
                     }
                 },
                 error: function(xhr, status, error) {
@@ -732,7 +744,7 @@
 
         function toggleCollapse(button) {
             let targetSelector = button.getAttribute('data-bs-target');
-            $('.collapse.show').not($(targetSelector)).collapse('hide');
+            $(targetSelector).find('.collapse.show').not($(targetSelector)).collapse('hide');
             $(targetSelector).collapse('toggle');
         }
 
@@ -1098,12 +1110,22 @@
             let carriageTypeApp = $(this).attr('data-carriage-type');
             let carriageNameApp = $(this).attr('data-carriage-name');
             let physicalCarriageId = $(this).attr('data-carriage-id');
+            let wrapStepEl = $(this).closest('.row.wrap-route-train').find(".wrap-steps-train");
+            let bodyTrainEl = wrapStepEl.closest('.card-body-train');
 
             if (carriageNumber && carriageTypeApp && carriageNameApp && physicalCarriageId) {
-                if ($(".wrap-steps-train").attr('data-carriage-number') != carriageNumber) {
-                    $(".wrap-coupon-train").removeClass('active');
-                    $(`.wrap-coupon-train[data-carriage-number=${carriageNumber}]`).addClass('active');
+                if (wrapStepEl.attr('data-carriage-number') != carriageNumber) {
+                    bodyTrainEl.find(`.wrap-coupon-train`).removeClass('active');
+                    bodyTrainEl.find(`.wrap-coupon-train[data-carriage-number=${carriageNumber}]`).addClass('active');
                     loadSeatMap(trainId, carriageNumber, carriageTypeApp, carriageNameApp, physicalCarriageId);
+                }
+                // Cuộn đến element
+                var activeElement = bodyTrainEl.find('.wrap-coupon-train.active')[0];
+                if (activeElement) {
+                    activeElement.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center'
+                    });
                 }
                 changeActiveSeat($(this));
             }
