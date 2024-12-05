@@ -462,7 +462,6 @@
                     }
                 });
                 localStorage.setItem('selectedUser', JSON.stringify(userData));
-                // console.log('Đã cập nhật dữ liệu:', userData);
             } else {
                 console.log('Không tìm thấy dữ liệu trong localStorage.');
             }
@@ -527,9 +526,9 @@
             $('.ticket-step-collapse').on('hidden.bs.collapse', function() {
                 let targetId = $(this).attr('id');
                 let button = $('button[data-bs-target="#' + targetId + '"]')[0];
-                $(this).find('.right-total-train').text("");
-                $(this).find('.left-seat-train').text("");
-                $(this).find('.right-total-amount-train').addClass('d-none');
+                $('.right-total-train').text("");
+                $('.left-seat-train').text("");
+                $('.right-total-amount-train').addClass('d-none');
                 $(this).find(".container-list-user-chooose").empty(); // Xóa danh sách cũ
 
                 let listSeatChoosed = {};
@@ -602,7 +601,6 @@
 
             // action select train
             $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {
-                // localStorage.removeItem('listSeatChoosed');
                 let carriage = $(this);
                 $(".wrap-coupon-train").removeClass('active');
                 carriage.addClass('active');
@@ -612,7 +610,7 @@
                 let carriageType = carriage.data('carriage-type-app') ?? 0;
 
                 let carriageId = carriage.data('physical-carriage-id');
-                console.log(trainId, carriageId);
+                // console.log(trainId, carriageId);
 
                 // Tìm phần tử không có `data-carriage-number` và đặt trạng thái active
                 const itemNotData = $(`.item-user-choose:not([data-carriage-number])`).first();
@@ -677,15 +675,9 @@
                             let seat = cardBodyTrainEl.find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
                             if (activeUserItem.hasClass('active')) {
                                 seat.addClass('active');
+                                scrollToElement(seat);
                             }
                             seat.find('.seat-container').addClass('seat-selected');
-                            // scroll to view seat
-                            if (seat.length > 0) {
-                                seat[0].scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'center'
-                                });
-                            }
                         });
 
                     }
@@ -810,8 +802,6 @@
                 name: '_token',
                 value: csrfToken
             }));
-            // console.log("tripCode: ", dataSeat);
-            // localStorage.removeItem('listSeatChoosed');
             form.appendTo('body').submit();
         }
 
@@ -840,7 +830,6 @@
         }
         // Hàm định dạng tiền
         function formatCurrency(amount) {
-            // Định dạng số với hai chữ số thập phân và dấu phẩy phân cách hàng nghìn
             return amount.toLocaleString('vi-VN', {
                 style: 'decimal',
                 minimumFractionDigits: 3,
@@ -975,7 +964,6 @@
                                     localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
                                     updateTotalAndSeats();
 
-                                    // // console.log(listSeatChoosed);
                                     const currentIndex = $('.item-user-choose.active').data('user-index');
                                     const currentUser = $('.item-user-choose.active').data('user-key');
 
@@ -990,9 +978,7 @@
                                         userPresent[currentUser].selectedSeat.push(newSeat);
                                     }
                                     // Lưu ghế đã chọn vào `userPresent`
-                                    // console.log(userPresent);
                                     const activeItem = $(`.item-user-choose[data-user-key="${currentUser}"][data-user-index="${currentIndex}"]`);
-                                    console.log("Full code", fullCode);
                                     // Set data reload page
                                     activeItem.attr('data-ticket-id', ticketId);
                                     activeItem.attr('data-train-id', trainId);
@@ -1027,9 +1013,8 @@
                                                 nextActiveItem.attr('data-carriage-id'));
                                         }
                                     } else {
-                                        // Trường hợp nhảy đến người cuối cùng
+                                        // Trường hợp nhảy đến người cuối cùng (Optional)
                                     }
-                                    // console.log(`Ghế ${seatCode} đã được chọn cho user: ${currentUser}`);
                                 }
                             },
                             error: function(xhr, status, error) {
@@ -1121,12 +1106,7 @@
                 }
                 // Cuộn đến element
                 var activeElement = bodyTrainEl.find('.wrap-coupon-train.active')[0];
-                if (activeElement) {
-                    activeElement.scrollIntoView({
-                        behavior: 'smooth',
-                        inline: 'center'
-                    });
-                }
+                scrollToElement(activeElement);
                 changeActiveSeat($(this));
             }
         });
@@ -1137,6 +1117,16 @@
             let seat = $(".wrap-steps-train").find(`.seat[data-ticket-id="${ticketId}"]`);
             seat.addClass('active');
             seat.find('.seat-container').addClass('seat-selected');
+            scrollToElement(seat);
+        }
+        // Scroll to element
+        function scrollToElement(element, blockPosition = 'center') {
+            if (element.length > 0) {
+                element[0].scrollIntoView({
+                    behavior: 'smooth',
+                    block: blockPosition
+                });
+            }
         }
     </script>
 
