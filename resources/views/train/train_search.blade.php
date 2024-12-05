@@ -450,6 +450,8 @@
     <script src="{{ asset('js/search_component.js') }}"></script>
 
     <script>
+        localStorage.removeItem('listSeatChoosed');
+
         function resetSelectedSeatStore() {
             const userData = JSON.parse(localStorage.getItem('selectedUser'));
 
@@ -512,6 +514,27 @@
         });
         //
         $(document).ready(function() {
+            // Show/Hide collapse seats template
+            $('.ticket-step-collapse').on('shown.bs.collapse', function() {
+                let targetId = $(this).attr('id');
+                let button = $('button[data-bs-target="#' + targetId + '"]')[0];
+                button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
+                handleRenderTypeUser($(this).find(".container-list-user-chooose"));
+                resetSelectedSeatStore();
+            });
+
+            $('.ticket-step-collapse').on('hidden.bs.collapse', function() {
+                let targetId = $(this).attr('id');
+                let button = $('button[data-bs-target="#' + targetId + '"]')[0];
+                $(this).find('.right-total-train').text("");
+                $(this).find('.left-seat-train').text("");
+                $(this).find('.right-total-amount-train').addClass('d-none');
+                $(this).find(".container-list-user-chooose").empty(); // Xóa danh sách cũ
+
+                let listSeatChoosed = {};
+                localStorage.removeItem('listSeatChoosed');
+                button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
+            });
             // Sắp xếp
             const radioWrappers = $('.radio-wrapper');
             radioWrappers.on('click', function() {
@@ -707,35 +730,10 @@
         var listRoutesTrain = @json($list_routes_train),
             route_update_train = '{{ route('route.sort.train') }}';
 
-        // Train item func
         function toggleCollapse(button) {
             let targetSelector = button.getAttribute('data-bs-target');
-            let $currentCollapse = $(targetSelector);
-            // Chon chuyen
-            if (targetSelector.includes('ticket-step-collapse')) {
-                $currentCollapse.on('shown.bs.collapse', function() {
-                    button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
-                    let containerList = $currentCollapse.find(".container-list-user-chooose");
-                    // console.log(containerList);
-                    resetSelectedSeatStore();
-                    handleRenderTypeUser(containerList);
-                });
-                $currentCollapse.on('hidden.bs.collapse', function() {
-                    $('.right-total-train').text("");
-                    $('.left-seat-train').text("");
-                    $('.right-total-amount-train').addClass('d-none');
-
-                    const container = $('.container-list-user-chooose');
-                    container.empty(); // Xóa danh sách cũ
-
-                    let listSeatChoosed = {};
-                    localStorage.removeItem('listSeatChoosed');
-                    button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
-                });
-            }
-
-            $('.collapse.show').not($currentCollapse).collapse('hide');
-            $currentCollapse.collapse('toggle');
+            $('.collapse.show').not($(targetSelector)).collapse('hide');
+            $(targetSelector).collapse('toggle');
         }
 
         let dataSeat = {};
@@ -1008,6 +1006,8 @@
                                         changeActiveSeat(nextActiveItem);
                                         // Load bảng ghế cho người dùng tiếp theo nếu người dùng đó đã chọn ghế
                                         if (nextActiveItem.attr("data-carriage-id") && nextActiveItem.attr("data-carriage-id") != physicalCarriageId) {
+                                            $(".wrap-coupon-train").removeClass('active');
+                                            $(`.wrap-coupon-train[data-carriage-number=${nextActiveItem.attr('data-carriage-number')}]`).addClass('active');
                                             loadSeatMap(nextActiveItem.attr('data-train-id'),
                                                 nextActiveItem.attr('data-carriage-number'),
                                                 nextActiveItem.attr('data-carriage-type'),
@@ -1057,9 +1057,9 @@
             }
         }
 
-        function handleRenderTypeUser(selector = $(".container-list-user-chooose")) {
-            const container = selector;
-            container.empty(); // Xóa danh sách cũ
+        function handleRenderTypeUser(selector) {
+            let htmlText = "";
+            selector.empty(); // Xóa danh sách cũ
             for (const key in userPresent) {
                 if (!userPresent[key].selectedSeat) {
                     userPresent[key].selectedSeat = []; // Dữ liệu ghế ban đầu
@@ -1081,11 +1081,13 @@
                         </div>
                         <span class="badge bg-primary rounded-pill carriage-info"></span>
                     </li>`;
-                    selector.append(dataHTML);
+                    htmlText += dataHTML;
                 }
             }
+            selector.prepend(htmlText);
             selector.find('.item-user-choose').first().addClass('active');
         }
+
         // onClick in item user type
         $('.container-list-user-chooose').on('click', '.item-user-choose', function() {
             // Cập nhật trạng thái active
