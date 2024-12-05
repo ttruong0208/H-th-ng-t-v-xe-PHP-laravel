@@ -144,7 +144,7 @@
                                                     </div>
                                                 </div>
                                             @else
-                                            <div class="seat mt-2" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip" data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
+                                            <div class="seat mt-2 p-1" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip" data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
                                                     <!-- Trường hợp không có ghế -->
                                                     {!! renderSeat(3, 'unselected') !!}
                                                 </div>
