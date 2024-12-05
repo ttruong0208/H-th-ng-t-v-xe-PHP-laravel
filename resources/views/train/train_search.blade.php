@@ -744,7 +744,7 @@
 
         function toggleCollapse(button) {
             let targetSelector = button.getAttribute('data-bs-target');
-            $(targetSelector).find('.collapse.show').not($(targetSelector)).collapse('hide');
+            $('.ticket-step-collapse.collapse.show').not($(targetSelector)).collapse('hide');
             $(targetSelector).collapse('toggle');
         }
 
