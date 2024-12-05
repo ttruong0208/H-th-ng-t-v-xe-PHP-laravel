@@ -224,20 +224,22 @@
                         <div class="wrap-pick-up-point pickup-point">
                             <div class="container-wrap-pick-up-point">
                                 <p class="text-pick-up-point">Điểm đón</p>
-                                <div class="label-container">
-                                    <p class="text-pick-up-point-arrange">
-                                        Sắp xếp theo
-                                    </p>
-                                </div>
-                                <div class="value-container">
-                                    <select class="form-select filter-drop-pickup" id="select_pickup" name="select_pickup">
-                                        <option selected value="1">Sớm nhất</option>
-                                        <option value="2">Trễ nhất</option>
-                                        <option value="3">Gần nhất</option>
-                                    </select>
-                                    <button class="custom-address-button">
-                                        <span class="change-link text-pick-up-point-maps" id="changeLink" style="display: none;">Thay đổi</span>
-                                    </button>
+                                <div class="div-sapxep-diemon">
+                                    <div class="label-container">
+                                        <p class="text-pick-up-point-arrange">
+                                            Sắp xếp theo
+                                        </p>
+                                    </div>
+                                    <div class="value-container">
+                                        <select class="form-select filter-drop-pickup" id="select_pickup" name="select_pickup">
+                                            <option selected value="1">Sớm nhất</option>
+                                            <option value="2">Trễ nhất</option>
+                                            <option value="3">Gần nhất</option>
+                                        </select>
+                                        <button class="custom-address-button">
+                                            <span class="change-link text-pick-up-point-maps" id="changeLink" style="display: none;">Thay đổi</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="container-group-items-pick-up-point" id="items-pick-up-point">
@@ -322,20 +324,22 @@
                         <div class="wrap-pick-up-point">
                             <div class="container-wrap-pick-up-point">
                                 <p class="text-pick-up-point">Điểm trả</p>
-                                <div class="label-container">
-                                    <p class="text-pick-up-point-arrange">
-                                        Sắp xếp theo
-                                    </p>
-                                </div>
-                                <div class="value-container">
-                                    <select class="form-select filter-drop-pickup" id="dropoff_point" name="dropoff_point">
-                                        <option selected value="1">Sớm nhất</option>
-                                        <option value="2">Trễ nhất</option>
-                                        <option value="3">Gần nhất</option>
-                                    </select>
-                                    <button class="custom-dropoff-button" style=" justify-content: flex-end;">
-                                        <span class="change-link text-drop-off-point-maps" id="changeDropoffLink" style="display: none;margin-left: 10px;">Thay đổi</span>
-                                    </button>
+                                <div class="div-sapxep-diemon">
+                                    <div class="label-container">
+                                        <p class="text-pick-up-point-arrange">
+                                            Sắp xếp theo
+                                        </p>
+                                    </div>
+                                    <div class="value-container">
+                                        <select class="form-select filter-drop-pickup" id="dropoff_point" name="dropoff_point">
+                                            <option selected value="1">Sớm nhất</option>
+                                            <option value="2">Trễ nhất</option>
+                                            <option value="3">Gần nhất</option>
+                                        </select>
+                                        <button class="custom-dropoff-button" style=" justify-content: flex-end;">
+                                            <span class="change-link text-drop-off-point-maps" id="changeDropoffLink" style="display: none;margin-left: 10px;">Thay đổi</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                             <div class="container-group-items-pick-up-point" id="items-dropoff-point">
