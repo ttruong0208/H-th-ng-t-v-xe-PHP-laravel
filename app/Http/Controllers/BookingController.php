@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Session;
 
 use function PHPUnit\Framework\isEmpty;
 
@@ -36,6 +37,51 @@ class BookingController extends Controller
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
 
+    public function parseDateFrom($dateFrom)
+    {
+        if (is_string($dateFrom)) {
+            $parts = explode(',', $dateFrom);
+            if (count($parts) > 1) {
+                $datePart = trim($parts[1]);
+                return $datePart;
+            }
+        }
+        return $dateFrom;
+    }
+
+    public function storeDataSeat(Request $request)
+    {
+        $data = json_decode($request->input('dataSeat'), true);
+        $dateFrom = $data['date_from'];
+        $dateTo = $data['date_to'];
+
+        $dateFromFormatted = $this->parseDateFrom($dateFrom);
+        $dateToFormatted = $this->parseDateFrom($dateTo);
+
+        $dateFromFormatted = Carbon::createFromFormat('d/m/Y', $dateFromFormatted)->format('Y-m-d');
+        $dateToFormatted = Carbon::createFromFormat('d/m/Y', $dateToFormatted)->format('Y-m-d');
+
+        session([
+            'dataSeat' => [
+                'trip_code' => $data['trip_code'],
+                'unchoosable' => $data['unchoosable'],
+                'seat' => $data['seat'],
+                'seatData' => json_decode($data['seatData'], true),
+                'pickup' => $data['pickup'],
+                'pickup_id' => $data['pickup_id'],
+                'drop_off_info' => $data['drop_off_info'] ?? null,
+                'drop_off_transfer_info' => $data['drop_off_transfer_info'] ?? null,
+                'drop_off_point_id' => $data['drop_off_point_id'] ?? null,
+                'arrive_transfer_id' => $data['arrive_transfer_id'] ?? null,
+                'date_from' => $dateFromFormatted,
+                'date_to' => $dateToFormatted,
+                'bus_from' => $data['bus_from'],
+                'bus_to' => $data['bus_to'],
+            ]
+        ]);
+        return response()->json(['success' => 'Data saved successfully'], 200);
+    }
+
     function getSelectedPointById(&$points, $id, $name = "")
     {
         foreach ($points as &$point) {
@@ -50,77 +96,94 @@ class BookingController extends Controller
         return null;
     }
 
-
     public function index(Request $request)
     {
         $seatInfo = $request->all();
         // dd($seatInfo);
+        $tripCode = [];
+        if (!empty(session('dataSeat'))) {
+            $dataSeat = session('dataSeat');
+            $tripCode[] = $dataSeat['trip_code'];
+        }
+        if (isset($seatInfo['trip_code'])) {
+            $tripCode[] = $seatInfo['trip_code'];
+        }
+
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        $tripCode = $seatInfo['trip_code'];
         if (!$token) {
             return response()->json([
                 'error' => 'Failed to retrieve token',
             ], 500);
         }
+        $sessionData = [];
+        foreach ($tripCode as $index => $code) {
+            $urlSeatMap = "{$this->main_url}/v3/trip/seat_map?trip_code={$code}";
+            $seatMap = Helpers::cacheData("seat-map-bus-{$code}", $token, $urlSeatMap, 600);
 
-        $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
-        $seatMap = Helpers::getDataApi($token, $urlSeatMap);
-        $pickup_points = $seatMap['pickup_points'];
-        $transfer_points = $seatMap['transfer_points'];
-        $drop_points = $seatMap['drop_off_points_at_arrive'];
-        $transfer_arrive_points = $seatMap['transfer_points_at_arrive'];
+            // Dữ liệu các điểm từ seatMap
+            $pickup_points = $seatMap['pickup_points'] ?? [];
+            $drop_points = $seatMap['drop_off_points_at_arrive'] ?? [];
+            $transfer_points = $seatMap['transfer_points'] ?? [];
+            $transfer_arrive_points = $seatMap['transfer_points_at_arrive'] ?? [];
+
+            // Hàm xử lý chọn điểm
+            $getSelectedPoint = function ($points, $id, $info = null) {
+                return $id ? $this->getSelectedPointById($points, $id, $info) : [];
+            };
+
+            // Chọn đúng seatInfo dựa trên tripCode
+            $currentSeatInfo = ($seatInfo['trip_code'] ?? null) === $code ? $seatInfo : session('dataSeat', []);
+            $seatData = ($seatInfo['trip_code'] ?? null) === $code
+                ? json_decode($request->input('seatData'), true)
+                : $dataSeat['seatData'];
+
+            // Xử lý điểm được chọn
+            $selectedPickupPoint = $getSelectedPoint($pickup_points, $currentSeatInfo['pickup_id'] ?? null);
+            $selectedTranferPoint = $getSelectedPoint($transfer_points, $currentSeatInfo['transfer_id'] ?? null, $currentSeatInfo['transfer'] ?? null);
+            $selectedDropPoint = $getSelectedPoint($drop_points, $currentSeatInfo['drop_off_point_id'] ?? null);
+            $selectedTranferArrivePoint = $getSelectedPoint($transfer_arrive_points, $currentSeatInfo['arrive_transfer_id'] ?? null, $currentSeatInfo['drop_off_transfer_info'] ?? null);
 
 
-        $selectedPickupPoint = [];
-        $selectedDropPoint = [];
-        $selectedTranferPoint = [];
-        $selectedTranferArrivePoint = [];
-
-        if (isset($seatInfo['pickup_id'])) {
-            $selectedPickupPoint = $this->getSelectedPointById($pickup_points, $seatInfo['pickup_id']);
-        } else {
-            $selectedTranferPoint = $this->getSelectedPointById($transfer_points, $seatInfo['transfer_id'], $seatInfo['transfer']);
+            // Lưu dữ liệu theo chuyến đi hoặc chuyến về
+            $sessionData[$index === 0 ? 'outbound' : 'return'] = [
+                'seatInfo' => $currentSeatInfo,
+                'seatData' => is_string($currentSeatInfo['seatData'] ?? null)  ? json_decode($currentSeatInfo['seatData'], true) : ($currentSeatInfo['seatData'] ?? []),
+                'seatTicket' => $seatData,
+                'seatMap' => $seatMap,
+                'pickup_points' => $pickup_points,
+                'transfer_points' => $transfer_points,
+                'drop_points' => $drop_points,
+                'selectedPickupPoint' => $selectedPickupPoint,
+                'selectedDropPoint' => $selectedDropPoint,
+                'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
+                'transfer_points_at_arrive' => $transfer_arrive_points,
+                'selectedTranferPoint' => $selectedTranferPoint,
+                'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
+            ];
         }
+        // Lưu dữ liệu vào session
+        session([
+            'outbound' => $sessionData['outbound'] ?? null,
+            'return' => $sessionData['return'] ?? null,
+        ]);
+        // Session::forget('return');
 
-        // Lọc điểm drop hoặc transfer-arrive
-        if (isset($seatInfo['drop_off_point_id'])) {
-            $selectedDropPoint = $this->getSelectedPointById($drop_points, $seatInfo['drop_off_point_id']);
-        } else {
-            $selectedTranferArrivePoint = $this->getSelectedPointById($transfer_arrive_points, $seatInfo['arrive_transfer_id'], $seatInfo['drop_off_transfer_info']);
-        }
-
-        // dd($transfer_points, $selectedPickupPoint);
-        $seatData = json_decode($request->input('seatData'), true);
-
-        $data = [
-            "seatInfo" => $seatInfo,
-            "seatTicket" => $seatData,
-            "seatMap" => $seatMap,
-            'pickup_points' => $pickup_points,
-            'transfer_points' => $transfer_points,
-            'drop_points' => $drop_points,
-            'transfer_points_at_arrive' => $transfer_arrive_points,
-            'selectedPickupPoint' => $selectedPickupPoint,
-            'selectedTranferPoint' => $selectedTranferPoint,
-            'selectedDropPoint' => $selectedDropPoint,
-            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
-            'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
-        ];
-        // dd($data);
         return view('payment.bookingconfirmation', [
-            "seatInfo" => $seatInfo,
-            "seatTicket" => $seatData,
-            "seatMap" => $seatMap,
-            'pickup_points' => $pickup_points,
-            'transfer_points' => $transfer_points,
-            'drop_points' => $drop_points,
-            'transfer_points_at_arrive' => $transfer_arrive_points,
-            'selectedPickupPoint' => $selectedPickupPoint,
-            'selectedTranferPoint' => $selectedTranferPoint,
-            'selectedDropPoint' => $selectedDropPoint,
-            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
-            'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
-            'data' => json_encode($data),
+            "seatInfo" => session('outbound')['seatInfo'],
+            "seatTicket" => session('outbound')['seatTicket'],
+            "seatMap" => session('outbound')['seatMap'],
+            'pickup_points' => session('outbound')['pickup_points'],
+            'transfer_points' => session('outbound')['transfer_points'],
+            'drop_points' => session('outbound')['drop_points'],
+            'transfer_points_at_arrive' => session('outbound')['transfer_points_at_arrive'],
+            'selectedPickupPoint' => session('outbound')['selectedPickupPoint'],
+            'selectedTranferPoint' => session('outbound')['selectedTranferPoint'],
+            'selectedDropPoint' => session('outbound')['selectedDropPoint'],
+            'selectedTranferArrivePoint' => session('outbound')['selectedTranferArrivePoint'],
+            'seatTemplateMap' => session('outbound')['seatTemplateMap'],
+            'dataTo' => json_encode(session('outbound')),
+            'dataFrom' => json_encode(session('return')),
+
         ]);
     }
 
@@ -128,83 +191,207 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
-        // Update transfer address point
-        $dataDecode = json_decode($data_booking['data'], true);
+        // chuyến đi
+        $dataDecodeTo = json_decode($data_booking['dataTo'], true);
         if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
-            $dataDecode['selectedTranferPoint']['address'] = $data_booking['transfer'];
-            $dataDecode['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
-            $dataDecode['seatInfo']['transfer'] = $data_booking['transfer'];
+            $dataDecodeTo['selectedTranferPoint']['address'] = $data_booking['transfer'];
+            $dataDecodeTo['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
+            $dataDecodeTo['seatInfo']['transfer'] = $data_booking['transfer'];
         }
 
         if (!isset($data_booking['drop_off_info']) && isset($data_booking['drop_off_transfer_info'])) {
-            $dataDecode['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
-            $dataDecode['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
-            $dataDecode['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
+            $dataDecodeTo['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecodeTo['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecodeTo['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
         }
-        $data_booking['data'] = json_encode($dataDecode);
+        // chuuyến về 
+        $dataDecodeFrom = json_decode($data_booking['dataFrom'], true);
+        if (!isset($data_booking['return_pickup']) && isset($data_booking['return_transfer'])) {
+            $dataDecodeFrom['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
+            $dataDecodeFrom['selectedTranferPoint']['areaDetail']['address'] = $data_booking['return_transfer'];
+            $dataDecodeFrom['seatInfo']['transfer'] = $data_booking['return_transfer'];
+        }
+
+        if (!isset($data_booking['return_drop_off_info']) && isset($data_booking['return_drop_off_transfer_info'])) {
+            $dataDecodeFrom['selectedTranferArrivePoint']['address'] = $data_booking['return_drop_off_transfer_info'];
+            $dataDecodeFrom['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
+            $dataDecodeFrom['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
+        }
+        $data_booking['dataTo'] = json_encode($dataDecodeTo);
+        $data_booking['dataFrom'] = json_encode($dataDecodeFrom);
+        $outbound = json_decode($data_booking['dataTo'], true);
+        $return = json_decode($data_booking['dataFrom'], true);
+        $order_code  = 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4);
         try {
             // Post api
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid();
             $client = new Client();
-            $dataReserve = [
-                'trip_code' => $request->trip_code,
-                'seats' => $request->seats,
-                'customer_phone' => $request->customer_phone,
-                'customer_name' => $request->customer_name,
-                'customer_email' => $request->customer_email,
-            ];
-
-            if (isset($request->pickup)) {
-                $dataReserve['pickup'] = $request->pickup;
-                $dataReserve['pickup_id'] = $request->pickup_id;
+            $order_price =  $outbound['seatTicket']['totalFare'];
+            if (session()->has('dataSeat')) {
+                $order_price += $return['seatTicket']['totalFare'];
+                $apiData[] = array_merge(
+                    [
+                        "trip_code"         => $outbound['seatInfo']['trip_code'],
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        "seats"             => $outbound['seatInfo']['seat']
+                    ],
+                    isset($outbound['seatInfo']['pickup'])
+                        ? [
+                            'pickup' => $outbound['seatInfo']['pickup'],
+                            'pickup_id' => $outbound['seatInfo']['pickup_id']
+                        ]
+                        : [
+                            'transfer' => $outbound['seatInfo']['transfer'],
+                            'transfer_id' => $outbound['seatInfo']['transfer_id']
+                        ],
+                    isset($outbound['seatInfo']['drop_off_info'])
+                        ? [
+                            'drop_off_info' => $outbound['seatInfo']['drop_off_info'],
+                            'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id']
+                        ]
+                        : [
+                            'drop_off_transfer_info' => $outbound['seatInfo']['drop_off_transfer_info'],
+                            'arrive_transfer_id' => $outbound['seatInfo']['arrive_transfer_id'] ?? null
+                        ]
+                );
+                $apiData[] = array_merge(
+                    [
+                        "trip_code"         => $return['seatInfo']['trip_code'],
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        "seats"             => $return['seatInfo']['seat']
+                    ],
+                    isset($return['seatInfo']['pickup'])
+                        ? [
+                            'pickup'        => $return['seatInfo']['pickup'],
+                            'pickup_id'     => $return['seatInfo']['pickup_id']
+                        ]
+                        : [
+                            'transfer'      => $return['seatInfo']['transfer'],
+                            'transfer_id'   => $return['seatInfo']['transfer_id']
+                        ],
+                    isset($return['seatInfo']['drop_off_info'])
+                        ? [
+                            'drop_off_info'     => $return['seatInfo']['drop_off_info'],
+                            'drop_off_point_id' => $return['seatInfo']['drop_off_point_id']
+                        ]
+                        : [
+                            'drop_off_transfer_info' => $return['seatInfo']['drop_off_transfer_info'],
+                            'arrive_transfer_id'     => $return['seatInfo']['arrive_transfer_id'] ?? null
+                        ]
+                );
             } else {
-                $dataReserve['transfer'] = $request->transfer;
-                $dataReserve['transfer_id'] = $request->transfer_id;
+                $apiData[] = array_merge(
+                    [
+                        "trip_code"         => $outbound['seatInfo']['trip_code'],
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        "seats"             => $outbound['seatInfo']['seat']
+                    ],
+                    isset($outbound['seatInfo']['pickup'])
+                        ? [
+                            'pickup'        => $outbound['seatInfo']['pickup'],
+                            'pickup_id'     => $outbound['seatInfo']['pickup_id']
+                        ]
+                        : [
+                            'transfer'      => $outbound['seatInfo']['transfer'],
+                            'transfer_id'   => $outbound['seatInfo']['transfer_id']
+                        ],
+                    isset($outbound['seatInfo']['drop_off_info'])
+                        ? [
+                            'drop_off_info'     => $outbound['seatInfo']['drop_off_info'],
+                            'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id']
+                        ]
+                        : [
+                            'drop_off_transfer_info' => $outbound['seatInfo']['drop_off_transfer_info'],
+                            'arrive_transfer_id'    => $outbound['seatInfo']['arrive_transfer_id'] ?? null
+                        ]
+                );
             }
-
-            if (isset($request->drop_off_info)) {
-                $dataReserve['drop_off_info'] = $request->drop_off_info;
-                $dataReserve['drop_off_point_id'] = $request->drop_off_point_id;
-            } else {
-                $dataReserve['drop_off_transfer_info'] = $request->drop_off_transfer_info;
-                $dataReserve['arrive_transfer_id'] = $request->arrive_transfer_id;
-            }
-
             $response = $client->post($this->main_url . '/v3/booking/reserve', [
                 'headers' => [
                     'Postman-Token' => (string) $uniqueToken,
                     'cache-control' => 'no-cache',
                     'Authorization' => 'Bearer ' .  $token,
-                    'Content-Type' => 'application/x-www-form-urlencoded',
+                    'Content-Type' => 'application/json',
+                    'accept' => 'application/json, text/plain, */*',
+                    'user-agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36',
+                    'accept-language' => 'vi-VN',
                 ],
-                'form_params' => $dataReserve,
+                'body' => json_encode($apiData),
             ]);
             $responseBody = json_decode($response->getBody(), true);
-
-            $booking = Booking::create([
-                'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
-                'trip_code'         => $request->trip_code,
-                'user_id'           => Auth::user() ? Auth::id() : null,
-                'customer_name'     => $request->customer_name,
-                'customer_phone'    => $request->customer_phone,
-                'customer_email'    => $request->customer_email,
-                'seats'             => $request->seats,
-                'code'              => $responseBody['data']['code'],
-                'booking_code'      => $responseBody['data']['booking_code'],
-                'tickets'           => implode(',', $responseBody['data']['tickets']),
-                'price'             => (int) $request->price,
-                'pickup_id'         => $request->pickup_id ?? $request->transfer_id, // Chung cho 2 trường hợp có trung chuyển điểm đón và k có
-                'drop_off_info'     => $request->drop_off_info ?? $request->drop_off_transfer_info, // Chung cho 2 trường hợp có trung chuyển điểm trả và k có
-                'drop_off_point_id' => $request->drop_off_point_id ?? $request->arrive_transfer_id,
-                'status'            => config('apps.common.status_booking.reserve'),
-            ]);
-
-            $booking->save();
-            $order_code = $booking->order_code;
-            $order_price = $booking->price;
-
-            // Save variables in the session
+            // dd($responseBody);
+            if (!empty(session('dataSeat'))) {
+                $data = [
+                    [
+                        // lưu vé đi 
+                        'order_code'        => $order_code,
+                        'trip_code'         => $outbound['seatInfo']['trip_code'],
+                        'user_id'           => Auth::user() ? Auth::id() : null,
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        'seats'             => $outbound['seatInfo']['seat'],
+                        'code'              => $responseBody['data'][0]['code'] ?? '',
+                        'booking_code'      => $responseBody['data'][0]['booking_code'] ?? '',
+                        'tickets'           => implode(',', $responseBody['data'][0]['tickets'] ?? []),
+                        'price'             => $outbound['seatData']['totalFare'],
+                        'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
+                        'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'status'            => config('apps.common.status_booking.reserve'),
+                        'type'              => config('apps.common.type_booking.one_way'),
+                    ],
+                    [
+                        // lưu vé về
+                        'order_code'        => $order_code,
+                        'trip_code'         => $return['seatInfo']['trip_code'],
+                        'user_id'           => Auth::user() ? Auth::id() : null,
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        'seats'             => $return['seatInfo']['seat'],
+                        'code'              => $responseBody['data'][1]['code'],
+                        'booking_code'      => $responseBody['data'][1]['booking_code'],
+                        'tickets'           => implode(',', $responseBody['data'][1]['tickets']),
+                        'price'             => $return['seatData']['totalFare'],
+                        'pickup_id'         => $return['seatInfo']['pickup_id'] ?? $request->return_transfer_id,
+                        'drop_off_info'     => $return['seatInfo']['drop_off_info'] ?? $request->return_drop_off_transfer_info,
+                        'drop_off_point_id' => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
+                        'status'            => config('apps.common.status_booking.reserve'),
+                        'type'              => config('apps.common.type_booking.two_way'),
+                    ]
+                ];
+                Booking::createMany($data);
+            } else {
+                Booking::create(
+                    [
+                        // lưu một chiều 
+                        'order_code'        => $order_code,
+                        'trip_code'         => $outbound['seatInfo']['trip_code'],
+                        'user_id'           => Auth::user() ? Auth::id() : null,
+                        'customer_phone'    => $request->customer_phone,
+                        'customer_name'     => $request->customer_name,
+                        'customer_email'    => $request->customer_email,
+                        'seats'             => $outbound['seatInfo']['seat'],
+                        'code'              => $responseBody['data']['code'] ?? '',
+                        'booking_code'      => $responseBody['data']['booking_code'] ?? '',
+                        'tickets'           => implode(',', $responseBody['data']['tickets'] ?? []),
+                        'price'             => $outbound['seatData']['totalFare'],
+                        'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
+                        'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'status'            => config('apps.common.status_booking.reserve'),
+                        'type'              => config('apps.common.type_booking.one_way'),
+                    ]
+                );
+            }
             session([
                 'order_code' => $order_code,
                 'order_price' => $order_price,
@@ -361,6 +548,9 @@ class BookingController extends Controller
 
     private function updateSessionAndRespond($status, $message, $url, $code = 200)
     {
+        Session::forget('dataSeat');
+        Session::forget('return');
+        Session::forget('outbound');
         session()->forget('info_booking');  // Xóa session 'info_booking'
         session(['order_status' => $status]);
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);

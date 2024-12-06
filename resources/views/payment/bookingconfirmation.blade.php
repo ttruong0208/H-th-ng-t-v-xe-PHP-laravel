@@ -39,8 +39,25 @@
                                 <input name="drop_off_transfer_info" type="hidden" value="{{ $seatInfo['drop_off_transfer_info'] }}">
                                 <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
                             @endif
+                            @if (session()->has('return'))
+                                @if (isset(session('return')['seatInfo']['pickup_id']))
+                                    <input name="return_pickup" type="hidden" value="{{ session('return')['seatInfo']['pickup'] }}">
+                                    <input name="return_pickup_id" type="hidden" value="{{session('return')['seatInfo']['pickup_id'] }}">
+                                @else
+                                    <input name="return_transfer" type="hidden" value="{{ session('return')['seatInfo']['transfer'] }}">
+                                    <input name="return_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['transfer_id'] }}">
+                                @endif
+                                @if (isset(session('return')['seatInfo']['drop_off_point_id']))
+                                    <input name="return_drop_off_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_info'] }}">
+                                    <input name="return_drop_off_point_id" type="hidden" value="{{ session('return')['seatInfo']['drop_off_point_id'] }}">
+                                @else
+                                    <input name="return_drop_off_transfer_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_transfer_info'] }}">
+                                    <input name="return_arrive_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['arrive_transfer_id'] }}">
+                                @endif
+                            @endif
+                            <input name="dataTo" type="hidden" value="{{ $dataTo }}">
 
-                            <input name="data" type="hidden" value="{{ $data }}">
+                            <input name="dataFrom" type="hidden" value="{{ $dataFrom }}">
                             {{-- end set data booking for form --}}
 
                             <div class="form-input mb-3">

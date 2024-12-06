@@ -1,6 +1,11 @@
 <div class="pe-3 ps-3 trip-Results">
     <div class="result-trips-container">
         <p class="trip-Results-br color--darkness">
+            @if(!empty(session('dataSeat')))
+            <h4>Chọn chuyến về</h4>
+            @else
+            <h4>Chọn chuyến đi</h4>
+            @endif
             Kết quả: {{ $total }} chuyến
         </p>
     </div>
