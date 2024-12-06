@@ -427,6 +427,7 @@
             // Sự kiện click cho nút thanh toán
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
+                    $(this).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...')
                     $('#bookingForm').submit();
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
