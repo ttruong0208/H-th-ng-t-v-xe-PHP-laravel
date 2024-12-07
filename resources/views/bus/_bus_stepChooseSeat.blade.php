@@ -245,7 +245,7 @@
                             <div class="container-group-items-pick-up-point" id="items-pick-up-point">
                                 @foreach ($pickupPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}">
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
@@ -295,7 +295,7 @@
                                 {{-- {{ dd($transferPoints) }} --}}
                                 @foreach ($transferPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}">
                                             <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransfer-{{ $index }}"
                                                 name="rdioPickupPoint-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -342,10 +342,10 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="container-group-items-pick-up-point" id="items-dropoff-point">
+                            <div class="container-group-items-pick-up-point d-flex flex-column" id="items-dropoff-point">
                                 @foreach ($dropOffPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}" style="height: 200px; display: inline-table;">
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
@@ -393,7 +393,7 @@
                                 {{-- {{ dd($dropOffPoints) }} --}}
                                 @foreach ($transferArrivePoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}" style="height: 200px; display: inline-table;">
                                             <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}"
                                                 name="rdioDropoff-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -497,82 +497,3 @@
             </div>
         </div>
 @endif
-@push('page-scripts')
-    <script>
-        function renderSortItems(dataArray) {
-            return dataArray.map((element, index) => {
-                var originalDate = element.real_time;
-
-                // Tách phần giờ và ngày từ chuỗi đầu vào
-                var time = originalDate.split(' ')[0];
-                var datePart = originalDate.split(' ')[1];
-
-                // Tách ngày, tháng, năm
-                var dateParts = datePart.split('-');
-                var day = dateParts[0];
-                var month = dateParts[1];
-
-                // Định dạng lại ngày theo định dạng mong muốn
-                var formattedDate = time + ' • (' + day + '/' + month + ')';
-
-                return (`<div class="form-check item point_id-1" data-id="${element.id}" data-point-id="${element.point_id}">
-                    <input class="form-check-input" type="radio"
-                        name="rdioCheckTransfer-${ element.keyId }"
-                        value="${element.point_id}" id="rdioCheckTransfer-${element.keyId}" data-name="${element.name}"
-                        ${index == 0 ? "checked" : ""}>
-                    <div class="fw-bold"> ${formattedDate}
-                    <label class="form-check-label-title" for="rdioCheckTransfer-${ element.keyId }">
-                        ${ element?.name }, ${ element.areaDetail?.city_name }
-                    </label>
-                    </div>
-                    <small>
-                        <i class="fa-solid fa-location-dot me-1"></i>${ element.address }
-                        <a href="https://www.google.com/maps/search/${ element?.areaDetail?.latitude }+${ element?.areaDetail?.longitude }/'@'${element?.areaDetail?.latitude},${ element?.areaDetail?.longitude},17z?entry=ttu" target="_blank">Bản đồ</a>
-                    </small>
-                </div>`)
-            })
-        }
-
-        // pickup select change
-        $('#select_pickup').change((element) => {
-            var curren_array_pick_up = {!! json_encode($pickupPoints) !!};
-
-            switch ($('#select_pickup').val()) {
-                case "1":
-                    return $('#items-pick-up-point').empty().append(renderSortItems(curren_array_pick_up));
-                    break;
-                case "2":
-                    let reverse_arr = curren_array_pick_up.reverse();
-                    return $('#items-pick-up-point').empty().append(renderSortItems(reverse_arr));
-                    break;
-                case "3":
-                    $('#btn_show_modal_search_address').click();
-                    break;
-
-                default:
-                    break;
-            }
-        });
-
-        // dropoff select change
-        $('#dropoff_point').change((element) => {
-            var curren_array = {!! json_encode($dropOffPoints) !!};
-
-            switch ($('#dropoff_point').val()) {
-                case "1":
-                    return $('#items-dropoff-point').empty().append(renderSortItems(curren_array));
-                    break;
-                case "2":
-                    let reverse_arr = curren_array.reverse();
-                    return $('#items-dropoff-point').empty().append(renderSortItems(reverse_arr));
-                    break;
-                case "3":
-                    $('#btn_show_modal_search_address').click();
-                    break;
-
-                default:
-                    break;
-            }
-        });
-    </script>
-@endpush

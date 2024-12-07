@@ -1754,6 +1754,50 @@
                 container.replaceChildren(iframe);
             }
         }
+
+        // Hàm chung để sắp xếp và thay đổi thứ tự
+        function sortItems(selector, value) {
+            let curren_array = $(selector);
+
+            // Nếu giá trị là "3", không thực hiện sắp xếp mà gọi modal
+            if (value == "3") {
+                $('#btn_show_modal_search_address').click();
+                return;
+            }
+
+            // Sắp xếp các phần tử theo data-time
+            curren_array.sort(function (a, b) {
+                let timeA = new Date($(a).attr('data-time'));
+                let timeB = new Date($(b).attr('data-time'));
+                
+                switch (value) {
+                    case "1":
+                        return timeA - timeB; // Sắp xếp từ sớm nhất đến trễ nhất
+                    case "2":
+                        return timeB - timeA; // Sắp xếp từ trễ nhất đến sớm nhất
+                    default:
+                        return 0; // Không thay đổi nếu không có lựa chọn hợp lệ
+                }
+            });
+
+            // Cập nhật thứ tự (order) cho các phần tử sau khi sắp xếp
+            curren_array.each(function (index, e) {
+                $(e).css('order', index);
+            });
+        }
+
+        // Pickup select change
+        $(document).on('change', '#select_pickup', (element) => {            
+            let value = $('#select_pickup').val();
+            sortItems('.item-pick-up', value);  // Gọi hàm sort cho phần tử pickup
+        });
+
+        // Dropoff select change
+        $(document).on('change', '#dropoff_point', (element) => {            
+            let value = $('#dropoff_point').val();
+            sortItems('.item-dropoff', value);  // Gọi hàm sort cho phần tử dropoff
+        });
+
     </script>
     <script src="{{ asset('js/search_component.js') }}"></script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>
