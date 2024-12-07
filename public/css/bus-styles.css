@@ -301,11 +301,17 @@
     font-weight: 500;
     border-radius: 2px !important;
     border: none;
-    padding: 8px 10px !important;
+    padding: 6px 10px !important;
     height: 35px;
     margin-left: 10px;
-    border: 0px !important;
     line-height: 18px;
+    border: 1px solid #f37539 !important;
+}
+
+.btn-booking-l:hover{
+    color: #f37539 !important;
+    background: #fff !important;
+    transition: .5s all;
 }
 
 .ant-btn-link-l {
@@ -1106,7 +1112,15 @@
     border: 0px;
     padding: 0px 15px;
     min-width: 111px;
+    border: 1px solid #f37539;
 }
+
+.right-total-amount button:hover {
+    background: #fff;
+    color: #f37539;
+    transition: .5s all;
+}
+
 
 .modal-content {
     padding: 15px;
@@ -1366,6 +1380,13 @@
     border: 0px;
     padding: 0px 15px;
     min-width: 103px;
+    border: 1px solid #f37539;
+}
+
+.left-total-amount button:hover{
+    background: #fff;
+    color: #f37539;
+    transition: .5s all;
 }
 
 .left-total-amount span {
