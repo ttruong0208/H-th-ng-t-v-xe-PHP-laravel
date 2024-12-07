@@ -59,7 +59,7 @@
     @endif
     @endforeach
 </div>
-
+{{-- {{ dd($totalPages) }} --}}
 @if ($totalPages > 1)
 <nav class="d-flex justify-content-center">
     <ul class="pagination">

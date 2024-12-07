@@ -103,7 +103,7 @@ class RouteController extends Controller
         }
         return $areas;
     }
-
+    // Search default routes
     public function busRouteSearch(Request $request)
     {
         $busTo = $request->query('bus_to') ? (int)($request->query('bus_to')) : "";
@@ -144,9 +144,8 @@ class RouteController extends Controller
         ]);
 
         // Thông tim tuyến đường
-        $cacheKeyRoute = 'route_' . $busFrom . '_' . $busTo . '_' . $dateTo;
-        // $list_routes = Helpers::cacheData($cacheKeyRoute, $token, $urlRoute, 60 * 20);\
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
+        // dd($res_routes);
         $list_routes = $res_routes['data'];
 
         //dữ liệu trong fillter
@@ -374,7 +373,7 @@ class RouteController extends Controller
         $config = request('config', 'none');
         $companyId = request('companyId', "none");
         $unchoosable = (int) request('unchoosable', 0);
-        // dd($config);
+
         if ($tripCode === null) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
         }
@@ -388,8 +387,7 @@ class RouteController extends Controller
         if ($config == "CALLING" && $companyId != 'none') {
             $urlCpn =  $this->main_url . "/v3/company/" . $companyId . "/info_for_agent";
             $companyData = Helpers::getDataApi($token, $urlCpn);
-            $hotline = explode(",", $companyData['hotline_info']);
-            // dd($companyData['name']);
+            $hotline = array_values(array_filter(explode(",", $companyData['hotline_info'] ?? " Nhà xe chưa có số điện thoại"), fn($value) => !empty($value)));
             return response()->json([
                 "message" => "success",
                 'tripCode' => $tripCode,
@@ -409,16 +407,28 @@ class RouteController extends Controller
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
         // dd($seatMap);
-
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
                 foreach ($template['seats'] as $seat) {
-                    $allSeatData[] = [
-                        'seatCode' => $seat['seat_code'],
-                        'fareSeat' => $seatMap['fare'],
-                        'fullCode' => $seat['full_code'],
-                    ];
+                    if ($seat['is_available'] == true) {
+                        // Lấy thông tin ghế
+                        $seatData = [
+                            'seat_code' => $seat['seat_code'],
+                            'full_code' => $seat['full_code'],
+                            'seat_type' => $seat['seat_type'],
+                            'seat_color' => $seat['seat_color'] ?? "rgb(249 171 171)",
+                            'fares' => $seat['fares'],
+                        ];
+
+                        $fare = $seat['fare'];
+
+                        // Thêm ghế vào nhóm tương ứng với giá tiền
+                        if (!isset($allSeatData[$fare])) {
+                            $allSeatData[$fare] = []; // Nếu chưa có nhóm giá này, tạo mới
+                        }
+                        $allSeatData[$fare][] = $seatData;
+                    }
                 }
             }
         }
@@ -437,7 +447,7 @@ class RouteController extends Controller
                 'config' => $config,
                 'unchoosable' => (int)$unchoosable,
                 'tripCode' => $tripCode,
-                'allSeatData' => json_encode($allSeatData),
+                'allSeatData' => $allSeatData,
                 'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
                 "pickupPoints" => $seatMap['pickup_points'] ?? [],
                 "transferPoints" => $seatMap['transfer_points'] ?? [],
@@ -449,7 +459,7 @@ class RouteController extends Controller
             ])->render(),
         ]);
     }
-
+    // Ajax call API search
     function busListRouteSearch(Request $request)
     {
         $busTo = $request->query('bus_to') ? (int)($request->query('bus_to')) : "";
@@ -479,6 +489,8 @@ class RouteController extends Controller
             'filter[rating][min]' => $request->query('rating_min') ?? null, // Lọc theo rating tối thiểu
             'filter[available_seat][min]' =>  $request->query('available_seat_min') ?? null, // Lọc theo số lượng ghế trống tối thiểu
             'filter[rating][max]' => 5, // Lọc theo rating tối đa
+            'page' => $request->query('page') ?? 1,
+            'pagesize' => $request->query('pagesize') ?? 8,
             'sort' => $request->query('sort') ?? "time:asc", // Sort theo giờ (time:asc/time:desc), rating (rating:asc), giá (fare:asc),
         ];
         //Lọc tên địa điểm đón
@@ -520,6 +532,7 @@ class RouteController extends Controller
         // Lấy dữ liệu chuyến đi
         // $list_areas = $this->getAllRoute($token, "bus");
         // Thông tim tuyến đường
+        // dd($urlRoute);
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $list_routes = $res_routes['data'];
 

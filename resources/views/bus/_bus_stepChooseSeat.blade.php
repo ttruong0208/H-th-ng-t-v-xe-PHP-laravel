@@ -123,7 +123,7 @@
                                                                     </div>
                                                                     @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
                                                                         <div class="modal fade" id="seat-group-{{ $seat['seat_code'] }}">
-                                                                            <div class="modal-dialog modal-dialog-new">
+                                                                            <div class="modal-dialog modal-dialog-new modal-dialog-centered">
                                                                                 <div class="modal-content">
                                                                                     <div class="wrap-content">
                                                                                         <h6 class="modal-title fs-5">Mã giường: {{ $seat['seat_code'] }}</h6>
@@ -167,29 +167,33 @@
                                 </div>
                             @endforeach
                         @else
-                            {{-- @if (isset($seatData)) --}}
-                            <div class="online-note-selection">
-                                <div class="title">
-                                    <div class="d-flex flex-row justify-content-between">
-                                        <p class="p-0 m-0">Số lượng khách</p>
-                                        <div class="content">{{ $seatMap['vehicle']['seat_type'] !== 1 ? 'Giường' : 'Ghế' }} còn trống:
-                                            {{ $seatMap ? $seatMap['total_available_seats'] : 'Không' }} </div>
+                            @if (isset($seatMap['vehicle']))
+                                <div class="online-note-selection">
+                                    <div class="title">
+                                        <div class="d-flex flex-row justify-content-between">
+                                            <p class="p-0 m-0">Số lượng khách</p>
+                                            <div class="content">{{ $seatMap['vehicle']['seat_type'] !== 1 ? 'Giường' : 'Ghế' }} còn trống:
+                                                {{ $seatMap ? $seatMap['total_available_seats'] : 'Không' }} </div>
+                                        </div>
+                                    </div>
+                                    <div class="seat-group-selection" data-fares="{{ implode(',', array_keys($allSeatData)) }}">
+                                        @foreach ($allSeatData as $fare => $seats)
+                                            <div class="d-flex w-100 justify-content-between pt-1 pb-1">
+                                                <div class="d-flex flex-row align-items-center">
+                                                    {!! renderSeat($seats[0]['seat_type'], '', '', $seats[0]['seat_color']) !!}
+                                                    <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare) }}</div>
+                                                </div>
+                                                <div class="seat-quantity-input" data-key="{{ $keyId }}" data-fare="{{$fare}}" data-seats="{{ json_encode($seats) }}"
+                                                    data-unchoosable="{{ $unchoosable }}">
+                                                    <i class="fas fa-minus-circle qty-sub-icon"></i>
+                                                    <span data-max-value={{ count($seats) }} class="qty-value">0</span>
+                                                    <i class="fas fa-plus-circle qty-plus-icon"></i>
+                                                </div>
+                                            </div>
+                                        @endforeach
                                     </div>
                                 </div>
-
-                                <div class="seat-group-selection">
-                                    <div class="d-flex flex-row align-items-center">
-                                        {!! renderSeat($seatMap['vehicle']['seat_type'], '') !!}
-                                        <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($seatMap['fare']) }}</div>
-                                    </div>
-                                    <div class="unique-quantity-input" data-key="{{ $keyId }}" data-seats="{{ $allSeatData }}" data-unchoosable="{{ $unchoosable }}">
-                                        <i class="fas fa-minus-circle unique-sub-icon"></i>
-                                        <span data-max-value={{ $seatMap['total_bookable_seats'] }} id="unique-quantity">0</span>
-                                        <i class="fas fa-plus-circle unique-plus-icon"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- @endif --}}
+                            @endif
                         @endif
                     </div>
                 </div>

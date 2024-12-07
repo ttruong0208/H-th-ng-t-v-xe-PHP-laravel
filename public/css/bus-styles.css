@@ -2045,31 +2045,32 @@ body h6 {
 .seat-group-selection {
     margin-top: 12px;
     display: flex;
+    flex-direction: column;
     -webkit-box-pack: justify;
     justify-content: space-between;
     padding: 4px 0px;
 }
 
-.unique-quantity-input {
+.seat-quantity-input {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.unique-sub-icon,
-.unique-plus-icon {
+.qty-sub-icon,
+.qty-plus-icon {
     cursor: pointer;
     font-size: 24px;
     color: #4389e3;
     transition: transform 0.2s;
 }
 
-.unique-sub-icon:hover,
-.unique-plus-icon:hover {
+.qty-sub-icon:hover,
+.qty-plus-icon:hover {
     transform: scale(1.1);
 }
 
-#unique-quantity {
+.qty-quantity {
     font-size: 18px;
     font-weight: bold;
 }
