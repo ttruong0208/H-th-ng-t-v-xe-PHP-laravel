@@ -1214,8 +1214,8 @@
                             });
                             // Trường hợp unchoosed
                             if ($(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).length > 0) {
-                                let fares = $('.seat-group-selection').data('fares');
-                                let faresArray = fares.split(',');
+                                let fares = $('.seat-group-selection').attr('data-fares');
+                                let faresArray = fares.includes(',') ? fares.split(',') : [fares];
                                 let seatCounts = {};
 
                                 // Đồng bộ seatCounts với proxies
