@@ -10,6 +10,8 @@ return [
     'type_booking' => [
         'bus' => 0,
         'train' => 1,
+        'one_way'  => 2, //vé chiều đi  
+        'two_way' => 3, // vé chiều về
     ],
     'sex' => [
         'female' => 0,

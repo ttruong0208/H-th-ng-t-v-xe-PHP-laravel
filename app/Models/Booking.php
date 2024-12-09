@@ -38,4 +38,14 @@ class Booking extends Model
     {
         return $this->belongsTo(User::class);
     }
+    
+    // Trong model Booking.php
+    public static function createMany(array $data)
+    {
+        $instances = [];
+        foreach ($data as $item) {
+            $instances[] = self::create($item);
+        }
+        return $instances;
+    }
 }

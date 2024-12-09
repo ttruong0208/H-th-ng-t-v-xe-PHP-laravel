@@ -120,7 +120,7 @@
                         <div class="d-flex justify-content-between align-items-center custom-pay">
                             <span>Tổng tiền</span>
                             <span id="toggle-details" class="toggle-details">
-                                {{ number_format($infoBooking['price'], 0, ',', '.') . ' ₫' }}
+                                {{ number_format( session('order_price'), 0, ',', '.') . ' ₫' }}
                                 <img id="arrow-icon" class="arrow-icon"
                                     src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_more.svg" alt="Toggle Icon">
                             </span>

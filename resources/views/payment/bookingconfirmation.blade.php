@@ -39,8 +39,25 @@
                                 <input name="drop_off_transfer_info" type="hidden" value="{{ $seatInfo['drop_off_transfer_info'] }}">
                                 <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
                             @endif
+                            @if (session()->has('return'))
+                                @if (isset(session('return')['seatInfo']['pickup_id']))
+                                    <input name="return_pickup" type="hidden" value="{{ session('return')['seatInfo']['pickup'] }}">
+                                    <input name="return_pickup_id" type="hidden" value="{{ session('return')['seatInfo']['pickup_id'] }}">
+                                @else
+                                    <input name="return_transfer" type="hidden" value="{{ session('return')['seatInfo']['transfer'] }}">
+                                    <input name="return_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['transfer_id'] }}">
+                                @endif
+                                @if (isset(session('return')['seatInfo']['drop_off_point_id']))
+                                    <input name="return_drop_off_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_info'] }}">
+                                    <input name="return_drop_off_point_id" type="hidden" value="{{ session('return')['seatInfo']['drop_off_point_id'] }}">
+                                @else
+                                    <input name="return_drop_off_transfer_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_transfer_info'] }}">
+                                    <input name="return_arrive_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['arrive_transfer_id'] }}">
+                                @endif
+                            @endif
+                            <input name="dataTo" type="hidden" value="{{ $dataTo }}">
 
-                            <input name="data" type="hidden" value="{{ $data }}">
+                            <input name="dataFrom" type="hidden" value="{{ $dataFrom }}">
                             {{-- end set data booking for form --}}
 
                             <div class="form-input mb-3">
@@ -244,10 +261,7 @@
                                         Đặt thêm chiều về, giảm ngay 20k!
                                     </p>
                                     <p class="fw-normal mb-0 lh-sm" style="letter-spacing: 0px;">
-                                        Áp dụng khi đặt cùng nhà xe Hải Phòng Travel (Đất Cảng) (dùng mã giảm giá khứ hồi ở
-                                        bước
-                                        thanh
-                                        toán).
+                                        Áp dụng khi đặt cùng nhà xe Hải Phòng Travel (Đất Cảng) (dùng mã giảm giá khứ hồi ở bước thanh toán).
                                     <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1"
                                         data-bs-content="
                                         <div class='popup-info-section terms-and-conditions border-bottom pb-2'>
@@ -317,7 +331,7 @@
             toggleVisibility('totalAmount', 'showTotalAmount');
             toggleVisibility('totalAmountModal', 'showTotalAmountModal');
 
-            const setupOffcanvasOrModal = (triggerId, targetId, isModal = false) => {
+            const setupOffcanvasOrModal = (triggerId, targetId, changeDraw = "changeRight", isModal = false) => {
                 console.log(triggerId);
 
                 document.querySelectorAll(`${triggerId}`).forEach(element => {
@@ -334,7 +348,7 @@
                             offcanvas.show();
                         }
 
-                        const changeRight = document.getElementById('changeRight');
+                        const changeRight = document.getElementById(changeDraw);
                         if (changeRight) {
                             changeRight.classList.add('show');
                             changeRight.style.visibility = 'visible';
@@ -346,6 +360,10 @@
             setupOffcanvasOrModal('#sortedBy', 'sortedByShow');
             setupOffcanvasOrModal('#changeLocation', 'changeLocationShow');
             setupOffcanvasOrModal('#reportUs', 'reportUsShow');
+
+            setupOffcanvasOrModal('#sortedByReturn', 'sortedByShowReturn', "changeRightReturn");
+            setupOffcanvasOrModal('#changeLocationReturn', 'changeLocationShowReturn', "changeRightReturn");
+            setupOffcanvasOrModal('#reportUsReturn', 'reportUsShowReturn', "changeRightReturn");
 
             const popoverTriggerEl = $('#detailsButton');
             popoverTriggerEl.popover({
@@ -433,7 +451,7 @@
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
             });
-
+            // Outbound
             $('#btn-update-pickup').on('click', function() {
                 const pickupInput = $('input[name="rdPickupPoint"]:checked');
                 const selectedValue = pickupInput.val();
@@ -450,9 +468,9 @@
                     $('input[name="transfer_id"]').val(selectedValue);
                 }
 
-                $('.d-flex.pointer .time-pickup').text(readTime);
-                $('.d-flex.pointer .name-pickup').text(name);
-                $('.d-flex.pointer .address-pickup').text(address);
+                $('.outbound .d-flex.pointer .time-pickup').text(readTime);
+                $('.outbound .d-flex.pointer .name-pickup').text(name);
+                $('.outbound .d-flex.pointer .address-pickup').text(address);
 
             });
 
@@ -472,12 +490,12 @@
                     $('input[name="arrive_transfer_id"]').val(selectedValue);
                 }
 
-                $('.d-flex.pointer .time-drop').text(readTime);
-                $('.d-flex.pointer .name-drop').text(name);
-                $('.d-flex.pointer .address-drop').text(address);
+                $('.outbound .d-flex.pointer .time-drop').text(readTime);
+                $('.outbound .d-flex.pointer .name-drop').text(name);
+                $('.outbound .d-flex.pointer .address-drop').text(address);
             });
             // remove action in all items
-            $('.address-points.pickup-points').on('click', '.point-item', function() {
+            $('.outbound .address-points.pickup-points').on('click', '.point-item', function() {
                 $(this).closest('.address-points').find('.point-item').removeClass('active');
                 $(this).addClass('active');
                 $(this).closest('.address-points').find('input[name="rdPickupPoint"]').prop('checked', false)
@@ -485,7 +503,7 @@
                 console.log("Address:", $(this));
             });
 
-            $('.address-points.dropoff-points').on('click', '.point-item', function() {
+            $('.outbound .address-points.dropoff-points').on('click', '.point-item', function() {
                 $(this).closest('.address-points').find('.point-item').removeClass('active');
                 $(this).addClass('active');
                 $(this).closest('.address-points').find('input[name="rdDropPoint"]').prop('checked', false)
@@ -493,14 +511,14 @@
                 console.log("Address:", $(this));
                 // Add show canvas click btn
             });
-            $('.address-points .btn-change-address').on('click', function(event) {
+            $('.outbound .address-points .btn-change-address').on('click', function(event) {
                 event.stopPropagation();
                 var targetId = $(this).attr('href');
                 const bsOffcanvas = new bootstrap.Offcanvas(targetId);
                 bsOffcanvas.show();
             });
             // Confirm change address
-            $(".address-points .submit-change-address").on('click', function(event) {
+            $(".outbound .address-points .submit-change-address").on('click', function(event) {
                 event.stopPropagation();
                 var targetId = $(this).data('target');
 
@@ -528,7 +546,112 @@
                 offcanvas.hide();
             });
             // Validation input address transfer
-            $(".address-points .transfer-address").on('input', function(event) {
+            $(".outbound .address-points .transfer-address").on('input', function(event) {
+                var addressInput = $(this);
+                var address = addressInput.val().trim();
+                addressInput.siblings('.text-danger').text("");
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
+            });
+
+            // Return
+            $('#btn-update-pickup-return').on('click', function() {
+                const pickupInput = $('input[name="rdPickupPointReturn"]:checked');
+                const selectedValue = pickupInput.val();
+                const name = pickupInput.data('name');
+                const readTime = pickupInput.data('real-time');
+                const address = pickupInput.attr('data-address');
+
+                if ($('input[name="return_pickup_id"]').length > 0) {
+                    $('input[name="return_pickup"]').val(name);
+                    $('input[name="return_pickup_id"]').val(selectedValue);
+                } else {
+                    var addressParts = address.split(',');
+                    $('input[name="return_transfer"]').val(addressParts[0]);
+                    $('input[name="return_transfer_id"]').val(selectedValue);
+                }
+
+                $('.return .d-flex.pointer .time-pickup').text(readTime);
+                $('.return .d-flex.pointer .name-pickup').text(name);
+                $('.return .d-flex.pointer .address-pickup').text(address);
+
+            });
+
+            $('#btn-update-dropoff-return').on('click', function() {
+                const dropInput = $('input[name="rdDropPointReturn"]:checked');
+                const selectedValue = dropInput.val();
+                const name = dropInput.data('name');
+                const readTime = dropInput.data('real-time');
+                const address = dropInput.attr('data-address');
+
+                if ($('input[name="return_drop_off_info"]').length > 0) {
+                    $('input[name="return_drop_off_info"]').val(selectedValue);
+                    $('input[name="return_drop_off_point_id"]').val(name);
+                } else {
+                    var addressParts = address.split(',');
+                    $('input[name="return_drop_off_transfer_info"]').val(addressParts[0]);
+                    $('input[name="return_arrive_transfer_id"]').val(selectedValue);
+                }
+
+                $('.return .d-flex.pointer .time-drop').text(readTime);
+                $('.return .d-flex.pointer .name-drop').text(name);
+                $('.return .d-flex.pointer .address-drop').text(address);
+            });
+            // remove action in all items
+            $('.return .address-points.pickup-points').on('click', '.point-item', function() {
+                $(this).closest('.address-points').find('.point-item').removeClass('active');
+                $(this).addClass('active');
+                $(this).closest('.address-points').find('input[name="rdPickupPointReturn"]').prop('checked', false)
+                $(this).find('input[name="rdPickupPointReturn"]').prop('checked', true);
+                console.log("Address Return:", $(this));
+            });
+
+            $('.return .address-points.dropoff-points').on('click', '.point-item', function() {
+                $(this).closest('.address-points').find('.point-item').removeClass('active');
+                $(this).addClass('active');
+                $(this).closest('.address-points').find('input[name="rdDropPointReturn"]').prop('checked', false)
+                $(this).find('input[name="rdDropPointReturn"]').prop('checked', true);
+                console.log("Address Return:", $(this));
+                // Add show canvas click btn
+            });
+            $('.return .address-points .btn-change-address').on('click', function(event) {
+                event.stopPropagation();
+                var targetId = $(this).attr('href');
+                const bsOffcanvas = new bootstrap.Offcanvas(targetId);
+                bsOffcanvas.show();
+            });
+            // Confirm change address
+            $(".return .address-points .submit-change-address").on('click', function(event) {
+                event.stopPropagation();
+                var targetId = $(this).data('target');
+
+                var key = $(this).data('key');
+                var addressInput = $(this).closest('.offcanvas').find('.transfer-address');
+                var address = addressInput.val().trim();
+
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
+
+                var targetInput = $('#' + targetId);
+                if (targetInput) {
+                    var currentAddress = targetInput.data('address');
+                    var addressParts = currentAddress.split(',');
+                    addressParts[0] = address;
+                    var updatedAddress = addressParts.join(',');
+                    targetInput.attr('data-address', updatedAddress);
+                    targetInput.closest('.point-item').find('.address-text').text(address);
+                }
+
+                // Đóng offcanvas
+                var offcanvas = bootstrap.Offcanvas.getInstance($(this).closest('.offcanvas')[0]);
+                offcanvas.hide();
+            });
+            // Validation input address transfer
+            $(".return .address-points .transfer-address").on('input', function(event) {
                 var addressInput = $(this);
                 var address = addressInput.val().trim();
                 addressInput.siblings('.text-danger').text("");

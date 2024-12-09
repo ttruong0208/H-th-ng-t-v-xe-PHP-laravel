@@ -138,6 +138,7 @@ Route::get('/proxy-url', function (Request $request) {
 Route::match(['get', 'post'], '/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/train/release-seat',  [BookingController::class, 'unlockSeat']);
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
+Route::post('/bookingconfirmation/ve-xe-khach/goHome ',  [BookingController::class,'storeDataSeat']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
 Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
