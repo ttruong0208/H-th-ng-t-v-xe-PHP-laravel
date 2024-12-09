@@ -117,9 +117,7 @@ class RouteController extends Controller
                 'error' => 'Failed to retrieve token',
             ], 500);
         }
-        // if ($busTo === null || $busFrom === null || $dateTo === null) {
-        //     return response()->json(['error' => 'Missing required parameters.'], 400);
-        // }
+
         $all_area = $this->getAllRoute($token);
         $urlRoute = $this->route_url . '/v2/route?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo;
 
@@ -406,7 +404,6 @@ class RouteController extends Controller
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
-        // dd($seatMap);
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -423,10 +420,8 @@ class RouteController extends Controller
                         ];
 
                         $fare = $seat['fare'];
-
-                        // Thêm ghế vào nhóm tương ứng với giá tiền
                         if (!isset($allSeatData[$fare])) {
-                            $allSeatData[$fare] = []; // Nếu chưa có nhóm giá này, tạo mới
+                            $allSeatData[$fare] = [];
                         }
                         $allSeatData[$fare][] = $seatData;
                     }
@@ -530,15 +525,12 @@ class RouteController extends Controller
             ], 500);
         }
 
-        // Lấy dữ liệu chuyến đi
-        // $list_areas = $this->getAllRoute($token, "bus");
-        // Thông tim tuyến đường
-        // dd($urlRoute);
+        // Thông tin tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $list_routes = $res_routes['data'];
 
         // Tính tổng số chuyến đi cho tất cả trang
-        $totalAll = $res_routes['total']; // Lấy tổng từ phản hồi
+        $totalAll = $res_routes['total'];
         // get slider
         $sliders = Slider::take(5)->get();
 
