@@ -304,12 +304,17 @@
     font-weight: 500;
     border-radius: 2px !important;
     border: none;
-    padding: 8px 10px !important;
+    padding: 6px 10px !important;
     height: 35px;
     margin-left: 10px;
-    border: 0px !important;
     line-height: 18px;
+    border: 1px solid #f37539 !important;
+}
 
+.btn-booking-l:hover{
+    color: #f37539 !important;
+    background: #fff !important;
+    transition: .5s all;
 }
 
 .ant-btn-link-l {
@@ -452,6 +457,11 @@
 .text-chooseeTrip {
     color: #fff;
     font-weight: bold;
+}
+
+.btn-booking-l:hover .text-chooseeTrip {
+    color: #f37539;
+    transition: .5s all;
 }
 
 .notify-trip-l {
@@ -1247,8 +1257,15 @@
     background: #f37539;
     color: #fff;
     border-radius: 3px;
-    border: 0px;
     padding: 0px 15px;
+    border: 1px solid #f37539;
+}
+
+
+.total-amount-train .left-total-amount-train:hover button {
+    background: #fff;
+    color: #f37539;
+    transition: .5s all;
 }
 
 .total-amount-train .left-total-amount-train span {
