@@ -417,6 +417,7 @@ class RouteController extends Controller
                             'seat_code' => $seat['seat_code'],
                             'full_code' => $seat['full_code'],
                             'seat_type' => $seat['seat_type'],
+                            'fare_seat' => $seat['fare'],
                             'seat_color' => $seat['seat_color'] ?? "rgb(249 171 171)",
                             'fares' => $seat['fares'],
                         ];

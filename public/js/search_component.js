@@ -90,11 +90,6 @@ const busToDropdownList = document.getElementById("dropdown_list_bus_to");
 
 setupBusInput(busTo, busToInput, busToDropdownMenu, busToDropdownList);
 
-// Set default page number
-let urlParams = new URLSearchParams(window.location.search);
-let pageNumber = urlParams.get('page');
-localStorage.setItem('pageNumber', pageNumber ?? 1);
-
 // Custom Select slim
 var bus_select_from = new SlimSelect({
     select: ".bus_from_input",

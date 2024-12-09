@@ -353,6 +353,19 @@
                 </div>
             </div>
         </div>
+        {{-- Modal thông báo tối đa ghế ở giá tiền hiện tại --}}
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Thông báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Số ghế ở giá tiền hiện tại đã hết. Vui lòng chọn ghế khác.</div>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         {{-- Modal thông báo tối thiểu --}}
         <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
@@ -1214,121 +1227,80 @@
                                 $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.next-step`).show();
                                 $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
                             });
-
+                            // Trường hợp unchoosed
                             if ($(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).length > 0) {
                                 let fares = $('.seat-group-selection').data('fares');
                                 let faresArray = fares.split(',');
                                 let seatCounts = {};
-                                faresArray.forEach(fare => {
-                                    seatCounts[fare] = 0;
-                                });
 
-                                console.log(seatCounts);
+                                // Đồng bộ seatCounts với proxies
+                                const updateSeatCounts = () => {
+                                    faresArray.forEach(fare => {
+                                        seatCounts[fare] = Object.values(proxies[keyId] || {}).filter(seat => seat.fareSeat == fare)
+                                            .length;
+                                    });
+                                };
+                                updateSeatCounts();
 
-
-                                // Khởi tạo proxy nếu chưa có
+                                // Khởi tạo proxies[keyId] nếu chưa tồn tại
                                 if (!proxies[keyId]) {
                                     proxies[keyId] = createProxyForSeatChoosed(keyId);
                                 }
 
-                                // Giam
+                                // Btn giảm số lượng
                                 $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection .qty-sub-icon`).on('click', function() {
-                                    // $(this).
+                                    let wrapQuantity = $(this).closest('.seat-quantity-input');
+                                    let inputQty = wrapQuantity.find('.qty-value');
+                                    let fare = wrapQuantity.data('fare');
+                                    let seatCodes = Object.keys(proxies[keyId] || {});
+
+                                    if (seatCodes.length > 0) {
+                                        // Xóa ghế có giá tiền tương ứng
+                                        let seatToRemove = seatCodes.find(code => proxies[keyId][code].fareSeat == fare);
+                                        if (seatToRemove) {
+                                            delete proxies[keyId][seatToRemove]; // Xóa ghế khỏi proxies
+                                            updateSeatCounts(); // Cập nhật lại seatCounts
+                                            inputQty.text(seatCounts[fare]); // Hiển thị số lượng cập nhật
+                                        }
+                                    }
                                 });
 
+                                // Btn tăng số lượng
                                 $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection .qty-plus-icon`).on('click', function() {
                                     let wrapQuantity = $(this).closest('.seat-quantity-input');
-                                    let dataSeats = wrapQuantity.data('seats');
-                                    let fare = wrapQuantity.data('fare');
-                                    let keyId = wrapQuantity.data('key');
+                                    let dataSeats = JSON.parse(wrapQuantity.attr('data-seats'));
+                                    let fare = wrapQuantity.attr('data-fare');
                                     let inputQty = wrapQuantity.find('.qty-value');
-                                    unchoosable = wrapQuantity.data('unchoosable');
+                                    let currentProxyLength = Object.keys(proxies[keyId] || {}).length;
+                                    // Check số lượng ghế của giá tiền hiện tại
+                                    const availableSeats = dataSeats.filter(seat => !proxies[keyId][seat.seat_code]);
+                                    if (seatCounts[fare] >= dataSeats.length && availableSeats.length === 0) {
+                                        console.warn('Cannot select more seats for fare:', fare);
+                                        $(`#modals-warning-fares`).modal('show');
+                                        return;
+                                    }
 
-                                    let currentValue = Object.keys(proxies[keyId]).length;
-                                    console.log(currentValue);
-
+                                    // Chọn ghế ngẫu nhiên
                                     if (dataSeats && dataSeats.length > 0) {
-                                        const randomSeat = dataSeats[Math.floor(Math.random() * dataSeats.length)];
-                                        let seatCode = randomSeat.seatCode;
-                                        let fullCode = randomSeat.fullCode;
-                                        let fareSeat = randomSeat.fareSeat;
-                                        console.log(randomSeat);
+                                        const randomSeat = availableSeats[Math.floor(Math.random() * availableSeats.length)];
+                                        let seatCode = randomSeat.seat_code;
+                                        let fullCode = randomSeat.full_code;
+                                        let fareSeat = randomSeat.fare_seat;
 
-
-                                        if (currentValue < 3 ) {
+                                        if (currentProxyLength < maxSeatChoosed) { // Kiểm tra trùng lặp và giới hạn tổng
                                             proxies[keyId][seatCode] = {
                                                 fullCode: fullCode,
                                                 fareSeat: fareSeat,
                                                 seatCode: seatCode,
                                             };
-
-                                            seatCounts[fare]++;
-                                            console.log(proxies[keyId], seatCounts);
-                                            inputQty.text(seatCounts[fare])
+                                            updateSeatCounts(); // Cập nhật lại seatCounts
+                                            inputQty.text(seatCounts[fare]); // Hiển thị số lượng cập nhật
                                         } else {
                                             $(`#modals-warning`).modal('show');
                                         }
                                     }
-                                    console.log(proxies[keyId]);
-
                                 });
                             }
-
-                            // $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).each(function() {
-                            //     const $quantity = $(this).find('.qty-seat');
-                            //     console.log($quantity);
-
-                            //     const $subIcon = $(this).find('.unique-sub-icon');
-                            //     const $plusIcon = $(this).find('.unique-plus-icon');
-                            //     const wrapQuantity = $(this).find('.unique-quantity-input');
-                            //     let dataSeats = wrapQuantity.data('seats');
-                            //     let keyId = wrapQuantity.data('key');
-                            //     unchoosable = wrapQuantity.data('unchoosable');
-
-                            //     // Khởi tạo proxy nếu chưa có
-                            //     if (!proxies[keyId]) {
-                            //         proxies[keyId] = createProxyForSeatChoosed(keyId);
-                            //     }
-
-                            //     // Hàm cập nhật số lượng hiển thị dựa trên proxy
-                            //     function updateQuantityDisplay() {
-                            //         $quantity.text(Object.keys(proxies[keyId]).length);
-                            //     }
-
-                            //     // Sự kiện click giảm số lượng
-                            //     $subIcon.off('click').on('click', function() {
-                            //         let currentValue = Object.keys(proxies[keyId]).length;
-                            //         if (currentValue > 0) {
-                            //             let seatCodes = Object.keys(proxies[keyId]);
-                            //             delete proxies[keyId][seatCodes.pop()]; // Xóa phần tử cuối cùng
-                            //             updateQuantityDisplay();
-                            //             // console.log(proxies[keyId]);
-                            //         }
-                            //     });
-
-                            //     // Sự kiện click tăng số lượng
-                            //     $plusIcon.off('click').on('click', function() {
-                            //         let currentValue = Object.keys(proxies[keyId]).length;
-                            //         if (dataSeats && dataSeats.length > 0) {
-                            //             const randomSeat = dataSeats[Math.floor(Math.random() * dataSeats.length)];
-                            //             let seatCode = randomSeat.seatCode;
-                            //             let fullCode = randomSeat.fullCode;
-                            //             let fareSeat = randomSeat.fareSeat;
-
-                            //             if (currentValue < 3) {
-                            //                 proxies[keyId][seatCode] = {
-                            //                     fullCode: fullCode,
-                            //                     fareSeat: fareSeat,
-                            //                     seatCode: seatCode,
-                            //                 };
-                            //                 updateQuantityDisplay();
-                            //             } else {
-                            //                 $(`#modals-warning`).modal('show');
-                            //             }
-                            //         }
-                            //         // console.log(proxies[keyId]);
-                            //     });
-                            // });
 
                             // Scroll into view
                             document.querySelector(`.ticket-step-collapse #step1-${keyId}`)
@@ -1345,8 +1317,7 @@
                 })
 
                 $currentCollapse.on('hidden.bs.collapse', function() {
-                    parent.html(
-                        `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
+                    parent.html(`<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
                     $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(`
                         <div class="loading-wrap">
                             <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
@@ -1382,7 +1353,6 @@
                     delete proxies[keyId];
                     // console.log(`Proxy for keyId ${keyId} has been removed.`);
                 });
-
             });
 
         });
