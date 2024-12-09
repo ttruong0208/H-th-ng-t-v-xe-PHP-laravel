@@ -5,46 +5,60 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
-
+    <link href="https://sbaygroup.com/images/logosbaytravel.png" rel="shortcut icon" type="image/x-icon">
     <!-- Meta tag cho SEO -->
-    <meta name="title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
-    <meta name="description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
-    <meta name="keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re ">
+    <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="title">
+    <meta
+        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
+        name="description">
+    <meta
+        content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel , công ty sbay đà nẵng, công ty sbay, cong ty sbay "
+        name="keywords">
 
     <!-- Meta tag cho chia sẻ mạng xã hội -->
-    <meta property="og:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
-    <meta property="og:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
-    <meta property="og:keywords" content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re">
-    <meta property="og:url" content="https://sbaygroup.com/">
-    <meta property="og:image" content="https://sbaygroup.com/images/logosbay.png">
-    <meta property="og:type" content="website">
+    <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" property="og:title">
+    <meta
+        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
+        property="og:description">
+    <meta
+        content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel, công ty sbay đà nẵng, công ty sbay, cong ty sbay "
+        property="og:keywords">
+    <meta content="https://sbaygroup.com/" property="og:url">
+    <meta content="https://sbaygroup.com/images/logosbaytravel.png" property="og:image">
+    <meta content="website" property="og:type">
     <meta content="{{ csrf_token() }}" name="csrf-token">
-    <link rel="canonical" href="https://sbaygroup.com/"/>
+    <link href="https://sbaygroup.com/" rel="canonical" />
     <link href="{{ asset('css/styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
-    <meta content="{{ csrf_token()}}" name="csrf-token">
+    <meta content="{{ csrf_token() }}" name="csrf-token">
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
-    <meta name="twitter:card" content="https://sbaygroup.com/images/logosbay.png">
-    <meta name="twitter:site" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
-    <meta name="twitter:title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
-    <meta name="twitter:description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
-    <meta name="twitter:image" content="https://sbaygroup.com/images/logosbay.png">
+    <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
+    <meta
+        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
+        name="twitter:site">
+    <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="twitter:title">
+    <meta
+        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
+        name="twitter:description">
+    <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:image">
     {{-- icon --}}
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     {{-- slim select --}}
     <script src="https://unpkg.com/slim-select@latest/dist/slimselect.min.js"></script>
     <link href="https://unpkg.com/slim-select@latest/dist/slimselect.css" rel="stylesheet">
-  
+
     </link>
     @yield('styles')
 </head>
 
 <body>
-    @include('layouts.chatbot')
+    @if (Request::is('/'))
+        @include('layouts.chatbot')
+    @endif
     @include('layouts.header')
 
     <div class="content" id="main-content">
@@ -69,7 +83,20 @@
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     <script>
-
+        function convertToSlug(text) {
+            return text
+                ?.toLowerCase()
+                .replace(/á|à|ả|ã|ạ|â|ấ|ầ|ẩ|ẫ|ậ|ă|ắ|ằ|ẳ|ẵ|ặ/g, "a")
+                .replace(/é|è|ẻ|ẽ|ẹ|ê|ế|ề|ể|ễ|ệ/g, "e")
+                .replace(/i|í|ì|ỉ|ĩ|ị/g, "i")
+                .replace(/ó|ò|ỏ|õ|ọ|ô|ố|ồ|ổ|ỗ|ộ|ơ|ớ|ờ|ở|ỡ|ợ/g, "o")
+                .replace(/ú|ù|ủ|ũ|ụ|ư|ứ|ừ|ử|ữ|ự/g, "u")
+                .replace(/ý|ỳ|ỷ|ỹ|ỵ/g, "y")
+                .replace(/đ/g, "d")
+                .replace(/[^a-z0-9\s]/g, "") // Loại bỏ các ký tự đặc biệt
+                .replace(/\s+/g, "-") // Thay thế khoảng trắng bằng dấu gạch ngang
+                .replace(/-+/g, "-"); // Loại bỏ các dấu gạch ngang thừa
+        }
         // Func btn cancel
         function cancelProcess(el, type) {
             var originalButtonText = $(el).html();
@@ -77,7 +104,7 @@
             if (type == 'booking') {
                 releaseSeat(el);
             } else if (type == 'payment') {
-                handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? '' }}', 5);
             }
         }
         // Payment
@@ -121,34 +148,34 @@
                 `);
             }
             fetch('{{ route('booking.update') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                },
-                body: JSON.stringify({
-                    status: status,
-                    order_code: order_code
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        status: status,
+                        order_code: order_code
+                    })
                 })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.code == 200) {
-                    localStorage.removeItem("countdownEndTime");
-                    clearInterval(intervalBookingBus);
-                    if (isPaymentInBus) {
-                        window.location.href = data.url;
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code == 200) {
+                        localStorage.removeItem("countdownEndTime");
                         clearInterval(intervalBookingBus);
-                        $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
-                        $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
+                        if (isPaymentInBus) {
+                            window.location.href = data.url;
+                            clearInterval(intervalBookingBus);
+                            $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
+                            $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
+                        } else {
+                            location.reload();
+                        }
                     } else {
-                        location.reload();
+                        console.info(data.message);
                     }
-                } else {
-                    console.info(data.message);
-                }
-            })
-            .catch(error => console.error('Error:', error));
+                })
+                .catch(error => console.error('Error:', error));
         }
 
         // Booking
@@ -236,7 +263,7 @@
                 "#timer",
                 function() {
                     // Callback khi hết giờ trên trang Payment
-                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? '' }}', 5);
                 }
             );
         } else if (isPaymentInBus) {
@@ -245,7 +272,7 @@
                 "#timer",
                 function() {
                     // Callback khi hết giờ trên trang Payment
-                    handleChangeStatusBookingBus('{{ session('order_code') ?? "" }}', 5);
+                    handleChangeStatusBookingBus('{{ session('order_code') ?? '' }}', 5);
                 }
             );
         } else if (localStorage.getItem("t_b_train")) {
@@ -264,7 +291,7 @@
                 "t_p_train",
                 "#timer",
                 function() {
-                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? "" }}', 5);
+                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] ?? '' }}', 5);
                 }
             );
         } else if (localStorage.getItem("countdownEndTime")) {
@@ -273,7 +300,7 @@
                 "countdownEndTime",
                 "#timer",
                 function() {
-                    handleChangeStatusBooking('{{ session('order_code') ?? "" }}', 5);
+                    handleChangeStatusBooking('{{ session('order_code') ?? '' }}', 5);
                 }
             );
         }
@@ -292,8 +319,14 @@
                 $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
             }
         });
-        $(document).ready(function () {
-            var api = $(".sss").peShiner({ api: true, paused: true, reverse: true, repeat: 1, color: 'fireHL'}); //mã màu đặc biệt: monoHL, oceanHL, fireHL
+        $(document).ready(function() {
+            var api = $(".sss").peShiner({
+                api: true,
+                paused: true,
+                reverse: true,
+                repeat: 1,
+                color: 'fireHL'
+            }); //mã màu đặc biệt: monoHL, oceanHL, fireHL
             api.resume();
         });
     </script>

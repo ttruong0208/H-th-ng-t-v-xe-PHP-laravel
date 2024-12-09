@@ -416,6 +416,19 @@
                 </div>
             </div>
         </div>
+        {{-- Modal thông báo tối đa ghế ở giá tiền hiện tại --}}
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Thông báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Số ghế ở giá tiền hiện tại đã hết. Vui lòng chọn ghế khác.</div>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         {{-- Modal thông báo tối thiểu --}}
         <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no"
             tabindex="-1">
@@ -477,44 +490,36 @@
     </div>
     @if (session('info_booking'))
         {{-- Modal thông báo đang có ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0"
-                            data-bs-dismiss="modal" type="button"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="label-warning fw-bold">Bạn đang có vé chờ thanh toán!</div>
-                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn đặt vé mới
-                            thì phải thanh toán để hoàn tất đặt vé hoặc hủy vé cũ.</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn đặt vé mới thì phải thanh toán để hoàn tất đặt vé hoặc hủy vé cũ.</div>
                         <div class="d-flex ">
-                            <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel"
-                                onclick="handelChangeTicker('{{ session('order_code') }}')" type="button">Hủy đơn
+                            <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{ session('order_code') }}')" type="button">Hủy đơn
                                 hàng</button>
-                            <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100"
-                                    data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                            <a class="w-100 mx-1" href="{{ route('payment') }}"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh
+                                    toán</button></a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         {{-- Modal thông báo hủy ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0"
-                            data-bs-dismiss="modal" type="button"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="label-warning fw-bold">Hủy vé đang chờ thanh toán?</div>
-                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang
-                            giữ hay thanh toán để hoàn tất đặt vé.</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay thanh toán để hoàn tất đặt vé.</div>
                         <div class="d-flex ">
-                            <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel"
-                                onclick="handelChangeTicker('{{ session('order_code') }}')" type="button">Hủy đơn
+                            <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{ session('order_code') }}')" type="button">Hủy đơn
                                 hàng</button>
-                            <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100"
-                                    data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                            <a class="w-100 mx-1" href="{{ route('payment') }}"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh
+                                    toán</button></a>
                         </div>
                     </div>
                 </div>
@@ -522,7 +527,7 @@
         </div>
         {{-- Popup show ticker --}}
         <div class="payment-info">
-            <button type="button" class="close-btn border-0" id="btn_close_popup_ticker" {{-- onclick="this.parentElement.style.display='none';" --}}>
+            <button {{-- onclick="this.parentElement.style.display='none';" --}} class="close-btn border-0" id="btn_close_popup_ticker" type="button">
                 <span>&times;</span>
             </button>
 
@@ -545,14 +550,12 @@
                             </div>
                             <div class="popup_body">
                                 @php
-                                    $data = json_decode(session('info_booking')['dataTo'], true);
+                                    $data = json_decode(session('info_booking')['data'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2"
-                                        title="{{ $data['seatInfo']['pickup'] }}">{{ $data['seatInfo']['pickup'] }}</span>
+                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] }}">{{ $data['seatInfo']['pickup'] }}</span>
                                     <span>→</span>
-                                    <span class="text-infomation fw-bold ms-2"
-                                        title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
                                 </div>
 
                                 <div class="text-muted">
@@ -617,6 +620,7 @@
                 })
                 .catch(error => console.error('Error:', error));
         }
+
         $("#btn_close_popup_ticker").on("click", function() {
             $(`#modals_cancel_ticker`).modal('show');
         })
@@ -631,14 +635,6 @@
         const dateFromTrain = @json($params->dateFromTrain ?? '');
     </script>
     <script>
-        function openFilterModal() {
-            alert("Filter modal opened!");
-        }
-
-        function openSortModal() {
-            alert("Sort modal opened!");
-        }
-
         $("#pills-bus-tab").on("click", function(e) {
             let busTo = localStorage.getItem("bus_select_to");
             let busFrom = localStorage.getItem("bus_select_from");
@@ -676,8 +672,9 @@
         let urlCurrent = window.location.href;
 
         function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
-            $('.wrap-filter .right-filter').html(
-                `<div class='container loading-wrap-page'>@include('components._loading')</div>`);
+            $('.wrap-filter .right-filter').html(`<div class='container loading-wrap-page'>@include('components._loading')</div>`);
+            let busFromName = localStorage.getItem('bus_select_from_name');
+            let busToName = localStorage.getItem('bus_select_to_name');
             let data = {
                 "bus_to": localStorage.getItem('bus_select_to'),
                 "bus_from": localStorage.getItem('bus_select_from'),
@@ -685,18 +682,18 @@
                 "date_from": localStorage.getItem('bus_date_from'),
                 "page": localStorage.getItem('pageNumber') ?? pageNumber,
             }
-            $.ajax({
-                url: '/api/search/xe-khach',
-                data: data,
-            }).done((data) => {
-                $('.wrap-filter .right-filter').html(data.dataHTML);
-            })
+            // Change url follow data api
+            let queryParams = new URLSearchParams(data).toString();
+            let newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${queryParams}`;
+            history.pushState(null, '', newUrl);
+
+            fetch(`/api/search/xe-khach?${new URLSearchParams(data).toString()}`)
+                .then(response => response.json())
+                .then(data => {
+                    $('.wrap-filter .right-filter').html(data.dataHTML);
+                });
         }
         loadDataSearchBus();
-
-        $("#bus_search").click(() => {
-            loadDataSearchBus()
-        })
 
         $("#bus_date_from").change(function() {
             alert("The text has been changed.");
@@ -1397,80 +1394,79 @@
                                 $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
                                     .hide();
                             });
+                            // Trường hợp unchoosed
+                            if ($(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).length > 0) {
+                                let fares = $('.seat-group-selection').data('fares');
+                                let faresArray = fares.split(',');
+                                let seatCounts = {};
 
-                            $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`)
-                                .each(function() {
-                                    const $quantity = $(this).find(
-                                        '#unique-quantity');
-                                    const $subIcon = $(this).find(
-                                        '.unique-sub-icon');
-                                    const $plusIcon = $(this).find(
-                                        '.unique-plus-icon');
-                                    const wrapQuantity = $(this).find(
-                                        '.unique-quantity-input');
-                                    let dataSeats = wrapQuantity.data('seats');
-                                    let keyId = wrapQuantity.data('key');
-                                    unchoosable = wrapQuantity.data('unchoosable');
+                                // Đồng bộ seatCounts với proxies
+                                const updateSeatCounts = () => {
+                                    faresArray.forEach(fare => {
+                                        seatCounts[fare] = Object.values(proxies[keyId] || {}).filter(seat => seat.fareSeat == fare)
+                                            .length;
+                                    });
+                                };
+                                updateSeatCounts();
 
-                                    // Khởi tạo proxy nếu chưa có
-                                    if (!proxies[keyId]) {
-                                        proxies[keyId] = createProxyForSeatChoosed(
-                                            keyId);
+                                // Khởi tạo proxies[keyId] nếu chưa tồn tại
+                                if (!proxies[keyId]) {
+                                    proxies[keyId] = createProxyForSeatChoosed(keyId);
+                                }
+
+                                // Btn giảm số lượng
+                                $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection .qty-sub-icon`).on('click', function() {
+                                    let wrapQuantity = $(this).closest('.seat-quantity-input');
+                                    let inputQty = wrapQuantity.find('.qty-value');
+                                    let fare = wrapQuantity.data('fare');
+                                    let seatCodes = Object.keys(proxies[keyId] || {});
+
+                                    if (seatCodes.length > 0) {
+                                        // Xóa ghế có giá tiền tương ứng
+                                        let seatToRemove = seatCodes.find(code => proxies[keyId][code].fareSeat == fare);
+                                        if (seatToRemove) {
+                                            delete proxies[keyId][seatToRemove]; // Xóa ghế khỏi proxies
+                                            updateSeatCounts(); // Cập nhật lại seatCounts
+                                            inputQty.text(seatCounts[fare]); // Hiển thị số lượng cập nhật
+                                        }
                                     }
 
-                                    // Hàm cập nhật số lượng hiển thị dựa trên proxy
-                                    function updateQuantityDisplay() {
-                                        $quantity.text(Object.keys(proxies[keyId])
-                                            .length);
+                                // Btn tăng số lượng
+                                $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection .qty-plus-icon`).on('click', function() {
+                                    let wrapQuantity = $(this).closest('.seat-quantity-input');
+                                    let dataSeats = JSON.parse(wrapQuantity.attr('data-seats'));
+                                    let fare = wrapQuantity.attr('data-fare');
+                                    let inputQty = wrapQuantity.find('.qty-value');
+                                    let currentProxyLength = Object.keys(proxies[keyId] || {}).length;
+                                    // Check số lượng ghế của giá tiền hiện tại
+                                    const availableSeats = dataSeats.filter(seat => !proxies[keyId][seat.seat_code]);
+                                    if (seatCounts[fare] >= dataSeats.length && availableSeats.length === 0) {
+                                        console.warn('Cannot select more seats for fare:', fare);
+                                        $(`#modals-warning-fares`).modal('show');
+                                        return;
                                     }
 
-                                    // Sự kiện click giảm số lượng
-                                    $subIcon.off('click').on('click', function() {
-                                        let currentValue = Object.keys(
-                                            proxies[keyId]).length;
-                                        if (currentValue > 0) {
-                                            let seatCodes = Object.keys(
-                                                proxies[keyId]);
-                                            delete proxies[keyId][seatCodes
-                                                .pop()
-                                            ]; // Xóa phần tử cuối cùng
-                                            updateQuantityDisplay();
-                                            // console.log(proxies[keyId]);
-                                        }
-                                    });
+                                    // Chọn ghế ngẫu nhiên
+                                    if (dataSeats && dataSeats.length > 0) {
+                                        const randomSeat = availableSeats[Math.floor(Math.random() * availableSeats.length)];
+                                        let seatCode = randomSeat.seat_code;
+                                        let fullCode = randomSeat.full_code;
+                                        let fareSeat = randomSeat.fare_seat;
 
-                                    // Sự kiện click tăng số lượng
-                                    $plusIcon.off('click').on('click', function() {
-                                        let currentValue = Object.keys(
-                                            proxies[keyId]).length;
-                                        if (dataSeats && dataSeats.length >
-                                            0) {
-                                            const randomSeat = dataSeats[
-                                                Math.floor(Math
-                                                .random() * dataSeats
-                                                    .length)];
-                                            let seatCode = randomSeat
-                                                .seatCode;
-                                            let fullCode = randomSeat
-                                                .fullCode;
-                                            let fareSeat = randomSeat
-                                                .fareSeat;
-
-                                            if (currentValue < 3) {
-                                                proxies[keyId][seatCode] = {
-                                                    fullCode: fullCode,
-                                                    fareSeat: fareSeat,
-                                                    seatCode: seatCode,
-                                                };
-                                                updateQuantityDisplay();
-                                            } else {
-                                                $(`#modals-warning`).modal(
-                                                    'show');
-                                            }
+                                        if (currentProxyLength < maxSeatChoosed) { // Kiểm tra trùng lặp và giới hạn tổng
+                                            proxies[keyId][seatCode] = {
+                                                fullCode: fullCode,
+                                                fareSeat: fareSeat,
+                                                seatCode: seatCode,
+                                            };
+                                            updateSeatCounts(); // Cập nhật lại seatCounts
+                                            inputQty.text(seatCounts[fare]); // Hiển thị số lượng cập nhật
+                                        } else {
+                                            $(`#modals-warning`).modal('show');
                                         }
-                                        // console.log(proxies[keyId]);
-                                    });
+                                    }
                                 });
+                            }
 
                             // Scroll into view
                             document.querySelector(
@@ -1488,8 +1484,7 @@
                 })
 
                 $currentCollapse.on('hidden.bs.collapse', function() {
-                    parent.html(
-                        `<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
+                    parent.html(`<span>${config != "CALLING" ? "Chọn chuyến" : "Gọi điện" }</span>`);
                     $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(`
                         <div class="loading-wrap">
                             <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
@@ -1525,7 +1520,6 @@
                     delete proxies[keyId];
                     // console.log(`Proxy for keyId ${keyId} has been removed.`);
                 });
-
             });
 
         });
@@ -1740,217 +1734,6 @@
                 updatePriceInput('.ticket-value-right', value);
             });
         });
-    </script>
-    <script>
-        let addressModal;
-        let dropoffModal;
-        let API_KEY = "{{ config('services.tomtom.api_key') }}";
-        document.addEventListener('DOMContentLoaded', function() {
-            setupEventListeners();
-            updateSelectedAddress();
-            updateSelectedDropoffAddress();
-        });
-
-        function setupEventListeners() {
-            document.body.addEventListener('click', function(event) {
-                if (event.target.matches('.text-pick-up-point-maps')) {
-                    const addressModalElement = document.querySelector('#addressModal');
-                    if (addressModalElement) {
-                        addressModal = new bootstrap.Modal(addressModalElement);
-                        addressModal.show();
-                    }
-                }
-                if (event.target.matches('.text-drop-off-point-maps')) {
-                    const dropoffModalElement = document.querySelector('#dropoffModal');
-                    if (dropoffModalElement) {
-                        dropoffModal = new bootstrap.Modal(dropoffModalElement);
-                        dropoffModal.show();
-                    }
-                }
-            });
-            document.body.addEventListener('input', function(event) {
-                if (event.target.matches('#addressInput')) {
-                    searchAddress();
-                }
-                if (event.target.matches('#dropoffInput')) {
-                    searchDropoffAddress();
-                }
-            });
-        }
-
-        function searchAddress() {
-            const input = document.querySelector('#addressInput').value.trim();
-            const addressList = document.querySelector('#addressList');
-            addressList.innerHTML = '';
-
-            if (input.length > 0 && API_KEY) {
-                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
-                fetch(apiUrl)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                        return response.json();
-                    })
-                    .then(data => {
-                        const results = data.results;
-                        if (results.length > 0) {
-                            results.forEach(result => {
-                                const address = result.address.freeformAddress;
-                                const li = document.createElement('li');
-                                li.className = 'list-group-item';
-                                li.textContent = address;
-                                li.onclick = () => {
-                                    localStorage.setItem('selectedAddress', address);
-                                    alert(`Địa chỉ đã chọn: ${address}`);
-                                    addressModal.hide();
-                                    updateSelectedAddress();
-                                };
-                                addressList.appendChild(li);
-                            });
-                        }
-                    })
-            }
-        }
-
-        function searchDropoffAddress() {
-            const input = document.querySelector('#dropoffInput').value.trim();
-            const dropoffList = document.querySelector('#dropoffList');
-            dropoffList.innerHTML = '';
-            if (input.length > 0 && API_KEY) {
-                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
-
-                fetch(apiUrl)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                        return response.json();
-                    })
-                    .then(data => {
-
-                        const results = data.results;
-                        if (results.length > 0) {
-                            results.forEach(result => {
-                                const address = result.address.freeformAddress;
-                                const li = document.createElement('li');
-                                li.className = 'list-group-item';
-                                li.textContent = address;
-                                li.onclick = () => {
-                                    localStorage.setItem('selectedDropoffAddress', address);
-                                    alert(`Điểm trả đã chọn: ${address}`);
-                                    dropoffModal.hide();
-                                    updateSelectedDropoffAddress();
-                                };
-                                dropoffList.appendChild(li);
-                            });
-                        }
-                    })
-            }
-        }
-
-        function createNoResultsFoundMessage(listElement) {
-            const li = document.createElement('li');
-            li.className = 'list-group-item';
-            li.textContent = 'Không tìm thấy địa chỉ nào.';
-            listElement.appendChild(li);
-        }
-
-        function updateSelectedAddress() {
-            const savedAddress = localStorage.getItem('selectedAddress');
-            const displayAddressElement = document.querySelector('#displayAddress');
-            const changeLinkElement = document.querySelector('#changeLink');
-
-            if (displayAddressElement) {
-                const p = displayAddressElement.querySelector('p');
-                if (p) {
-                    p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
-                    if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
-                }
-            }
-        }
-
-        function updateSelectedDropoffAddress() {
-            const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
-            const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
-            const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
-
-            if (displayDropoffAddressElement) {
-                const p = displayDropoffAddressElement.querySelector('p');
-                if (p) {
-                    p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
-                    if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
-                        'none';
-                }
-            }
-        }
-
-        function searchDropoffAddress() {
-            const input = document.querySelector('#dropoffInput').value.trim();
-            const dropoffList = document.querySelector('#dropoffList');
-            dropoffList.innerHTML = '';
-            if (input.length > 0 && API_KEY) {
-                const apiUrl = `https://api.tomtom.com/search/2/geocode/${encodeURIComponent(input)}.json?key=${API_KEY}`;
-
-                fetch(apiUrl)
-                    .then(response => {
-                        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-                        return response.json();
-                    })
-                    .then(data => {
-
-                        const results = data.results;
-                        if (results.length > 0) {
-                            results.forEach(result => {
-                                const address = result.address.freeformAddress;
-                                const li = document.createElement('li');
-                                li.className = 'list-group-item';
-                                li.textContent = address;
-                                li.onclick = () => {
-                                    localStorage.setItem('selectedDropoffAddress', address);
-                                    alert(`Điểm trả đã chọn: ${address}`);
-                                    dropoffModal.hide();
-                                    updateSelectedDropoffAddress();
-                                };
-                                dropoffList.appendChild(li);
-                            });
-                        }
-                    })
-            }
-        }
-
-        function createNoResultsFoundMessage(listElement) {
-            const li = document.createElement('li');
-            li.className = 'list-group-item';
-            li.textContent = 'Không tìm thấy địa chỉ nào.';
-            listElement.appendChild(li);
-        }
-
-        function updateSelectedAddress() {
-            const savedAddress = localStorage.getItem('selectedAddress');
-            const displayAddressElement = document.querySelector('#displayAddress');
-            const changeLinkElement = document.querySelector('#changeLink');
-
-            if (displayAddressElement) {
-                const p = displayAddressElement.querySelector('p');
-                if (p) {
-                    p.textContent = savedAddress || 'Nhập địa chỉ tại đây';
-                    if (changeLinkElement) changeLinkElement.style.display = savedAddress ? 'inline' : 'none';
-                }
-            }
-        }
-
-        function updateSelectedDropoffAddress() {
-            const savedDropoffAddress = localStorage.getItem('selectedDropoffAddress');
-            const displayDropoffAddressElement = document.querySelector('#displayDropoffAddress');
-            const changeDropoffLinkElement = document.querySelector('#changeDropoffLink');
-
-            if (displayDropoffAddressElement) {
-                const p = displayDropoffAddressElement.querySelector('p');
-                if (p) {
-                    p.textContent = savedDropoffAddress || 'Nhập địa chỉ tại đây';
-                    if (changeDropoffLinkElement) changeDropoffLinkElement.style.display = savedDropoffAddress ? 'inline' :
-                        'none';
-                }
-            }
-        }
-
         // Lazyload map
         function loadMap(index, latitude, longitude, tagName = "mapContainer") {
             const container = document.getElementById(tagName + index);
@@ -1970,7 +1753,57 @@
                 container.replaceChildren(iframe);
             }
         }
+
+        // Hàm chung để sắp xếp và thay đổi thứ tự
+        function sortItems(selector, value) {
+            let curren_array = $(selector);
+
+            // Nếu giá trị là "3", không thực hiện sắp xếp mà gọi modal
+            if (value == "3") {
+                $('#btn_show_modal_search_address').click();
+                return;
+            }
+
+            // Sắp xếp các phần tử theo data-time
+            curren_array.sort(function (a, b) {
+                let timeA = new Date($(a).attr('data-time'));
+                let timeB = new Date($(b).attr('data-time'));
+
+                switch (value) {
+                    case "1":
+                        return timeA - timeB; // Sắp xếp từ sớm nhất đến trễ nhất
+                    case "2":
+                        return timeB - timeA; // Sắp xếp từ trễ nhất đến sớm nhất
+                    default:
+                        return 0; // Không thay đổi nếu không có lựa chọn hợp lệ
+                }
+            });
+
+            // Cập nhật thứ tự (order) cho các phần tử sau khi sắp xếp
+            curren_array.each(function (index, e) {
+                $(e).css('order', index);
+            });
+        }
+
+        // Pickup select change
+        $(document).on('change', '#select_pickup', (element) => {
+            let value = $('#select_pickup').val();
+            sortItems('.item-pick-up', value);  // Gọi hàm sort cho phần tử pickup
+        });
+
+        // Dropoff select change
+        $(document).on('change', '#dropoff_point', (element) => {
+            let value = $('#dropoff_point').val();
+            sortItems('.item-dropoff', value);  // Gọi hàm sort cho phần tử dropoff
+        });
+
     </script>
     <script src="{{ asset('js/search_component.js') }}"></script>
+    <script>
+        // Remove event click in search component
+        $("#bus_search").off('click').click(() => {
+            loadDataSearchBus();
+        })
+    </script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>
 @endpush

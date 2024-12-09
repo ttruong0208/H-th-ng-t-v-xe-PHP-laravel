@@ -4,7 +4,7 @@
             <button class="menu-button-filter" id="menuButton" onclick="toggleMenuFilter()">☰</button>
             <div class="logo-header">
                 <a class="sss" href="/">
-                    <img src="{{ asset('images/logosbay.png') }}" alt="logo">
+                    <img src="{{ asset('images/logosbaytravel.png') }}" alt="logo">
                 </a>
             </div>
             <div class="slogan-header">
