@@ -1430,7 +1430,7 @@
                                             inputQty.text(seatCounts[fare]); // Hiển thị số lượng cập nhật
                                         }
                                     }
-
+                                });
                                 // Btn tăng số lượng
                                 $(`.ticket-step-collapse #step1-${keyId} .seat-group-selection .qty-plus-icon`).on('click', function() {
                                     let wrapQuantity = $(this).closest('.seat-quantity-input');
