@@ -48,9 +48,9 @@
                 @endforeach
             </div>
         </div>
-        <div class="row mt-2 mb-2">
+        <div class="row mt-2 mb-2 wrap-route-train">
             <div class="col-md-4 col-sm-12">
-                <ol class="list-group list-group-numbered list-group-item-action container-list-user-chooose">
+                <ol class="list-group list-group-numbered list-group-item-action container-list-user-chooose mt-4">
                     {{-- Load user type  --}}
                 </ol>
             </div>

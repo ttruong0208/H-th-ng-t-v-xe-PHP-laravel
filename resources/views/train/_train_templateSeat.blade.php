@@ -124,13 +124,13 @@
                                         @foreach ($seats as $seat)
                                             @if (isset($seat['is_available']) && $seat['is_available'] == false)
                                                 <div class="seat mt-2">
-                                                    <div class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
+                                                    <div class="seat-choose-item seat-container p-1" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}">
                                                         {!! renderSeat(3, 'unselected') !!}
                                                     </div>
                                                 </div>
                                             @elseif($seat && isset($seat['train_data']) && $seat['train_data']['status']['status'] == 3)
                                                 <div class="seat mt-2" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip"  data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
-                                                    <div class="seat-choose-item seat-container" data-carriage-name-app="{{ $carriageNameApp ?? 0 }}"
+                                                    <div class="seat-choose-item seat-container p-1" data-carriage-name-app="{{ $carriageNameApp ?? 0 }}"
                                                         data-carriage-number="{{ $carriageNumber ?? 0 }}" data-carriage-type-app="{{ $carriageTypeApp ?? 0 }}"
                                                         data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
                                                         data-fare-seat="{{ $seat['train_data']['train_original_fare'] ?? $seat['train_data']['train_fare'] }}"
@@ -144,7 +144,7 @@
                                                     </div>
                                                 </div>
                                             @else
-                                            <div class="seat mt-2" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip" data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
+                                            <div class="seat mt-2 p-1" data-bs-title="Ghế {{ $seat['seat_code'] }}" data-bs-toggle="tooltip" data-ticket-id="{{ $seat['train_data']['ticket_id'] }}">
                                                     <!-- Trường hợp không có ghế -->
                                                     {!! renderSeat(3, 'unselected') !!}
                                                 </div>

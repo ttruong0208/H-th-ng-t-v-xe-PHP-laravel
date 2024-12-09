@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Booking Confirmation')
 @section('styles')
-    <link rel="stylesheet" href="{{ asset('css/trip-info.css') }}">
+    <link href="{{ asset('css/trip-info.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -9,8 +9,8 @@
         <div class="container  mx-auto flex-column flex gap-3" style="padding: 20px 0px;">
             <!-- Back button and image -->
             <div class="d-flex align-items-center mb-3">
-                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
-                <a href="{{ URL::previous() }}" class="fw-medium mb-0 text-decoration-none  " style="font-size: 14px;">Quay
+                <img alt="" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg">
+                <a class="fw-medium mb-0 text-decoration-none  " href="{{ URL::previous() }}" style="font-size: 14px;">Quay
                     lại</a>
             </div>
             <!-- Main content layout -->
@@ -19,43 +19,52 @@
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
                         <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
-                        <form action="{{ route('booking.store') }}" method="POST" accept-charset="UTF-8" id="bookingForm">
+                        <form accept-charset="UTF-8" action="{{ route('booking.store') }}" id="bookingForm" method="POST">
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
                             {{-- Data form booking --}}
-                            <input type="hidden" name="trip_code" value="{{ $seatInfo['trip_code'] }}">
-                            <input type="hidden" name="seats" value="{{ $seatInfo['seat'] }}">
-                            <input type="hidden" name="price" value="{{ $seatTicket['totalFare'] }}">
-                            <input type="hidden" name="pickup_id" value="{{ $seatInfo['pickup_id'] }}">
-                            <input type="hidden" name="drop_off_info" value="{{ $seatInfo['drop_off_info'] }}">
-                            <input type="hidden" name="drop_off_point_id" value="{{ $seatInfo['drop_off_point_id'] }}">
-                            <input type="hidden" name="data" value="{{ $data }}">
+                            <input name="trip_code" type="hidden" value="{{ $seatInfo['trip_code'] }}">
+                            <input name="seats" type="hidden" value="{{ $seatInfo['seat'] }}">
+                            <input name="price" type="hidden" value="{{ $seatTicket['totalFare'] }}">
+                            @if (isset($seatInfo['pickup_id']))
+                                <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
+                                <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">
+                            @else
+                                <input name="transfer" type="hidden" value="{{ $seatInfo['transfer'] }}">
+                                <input name="transfer_id" type="hidden" value="{{ $seatInfo['transfer_id'] }}">
+                            @endif
+                            @if (isset($seatInfo['drop_off_point_id']))
+                                <input name="drop_off_info" type="hidden" value="{{ $seatInfo['drop_off_info'] }}">
+                                <input name="drop_off_point_id" type="hidden" value="{{ $seatInfo['drop_off_point_id'] }}">
+                            @else
+                                <input name="drop_off_transfer_info" type="hidden" value="{{ $seatInfo['drop_off_transfer_info'] }}">
+                                <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
+                            @endif
+
+                            <input name="data" type="hidden" value="{{ $data }}">
                             {{-- end set data booking for form --}}
 
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đi <span class="text-danger">*</span></label>
-                                <input class="form-control" type="text" id="name" name="customer_name"
-                                    placeholder="Nhập tên người đi" value="{{ Auth::user()->name ?? null }}" required>
+                                <input class="form-control" id="name" name="customer_name" placeholder="Nhập tên người đi" required type="text"
+                                    value="{{ Auth::user()->name ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
-                                <input class="form-control" type="text" id="phone" name="customer_phone"
-                                    placeholder="Nhập số điện thoại" value="{{ Auth::user()->phone ?? null }}" required>
+                                <input class="form-control" id="phone" name="customer_phone" placeholder="Nhập số điện thoại" required type="text"
+                                    value="{{ Auth::user()->phone ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
-                                <label for="email">Email để nhận thông tin đặt chỗ <span
-                                        class="text-danger">*</span></label>
-                                <input class="form-control" type="email" id="email" name="customer_email"
-                                    placeholder="Nhập email để nhận thông tin" value="{{ Auth::user()->email ?? null }}"
-                                    required>
+                                <label for="email">Email để nhận thông tin đặt chỗ <span class="text-danger">*</span></label>
+                                <input class="form-control" id="email" name="customer_email" placeholder="Nhập email để nhận thông tin" required type="email"
+                                    value="{{ Auth::user()->email ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
-                            <div class="d-flex align-items-center p-2 rounded-2"
-                                style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
+                            <div class="d-flex align-items-center p-2 rounded-2" style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
                                 <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng và
                                     liên hệ khi cần thiết.</p>
@@ -211,20 +220,18 @@
                 <div class="container note d-flex py-4 mx-auto">
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
-                            <button type="submit" id="submitButton" class="btn fw-bold rounded-3 w-100"
-                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;">
+                            <button class="btn fw-bold rounded-3 w-100" id="submitButton"
+                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;" type="submit">
                                 <span>Thanh toán</span>
                             </button>
                         </div>
 
                         <div class="flex-fill text-dark lh-base text-center">
                             Bằng việc tiếp tục, bạn đồng ý với
-                            <a href="#" class="fw-bold mb-0 text-decoration-underline lh-sm text-primary"
-                                target="_blank">
+                            <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
                                 Chính sách bảo mật thanh toán
                             </a>
-                            và <a href="#" class="fw-bold mb-0 text-decoration-underline lh-sm text-primary"
-                                target="_blank">
+                            và <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
                                 Quy chế
                             </a>
                         </div>
@@ -241,10 +248,7 @@
                                         bước
                                         thanh
                                         toán).
-                                    <p id="detailsButton"
-                                        class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1"
-                                        data-bs-toggle="popover" data-bs-trigger="manual" data-bs-placement="top"
-                                        data-bs-html="true" title="<div class='text-center'>Phạm vi áp dụng</div>"
+                                    <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1"
                                         data-bs-content="
                                         <div class='popup-info-section terms-and-conditions border-bottom pb-2'>
                                             <div class='popup-info-row d-flex align-items-center mb-1'>
@@ -277,7 +281,9 @@
                                                 - Số lượng mã giảm giá có giới hạn, chương trình có thể kết thúc sớm hơn so với dự kiến.
                                             </p>
                                         </div>
-                                    ">
+                                    "
+                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-trigger="manual" id="detailsButton"
+                                        title="<div class='text-center'>Phạm vi áp dụng</div>">
                                         Chi tiết
                                     </p>
                                 </div>
@@ -312,7 +318,9 @@
             toggleVisibility('totalAmountModal', 'showTotalAmountModal');
 
             const setupOffcanvasOrModal = (triggerId, targetId, isModal = false) => {
-                document.querySelectorAll(`#${triggerId}`).forEach(element => {
+                console.log(triggerId);
+
+                document.querySelectorAll(`${triggerId}`).forEach(element => {
                     element.addEventListener('click', event => {
                         event.preventDefault();
 
@@ -335,9 +343,9 @@
                 });
             };
 
-            setupOffcanvasOrModal('sortedBy', 'sortedByShow');
-            setupOffcanvasOrModal('changeLocation', 'changeLocationShow');
-            setupOffcanvasOrModal('reportUs', 'reportUsShow');
+            setupOffcanvasOrModal('#sortedBy', 'sortedByShow');
+            setupOffcanvasOrModal('#changeLocation', 'changeLocationShow');
+            setupOffcanvasOrModal('#reportUs', 'reportUsShow');
 
             const popoverTriggerEl = $('#detailsButton');
             popoverTriggerEl.popover({
@@ -419,6 +427,7 @@
             // Sự kiện click cho nút thanh toán
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
+                    $(this).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...')
                     $('#bookingForm').submit();
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
@@ -430,8 +439,16 @@
                 const selectedValue = pickupInput.val();
                 const name = pickupInput.data('name');
                 const readTime = pickupInput.data('real-time');
-                const address = pickupInput.data('address');
-                $('input[name="pickup_id"]').val(selectedValue);
+                const address = pickupInput.attr('data-address');
+
+                if ($('input[name="pickup_id"]').length > 0) {
+                    $('input[name="pickup"]').val(name);
+                    $('input[name="pickup_id"]').val(selectedValue);
+                } else {
+                    var addressParts = address.split(',');
+                    $('input[name="transfer"]').val(addressParts[0]);
+                    $('input[name="transfer_id"]').val(selectedValue);
+                }
 
                 $('.d-flex.pointer .time-pickup').text(readTime);
                 $('.d-flex.pointer .name-pickup').text(name);
@@ -444,13 +461,81 @@
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
-                const address = dropInput.data('address');
-                $('input[name="drop_off_info"]').val(selectedValue);
-                $('input[name="drop_off_point_id"]').val(name);
+                const address = dropInput.attr('data-address');
+
+                if ($('input[name="drop_off_info"]').length > 0) {
+                    $('input[name="drop_off_info"]').val(selectedValue);
+                    $('input[name="drop_off_point_id"]').val(name);
+                } else {
+                    var addressParts = address.split(',');
+                    $('input[name="drop_off_transfer_info"]').val(addressParts[0]);
+                    $('input[name="arrive_transfer_id"]').val(selectedValue);
+                }
 
                 $('.d-flex.pointer .time-drop').text(readTime);
                 $('.d-flex.pointer .name-drop').text(name);
                 $('.d-flex.pointer .address-drop').text(address);
+            });
+            // remove action in all items
+            $('.address-points.pickup-points').on('click', '.point-item', function() {
+                $(this).closest('.address-points').find('.point-item').removeClass('active');
+                $(this).addClass('active');
+                $(this).closest('.address-points').find('input[name="rdPickupPoint"]').prop('checked', false)
+                $(this).find('input[name="rdPickupPoint"]').prop('checked', true);
+                console.log("Address:", $(this));
+            });
+
+            $('.address-points.dropoff-points').on('click', '.point-item', function() {
+                $(this).closest('.address-points').find('.point-item').removeClass('active');
+                $(this).addClass('active');
+                $(this).closest('.address-points').find('input[name="rdDropPoint"]').prop('checked', false)
+                $(this).find('input[name="rdDropPoint"]').prop('checked', true);
+                console.log("Address:", $(this));
+                // Add show canvas click btn
+            });
+            $('.address-points .btn-change-address').on('click', function(event) {
+                event.stopPropagation();
+                var targetId = $(this).attr('href');
+                const bsOffcanvas = new bootstrap.Offcanvas(targetId);
+                bsOffcanvas.show();
+            });
+            // Confirm change address
+            $(".address-points .submit-change-address").on('click', function(event) {
+                event.stopPropagation();
+                var targetId = $(this).data('target');
+
+                var key = $(this).data('key');
+                var addressInput = $(this).closest('.offcanvas').find('.transfer-address');
+                var address = addressInput.val().trim();
+
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
+
+                var targetInput = $('#' + targetId);
+                if (targetInput) {
+                    var currentAddress = targetInput.data('address');
+                    var addressParts = currentAddress.split(',');
+                    addressParts[0] = address;
+                    var updatedAddress = addressParts.join(',');
+                    targetInput.attr('data-address', updatedAddress);
+                    targetInput.closest('.point-item').find('.address-text').text(address);
+                }
+
+                // Đóng offcanvas
+                var offcanvas = bootstrap.Offcanvas.getInstance($(this).closest('.offcanvas')[0]);
+                offcanvas.hide();
+            });
+            // Validation input address transfer
+            $(".address-points .transfer-address").on('input', function(event) {
+                var addressInput = $(this);
+                var address = addressInput.val().trim();
+                addressInput.siblings('.text-danger').text("");
+                if (address === "") {
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    return;
+                }
             });
         });
     </script>

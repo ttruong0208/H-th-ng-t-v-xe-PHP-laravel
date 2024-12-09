@@ -251,61 +251,12 @@
     <script>
         localStorage.removeItem('listSeatChoosed');
         localStorage.removeItem('selectedUser');
-
-        function handleChangeStatusBooking(order_code, status) {
-            fetch('{{ route('booking.train.update') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Đảm bảo rằng bạn đang gửi token CSRF để tránh lỗi CSRF
-                },
-                body: JSON.stringify({
-                    status: status,
-                    order_code: order_code
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.code == 200) {
-                    localStorage.removeItem("countdownEndTime");
-                    window.location.href = data.url;
-                    // console.log(data.url);
-                } else {
-                    console.info(data.message);
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        }
+        localStorage.removeItem('t_b_train');
 
         // tự động check thanh toán 10s/1 lần
         setInterval(() => {
             handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 1)
         }, 10000);
-
-
-        $(document).ready(function() {
-            const countdownDuration = 10 * 60 * 1000; // 10 phút (tính bằng milliseconds)
-            let endTime = sessionStorage.getItem("countdownEndTime") || (Date.now() + countdownDuration);
-            sessionStorage.setItem("countdownEndTime", endTime);
-
-            function updateCountdown() {
-                let timeLeft = endTime - Date.now();
-                if (timeLeft <= 0) {
-                    $('#timer').text("Đã hết thời gian!");
-                    sessionStorage.removeItem("countdownEndTime");
-                    clearInterval(interval);
-                    handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', 5) // hết 10p thì update hủy booking
-                } else {
-                    let minutes = Math.floor(timeLeft / 60000);
-                    let seconds = Math.floor((timeLeft % 60000) / 1000);
-                    seconds = seconds < 10 ? '0' + seconds : seconds;
-                    $('#timer').text(`${minutes}:${seconds}`);
-                }
-            }
-
-            var interval = setInterval(updateCountdown, 1000);
-            updateCountdown();
-        });
 
         document.addEventListener('DOMContentLoaded', () => {
             const toggleButton = document.getElementById('toggleSeatInfo');

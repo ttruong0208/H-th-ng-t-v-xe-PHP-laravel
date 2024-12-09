@@ -17,6 +17,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
+use function PHPUnit\Framework\isEmpty;
+
 class BookingController extends Controller
 {
     private $main_url;
@@ -33,6 +35,22 @@ class BookingController extends Controller
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
+
+    function getSelectedPointById(&$points, $id, $name = "")
+    {
+        foreach ($points as &$point) {
+            if ($point['point_id'] ?? null == $id) {
+                if (!empty($name)) {
+                    $point['address'] = $name;
+                    $point['areaDetail']['address'] = $name;
+                }
+                return $point;
+            }
+        }
+        return null;
+    }
+
+
     public function index(Request $request)
     {
         $seatInfo = $request->all();
@@ -48,24 +66,30 @@ class BookingController extends Controller
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
         $pickup_points = $seatMap['pickup_points'];
-        $transfer_points = $seatMap['transfer_points_at_arrive'];
+        $transfer_points = $seatMap['transfer_points'];
         $drop_points = $seatMap['drop_off_points_at_arrive'];
+        $transfer_arrive_points = $seatMap['transfer_points_at_arrive'];
+
 
         $selectedPickupPoint = [];
         $selectedDropPoint = [];
+        $selectedTranferPoint = [];
+        $selectedTranferArrivePoint = [];
 
-        foreach ($pickup_points as $point) {
-            if (isset($point['point_id']) && $point['point_id'] == $seatInfo['pickup_id']) {
-                $selectedPickupPoint = $point;
-            }
+        if (isset($seatInfo['pickup_id'])) {
+            $selectedPickupPoint = $this->getSelectedPointById($pickup_points, $seatInfo['pickup_id']);
+        } else {
+            $selectedTranferPoint = $this->getSelectedPointById($transfer_points, $seatInfo['transfer_id'], $seatInfo['transfer']);
         }
 
-        foreach ($drop_points as $point) {
-            if (isset($point['point_id']) && $point['point_id'] == $seatInfo['drop_off_point_id']) {
-                $selectedDropPoint = $point;
-            }
+        // Lọc điểm drop hoặc transfer-arrive
+        if (isset($seatInfo['drop_off_point_id'])) {
+            $selectedDropPoint = $this->getSelectedPointById($drop_points, $seatInfo['drop_off_point_id']);
+        } else {
+            $selectedTranferArrivePoint = $this->getSelectedPointById($transfer_arrive_points, $seatInfo['arrive_transfer_id'], $seatInfo['drop_off_transfer_info']);
         }
-        // dd($selectedDropPoint, $selectedPickupPoint);
+
+        // dd($transfer_points, $selectedPickupPoint);
         $seatData = json_decode($request->input('seatData'), true);
 
         $data = [
@@ -75,8 +99,11 @@ class BookingController extends Controller
             'pickup_points' => $pickup_points,
             'transfer_points' => $transfer_points,
             'drop_points' => $drop_points,
+            'transfer_points_at_arrive' => $transfer_arrive_points,
             'selectedPickupPoint' => $selectedPickupPoint,
+            'selectedTranferPoint' => $selectedTranferPoint,
             'selectedDropPoint' => $selectedDropPoint,
+            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
             'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
         ];
         // dd($data);
@@ -87,8 +114,11 @@ class BookingController extends Controller
             'pickup_points' => $pickup_points,
             'transfer_points' => $transfer_points,
             'drop_points' => $drop_points,
+            'transfer_points_at_arrive' => $transfer_arrive_points,
             'selectedPickupPoint' => $selectedPickupPoint,
+            'selectedTranferPoint' => $selectedTranferPoint,
             'selectedDropPoint' => $selectedDropPoint,
+            'selectedTranferArrivePoint' => $selectedTranferArrivePoint,
             'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
             'data' => json_encode($data),
         ]);
@@ -98,11 +128,49 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
+        // Update transfer address point
+        $dataDecode = json_decode($data_booking['data'], true);
+        if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
+            $dataDecode['selectedTranferPoint']['address'] = $data_booking['transfer'];
+            $dataDecode['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
+            $dataDecode['seatInfo']['transfer'] = $data_booking['transfer'];
+        }
+
+        if (!isset($data_booking['drop_off_info']) && isset($data_booking['drop_off_transfer_info'])) {
+            $dataDecode['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecode['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
+            $dataDecode['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
+        }
+        $data_booking['data'] = json_encode($dataDecode);
         try {
             // Post api
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid();
             $client = new Client();
+            $dataReserve = [
+                'trip_code' => $request->trip_code,
+                'seats' => $request->seats,
+                'customer_phone' => $request->customer_phone,
+                'customer_name' => $request->customer_name,
+                'customer_email' => $request->customer_email,
+            ];
+
+            if (isset($request->pickup)) {
+                $dataReserve['pickup'] = $request->pickup;
+                $dataReserve['pickup_id'] = $request->pickup_id;
+            } else {
+                $dataReserve['transfer'] = $request->transfer;
+                $dataReserve['transfer_id'] = $request->transfer_id;
+            }
+
+            if (isset($request->drop_off_info)) {
+                $dataReserve['drop_off_info'] = $request->drop_off_info;
+                $dataReserve['drop_off_point_id'] = $request->drop_off_point_id;
+            } else {
+                $dataReserve['drop_off_transfer_info'] = $request->drop_off_transfer_info;
+                $dataReserve['arrive_transfer_id'] = $request->arrive_transfer_id;
+            }
+
             $response = $client->post($this->main_url . '/v3/booking/reserve', [
                 'headers' => [
                     'Postman-Token' => (string) $uniqueToken,
@@ -110,16 +178,7 @@ class BookingController extends Controller
                     'Authorization' => 'Bearer ' .  $token,
                     'Content-Type' => 'application/x-www-form-urlencoded',
                 ],
-                'form_params' => [
-                    'trip_code' => $request->trip_code,
-                    'seats' => $request->seats,
-                    'customer_phone' => $request->customer_phone,
-                    'customer_name' => $request->customer_name,
-                    'customer_email' => $request->customer_email,
-                    'pickup_id' =>  $request->pickup_id,
-                    'drop_off_info' => $request->drop_off_info,
-                    'drop_off_point_id' => $request->drop_off_point_id,
-                ],
+                'form_params' => $dataReserve,
             ]);
             $responseBody = json_decode($response->getBody(), true);
 
@@ -134,10 +193,10 @@ class BookingController extends Controller
                 'code'              => $responseBody['data']['code'],
                 'booking_code'      => $responseBody['data']['booking_code'],
                 'tickets'           => implode(',', $responseBody['data']['tickets']),
-                'price'             => $request->price,
-                'pickup_id'         => $request->pickup_id,
-                'drop_off_info'     => $request->drop_off_info,
-                'drop_off_point_id' => $request->drop_off_point_id,
+                'price'             => (int) $request->price,
+                'pickup_id'         => $request->pickup_id ?? $request->transfer_id, // Chung cho 2 trường hợp có trung chuyển điểm đón và k có
+                'drop_off_info'     => $request->drop_off_info ?? $request->drop_off_transfer_info, // Chung cho 2 trường hợp có trung chuyển điểm trả và k có
+                'drop_off_point_id' => $request->drop_off_point_id ?? $request->arrive_transfer_id,
                 'status'            => config('apps.common.status_booking.reserve'),
             ]);
 
@@ -152,6 +211,7 @@ class BookingController extends Controller
                 'info_booking' => $data_booking,
                 // 'data_booking' => $data_booking['data'],
             ]);
+
             return redirect()->route('payment');
         } catch (RequestException $e) {
             if ($e->hasResponse()) {
@@ -212,7 +272,7 @@ class BookingController extends Controller
                     'Content-Type' => 'application/x-www-form-urlencoded',
                 ],
                 'form_params' => [
-                    'code' => $order_code,
+                    'code' => $booking->code,
                 ],
             ]);
             $responseBody = json_decode($response->getBody(), true);
@@ -301,6 +361,7 @@ class BookingController extends Controller
 
     private function updateSessionAndRespond($status, $message, $url, $code = 200)
     {
+        session()->forget('info_booking');  // Xóa session 'info_booking'
         session(['order_status' => $status]);
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);
     }
@@ -357,29 +418,90 @@ class BookingController extends Controller
 
     public function bookingConfirmationTrain(Request $request)
     {
-        $seatInfo = $request->all();
+        $seatInfo = null;
+        $responsesLock = [];
+        $seatMaps = [];
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-
-        if (empty($seatInfo)) {
-            return response()->json(['error' => 'Missing required parameters.'], 400);
-        }
+        $uniqueToken = Str::uuid();
+        $client = new Client();
 
         if (!$token) {
             return response()->json([
                 'error' => 'Failed to retrieve token',
             ], 500);
         }
-        $seatMaps = [];
-        // Vị trí đón trả, thời gian
-        $seatInfo['segments'] = json_decode($seatInfo['segments'], true);
-        // List ghế
-        $seatInfo['seatList'] = $this->refactorSeats($seatInfo);
+
+        if ($request->isMethod('post')) {
+            $seatInfo = $request->all();
+
+            if (empty($seatInfo)) {
+                return response()->json(['error' => 'Missing required parameters.'], 400);
+            }
+            // Vị trí đón trả, thời gian
+            $seatInfo['segments'] = json_decode($seatInfo['segments'], true);
+            // List ghế
+            $seatInfo['seatList'] = $this->refactorSeats($seatInfo);
+            // dd($seatInfo);
+
+            // Call api lock seat
+            foreach ($seatInfo['seatList'] as $ticketId => $seat) {
+                try {
+                    // Gọi API cho từng ghế
+                    $response = $client->post($this->route_url . '/v2/agent/train/lock_seat', [
+                        'headers' => [
+                            'Postman-Token' => (string) $uniqueToken,
+                            'cache-control' => 'no-cache',
+                            'Authorization' => 'Bearer ' . $token,
+                            'Content-Type' => 'application/x-www-form-urlencoded',
+                        ],
+                        'form_params' => [
+                            "ticket_id" => $ticketId,
+                            "pickup_date" => $seat['pickupDateCode'],
+                            "booking_code" => $seat['bookingCode'],
+                            "direction" => "0",
+                            "train_id" =>  $seat['trainId'],
+                            "physical_train_id" => $seat['physicalTrainId'],
+                            "physical_carriage_id" => $seat['physicalCarriageId'],
+                            "physical_seat_id" => $seat['physicalSeatId'],
+                        ],
+                    ]);
+                    $responseBody = json_decode($response->getBody(), true);
+                    $responsesLock[] = [
+                        'seat' => $seat['fullCode'],
+                        'booking_code' => $seat['bookingCode'],
+                        'response' => $responseBody['data'],
+                    ];
+                } catch (\Exception $e) {
+                    $responsesLock[] = [
+                        'seat' => $seat['fullCode'],
+                        'error' => $e->getMessage(),
+                    ];
+                }
+            }
+            // Add list ticket string
+            $ticketIds = array_map(function ($response) {
+                return $response['response']['ticket_id'];
+            }, $responsesLock);
+
+            $seatInfo['ticketIds'] = implode(',', $ticketIds);
+            $seatInfo['total_fare'] = array_sum(array_column($seatInfo['seatList'], 'discountFare'));
+
+            session()->put("seat_info", $seatInfo);
+        } elseif ($request->isMethod('get')) {
+            if (!session()->has('seat_info')) {
+                return redirect()->route('home');
+            }
+
+            $seatInfo = session()->get('seat_info');
+        } else {
+            return response()->json(['error' => 'Invalid request method.'], 405);
+        }
+
+        // Toa tàu
         $uniqueCarriageIds = array_unique(array_column($seatInfo['seatList'], 'physicalCarriageId'));
-         // Toa tàu
         $seatInfo['carriages'] = array_filter(json_decode($seatInfo['carriages'], true), function ($carriage) use ($uniqueCarriageIds) {
             return in_array($carriage['physical_carriage_id'], $uniqueCarriageIds);
         });
-        // dd($seatInfo['carriages']);
         $urlSeatMap = $this->route_url . "/v2/agent/train/seat_map";
         foreach ($uniqueCarriageIds as $carriageId) {
             $res = Http::withToken($token)->post($urlSeatMap, [
@@ -395,13 +517,15 @@ class BookingController extends Controller
                 $seatMaps[$carriageId] = null;
             }
         }
+
         [$departure_place, $arrival_place] = Str::of($seatInfo['name'])->explode(' - ');
 
         return view('payment.train_bookingconfirmation', array_merge(
             [
                 'seatMaps' => $seatMaps,
-                'departure_place' => $departure_place,
-                'arrival_place' => $arrival_place,
+                'departure_place' => $departure_place ?? [],
+                'arrival_place' => $arrival_place ?? [],
+                'seatLock' => $responsesLock,
             ],
             $seatInfo
         ));
@@ -410,6 +534,9 @@ class BookingController extends Controller
     public function storeTrain(Request $request)
     {
         $data_booking = $request->all();
+        // dd($data_booking);
+        //remove session booking information
+        session()->forget("seat_info");
         if (empty($data_booking)) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
         }
@@ -423,63 +550,6 @@ class BookingController extends Controller
         $data_booking['seats'] = json_decode($data_booking['seats'], true);
         $data_booking['data'] = json_decode($data_booking['data'], true);
 
-        // Post api
-        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        $uniqueToken = Str::uuid();
-        $client = new Client();
-        // dd($data_booking);
-
-        $responses = [];
-        foreach ($data_booking['seats'] as $seat) {
-            try {
-                // Gọi API cho từng ghế
-                $response = $client->post($this->route_url . '/v2/agent/train/lock_seat', [
-                    'headers' => [
-                        'Postman-Token' => (string) $uniqueToken,
-                        'cache-control' => 'no-cache',
-                        'Authorization' => 'Bearer ' . $token,
-                        'Content-Type' => 'application/x-www-form-urlencoded',
-                    ],
-                    'form_params' => [
-                        "ticket_id" => $seat['ticketId'],
-                        "pickup_date" => $data_booking['pickup_date'],
-                        "booking_code" => $data_booking['booking_code'],
-                        "direction" => "0",
-                        "train_id" => $data_booking['train_id'],  // Sửa lại nếu cần thiết
-                        "physical_train_id" => $data_booking['physical_train_id'],  // Sửa lại nếu cần thiết
-                        "physical_carriage_id" => $seat['physicalCarriageId'],
-                        "physical_seat_id" => $seat['physicalSeatId'],
-                    ],
-                ]);
-
-                // Giải mã phản hồi JSON
-                $responseBody = json_decode($response->getBody(), true);
-                // Lưu phản hồi vào mảng
-                $responses[] = [
-                    'seat' => $seat['fullCode'],
-                    'booking_code' => $data_booking['booking_code'],
-                    'response' => $responseBody['data'],
-                ];
-            } catch (\Exception $e) {
-                // Xử lý lỗi nếu có
-                $responses[] = [
-                    'seat' => $seat['fullCode'],
-                    'error' => $e->getMessage(),
-                ];
-            }
-        }
-
-        $ticketIds = array_map(function ($response) {
-            return $response['response']['ticket_id'];
-        }, $responses);
-
-        $ticketIdString = implode(',', $ticketIds);
-
-        $filteredPassengers = array_map(function ($passenger) {
-            // dd($passenger);
-            // unset($passenger['train_ticket']);
-            return $passenger;
-        }, $data_booking['passengers']);
         $booking = Booking::create([
             'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
             'trip_code'         => $data_booking['trip_code'],
@@ -491,12 +561,12 @@ class BookingController extends Controller
             'seats'             => implode(',', array_column($data_booking['seats'], 'fullCode')),
             'code'              => null, // order_code tra ve khi payment hoàn tất
             'booking_code'      => $data_booking['booking_code'], // booking code
-            'tickets'           => $ticketIdString, // ticket_id đang booking
+            'tickets'           => $request->ticket_ids ?? [], // ticket_id đang booking
             'price'             => ((int)$request->price * 1000),
             'pickup_id'         => $request->pickup_date,
             'drop_off_info'     => $data_booking['name'],
             'drop_off_point_id' => $data_booking['passengers'][0]['train_ticket']['from'] ?? "",
-            'passengers'        => json_encode($filteredPassengers),
+            'passengers'        => json_encode($data_booking['passengers']),
             'status'            => config('apps.common.status_booking.reserve'),
         ]);
 
@@ -511,7 +581,6 @@ class BookingController extends Controller
                 'order_code' => $order_code,
                 'order_price' => $order_price,
                 'data_order' => $data_booking,
-                'booking_responses' => $responses,
             ]
         ]);
         return redirect()->route('payment.train');
@@ -529,7 +598,6 @@ class BookingController extends Controller
     {
         try {
             $data_booking = session('train_booking')['data_order'];
-            return $data_booking;
             $booking = Booking::where(['order_code' => $order_code])->first();
             $booking->status = config('apps.common.status_booking.cancel');
             $booking->save();
@@ -583,6 +651,59 @@ class BookingController extends Controller
         }
     }
 
+    public function unlockSeat(Request $request)
+    {
+        $seatInfo = session('seat_info');
+        if (empty($seatInfo)) {
+            return response()->json(['error' => 'Missing required parameters.'], 400);
+        }
+
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $uniqueToken = Str::uuid();
+        $client = new Client();
+        $responses = [];
+
+        foreach ($seatInfo['seatList'] as $ticketId => $seat) {
+            try {
+                // Gọi API cho từng ghế
+                $response = $client->post($this->route_url . '/v2/agent/train/release_seat', [
+                    'headers' => [
+                        'Postman-Token' => (string) $uniqueToken,
+                        'cache-control' => 'no-cache',
+                        'Authorization' => 'Bearer ' . $token,
+                        'Content-Type' => 'application/x-www-form-urlencoded',
+                    ],
+                    'form_params' => [
+                        "ticket_id" => $ticketId,
+                        "pickup_date" => $seat['pickupDateCode'],
+                        "booking_code" => $seat['bookingCode'],
+                        "direction" => "0",
+                        "train_id" =>  $seat['trainId'],
+                        "physical_train_id" => $seat['physicalTrainId'],
+                        "physical_carriage_id" => $seat['physicalCarriageId'],
+                        "physical_seat_id" => $seat['physicalSeatId'],
+                    ],
+                ]);
+                $responseBody = json_decode($response->getBody(), true);
+                $responses[] = [
+                    'seat' => $seat['fullCode'],
+                    'booking_code' => $seat['bookingCode'],
+                    'response' => $responseBody['data'],
+                ];
+            } catch (\Exception $e) {
+                $responses[] = [
+                    'seat' => $seat['fullCode'],
+                    'error' => $e->getMessage(),
+                ];
+            }
+        }
+        session()->forget("seat_info");
+        return [
+            'status' => 'success',
+            'data' => $responses
+        ];
+    }
+
     public function getInfoTrainBookings($order_code)
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
@@ -593,80 +714,7 @@ class BookingController extends Controller
                 'Authorization' => "Bearer $token",
             ]
         ]);
-
-        $data = json_decode($response->getBody(), true);
-        return $data['order_info'];
-    }
-    // POST Lock Seat
-    public function lockSeat(Request $request)
-    {
-        $seat = $request->input("seat");
-        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        $client = new Client();
-        $uniqueToken = Str::uuid();
-        try {
-            // Gọi API cho từng ghế
-            $response = $client->post("{$this->route_url}/v2/agent/train/lock_seat", [
-                'headers' => [
-                    'Authorization' => "Bearer $token",
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                    'cache-control' => 'no-cache',
-                    'Postman-Token' => (string) $uniqueToken,
-                ],
-                'form_params' => [
-                    'ticket_id' => (int) $seat['ticketId'],
-                    'pickup_date' => (int) $seat['pickupDateCode'],
-                    'booking_code' => $seat['bookingCode'],
-                    'direction' => '0',
-                    'train_id' => (int) $seat['trainId'],
-                    'physical_train_id' => (int) $seat['physicalTrainId'],
-                    'physical_carriage_id' => (int) $seat['physicalCarriageId'],
-                    'physical_seat_id' => (int) $seat['physicalSeatId'],
-                ],
-            ]);
-
-            $responseLock = json_decode($response->getBody(), true);
-
-            return (!empty($responseLock['message']) && $responseLock['message'] === "success")
-                ? response()->json($responseLock['data'])
-                : response()->json(['error' => $responseLock['message'] ?? 'Unknown error'], 400);
-        } catch (\Exception $e) {
-            return ['error' => $e->getMessage()];
-        }
-    }
-    // POST Release Seat
-    public function releaseSeat(Request $request)
-    {
-        $seat = $request->input("seat");
-        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        $client = new Client();
-        $uniqueToken = Str::uuid();
-        try {
-            // Gọi API cho từng ghế
-            $response = $client->post("{$this->route_url}/v2/agent/train/release_seat", [
-                'headers' => [
-                    'Authorization' => "Bearer $token",
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                    'cache-control' => 'no-cache',
-                    'Postman-Token' => (string) $uniqueToken,
-                ],
-                'form_params' => [
-                    'ticket_id' => (int) $seat['ticketId'],
-                    'booking_code' => $seat['bookingCode'],
-                    'train_id' => (int) $seat['trainId'],
-                    'physical_train_id' => (int) $seat['physicalTrainId'],
-                    'physical_carriage_id' => (int) $seat['physicalCarriageId'],
-                    'physical_seat_id' => (int) $seat['physicalSeatId'],
-                ],
-            ]);
-
-            $responseBody = json_decode($response->getBody(), true);
-            return !empty($responseBody['message']) && $responseBody['message'] === "success"
-                ? response()->json($responseBody['data'])
-                : response()->json(['error' => $responseBody['message'] ?? 'Unknown error'], 400);
-        } catch (\Exception $e) {
-            return ['error' => $e->getMessage()];
-        }
+        return json_decode($response->getBody(), true);
     }
 
     public function getDiscountSeat(Request $request)
@@ -803,7 +851,7 @@ class BookingController extends Controller
 
     public function updateBookingTrainStatus(Request $request)
     {
-        $check_memo = $request->order_code; // truyền vào order_code
+        $check_memo =  $request->order_code; // truyền vào order_code
         $check_type = "deposit";    // chỉ lấy giao dịch nhận
         $check_date = Carbon::now()->format('d/m/Y'); // Lấy giao dịch trong ngày hôm nay
 
@@ -821,10 +869,10 @@ class BookingController extends Controller
         if ($status == $statusConfig['cancel']) {
             $this->releaseBooking($orderCode);
             $booking = Booking::where('order_code', $orderCode)->first();
-            if ($booking) {
-                $data = $this->getInfoBookingsTrain($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
-            }
+            // if ($booking) {
+            //     $data = $this->getInfoBookingsTrain($booking->booking_code);
+            //     Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
+            // }
             return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ
@@ -855,7 +903,7 @@ class BookingController extends Controller
                         $booking->code = $paymentBooking['orders'][0]['code'];
                         $booking->status = $statusConfig['paid'];
                         $booking->save();
-                        $data = $this->getInfoTrainBookings($booking->booking_code);
+                        $data = $this->getInfoTrainBookings($booking->code);
                         Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
 
                         return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);

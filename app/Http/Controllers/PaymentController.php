@@ -11,7 +11,11 @@ class PaymentController extends Controller
 {
     public function showPaymentPage()
     {
-        $bookingData = json_decode(session('info_booking')['data']);
+        if (session('info_booking') == null) {
+            return redirect()->back();
+        }
+
+        $dataSeat = json_decode(session('info_booking')['data'], true);
         // Trả về view `payments.payment`
         $response = Http::post('https://api.vietqr.io/v2/generate', [
             'accountNo' => "0021000337309",
@@ -33,7 +37,7 @@ class PaymentController extends Controller
             'qr_code' => $qr_code,
         ]);
 
-        return view('payment.payment', compact('bookingData', 'qr_code'));
+        return view('payment.payment', compact('dataSeat', 'qr_code'));
     }
 
     public function showPaymentTrainPage()
@@ -66,6 +70,7 @@ class PaymentController extends Controller
 
     public function showPaymentResult($order_code)
     {
+        session()->forget('train_booking');
         $infoBooking = Booking::where(['order_code' => $order_code])->first();
         return view('payment.payment-result', compact('infoBooking'));
     }

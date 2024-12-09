@@ -5,13 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\View\View;
 use App\Helpers\helpers;
 use App\Models\Banner;
-use Carbon\Carbon;
-use Illuminate\Routing\Route;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\BlogPostModel;
 use App\Models\Slider;
@@ -338,8 +333,8 @@ class RouteController extends Controller
         $urlCancel = $this->main_url . "/v3/cancellation/policy?trip_code=" . $tripCode;
         $urlPolicy = $this->main_url . "/v3/company_policy/config_detail?seat_template_id=" . $seatTemplateMap . "&trip_code=" . $tripCode;
 
-        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
-        $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 60 * 60 * 24 * 60, false, true); // Cache 60 Ngày
+        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 259200, false, true); // Cache 3 Ngày
+        $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 259200, false, true); // Cache 3 Ngày
 
         return response()->json([
             "message" => "success",
@@ -428,7 +423,7 @@ class RouteController extends Controller
             }
         }
 
-        // Get chu thich
+        // Get chú thích ghế
         if (isset($seatMap['stage_fares'])) {
             $idFrom = explode('|', $seatMap['from_area'])[0];
             $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
@@ -445,8 +440,9 @@ class RouteController extends Controller
                 'allSeatData' => json_encode($allSeatData),
                 'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
                 "pickupPoints" => $seatMap['pickup_points'] ?? [],
-                "transferPoints" => $seatMap['transfer_points_at_arrive'] ?? [],
+                "transferPoints" => $seatMap['transfer_points'] ?? [],
                 "dropOffPoints" => $seatMap['drop_off_points_at_arrive'] ?? [],
+                "transferArrivePoints" => $seatMap['transfer_points_at_arrive'] ?? [],
                 "seatMap" => $seatMap,
                 "seatGroupFare" => $seatGroupFare ?? [],
                 "keyId" => $keyId,
@@ -552,8 +548,7 @@ class RouteController extends Controller
         ], 200);
     }
 
-
-    // TRAIN
+    /* -----------------------  TRAIN FUNC  -------------------------------- */
     public function trainRouteSearch(Request $request)
     {
         $trainTo = $request->query('train_to', '');
@@ -566,7 +561,7 @@ class RouteController extends Controller
         if (!$token) {
             return response()->json(['error' => 'Failed to retrieve token.'], 500);
         }
-        $all_area = $this->getAllRoute($token);
+        $train_area = $this->getAllRoute($token, "train");
         $urlRoute = $this->route_url . '/v2/agent/train/route?from=' . $trainFrom . '&to=' . $trainTo . '&time=' . $dateTo . '&quantity=' . $quantity;
         // Apply filters
         $queryParams = [
@@ -580,7 +575,7 @@ class RouteController extends Controller
             }
         }
 
-        $train_stations_list = collect($all_area['train']->get('train_stations_list'));
+        $train_stations_list = collect($train_area->get('train_stations_list'));
         // Lấy thông tin điểm đón và điểm xả
         $params = (object)([
             'trainFrom' => (object)$train_stations_list->where('station_code', $trainFrom)->first(),
@@ -592,7 +587,7 @@ class RouteController extends Controller
         $list_routes = Helpers::getDataApi($token, $urlRoute);
         // dd($list_routes);
         return view("train.train_search", [
-            "list_areas" => $all_area['bus'],
+            "list_areas" => [],
             "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             'list_routes_train' => $list_routes,
             'list_areas_train' => $train_stations_list,

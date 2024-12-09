@@ -4,23 +4,23 @@ use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\RouteController;
 use App\Http\Controllers\TestController;
-use App\Http\Controllers\TrainController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\admin\BlogController;
 use App\Http\Controllers\BlogControllers;
 use App\Http\Controllers\Auth\InfoController;
 use App\Http\Controllers\Auth\GoogleController;
-use App\Http\Middleware\CheckAuthGoogle;
 use App\Http\Middleware\CheckLoginAdminMiddleware;
 use App\Http\Controllers\admin\AuthAdminController;
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Controllers\admin\UserController;
-use App\Http\Controllers\PaymentResultController;
 use App\Http\Controllers\PaymentController;
 // use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Request;
+
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -93,9 +93,7 @@ Route::prefix('/route-search')->group(function () {
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
     Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
 });
-
-use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Request;
+Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'])->name('bus.list.search');
 
 // Proxy cho file script
 Route::get('/proxy-script', function () {
@@ -137,9 +135,8 @@ Route::get('/proxy-url', function (Request $request) {
     });
 });
 
-
-
-Route::any('/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
+Route::match(['get', 'post'], '/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
+Route::post('/train/release-seat',  [BookingController::class, 'unlockSeat']);
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');

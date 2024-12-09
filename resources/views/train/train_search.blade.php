@@ -248,6 +248,8 @@
             </div>
         </div>
     </div>
+
+    @include('components._modal_warning')
     <!-- Modal cảnh báo -->
     <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
@@ -265,6 +267,25 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal cảnh báo chọn người dùng khác  -->
+    <div class="modal fade" id="modals-warning-choosed" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Thông báo</h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mt-2 mb-2">Ghế đã được chọn rồi. Vui lòng huỷ ghế để chọn lại</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary w-100" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal cảnh báo phải huỷ vé -->
     <div aria-labelledby="modals-duplicate" class="modal fade" id="modals-duplicate" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
@@ -299,6 +320,108 @@
             </div>
         </div>
     </div>
+    @if (session('seat_info'))
+        {{-- Popup show ticker --}}
+        <div class="payment-info">
+            <button class="close-btn border-0" data-bs-target="#modal-cancel-seats" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
+                <span>&times;</span>
+            </button>
+
+            <div class="p-3">
+                <a href="{{ route('booking.train') }}">
+                    <!-- Payment timer -->
+                    <div class="popup_title d-flex align-items-center mb-2">
+                        <div>
+                            <div class="me-2">Thời gian thanh toán còn</div>
+                            <div class="payment-time fw-bold" id="time_train_left">00:00</div>
+                        </div>
+                        <div class="amount">{{ formatCurrency((int) session('seat_info')['total_fare'] * 1000) }}</div>
+                    </div>
+
+                    <!-- Route info -->
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="route-icon me-3">
+                                <i class="fa-solid fa-train"></i>
+                            </div>
+                            <div class="popup_body">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-infomation-2 fw-bold me-2">{{ session('seat_info')['name'] }}</span>
+                                </div>
+                                <div class="text-muted">{{ session('seat_info')['segments']['pickup_time'] }} |
+                                    {{ formatDateTime(session('seat_info')['segments']['pickup_date'], 'd-m-Y') }}</div>
+                            </div>
+                        </div>
+                        <div><i class="fa fa-chevron-right transition-all"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    @endif
+    {{-- {{ dd(session('train_booking'))}} --}}
+
+    @if (session('train_booking'))
+        {{-- Popup show ticker --}}
+        <div class="payment-info">
+            <button class="close-btn border-0" data-bs-target="#modal-cancel-seats" data-bs-toggle="modal" id="btn_close_popup_ticker" type="button">
+                <span>&times;</span>
+            </button>
+
+            <div class="p-3">
+                <a href="{{ route('payment.train') }}">
+                    <!-- Payment timer -->
+                    <div class="popup_title d-flex align-items-center mb-2">
+                        <div>
+                            <div class="me-2">Thời gian thanh toán còn</div>
+                            <div class="payment-time fw-bold" id="timer">00:00</div>
+                        </div>
+                        <div class="amount">{{ formatCurrency((int) session('train_booking')['order_price']) }}</div>
+                    </div>
+
+                    <!-- Route info -->
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div class="route-icon me-3">
+                                <i class="fa-solid fa-train"></i>
+                            </div>
+                            <div class="popup_body">
+                                <div class="d-flex align-items-center">
+                                    <span class="text-infomation-2 fw-bold me-2">{{ session('train_booking')['data_order']['name'] }}</span>
+                                </div>
+                                <div class="text-muted">{{ session('train_booking')['data_order']['data']['segments']['pickup_time'] }} |
+                                    {{ formatDateTime(session('train_booking')['data_order']['data']['segments']['pickup_date'], 'd-m-Y') }}</div>
+                            </div>
+                        </div>
+                        <div><i class="fa fa-chevron-right transition-all"></i></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    @endif
+    @if (session('seat_info') || session('train_booking'))
+        {{-- Modal thông báo huỷ --}}
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modal-cancel-seats" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content p-2">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Cảnh báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">
+                            Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay tiếp tục thanh toán để hoàn tất đặt vé.
+                            {!! session('train_booking') ? '<br><b>(Vé tàu chưa hỗ trợ huỷ vé trực tuyến vui lòng huỷ vé tại ga tàu)</b>' : '' !!}
+                        </div>
+                        <div class="d-flex ">
+                            <button class="btn btn-secondary w-100 mx-1" id="#btn-cancel-seats" onclick="cancelProcess(this, '{{ session('seat_info') ? 'booking' : 'payment' }}')"
+                                type="button">Hủy đơn hàng</button>
+                            <a class="w-100 mx-1" href="{{ session('seat_info') ? route('booking.train') : route('payment.train') }}">
+                                <button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
 
 @push('page-scripts')
@@ -327,6 +450,8 @@
     <script src="{{ asset('js/search_component.js') }}"></script>
 
     <script>
+        localStorage.removeItem('listSeatChoosed');
+
         function resetSelectedSeatStore() {
             const userData = JSON.parse(localStorage.getItem('selectedUser'));
 
@@ -337,7 +462,6 @@
                     }
                 });
                 localStorage.setItem('selectedUser', JSON.stringify(userData));
-                // console.log('Đã cập nhật dữ liệu:', userData);
             } else {
                 console.log('Không tìm thấy dữ liệu trong localStorage.');
             }
@@ -389,6 +513,28 @@
         });
         //
         $(document).ready(function() {
+            // Show/Hide collapse seats template
+            $('.ticket-step-collapse').on('shown.bs.collapse', function() {
+                let targetId = $(this).attr('id');
+                $(this).find(".wrap-coupon-train").removeClass('active');
+                let button = $('button[data-bs-target="#' + targetId + '"]')[0];
+                button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
+                handleRenderTypeUser($(this).find(".container-list-user-chooose"));
+                resetSelectedSeatStore();
+            });
+
+            $('.ticket-step-collapse').on('hidden.bs.collapse', function() {
+                let targetId = $(this).attr('id');
+                let button = $('button[data-bs-target="#' + targetId + '"]')[0];
+                $('.right-total-train').text("");
+                $('.left-seat-train').text("");
+                $('.right-total-amount-train').addClass('d-none');
+                $(this).find(".container-list-user-chooose").empty(); // Xóa danh sách cũ
+
+                let listSeatChoosed = {};
+                localStorage.removeItem('listSeatChoosed');
+                button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
+            });
             // Sắp xếp
             const radioWrappers = $('.radio-wrapper');
             radioWrappers.on('click', function() {
@@ -455,7 +601,6 @@
 
             // action select train
             $(document).on('click', '.coupon-container-train .wrap-coupon-train', function() {
-                // localStorage.removeItem('listSeatChoosed');
                 let carriage = $(this);
                 $(".wrap-coupon-train").removeClass('active');
                 carriage.addClass('active');
@@ -465,7 +610,7 @@
                 let carriageType = carriage.data('carriage-type-app') ?? 0;
 
                 let carriageId = carriage.data('physical-carriage-id');
-                console.log(trainId, carriageId);
+                // console.log(trainId, carriageId);
 
                 // Tìm phần tử không có `data-carriage-number` và đặt trạng thái active
                 const itemNotData = $(`.item-user-choose:not([data-carriage-number])`).first();
@@ -496,13 +641,8 @@
         });
 
         function loadSeatMap(trainId, carriageNumber, carriageType, carriageName, carriageId) {
-            $(`.card-body-train #template-seat-${trainId}`).html(`
-                    <div class="d-flex w-100 h-100 justify-content-center align-items-center">
-                        <div class="spinner-grow" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                `);
+            let cardBodyTrainEl = $(`.ticket-step-collapse.collapse.show`).find(`.card-body-train .container-steps-train`);
+            cardBodyTrainEl.html("");
             // /api/info/tau-hoa/seat-map
             $.ajax({
                 url: `/api/info/tau-hoa/seat-map?carriage_number=${carriageNumber}&carriage_type_app=${carriageType}&carriage_name_app=${carriageName}`,
@@ -512,18 +652,34 @@
                     carriageId,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
+                beforeSend: function() {
+                    cardBodyTrainEl.html(`
+                        <div class="d-flex w-100 h-100 justify-content-center align-items-center">
+                            <div class="spinner-grow" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    `);
+                },
                 success: function(response) {
-                    $(`.card-body-train #template-seat-${trainId}`).html(response.dataHTML);
+                    cardBodyTrainEl.html(response.dataHTML);
                     // Add tooltips
                     $(`.card-body-train #template-seat-${trainId} [data-bs-toggle="tooltip"]`).each(function() {
                         new bootstrap.Tooltip(this);
                     });
+                    // Load map seat active theo ul item active
+                    const activeUserItems = $(`.item-user-choose[data-carriage-id=${carriageId}]`);
+                    if (activeUserItems.length > 0) {
+                        activeUserItems.each(function() {
+                            let activeUserItem = $(this);
+                            let seat = cardBodyTrainEl.find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
+                            if (activeUserItem.hasClass('active')) {
+                                seat.addClass('active');
+                                scrollToElement(seat);
+                            }
+                            seat.find('.seat-container').addClass('seat-selected');
+                        });
 
-                    const activeUserItem = $('.item-user-choose.active');
-                    if (activeUserItem) {
-                        let seat = $(`.card-body-train #template-seat-${trainId}`).find(`.seat[data-ticket-id=${activeUserItem.attr("data-ticket-id")}]`);
-                        seat.addClass('active');
-                        seat.find('.seat-container').addClass('seat-selected');
                     }
                 },
                 error: function(xhr, status, error) {
@@ -578,35 +734,10 @@
         var listRoutesTrain = @json($list_routes_train),
             route_update_train = '{{ route('route.sort.train') }}';
 
-        // Train item func
         function toggleCollapse(button) {
             let targetSelector = button.getAttribute('data-bs-target');
-            let $currentCollapse = $(targetSelector);
-            // Chon chuyen
-            if (targetSelector.includes('ticket-step-collapse')) {
-                $currentCollapse.on('shown.bs.collapse', function() {
-                    button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
-                    let containerList = $currentCollapse.find(".container-list-user-chooose");
-                    // console.log(containerList);
-                    resetSelectedSeatStore();
-                    handleRenderTypeUser(containerList);
-                });
-                $currentCollapse.on('hidden.bs.collapse', function() {
-                    $('.right-total-train').text("");
-                    $('.left-seat-train').text("");
-                    $('.right-total-amount-train').addClass('d-none');
-
-                    const container = $('.container-list-user-chooose');
-                    container.empty(); // Xóa danh sách cũ
-
-                    let listSeatChoosed = {};
-                    localStorage.removeItem('listSeatChoosed');
-                    button.innerHTML = `<span class="text-chooseeTrip">Chọn chuyến</span>`;
-                });
-            }
-
-            $('.collapse.show').not($currentCollapse).collapse('hide');
-            $currentCollapse.collapse('toggle');
+            $('.ticket-step-collapse.collapse.show').not($(targetSelector)).collapse('hide');
+            $(targetSelector).collapse('toggle');
         }
 
         let dataSeat = {};
@@ -614,6 +745,10 @@
         // Submit form data
         function navigateStep(direction, key) {
             let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
+            let countdownBookingTrain = JSON.parse(localStorage.getItem('t_b_train'));
+            let countdownPaymentTrain = JSON.parse(localStorage.getItem('t_p_train'));
+            let isBooking = {{ count(session('seat_info') ?? []) }};
+            let isPayment = {{ count(session('train_booking') ?? []) }};
             const selectedSeats = Object.keys(listSeatChoosed);
 
             // Hiển thị cảnh báo nếu không có ghế nào được chọn
@@ -621,6 +756,12 @@
                 $('#modals-warning-min').modal('show');
                 return; // Dừng nếu không có ghế nào được chọn
             }
+
+            if ((countdownBookingTrain && isBooking > 0) || (countdownPaymentTrain && isPayment > 0)) {
+                $('#modal-cancel-seats').modal('show');
+                return;
+            }
+
             let carriages = $(`#item-train-${key}`).data('carriages');
             let segments = $(`#item-train-${key}`).data('segments');
             let name = $(`#item-train-${key}`).data('train-name');
@@ -661,8 +802,6 @@
                 name: '_token',
                 value: csrfToken
             }));
-            // console.log("tripCode: ", dataSeat);
-            // localStorage.removeItem('listSeatChoosed');
             form.appendTo('body').submit();
         }
 
@@ -691,7 +830,6 @@
         }
         // Hàm định dạng tiền
         function formatCurrency(amount) {
-            // Định dạng số với hai chữ số thập phân và dấu phẩy phân cách hàng nghìn
             return amount.toLocaleString('vi-VN', {
                 style: 'decimal',
                 minimumFractionDigits: 3,
@@ -729,7 +867,12 @@
             const startPoint = localStorage.getItem("train_select_from");
             const endPoint = localStorage.getItem("train_select_to");
 
+            const warpSeatItem = seatItem.closest(".seat");
             if (seatItem.hasClass('seat-selected')) {
+                if (!warpSeatItem.hasClass('active')) {
+                    $('#modals-warning-choosed').modal('show');
+                    return;
+                }
                 delete listSeatChoosed[ticketId];
                 seatItem.removeClass('seat-selected');
                 localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
@@ -753,38 +896,6 @@
                 activeItem.find('.seat-info-status').text(`Chưa chọn ghế`);
                 activeItem.find('.carriage-info').hide();
                 localStorage.setItem('selectedUser', JSON.stringify(userPresent));
-                // Cannot delete this func
-                // const seatData = {
-                //     ticketId: ticketId,
-                //     bookingCode: bookingCode,
-                //     trainId,
-                //     physicalSeatId: physicalSeatId,
-                //     physicalCarriageId: physicalCarriageId,
-                //     physicalTrainId
-                // };
-                // $.ajax({
-                //     url: `/api/booking/release-seat`,
-                //     type: 'POST',
-                //     data: {
-                //         seat: seatData,
-                //         _token: $('meta[name="csrf-token"]').attr('content')
-                //     },
-                //     success: function(response) {
-                //         if (response.error) {
-                //             alert('Đã xảy ra lỗi: ' + response.error);
-                //         }
-                //         if (response.lockSeat.status !== 1) {
-                //             alert("Huỷ khoá ghế bị lỗi, Vui lòng liên hệ hỗ trợ");
-                //         } else {
-                //             console.log(response);
-                //             delete listSeatChoosed[seatCode];
-                //             seatItem.removeClass('seat-selected');
-                //         }
-                //     },
-                //     error: function(xhr, status, error) {
-                //         alert('Đã xảy ra lỗi: ' + error);
-                //     }
-                // });
 
             } else {
                 if (Object.keys(listSeatChoosed).length < $('.item-user-choose').length) {
@@ -853,7 +964,6 @@
                                     localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
                                     updateTotalAndSeats();
 
-                                    // // console.log(listSeatChoosed);
                                     const currentIndex = $('.item-user-choose.active').data('user-index');
                                     const currentUser = $('.item-user-choose.active').data('user-key');
 
@@ -868,9 +978,7 @@
                                         userPresent[currentUser].selectedSeat.push(newSeat);
                                     }
                                     // Lưu ghế đã chọn vào `userPresent`
-                                    // console.log(userPresent);
                                     const activeItem = $(`.item-user-choose[data-user-key="${currentUser}"][data-user-index="${currentIndex}"]`);
-                                    console.log("Full code", fullCode);
                                     // Set data reload page
                                     activeItem.attr('data-ticket-id', ticketId);
                                     activeItem.attr('data-train-id', trainId);
@@ -890,12 +998,23 @@
                                     if (nextIndex < $('.item-user-choose').length) {
                                         // Nếu có người tiếp theo, chuyển active sang người đó
                                         $('.item-user-choose').removeClass('active');
-                                        $('.item-user-choose').eq(nextIndex).addClass('active');
-                                        changeActiveSeat($('.item-user-choose').eq(nextIndex));
+                                        const nextActiveItem = $('.item-user-choose').eq(nextIndex);
+
+                                        nextActiveItem.addClass('active');
+                                        changeActiveSeat(nextActiveItem);
+                                        // Load bảng ghế cho người dùng tiếp theo nếu người dùng đó đã chọn ghế
+                                        if (nextActiveItem.attr("data-carriage-id") && nextActiveItem.attr("data-carriage-id") != physicalCarriageId) {
+                                            $(".wrap-coupon-train").removeClass('active');
+                                            $(`.wrap-coupon-train[data-carriage-number=${nextActiveItem.attr('data-carriage-number')}]`).addClass('active');
+                                            loadSeatMap(nextActiveItem.attr('data-train-id'),
+                                                nextActiveItem.attr('data-carriage-number'),
+                                                nextActiveItem.attr('data-carriage-type'),
+                                                nextActiveItem.attr('data-carriage-name'),
+                                                nextActiveItem.attr('data-carriage-id'));
+                                        }
                                     } else {
-                                        // Trường hợp nhảy đến người cuối cùng
+                                        // Trường hợp nhảy đến người cuối cùng (Optional)
                                     }
-                                    // console.log(`Ghế ${seatCode} đã được chọn cho user: ${currentUser}`);
                                 }
                             },
                             error: function(xhr, status, error) {
@@ -935,9 +1054,9 @@
             }
         }
 
-        function handleRenderTypeUser(selector = $(".container-list-user-chooose")) {
-            const container = selector;
-            container.empty(); // Xóa danh sách cũ
+        function handleRenderTypeUser(selector) {
+            let htmlText = "";
+            selector.empty(); // Xóa danh sách cũ
             for (const key in userPresent) {
                 if (!userPresent[key].selectedSeat) {
                     userPresent[key].selectedSeat = []; // Dữ liệu ghế ban đầu
@@ -947,7 +1066,7 @@
                 for (let index = 0; index < userType.valuePrefix; index++) {
                     let count = index + 1;
                     const dataHTML = `
-                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose mt-4"
+                    <li class="list-group-item d-flex justify-content-between align-items-start item-user-choose"
                         data-user-index="${index}"
                         data-user-key="${key}"
                         data-number-type="${userType.numberType}-${count}"
@@ -959,11 +1078,13 @@
                         </div>
                         <span class="badge bg-primary rounded-pill carriage-info"></span>
                     </li>`;
-                    selector.append(dataHTML);
+                    htmlText += dataHTML;
                 }
             }
+            selector.prepend(htmlText);
             selector.find('.item-user-choose').first().addClass('active');
         }
+
         // onClick in item user type
         $('.container-list-user-chooose').on('click', '.item-user-choose', function() {
             // Cập nhật trạng thái active
@@ -974,13 +1095,18 @@
             let carriageTypeApp = $(this).attr('data-carriage-type');
             let carriageNameApp = $(this).attr('data-carriage-name');
             let physicalCarriageId = $(this).attr('data-carriage-id');
+            let wrapStepEl = $(this).closest('.row.wrap-route-train').find(".wrap-steps-train");
+            let bodyTrainEl = wrapStepEl.closest('.card-body-train');
 
             if (carriageNumber && carriageTypeApp && carriageNameApp && physicalCarriageId) {
-                if ($(".wrap-steps-train").attr('data-carriage-number') != carriageNumber) {
-                    $(".wrap-coupon-train").removeClass('active');
-                    $(`.wrap-coupon-train[data-carriage-number=${carriageNumber}]`).addClass('active');
+                if (wrapStepEl.attr('data-carriage-number') != carriageNumber) {
+                    bodyTrainEl.find(`.wrap-coupon-train`).removeClass('active');
+                    bodyTrainEl.find(`.wrap-coupon-train[data-carriage-number=${carriageNumber}]`).addClass('active');
                     loadSeatMap(trainId, carriageNumber, carriageTypeApp, carriageNameApp, physicalCarriageId);
                 }
+                // Cuộn đến element
+                var activeElement = bodyTrainEl.find('.wrap-coupon-train.active')[0];
+                scrollToElement(activeElement);
                 changeActiveSeat($(this));
             }
         });
@@ -991,6 +1117,16 @@
             let seat = $(".wrap-steps-train").find(`.seat[data-ticket-id="${ticketId}"]`);
             seat.addClass('active');
             seat.find('.seat-container').addClass('seat-selected');
+            scrollToElement(seat);
+        }
+        // Scroll to element
+        function scrollToElement(element, blockPosition = 'center') {
+            if (element.length > 0) {
+                element[0].scrollIntoView({
+                    behavior: 'smooth',
+                    block: blockPosition
+                });
+            }
         }
     </script>
 

@@ -406,6 +406,85 @@
             </div>
         </div>
     </div>
+    @if (session('info_booking'))
+    {{-- Modal thông báo đang có ticker --}}
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="d-flex flex-column position-relative">
+                    <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                    <div class="label-warning fw-bold">Bạn đang có vé chờ thanh toán!</div>
+                    <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn đặt vé mới thì phải thanh toán để hoàn tất đặt vé hoặc hủy vé cũ.</div>
+                   <div class="d-flex ">
+                        <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{session('order_code')}}')" type="button">Hủy đơn hàng</button>
+                        <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Modal thông báo hủy ticker --}}
+    <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="d-flex flex-column position-relative">
+                    <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                    <div class="label-warning fw-bold">Hủy vé đang chờ thanh toán?</div>
+                    <div class="conent-warning mt-2 mb-2 p-2">Chúng tôi vẫn đang giữ vé cho bạn. Bạn muốn hủy vé đang giữ hay thanh toán để hoàn tất đặt vé.</div>
+                   <div class="d-flex ">
+                        <button class="btn btn-secondary w-100 mx-1 btn_payment_cancel" onclick="handelChangeTicker('{{session('order_code')}}')" type="button">Hủy đơn hàng</button>
+                        <a href="{{ route('payment') }}" class="w-100 mx-1"><button class="btn btn-warning w-100" data-bs-dismiss="modal" type="button">Tiến hành thanh toán</button></a>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- Popup show ticker --}}
+    <div class="payment-info">
+        <button type="button" class="close-btn border-0" id="btn_close_popup_ticker"
+        {{-- onclick="this.parentElement.style.display='none';" --}}
+        >
+            <span>&times;</span>
+        </button>
+
+        <div class="p-3">
+            <a href="{{ route('payment') }}">
+                <!-- Payment timer -->
+                <div class="popup_title d-flex align-items-center mb-2">
+                    <div>
+                        <div class="me-2">Thời gian thanh toán còn</div>
+                        <div class="payment-time fw-bold"><span id="timer">10:00</span></div>
+                    </div>
+                    <div class="amount">{{ formatCurrency(session('info_booking')['price']) }}</div>
+                </div>
+
+                <!-- Route info -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <div class="route-icon me-3">
+                            <i class="fa-solid fa-bus-simple"></i>
+                        </div>
+                        <div class="popup_body">
+                            @php
+                                $data = json_decode(session('info_booking')['data'], true);
+                            @endphp
+                            <div class="d-flex align-items-center">
+                                <span class="text-infomation fw-bold me-2" title="{{$data['seatInfo']['pickup']}}">{{$data['seatInfo']['pickup']}}</span>
+                                <span>→</span>
+                                <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                            </div>
+
+                            <div class="text-muted">
+                                {{ $data['selectedPickupPoint']['real_time'] }}
+                            </div>
+                        </div>
+                    </div>
+                    <div><i class="fa fa-chevron-right transition-all"></i></div>
+                </div>
+            </a>
+        </div>
+    </div>
+    @endif
 @endsection
 
 @push('page-scripts')
@@ -414,6 +493,50 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
+        $("#check_session").click(() => {
+            const session_info = @json(session('info_booking', null));
+
+            if (session_info) {
+                console.log('Có session_info:', session_info);
+                $(`#modals_confirm_ticker`).modal('show');
+            } else {
+                console.log('Không có session');
+            }
+        })
+        function handelChangeTicker (order_code) {
+            $('.btn_payment_cancel').attr('disabled', true).html(`
+                <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+            </svg>
+            `);
+            fetch('{{ route('booking.update') }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    status: '{{ config('apps.common.status_booking.cancel') }}',
+                    order_code: order_code
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.code == 200) {
+                    localStorage.removeItem("countdownEndTime");
+                    $('#bus_search').click();
+                    $('.btn_payment_cancel').attr('disabled', false).text('Hủy đơn hàng');
+                    $('.payment-info').css('display', 'none');
+                    $('#modals_cancel_ticker').modal('hide');
+                } else {
+                    console.info(data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+        $("#btn_close_popup_ticker").on("click", function(){
+            $(`#modals_cancel_ticker`).modal('show');
+        })
         // data load search component
         // list data areas
         const busCities = @json($list_areas ?? []);
@@ -693,6 +816,18 @@
         });
 
         $(document).ready(function() {
+            // Set data by textarea
+            $(".right-filter").on('input', '.transfer-address', function() {
+                const textareaEl = $(this);
+                const newValue = textareaEl.val();
+                const radioInput = textareaEl.closest('.form-check').find('.radio-point');
+                radioInput.attr('data-name', newValue);
+                if (textareaEl.val().trim()) {
+                    textareaEl.removeClass('is-invalid');
+                    textareaEl.next('.invalid-feedback').remove();
+                }
+            });
+
             // Click popup gg map by lat & lon
             $('.list-distance-item').on('click', function() {
                 const lat = $(this).data('map-lat');
@@ -874,12 +1009,13 @@
                                     const seatGroups = $(this).data('seat-groups');
 
                                     if (seatGroups && seatGroups.length > 0) {
-                                        $(".right-steps-content").off("click", ".right-group-chosen").on("click", ".right-group-chosen", function() {
-                                            const modalId = $(this).closest(".modal").attr("id");
-                                            const $ul = $(`#${modalId} .list-group`);
-                                            $ul.find(".right-group-chosen").removeClass("active");
-                                            $(this).addClass("active");
-                                        });
+                                        $(".right-steps-content").off("click", ".right-group-chosen").on("click", ".right-group-chosen",
+                                            function() {
+                                                const modalId = $(this).closest(".modal").attr("id");
+                                                const $ul = $(`#${modalId} .list-group`);
+                                                $ul.find(".right-group-chosen").removeClass("active");
+                                                $(this).addClass("active");
+                                            });
 
                                         $(".right-steps-content").off("click", ".btn-close-group").on("click", ".btn-close-group", function() {
                                             elThumb.removeClass("seat-selected");
@@ -887,26 +1023,27 @@
                                         });
 
                                         // Sự kiện click vào nút "Xác nhận"
-                                        $(".right-steps-content").off("click", ".btn-confirm-seat").on("click", ".btn-confirm-seat", function() {
-                                            // Xác định modal hiện tại từ `id`
-                                            elThumb.addClass("seat-selected");
-                                            const modalId = $(this).closest(".modal").attr("id");
-                                            const activeItem = $(`#${modalId} .right-group-chosen.active`);
+                                        $(".right-steps-content").off("click", ".btn-confirm-seat").on("click", ".btn-confirm-seat",
+                                            function() {
+                                                // Xác định modal hiện tại từ `id`
+                                                elThumb.addClass("seat-selected");
+                                                const modalId = $(this).closest(".modal").attr("id");
+                                                const activeItem = $(`#${modalId} .right-group-chosen.active`);
 
-                                            if (activeItem.length > 0) {
-                                                const selectedCode = activeItem.data("code");
-                                                const selectedFare = activeItem.data("fare");
-                                                proxies[keyId][seatCode] = {
-                                                    fullCode: `${fullCode}|${selectedCode}`,
-                                                    fareSeat: selectedFare,
-                                                    seatCode: seatCode,
-                                                };
-                                                console.log(proxies[keyId]);
-                                                $(this).closest(".modal").modal('hide');
-                                            } else {
-                                                alert("Vui lòng chọn một mục trước khi xác nhận!");
-                                            }
-                                        });
+                                                if (activeItem.length > 0) {
+                                                    const selectedCode = activeItem.data("code");
+                                                    const selectedFare = activeItem.data("fare");
+                                                    proxies[keyId][seatCode] = {
+                                                        fullCode: `${fullCode}|${selectedCode}`,
+                                                        fareSeat: selectedFare,
+                                                        seatCode: seatCode,
+                                                    };
+                                                    console.log(proxies[keyId]);
+                                                    $(this).closest(".modal").modal('hide');
+                                                } else {
+                                                    alert("Vui lòng chọn một mục trước khi xác nhận!");
+                                                }
+                                            });
                                     } else {
                                         elThumb.toggleClass("seat-selected");
                                         if (elThumb.hasClass("seat-selected")) {
@@ -937,7 +1074,16 @@
                                 }
                             });
 
-                            $(`#item-bus-${keyId} .confirm-step`).on("click", function() {
+                            $(`#item-bus-${keyId} .confirm-step`).on("click", function(e) {
+                                const session_info = @json(session('info_booking', null));
+
+                                if (session_info) {
+                                    $(`#modals_cancel_ticker`).modal('show');
+                                    return false;
+                                } else {
+                                    console.log('Không có session');
+                                }
+
                                 const checkDropElement = $(`input[name='rdioCheckDrop-${keyId}']:checked`);
                                 const checkTransferElement = $(`input[name='rdioCheckTransfer-${keyId}']:checked`);
 
@@ -948,7 +1094,7 @@
                                 const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
                                 const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
-                                const dataSeat = {
+                                let dataSeat = {
                                     trip_code: tripCode,
                                     unchoosable: unchoosable,
                                     seat: fullCodeVal.join(', '),
@@ -956,10 +1102,73 @@
                                         seatList: seats,
                                         totalFare
                                     }),
-                                    pickup: checkDropName,
-                                    pickup_id: checkDropValue,
-                                    drop_off_info: checkTransferName,
-                                    drop_off_point_id: checkTransferValue,
+                                }
+                                const selectedPickupEl = $(`input[name='rdioPickupPoint-${keyId}']:checked`);
+                                const selectedPickupValue = selectedPickupEl.val();
+                                const selectedPickupName = selectedPickupEl.data('name');
+                                const selectedPickupId = selectedPickupEl.attr('id');
+                                const textareaEl = selectedPickupEl.closest('.form-check').find('textarea');
+
+                                if (textareaEl.length && !textareaEl.val().trim()) {
+                                    // Nếu textarea tồn tại và rỗng, báo lỗi
+                                    textareaEl.addClass('is-invalid').focus();
+                                    textareaEl.after('<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>');
+                                    e.preventDefault();
+                                    return;
+                                } else {
+                                    // Xóa lỗi nếu textarea hợp lệ
+                                    textareaEl.removeClass('is-invalid');
+                                    textareaEl.next('.invalid-feedback').remove();
+                                }
+
+                                if (selectedPickupId.includes('Transfer')) {
+                                    //Transfer
+                                    dataSeat = {
+                                        ...dataSeat,
+                                        transfer: selectedPickupName,
+                                        transfer_id: selectedPickupValue,
+                                    };
+                                } else {
+                                    // Pickup
+                                    dataSeat = {
+                                        ...dataSeat,
+                                        pickup: selectedPickupName,
+                                        pickup_id: selectedPickupValue,
+                                    };
+                                }
+
+                                const selectedDropoffEl = $(`input[name='rdioDropoff-${keyId}']:checked`);
+                                const selectedDropValue = selectedDropoffEl.val();
+                                const selectedDropName = selectedDropoffEl.data('name');
+                                const selectedDropId = selectedDropoffEl.attr('id');
+                                const textareaDropEl = selectedDropoffEl.closest('.form-check').find('textarea');
+
+                                if (textareaDropEl.length && !textareaDropEl.val().trim()) {
+                                    // Nếu textarea tồn tại và rỗng, báo lỗi
+                                    textareaDropEl.addClass('is-invalid').focus();
+                                    textareaDropEl.after('<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>');
+                                    e.preventDefault();
+                                    return;
+                                } else {
+                                    // Xóa lỗi nếu textarea hợp lệ
+                                    textareaDropEl.removeClass('is-invalid');
+                                    textareaDropEl.next('.invalid-feedback').remove();
+                                }
+
+                                if (selectedDropId.includes('TransferArrive')) {
+                                    //Transfer arrive
+                                    dataSeat = {
+                                        ...dataSeat,
+                                        drop_off_transfer_info: selectedDropName,
+                                        arrive_transfer_id: selectedDropValue,
+                                    };
+                                } else {
+                                    // Dropoff
+                                    dataSeat = {
+                                        ...dataSeat,
+                                        drop_off_info: selectedDropName,
+                                        drop_off_point_id: selectedDropValue,
+                                    };
                                 }
 
                                 const form = $('<form>', {
@@ -1542,9 +1751,53 @@
                     'src',
                     `https://maps.google.com/maps?width=524&height=500&hl=en&q=${latitude},${longitude}&t=&z=13&ie=UTF8&iwloc=B&output=embed`
                 );
-                container.appendChild(iframe);
+                container.replaceChildren(iframe);
             }
         }
+
+        // Hàm chung để sắp xếp và thay đổi thứ tự
+        function sortItems(selector, value) {
+            let curren_array = $(selector);
+
+            // Nếu giá trị là "3", không thực hiện sắp xếp mà gọi modal
+            if (value == "3") {
+                $('#btn_show_modal_search_address').click();
+                return;
+            }
+
+            // Sắp xếp các phần tử theo data-time
+            curren_array.sort(function (a, b) {
+                let timeA = new Date($(a).attr('data-time'));
+                let timeB = new Date($(b).attr('data-time'));
+                
+                switch (value) {
+                    case "1":
+                        return timeA - timeB; // Sắp xếp từ sớm nhất đến trễ nhất
+                    case "2":
+                        return timeB - timeA; // Sắp xếp từ trễ nhất đến sớm nhất
+                    default:
+                        return 0; // Không thay đổi nếu không có lựa chọn hợp lệ
+                }
+            });
+
+            // Cập nhật thứ tự (order) cho các phần tử sau khi sắp xếp
+            curren_array.each(function (index, e) {
+                $(e).css('order', index);
+            });
+        }
+
+        // Pickup select change
+        $(document).on('change', '#select_pickup', (element) => {            
+            let value = $('#select_pickup').val();
+            sortItems('.item-pick-up', value);  // Gọi hàm sort cho phần tử pickup
+        });
+
+        // Dropoff select change
+        $(document).on('change', '#dropoff_point', (element) => {            
+            let value = $('#dropoff_point').val();
+            sortItems('.item-dropoff', value);  // Gọi hàm sort cho phần tử dropoff
+        });
+
     </script>
     <script src="{{ asset('js/search_component.js') }}"></script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>
