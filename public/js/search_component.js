@@ -146,6 +146,15 @@ var train_select_from = new SlimSelect({
 function saveSelections() {
     localStorage.setItem("bus_select_from", bus_select_from.getSelected());
     localStorage.setItem("bus_select_to", bus_select_to.getSelected());
+    localStorage.setItem(
+        "bus_select_from_name",
+        $("#bus_from_input option:selected").attr("data-name")
+    );
+    localStorage.setItem(
+        "bus_select_to_name",
+        $("#bus_to_input option:selected").attr("data-name")
+    );
+
     busFrom.value = bus_select_from.getSelected();
     busTo.value = bus_select_to.getSelected();
 
@@ -162,7 +171,7 @@ function saveSelections() {
     // set localStorage for date train
     localStorage.setItem("train_date_to", $("#train_date_to").val());
     localStorage.setItem("train_date_from", $("#train_date_from").val());
-    console.log("update");
+    // console.log("update");
 }
 
 // Hàm để khôi phục lựa chọn từ Local Storage
@@ -395,20 +404,6 @@ const vn = {
     firstDay: 1,
 };
 
-function convertToSlug(text) {
-    return text
-        ?.toLowerCase()
-        .replace(/á|à|ả|ã|ạ|â|ấ|ầ|ẩ|ẫ|ậ|ă|ắ|ằ|ẳ|ẵ|ặ/g, "a")
-        .replace(/é|è|ẻ|ẽ|ẹ|ê|ế|ề|ể|ễ|ệ/g, "e")
-        .replace(/i|í|ì|ỉ|ĩ|ị/g, "i")
-        .replace(/ó|ò|ỏ|õ|ọ|ô|ố|ồ|ổ|ỗ|ộ|ơ|ớ|ờ|ở|ỡ|ợ/g, "o")
-        .replace(/ú|ù|ủ|ũ|ụ|ư|ứ|ừ|ử|ữ|ự/g, "u")
-        .replace(/ý|ỳ|ỷ|ỹ|ỵ/g, "y")
-        .replace(/đ/g, "d")
-        .replace(/[^a-z0-9\s]/g, "") // Loại bỏ các ký tự đặc biệt
-        .replace(/\s+/g, "-") // Thay thế khoảng trắng bằng dấu gạch ngang
-        .replace(/-+/g, "-"); // Loại bỏ các dấu gạch ngang thừa
-}
 function getFormattedDate(dayInput) {
     const today = dayInput ? new Date(dayInput) : new Date();
     const dayName = vn.daysShort[today.getDay()];
@@ -591,20 +586,13 @@ $("#bus_search").click(() => {
     var url =
         "/route-search/xe-khach?q=" +
         convertToSlug(busFromPlace) +
-        "-to-" +
+        "-den-" +
         convertToSlug(busToPlace);
     var queryString = $.param(data);
     url += "&" + queryString;
-    // localStorage.setItem("lastSearchURL", url);
     window.location.href = url;
-    // let currentUrl = window.location.href; // Lấy URL hiện tại
-    // let searchString = "/route-search/xe-khach"; // Chuỗi cần kiểm tra
-
-    // if (!currentUrl.includes(searchString)) {
-    //     // let url = searchString;
-    //     window.location.href = url;
-    // }
 });
+
 $("#train_search").click(() => {
     var trainTo = $("#train_to_input").val();
     var trainToPlace = $("#train_to_input option:selected").attr("data-name");

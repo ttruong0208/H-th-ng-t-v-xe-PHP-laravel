@@ -58,7 +58,7 @@
                 <div class="cancellation-policy-period w-100">
                     <div class="cancellation-line w-100" style="background: rgb(241, 0, 0)">
                     </div>
-                    <p class="text-center">{{ 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][1]['fee'] . '%') }}</p>
+                    <p class="text-center">{{ 'Phí huỷ ' . (100 - (int) ($cancelPolicy['detail'][1]['fee'] ?? 0) . '%') }}</p>
                 </div>
             @endif
             <div class="check-point-end">
