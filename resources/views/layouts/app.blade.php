@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
-    
+    <link rel="shortcut icon" href="https://sbaygroup.com/images/logosbaytravel.png" type="image/x-icon">
     <!-- Meta tag cho SEO -->
     <meta name="title" content="Sbay-Travel đưa bạn đi khắp mọi nơi">
     <meta name="description" content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel.">
