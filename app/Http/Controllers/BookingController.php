@@ -16,9 +16,6 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Session;
-
-use function PHPUnit\Framework\isEmpty;
 
 class BookingController extends Controller
 {
@@ -166,7 +163,8 @@ class BookingController extends Controller
             'outbound' => $sessionData['outbound'] ?? null,
             'return' => $sessionData['return'] ?? null,
         ]);
-        // Session::forget('return');
+
+        // dd(session('outbound'));
 
         return view('payment.bookingconfirmation', [
             "seatInfo" => session('outbound')['seatInfo'],
@@ -204,7 +202,7 @@ class BookingController extends Controller
             $dataDecodeTo['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
             $dataDecodeTo['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
         }
-        // chuuyến về 
+        // chuuyến về
         $dataDecodeFrom = json_decode($data_booking['dataFrom'], true);
         if (!isset($data_booking['return_pickup']) && isset($data_booking['return_transfer'])) {
             $dataDecodeFrom['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
@@ -217,8 +215,10 @@ class BookingController extends Controller
             $dataDecodeFrom['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
             $dataDecodeFrom['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
         }
+
         $data_booking['dataTo'] = json_encode($dataDecodeTo);
         $data_booking['dataFrom'] = json_encode($dataDecodeFrom);
+
         $outbound = json_decode($data_booking['dataTo'], true);
         $return = json_decode($data_booking['dataFrom'], true);
         $order_code  = 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4);
@@ -330,7 +330,7 @@ class BookingController extends Controller
             if (!empty(session('dataSeat'))) {
                 $data = [
                     [
-                        // lưu vé đi 
+                        // lưu vé đi
                         'order_code'        => $order_code,
                         'trip_code'         => $outbound['seatInfo']['trip_code'],
                         'user_id'           => Auth::user() ? Auth::id() : null,
@@ -372,7 +372,7 @@ class BookingController extends Controller
             } else {
                 Booking::create(
                     [
-                        // lưu một chiều 
+                        // lưu một chiều
                         'order_code'        => $order_code,
                         'trip_code'         => $outbound['seatInfo']['trip_code'],
                         'user_id'           => Auth::user() ? Auth::id() : null,
@@ -548,9 +548,9 @@ class BookingController extends Controller
 
     private function updateSessionAndRespond($status, $message, $url, $code = 200)
     {
-        Session::forget('dataSeat');
-        Session::forget('return');
-        Session::forget('outbound');
+        session()->forget('dataSeat');
+        session()->forget('return');
+        session()->forget('outbound');
         session()->forget('info_booking');  // Xóa session 'info_booking'
         session(['order_status' => $status]);
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);

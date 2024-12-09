@@ -21,11 +21,11 @@
                 <div class="label color--darkness">Giá vé</div>
                 <div class="text-end">
                     @foreach (session('outbound')['seatData']['seatList'] as $key => $val)
-                        <p class="mb-0 ">{{ formatCurrency($val['fareSeat']) }} x 1</p>
+                        <p class="mb-0 "><span class="badge text-bg-primary">Chuyến đi</span> {{ formatCurrency($val['fareSeat']) }} x 1</p>
                     @endforeach
                     @if(!empty(session('return')))
                         @foreach (session('return')['seatData']['seatList'] as $key => $val)
-                            <p class="mb-0 ">{{ formatCurrency($val['fareSeat']) }} x 1</p>
+                            <p class="mb-0 "><span class="badge text-bg-info">Chuyến về</span> {{ formatCurrency($val['fareSeat']) }} x 1</p>
                         @endforeach
                     @endif
                 </div>
@@ -37,7 +37,7 @@
 @if (session()->has('outbound'))
     <!--Right bottom -->
     <div
-        class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2 mt-2">
+        class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2 mt-2 outbound">
         <div class="d-flex flex-column gap-3 w-100">
             <div class="fw-bold fs-5 mb-0 text-black">Thông tin chuyến đi</div>
             <div class="d-flex flex-column gap-3">
@@ -180,13 +180,13 @@
 @if (session()->has('return'))
     <!--Right bottom -->
     <div
-        class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2 mt-2">
+        class="d-flex justify-content-between bg-white border border-light-subtle rounded-2 w-100 p-3 card-border-radius mb-2 mt-2 return">
         <div class="d-flex flex-column gap-3 w-100">
             <div class="fw-bold fs-5 mb-0 text-black">Thông tin chuyến về</div>
             <div class="d-flex flex-column gap-3">
                 <div class="d-flex flex-column align-items-center bg-white border border-light-subtle rounded-2 w-100">
-                    <div data-bs-toggle="offcanvas" data-bs-target="#tripDetailsRight"
-                        aria-controls="tripDetailsRight"
+                    <div data-bs-toggle="offcanvas" data-bs-target="#tripDetailsRightReturn"
+                        aria-controls="tripDetailsRightReturn"
                         class="d-flex w-100 p-2 gap-3 border-bottom align-items-center justify-content-between pointer">
                         <div class="d-flex align-items-center gap-2">
                             <i class="fa-solid fa-bus-simple p-1"></i>
@@ -228,7 +228,7 @@
                             <div class="d-flex position-relative w-100">
                                 <div class="mx-auto d-grid w-100">
                                     <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas"
-                                        data-bs-target="#changeRight" aria-controls="changeRight">
+                                        data-bs-target="#changeRightReturn" aria-controls="changeRightReturn">
                                         <div class="d-flex flex-column justify-content-between">
                                             <div class="text-nowrap mx-auto text-center">
                                                 <p class="fw-bold mb-0 time-pickup">
@@ -270,7 +270,7 @@
                                     </div>
                                     <!--end row -->
                                     <div class="d-flex pointer d-flex-pointer" data-bs-toggle="offcanvas"
-                                        data-bs-target="#changeRight" aria-controls="changeRight">
+                                        data-bs-target="#changeRightReturn" aria-controls="changeRightReturn">
                                         <div class="d-flex flex-column justify-content-between">
                                             <div class="text-nowrap mx-auto text-center">
                                                 <p class="fw-bold mb-0 time-drop">
@@ -305,7 +305,7 @@
                                             </div>
                                             <div class="d-flex justify-content-center text-nowrap">
                                                 <p class="fw-bold text-primary mb-0" data-bs-toggle="offcanvas"
-                                                    data-bs-target="#changeLeft" aria-controls="changeLeft"
+                                                    data-bs-target="#changeLeftReturn" aria-controls="changeLeftReturn"
                                                     style="font-size: 12px; line-height: 16px; letter-spacing: 0; text-decoration: underline; text-underline-offset: 2px; word-break: normal;">
                                                     Thay đổi</p>
                                             </div>

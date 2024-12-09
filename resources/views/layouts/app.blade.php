@@ -59,6 +59,7 @@
     @if (Request::is('/'))
         @include('layouts.chatbot')
     @endif
+
     @include('layouts.header')
 
     <div class="content" id="main-content">
@@ -79,7 +80,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
     <script src="{{ asset('js/lightbox.min.js') }}"></script>
-    @stack('page-scripts')
     {{-- user account --}}
     <script src="{{ asset('js/frontend/user.js') }}"></script>
     <script>
@@ -97,6 +97,7 @@
                 .replace(/\s+/g, "-") // Thay thế khoảng trắng bằng dấu gạch ngang
                 .replace(/-+/g, "-"); // Loại bỏ các dấu gạch ngang thừa
         }
+
         // Func btn cancel
         function cancelProcess(el, type) {
             var originalButtonText = $(el).html();
@@ -330,6 +331,7 @@
             api.resume();
         });
     </script>
+    @stack('page-scripts')
 </body>
 
 </html>
