@@ -508,21 +508,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        function convertToSlug(text) {
-            return text
-                ?.toLowerCase()
-                .replace(/á|à|ả|ã|ạ|â|ấ|ầ|ẩ|ẫ|ậ|ă|ắ|ằ|ẳ|ẵ|ặ/g, "a")
-                .replace(/é|è|ẻ|ẽ|ẹ|ê|ế|ề|ể|ễ|ệ/g, "e")
-                .replace(/i|í|ì|ỉ|ĩ|ị/g, "i")
-                .replace(/ó|ò|ỏ|õ|ọ|ô|ố|ồ|ổ|ỗ|ộ|ơ|ớ|ờ|ở|ỡ|ợ/g, "o")
-                .replace(/ú|ù|ủ|ũ|ụ|ư|ứ|ừ|ử|ữ|ự/g, "u")
-                .replace(/ý|ỳ|ỷ|ỹ|ỵ/g, "y")
-                .replace(/đ/g, "d")
-                .replace(/[^a-z0-9\s]/g, "") // Loại bỏ các ký tự đặc biệt
-                .replace(/\s+/g, "-") // Thay thế khoảng trắng bằng dấu gạch ngang
-                .replace(/-+/g, "-"); // Loại bỏ các dấu gạch ngang thừa
-        }
-
         $("#check_session").click(() => {
             const session_info = @json(session('info_booking', null));
 
@@ -1601,7 +1586,7 @@
             curren_array.sort(function (a, b) {
                 let timeA = new Date($(a).attr('data-time'));
                 let timeB = new Date($(b).attr('data-time'));
-                
+
                 switch (value) {
                     case "1":
                         return timeA - timeB; // Sắp xếp từ sớm nhất đến trễ nhất
@@ -1619,13 +1604,13 @@
         }
 
         // Pickup select change
-        $(document).on('change', '#select_pickup', (element) => {            
+        $(document).on('change', '#select_pickup', (element) => {
             let value = $('#select_pickup').val();
             sortItems('.item-pick-up', value);  // Gọi hàm sort cho phần tử pickup
         });
 
         // Dropoff select change
-        $(document).on('change', '#dropoff_point', (element) => {            
+        $(document).on('change', '#dropoff_point', (element) => {
             let value = $('#dropoff_point').val();
             sortItems('.item-dropoff', value);  // Gọi hàm sort cho phần tử dropoff
         });
