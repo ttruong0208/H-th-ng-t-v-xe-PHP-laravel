@@ -93,7 +93,7 @@ function formatCurrency(value) {
     return value.toLocaleString("vi-VN", {
         style: "currency",
         currency: "VND",
-    });
+    }).replace(/\s/g, "");
 }
 /*---------------------------------------------------------------- */
 
@@ -111,7 +111,7 @@ $(document).ready(function () {
     //Giờ đi
     $("#fromTime, #toTime").on("input", function () {
         applyFilters();
-        
+
     });
     $(".slider-handle-1, .slider-handle-2").on("click", function () {
         applyFilters();
@@ -402,7 +402,7 @@ $(document).ready(function () {
     }
     function onDrag(event, handle) {
         let clientX;
-    
+
         // Kiểm tra loại sự kiện là `touch` hay `mouse`
         if (event.type === "touchmove" || event.type === "touchstart") {
             if (event.touches && event.touches[0]) {
@@ -411,10 +411,10 @@ $(document).ready(function () {
         } else {
             clientX = event.clientX;
         }
-    
+
         // Kiểm tra nếu `clientX` có giá trị, nếu không thì bỏ qua
         if (clientX === undefined) return;
-    
+
         const sliderRect = slider.getBoundingClientRect();
         const newLeft = Math.min(
             Math.max(0, clientX - sliderRect.left),
@@ -424,7 +424,7 @@ $(document).ready(function () {
         handle.style.left = (valueInHours / max) * 100 + "%";
         updateTrack();
     }
-    
+
     // Kết thúc kéo
     function onDragEnd() {
         document.removeEventListener("mousemove", onMouseMove);
@@ -433,18 +433,18 @@ $(document).ready(function () {
         document.removeEventListener("touchend", onMouseUp);
         applyFilters(); // Gọi bộ lọc sau khi kéo kết thúc
     }
-    
+
     // Xử lý khi chuột hoặc cảm ứng di chuyển
     function onMouseMove(event) {
         onDrag(event, draggingHandle);
     }
-    
+
     // Xử lý khi chuột hoặc cảm ứng nhả
     function onMouseUp(event) {
         onDrag(event, draggingHandle);
         onDragEnd();
     }
-    
+
     // Thiết lập các sự kiện cho chuột và cảm ứng
     let draggingHandle;
     handle1.addEventListener("mousedown", function (event) {
@@ -462,13 +462,13 @@ $(document).ready(function () {
         document.addEventListener("touchmove", onMouseMove, { passive: true });
         document.addEventListener("touchend", onMouseUp, { passive: true });
     }, { passive: true });
-    
+
     handle2.addEventListener("touchstart", function (event) {
         draggingHandle = handle2;
         document.addEventListener("touchmove", onMouseMove, { passive: true });
         document.addEventListener("touchend", onMouseUp, { passive: true });
     }, { passive: true });
-    
+
     // Cập nhật vị trí ban đầu của các handle
     handle1.style.left = "0%";
     handle2.style.left = "100%";

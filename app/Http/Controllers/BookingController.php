@@ -46,8 +46,19 @@ class BookingController extends Controller
         return $dateFrom;
     }
 
-    public function storeDataSeat(Request $request)
+    public function setDataSeat(Request $request)
     {
+        if ($request->has('isRemove')) {
+            $backUrl = session('backUrl');
+            // Remove session
+            session()->forget('backUrl');
+            session()->forget('dataSeat');
+            return response()->json([
+                'success' => 'Data saved successfully',
+                'backUrl' => $backUrl
+            ], 200);
+        }
+
         $data = json_decode($request->input('dataSeat'), true);
         $dateFrom = $data['date_from'];
         $dateTo = $data['date_to'];
@@ -74,7 +85,10 @@ class BookingController extends Controller
                 'date_to' => $dateToFormatted,
                 'bus_from' => $data['bus_from'],
                 'bus_to' => $data['bus_to'],
-            ]
+                'bus_from_place' => $data['bus_from_place'],
+                'bus_to_place' => $data['bus_to_place'],
+            ],
+            'backUrl' => $request->input('backUrl') ?? '',
         ]);
         return response()->json(['success' => 'Data saved successfully'], 200);
     }

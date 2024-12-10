@@ -64,7 +64,6 @@
     @endif
     @endforeach
 </div>
-{{-- {{ dd($totalPages) }} --}}
 @if ($totalPages > 1)
 <nav class="d-flex justify-content-center">
     <ul class="pagination">
@@ -73,7 +72,7 @@
         <li class="page-item">
             <a class="page-link"
                 href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $currentPage - 1 }})"
+                onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
                 rel="prev">
                 <i class="fa-solid fa-chevron-left"></i>
             </a>
@@ -89,7 +88,7 @@
         <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
             <a class="page-link"
                 href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $i }})">{{ $i }}</a>
+                onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
         </li>
         @endfor
 
@@ -98,7 +97,7 @@
         <li class="page-item">
             <a class="page-link"
                 href="javascript:void(0);"
-                 onclick="loadDataSearchBus({{ $currentPage + 1 }})"
+                 onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
                 rel="next"><i class="fa-solid fa-chevron-right"></i>
             </a>
         </li>
