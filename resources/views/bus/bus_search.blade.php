@@ -1291,17 +1291,13 @@
                                     };
                                 }
                                 if (dateFrom) {
-                                    console.log(window.location.href);
-
                                     $('#bus_swap_button').click();
                                     const currentValue = $("#bus_date_from").val();
                                     $('#bus_date_to').val(currentValue);
-                                    // console.log(currentValue);
                                     $("#bus_date_from").val("");
-                                    console.log(dataSeat);
 
                                     $.ajax({
-                                        url: '/bookingconfirmation/ve-xe-khach/return-route', // Đảm bảo URL đúng
+                                        url: '/bookingconfirmation/ve-xe-khach/return-route',
                                         type: 'POST',
                                         data: {
                                             dataSeat: JSON.stringify(dataSeat),
