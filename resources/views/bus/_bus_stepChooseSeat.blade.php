@@ -112,7 +112,7 @@
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', '') !!}
                                                                     </div>
                                                                 </td>
-                                                            @elseif ($seat)
+                                                            @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat)
                                                                 <td class="seat">
                                                                     <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}"
                                                                             data-bs-toggle="modal" @endif
