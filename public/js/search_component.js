@@ -228,7 +228,12 @@ updateBusDropdownList(busFrom, busFromInput, busFromDropdownList, "");
 updateBusDropdownList(busTo, busToInput, busToDropdownList, "");
 
 // TRAIN ///
-function updateTrainDropdownList(inputValue, inputElement, dropdownListElement, filter) {
+function updateTrainDropdownList(
+    inputValue,
+    inputElement,
+    dropdownListElement,
+    filter
+) {
     dropdownListElement.innerHTML = "";
     const filteredCities = trainStations.filter((city) =>
         city.station_name.toLowerCase().includes(filter.toLowerCase())
@@ -258,7 +263,12 @@ function updateTrainDropdownList(inputValue, inputElement, dropdownListElement, 
 function setupTrainInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     inputElement?.addEventListener("focus", function () {
         dropdownMenu.style.display = "block";
-        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
+        updateTrainDropdownList(
+            inputValue,
+            inputElement,
+            dropdownList,
+            inputElement.value
+        );
     });
 
     inputElement?.addEventListener("blur", function () {
@@ -268,12 +278,22 @@ function setupTrainInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     });
 
     inputElement?.addEventListener("input", function () {
-        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
+        updateTrainDropdownList(
+            inputValue,
+            inputElement,
+            dropdownList,
+            inputElement.value
+        );
     });
 
     inputElement?.addEventListener("click", function () {
         dropdownMenu.style.display = "block";
-        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
+        updateTrainDropdownList(
+            inputValue,
+            inputElement,
+            dropdownList,
+            inputElement.value
+        );
     });
 }
 $(document).on("mousedown", ".custom-dropdown-item", function () {
@@ -282,15 +302,31 @@ $(document).on("mousedown", ".custom-dropdown-item", function () {
 // train Form
 const trainFrom = document.getElementById("train_from");
 const trainFromInput = document.getElementById("train_from_input");
-const trainFromDropdownMenu = document.querySelector(".custom-train-from-select-wrapper .train-dropdown-menu");
-const trainFromDropdownList = document.getElementById("dropdown_list_train_from");
-setupTrainInput(trainFrom, trainFromInput, trainFromDropdownMenu, trainFromDropdownList);
+const trainFromDropdownMenu = document.querySelector(
+    ".custom-train-from-select-wrapper .train-dropdown-menu"
+);
+const trainFromDropdownList = document.getElementById(
+    "dropdown_list_train_from"
+);
+setupTrainInput(
+    trainFrom,
+    trainFromInput,
+    trainFromDropdownMenu,
+    trainFromDropdownList
+);
 // train To
 const trainTo = document.getElementById("train_to");
 const trainToInput = document.getElementById("train_to_input");
-const trainToDropdownMenu = document.querySelector(".custom-train-to-select-wrapper .train-dropdown-menu");
+const trainToDropdownMenu = document.querySelector(
+    ".custom-train-to-select-wrapper .train-dropdown-menu"
+);
 const trainToDropdownList = document.getElementById("dropdown_list_train_to");
-setupTrainInput(trainTo, trainToInput, trainToDropdownMenu, trainToDropdownList);
+setupTrainInput(
+    trainTo,
+    trainToInput,
+    trainToDropdownMenu,
+    trainToDropdownList
+);
 // Hoán đổi giá trị của hai ô nhập liệu
 const trainSwapButton = document.getElementById("train_swap_button");
 trainSwapButton.addEventListener("click", function () {
@@ -382,10 +418,7 @@ function getFormattedDate(dayInput) {
 
 $(".date-input.date-default-input").attr("value", getFormattedDate(dateTo));
 $(".date-input.date-default-input").attr("placeholder", getFormattedDate());
-$(".date-input.data-add-input").attr(
-    "value",
-    dateFrom != "" ? getFormattedDate(dateFrom) : ""
-);
+$(".date-input.data-add-input").attr("value", dateFrom != "" ? getFormattedDate(dateFrom) : "");
 $(".date-input.data-add-input").attr("placeholder", "Thêm ngày về");
 
 $(document).ready(function () {

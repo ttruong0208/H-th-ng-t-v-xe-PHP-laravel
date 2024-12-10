@@ -26,33 +26,56 @@
                 <button class="close-button-filter" onclick="toggleMenuFilter()">✖</button>
                 <div class="left-filter left-filter-mmenu">
                     {{-- Chuyến về --}}
-                    @if (!empty(session('dataSeat')))
-                        <div class="left-filter-mmenu" style="margin-bottom: 10px;">
-                            <div class="card">
-                                <div class="card-header bg-orange text-white">
-                                    <h5 class="mb-0">Thông tin vé đi</h5>
-                                </div>
-                                <div class="card-body">
-                                    <div class="mb-3">
-                                        <h6 class="text-muted">Thời gian</h6>
-                                        <p>{{ session('dataSeat')['date_from'] }} - {{ session('dataSeat')['date_to'] }}</p>
+                    <div class="wrap-route-return">
+                        @if (!empty(session('dataSeat')))
+                            <div class="left-filter-mmenu" style="margin-bottom: 10px;">
+                                <div class="card">
+                                    <div class="card-header bg-orange text-white">
+                                        <h5 class="mb-0">Thông tin vé đi</h5>
                                     </div>
-                                    <div class="mb-3">
-                                        <h6 class="text-muted">Số lượng hành khách</h6>
-                                        <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
-                                    </div>
-                                    <div class="mb-3">
-                                        <h6 class="text-muted">Giá vé</h6>
-                                        <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
-                                    </div>
-                                    <div class="d-grid gap-2">
-                                        <button class="btn btn-outline-primary" type="button">Xem chi tiết</button>
-                                        <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Thời gian</h6>
+                                            <p>{{ formatDateTime(session('dataSeat')['date_to'], 'D, d/m', 0, 0, 'vi') }} -
+                                                {{ formatDateTime(session('dataSeat')['date_from'], 'D, d/m', 0, 0, 'vi') }}</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Số lượng hành khách</h6>
+                                            <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Giá vé</h6>
+                                            <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
+                                        </div>
+                                        <div class="collapse border border-0" id="collapse-return-route">
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Chuyến từ</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['bus_from_place'] }} - {{ session('dataSeat')['bus_to_place'] }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Mã ghế</h6>
+                                                <p class="fw-bold text-primary">{{ implode(', ', array_keys(session('dataSeat')['seatData']['seatList'])) }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Điểm đón</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Điểm trả</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-outline-primary" data-bs-target="#collapse-return-route" data-bs-toggle="collapse" id="btn-collapse-return"
+                                                type="button">Xem chi
+                                                tiết</button>
+                                            <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                     <div class="wrap-arrange-top">
                         <div class="text-arrange">
                             <h3>Sắp xếp</h3>
@@ -549,13 +572,17 @@
 
         function cancelReturnRoute() {
             $.ajax({
-                url: '/bookingconfirmation/ve-xe-khach/goHome',
+                url: '/bookingconfirmation/ve-xe-khach/return-route',
                 type: 'POST',
                 data: {
-                    isRemove:true,
+                    isRemove: true,
                 },
                 success: function(response) {
-                    // location.reload();
+                    if (response.backUrl) {
+                        window.location.href = response.backUrl;
+                    } else {
+                        location.reload();
+                    }
                 },
                 error: function(xhr, status, error) {
                     console.error("Lỗi khi gửi dữ liệu:", error);
@@ -645,31 +672,60 @@
 
         let urlCurrent = window.location.href;
 
-        function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
+        function loadDataSearchBus(pageNumber = 1, isButtonClick = false) {
             $('.wrap-filter .right-filter').html(`<div class='container loading-wrap-page'>@include('components._loading')</div>`);
-            let busFromName = localStorage.getItem('bus_select_from_name');
-            let busToName = localStorage.getItem('bus_select_to_name');
-            let data = {
-                "bus_to": localStorage.getItem('bus_select_to'),
-                "bus_from": localStorage.getItem('bus_select_from'),
-                "date_to": localStorage.getItem('bus_date_to'),
-                "date_from": localStorage.getItem('bus_date_from'),
-                "page": localStorage.getItem('pageNumber') ?? pageNumber,
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Hàm lấy giá trị từ URL hoặc LocalStorage
+            const getParamOrStorage = (key, storageKey) => {
+                const value = isButtonClick ? localStorage.getItem(storageKey) : urlParams.get(key) || localStorage.getItem(storageKey);
+                if (urlParams.get(key)) localStorage.setItem(storageKey, value);
+                return value;
+            };
+
+            let finalPage;
+            if (isButtonClick) {
+                finalPage = pageNumber;
+                localStorage.setItem('pageNumber', finalPage);
+            } else {
+                finalPage = urlParams.get('page') || localStorage.getItem('pageNumber') || pageNumber;
+                localStorage.setItem('pageNumber', finalPage);
             }
-            // Change url follow data api
-            let queryParams = new URLSearchParams(data).toString();
-            let newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${queryParams}`;
+
+            const data = {
+                "bus_to": getParamOrStorage('bus_to', 'bus_select_to'),
+                "bus_from": getParamOrStorage('bus_from', 'bus_select_from'),
+                "date_to": getParamOrStorage('date_to', 'bus_date_to'),
+                "date_from": getParamOrStorage('date_from', 'bus_date_from') || '',
+                "page": finalPage,
+            };
+
+            const busFromName = getParamOrStorage('bus_from_name', 'bus_select_from_name');
+            const busToName = getParamOrStorage('bus_to_name', 'bus_select_to_name');
+
+            // Cập nhật URL
+            const newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${new URLSearchParams(data).toString()}`;
             history.pushState(null, '', newUrl);
 
+            // Gọi API
             fetch(`/api/search/xe-khach?${new URLSearchParams(data).toString()}`)
                 .then(response => response.json())
                 .then(data => {
                     $('.wrap-filter .right-filter').html(data.dataHTML);
                 });
         }
-        loadDataSearchBus();
+        loadDataSearchBus(localStorage.getItem('pageNumber') ?? 1);
 
         $(document).ready(function() {
+            // Collapse return route
+            $('.wrap-route-return').on('show.bs.collapse', '#collapse-return-route', function() {
+                $('#btn-collapse-return').text('Ẩn thông tin');
+            });
+
+            $('.wrap-route-return').on('hide.bs.collapse', '#collapse-return-route', function() {
+                $('#btn-collapse-return').text('Xem chi tiết');
+            });
+
             // Chọn hành khách
             const searchContainer = $('.search-container');
             const passengerSelection = $('.passenger-selection');
@@ -1150,6 +1206,7 @@
                                 const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
                                 const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
+
                                 let dataSeat = {
                                     trip_code: tripCode,
                                     unchoosable: unchoosable,
@@ -1160,7 +1217,9 @@
                                     }),
                                     // Thêm các tham số URL vào dataSeat
                                     bus_from: busFrom,
+                                    bus_from_place: $("#bus_from_input option:selected").attr("data-name"),
                                     bus_to: busTo,
+                                    bus_to_place: $("#bus_to_input option:selected").attr("data-name"),
                                     date_from: dateFrom,
                                     date_to: dateTo,
                                 }
@@ -1239,6 +1298,8 @@
                                     $('#bus_date_to').val(currentValue);
                                     // console.log(currentValue);
                                     $("#bus_date_from").val("");
+                                    console.log(dataSeat);
+
                                     $.ajax({
                                         url: '/bookingconfirmation/ve-xe-khach/return-route', // Đảm bảo URL đúng
                                         type: 'POST',
@@ -1248,8 +1309,58 @@
                                         },
                                         success: function(response) {
                                             console.log("Dữ liệu đã được lưu vào session:", response);
+                                            const html =
+                                                `<div class="left-filter-mmenu" style="margin-bottom: 10px;">
+                                                    <div class="card">
+                                                        <div class="card-header bg-orange text-white">
+                                                            <h5 class="mb-0">Thông tin vé đi</h5>
+                                                        </div>
+                                                        <div class="card-body">
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Thời gian</h6>
+                                                                <p>${dataSeat.date_to} - ${dataSeat.date_from}</p>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Số lượng hành khách</h6>
+                                                                <p>${Object.keys(JSON.parse(dataSeat.seatData).seatList).length} người</p>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Giá vé</h6>
+                                                                <p class="fw-bold text-primary">${formatCurrency(JSON.parse(dataSeat.seatData).totalFare)}</p>
+                                                            </div>
+                                                            <div class="collapse border border-0" id="collapse-return-route">
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Chuyến từ</h6>
+                                                                    <p class="text-primary">${dataSeat.bus_from_place} - ${dataSeat.bus_to_place}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Mã ghế</h6>
+                                                                    <p class="text-primary fw-bold">${Object.keys(JSON.parse(dataSeat.seatData).seatList).join(', ')}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Điểm đón</h6>
+                                                                    <p class="text-primary">${dataSeat.pickup ?? dataSeat.tranfer}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Điểm trả</h6>
+                                                                    <p class="text-primary">${dataSeat.drop_off_info ?? dataSeat.drop_off_transfer_info}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-grid gap-2">
+                                                                <button class="btn btn-outline-primary" id="btn-collapse-return" data-bs-target="#collapse-return-route" data-bs-toggle="collapse" type="button">Xem chi
+                                                                    tiết</button>
+                                                                <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>`;
+
+                                            $('.wrap-route-return').html(html);
                                             $("#bus_search").click();
-                                            location.reload();
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: 'smooth'
+                                            });
                                         },
                                         error: function(xhr, status, error) {
                                             console.error("Lỗi khi gửi dữ liệu:", error);
@@ -1694,7 +1805,7 @@
     <script>
         // Remove event click in search component
         $("#bus_search").off('click').click(() => {
-            loadDataSearchBus();
+            loadDataSearchBus(1, true);
         })
     </script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>

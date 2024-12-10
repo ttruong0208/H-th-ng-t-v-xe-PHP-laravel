@@ -38,6 +38,11 @@ class RouteController extends Controller
             ], 500);
         }
 
+        if(session()->has('dataSeat')) {
+            session()->forget('backUrl');
+            session()->forget('dataSeat');
+        };
+
         $all_area = $this->getAllRoute($token);
 
         $postTypes = BlogPostModel::distinct()->pluck('type');
