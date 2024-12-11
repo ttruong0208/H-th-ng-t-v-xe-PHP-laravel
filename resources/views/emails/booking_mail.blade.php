@@ -18,7 +18,7 @@
                 <table border="0" cellpadding="10" cellspacing="0" width="100%"
                     style="margin-bottom: 20px; background-color: #f9f9f9; border-radius: 5px;">
                     <tr>
-                        <td colspan="2" style="font-size: 18px; font-weight: bold; color: #4a90e2;">🚌 THÔNG TIN CHUYẾN</td>
+                        <td colspan="2" style="font-size: 18px; font-weight: bold; color: #4a90e2;">🚌 THÔNG TIN CHUYẾN {{$data['status_type']}}</td>
                     </tr>
                     <tr>
                         <td style="width: 40%; font-weight: bold;">Mã đặt chỗ:</td>
