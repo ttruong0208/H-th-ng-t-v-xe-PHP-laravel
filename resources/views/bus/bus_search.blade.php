@@ -509,7 +509,7 @@
         </div>
         {{-- Popup show ticker --}}
         <div class="payment-info">
-            <button {{-- onclick="this.parentElement.style.display='none';" --}} class="close-btn border-0" id="btn_close_popup_ticker" type="button">
+            <button class="close-btn border-0" id="btn_close_popup_ticker" type="button">
                 <span>&times;</span>
             </button>
 
@@ -532,16 +532,17 @@
                             </div>
                             <div class="popup_body">
                                 @php
-                                    $data = json_decode(session('info_booking')['data'], true);
+                                    $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] }}">{{ $data['seatInfo']['pickup'] }}</span>
+                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
                                     <span>→</span>
-                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                                    <span class="text-infomation fw-bold ms-2"
+                                        title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
                                 </div>
 
                                 <div class="text-muted">
-                                    {{ $data['selectedPickupPoint']['real_time'] }}
+                                    {{ $data['selectedPickupPoint']['real_time'] ?? $data['selectedTranferPoint']['real_time'] }}
                                 </div>
                             </div>
                         </div>

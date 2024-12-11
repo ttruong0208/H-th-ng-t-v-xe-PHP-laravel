@@ -505,7 +505,7 @@ class BookingController extends Controller
         $orderCode = $request->order_code;
         $statusConfig = config('apps.common.status_booking');
 
-       // Xử lý trạng thái hủy
+        // Xử lý trạng thái hủy
         if ($status == $statusConfig['cancel']) {
             $this->cancelBooking($orderCode);
 
@@ -553,10 +553,11 @@ class BookingController extends Controller
                 $amount = intval(str_replace([',', '+'], '', $result['money']));
                 $records = DB::table('booking')
                     ->where('order_code', $orderCode)
-                    ->select(DB::raw('SUM(price) as total_price'), DB::raw('GROUP_CONCAT(id) as ids'))
+                    ->selectRaw('SUM(price) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
                     ->groupBy('order_code')
-                    ->havingRaw('(CAST(total_price AS UNSIGNED) = ? OR COUNT(id) = 1)', [$amount])
+                    ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
                     ->get();
+
 
                 // Nếu tìm thấy các bản ghi thỏa mãn
                 if ($records->isNotEmpty()) {
@@ -568,7 +569,7 @@ class BookingController extends Controller
                             // Gọi API, cập nhật trạng thái và gửi email
                             $paymentBooking = $this->paymentBooking($booking->booking_code);
                             $status = $paymentBooking ? $statusConfig['paid'] : $statusConfig['reserve'];
-                
+
                             $booking->update([
                                 'ticket_code' => $paymentBooking['ticket_code'],
                                 'vxr_transaction_id' => $paymentBooking['vxr_transaction_id'],
@@ -579,15 +580,14 @@ class BookingController extends Controller
                                 Mail::to($booking->customer_email)->send(new ExampleMail($this->getInfoBookings($booking->booking_code)));
                             }
                         }
-                
+
                         return $this->updateSessionAndRespond($status, 'Success', '/payment-result/' . $orderCode);
                     }
                 } else {
                     // Không tìm thấy bản ghi nào thỏa mãn
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
                 }
-            }
-             else {
+            } else {
                 return $this->jsonResponse(400, 'Không tìm thấy Booking trong api');
             }
         } else {

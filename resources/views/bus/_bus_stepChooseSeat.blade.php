@@ -122,7 +122,7 @@
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
                                                                     @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
-                                                                        <div class="modal fade" id="seat-group-{{ $seat['seat_code'] }}">
+                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="seat-group-{{ $seat['seat_code'] }}">
                                                                             <div class="modal-dialog modal-dialog-new modal-dialog-centered">
                                                                                 <div class="modal-content">
                                                                                     <div class="wrap-content">
