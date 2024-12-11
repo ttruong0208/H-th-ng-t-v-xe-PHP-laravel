@@ -388,7 +388,7 @@ class BookingController extends Controller
                         'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
                         'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
-                        'type'              => config('apps.common.type_booking.one_way'),
+                        'type'              => config('apps.common.type_booking.bus'),
                     ]
                 );
             }
@@ -492,9 +492,21 @@ class BookingController extends Controller
 
             if ($booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMail($data));
+                $mailData = [
+                    'booking_id'    => $data[0]['booking_id'],
+                    'description'   => $data[0]['description'],
+                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                        ? $data[0]['drop_off_info']
+                        : $data[0]['drop_off_transfer_info'],
+                    'to'            => $data[0]['to'],
+                    'seats'         => $data[0]['seats'],
+                    'fare'          => $data[0]['fare'],
+                    'amount_booking' => $data[0]['amount_booking'],
+                    'pickup_time'   => $data[0]['pickup_time'],
+                    'status'        => $data[0]['status'],
+                ];
+                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái chờ
@@ -503,11 +515,22 @@ class BookingController extends Controller
             if ($booking) {
                 $booking->status = $statusConfig['pending'];
                 $booking->save();
-
                 $data = $this->getInfoBookings($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMail($data));
+                $mailData = [
+                    'booking_id'    => $data[0]['booking_id'],
+                    'description'   => $data[0]['description'],
+                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                        ? $data[0]['drop_off_info']
+                        : $data[0]['drop_off_transfer_info'],
+                    'to'            => $data[0]['to'],
+                    'seats'         => $data[0]['seats'],
+                    'fare'          => $data[0]['fare'],
+                    'amount_booking' => $data[0]['amount_booking'],
+                    'pickup_time'   => $data[0]['pickup_time'],
+                    'status'        => $data[0]['status'],
+                ];
+                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
         }
         // Xử lý trạng thái giữ chỗ
@@ -529,7 +552,20 @@ class BookingController extends Controller
                         $booking->save();
 
                         $data = $this->getInfoBookings($booking->booking_code);
-                        Mail::to($booking->customer_email)->send(new ExampleMail($data));
+                        $mailData = [
+                            'booking_id'    => $data[0]['booking_id'],
+                            'description'   => $data[0]['description'],
+                            'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                                ? $data[0]['drop_off_info']
+                                : $data[0]['drop_off_transfer_info'],
+                            'to'            => $data[0]['to'],
+                            'seats'         => $data[0]['seats'],
+                            'fare'          => $data[0]['fare'],
+                            'amount_booking' => $data[0]['amount_booking'],
+                            'pickup_time'   => $data[0]['pickup_time'],
+                            'status'        => $data[0]['status'],
+                        ];
+                        Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
 
                         return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
                     } else {

@@ -550,12 +550,12 @@
                             </div>
                             <div class="popup_body">
                                 @php
-                                    $data = json_decode(session('info_booking')['data'], true);
+                                    $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
                                     <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] }}">{{ $data['seatInfo']['pickup'] }}</span>
                                     <span>→</span>
-                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] }}">{{ $data['seatInfo']['drop_off_info'] }}</span>
+                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
                                 </div>
 
                                 <div class="text-muted">

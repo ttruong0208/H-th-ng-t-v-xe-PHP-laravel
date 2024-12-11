@@ -4,7 +4,7 @@
         style="max-width: 600px; margin: 20px auto; background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); overflow: hidden;">
         <!-- Header -->
         <tr>
-            <td style="padding: 20px; background-color: {{ $data[0]['status'] == 'Đã hủy' ? '#898989' : '#FFCC00' }}; text-align: center; color: #ffffff;">
+            <td style="padding: 20px; background-color: {{ $data['status'] == 'Đã hủy' ? '#898989' : '#FFCC00' }}; text-align: center; color: #ffffff;">
                 <h1 style="margin: 0; font-size: 28px; font-weight: bold;">SBAY</h1>
                 <p style="margin: 5px 0 0; font-size: 18px;">THÔNG TIN ĐẶT VÉ</p>
             </td>
@@ -22,19 +22,19 @@
                     </tr>
                     <tr>
                         <td style="width: 40%; font-weight: bold;">Mã đặt chỗ:</td>
-                        <td>{{ $data[0]['booking_id'] }}</td>
+                        <td>{{ $data['booking_id'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Trạng thái:</td>
-                        <td>{{ $data[0]['description'] }}</td>
+                        <td>{{ $data['description'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Điểm khởi hành:</td>
-                        <td>{{ $data[0]['from'] }}</td>
+                        <td>{{ $data['from'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Điểm đến:</td>
-                        <td>{{ $data[0]['to'] }}</td>
+                        <td>{{ $data['to'] }}</td>
                     </tr>
                 </table>
 
@@ -46,15 +46,15 @@
                     </tr>
                     <tr>
                         <td style="width: 40%; font-weight: bold;">Số ghế:</td>
-                        <td>{{ $data[0]['seats'] }}</td>
+                        <td>{{ $data['seats'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Giá vé:</td>
-                        <td>{{ formatCurrency($data[0]['fare']) }} </td>
+                        <td>{{ formatCurrency($data['fare']) }} </td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Tổng giá:</td>
-                        <td>{{ formatCurrency($data[0]['amount_booking']) }}</td>
+                        <td>{{ formatCurrency($data['amount_booking']) }}</td>
                     </tr>
                 </table>
 
@@ -66,23 +66,23 @@
                     </tr>
                     <tr>
                         <td style="width: 40%; font-weight: bold;">Mã đặt chỗ:</td>
-                        <td>{{ $data[0]['booking_id'] }}</td>
+                        <td>{{ $data['booking_id'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Trạng thái:</td>
-                        <td>{{ $data[0]['description'] }}</td>
+                        <td>{{ $data['description'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Điểm khởi hành:</td>
-                        <td>{{ $data[0]['from'] }}</td>
+                        <td>{{ $data['from'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Điểm đến:</td>
-                        <td>{{ $data[0]['to'] }}</td>
+                        <td>{{ $data['to'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Thời gian đón:</td>
-                        <td>{{ formatDateTime($data[0]['pickup_time'])}}</td>
+                        <td>{{ formatDateTime($data['pickup_time'])}}</td>
                     </tr>
                 </table>
             </td>
