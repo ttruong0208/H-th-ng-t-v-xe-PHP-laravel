@@ -112,7 +112,7 @@
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', '') !!}
                                                                     </div>
                                                                 </td>
-                                                            @elseif ($seat)
+                                                            @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat)
                                                                 <td class="seat">
                                                                     <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}"
                                                                             data-bs-toggle="modal" @endif
@@ -122,7 +122,7 @@
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
                                                                     @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
-                                                                        <div class="modal fade" id="seat-group-{{ $seat['seat_code'] }}">
+                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="seat-group-{{ $seat['seat_code'] }}">
                                                                             <div class="modal-dialog modal-dialog-new modal-dialog-centered">
                                                                                 <div class="modal-content">
                                                                                     <div class="wrap-content">

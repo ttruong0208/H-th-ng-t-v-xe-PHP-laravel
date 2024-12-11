@@ -418,10 +418,7 @@ function getFormattedDate(dayInput) {
 
 $(".date-input.date-default-input").attr("value", getFormattedDate(dateTo));
 $(".date-input.date-default-input").attr("placeholder", getFormattedDate());
-$(".date-input.data-add-input").attr(
-    "value",
-    dateFrom != "" ? getFormattedDate(dateFrom) : ""
-);
+$(".date-input.data-add-input").attr("value", dateFrom != "" ? getFormattedDate(dateFrom) : "");
 $(".date-input.data-add-input").attr("placeholder", "Thêm ngày về");
 
 $(document).ready(function () {

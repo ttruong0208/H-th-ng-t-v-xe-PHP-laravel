@@ -12,6 +12,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -46,8 +47,19 @@ class BookingController extends Controller
         return $dateFrom;
     }
 
-    public function storeDataSeat(Request $request)
+    public function setDataSeat(Request $request)
     {
+        if ($request->has('isRemove')) {
+            $backUrl = session('backUrl');
+            // Remove session
+            session()->forget('backUrl');
+            session()->forget('dataSeat');
+            return response()->json([
+                'success' => 'Data saved successfully',
+                'backUrl' => $backUrl
+            ], 200);
+        }
+
         $data = json_decode($request->input('dataSeat'), true);
         $dateFrom = $data['date_from'];
         $dateTo = $data['date_to'];
@@ -74,7 +86,10 @@ class BookingController extends Controller
                 'date_to' => $dateToFormatted,
                 'bus_from' => $data['bus_from'],
                 'bus_to' => $data['bus_to'],
-            ]
+                'bus_from_place' => $data['bus_from_place'],
+                'bus_to_place' => $data['bus_to_place'],
+            ],
+            'backUrl' => $request->input('backUrl') ?? '',
         ]);
         return response()->json(['success' => 'Data saved successfully'], 200);
     }
@@ -444,28 +459,33 @@ class BookingController extends Controller
     public function cancelBooking($order_code)
     {
         try {
-            $booking = Booking::where(['order_code' => $order_code])->first();
-            $booking->status = config('apps.common.status_booking.cancel');
-            $booking->save();
+            $bookings = Booking::where('order_code', $order_code)->get();
+            if ($bookings->isEmpty()) return ['message' => 'No bookings found.'];
 
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-            $uniqueToken = Str::uuid();
             $client = new Client();
-            $response = $client->post($this->main_url . '/v3/booking/refund', [
-                'headers' => [
-                    'Postman-Token' => (string) $uniqueToken,
-                    'cache-control' => 'no-cache',
-                    'Authorization' => 'Bearer ' .  $token,
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                ],
-                'form_params' => [
-                    'code' => $booking->code,
-                ],
-            ]);
-            $responseBody = json_decode($response->getBody(), true);
-            return $responseBody;
+
+            return $bookings->map(function ($booking) use ($token, $client) {
+                $booking->update(['status' => config('apps.common.status_booking.cancel')]);
+
+                $response = $client->post($this->main_url . '/v3/booking/refund', [
+                    'headers' => [
+                        'Postman-Token' => (string) Str::uuid(),
+                        'cache-control' => 'no-cache',
+                        'Authorization' => 'Bearer ' . $token,
+                        'Content-Type' => 'application/x-www-form-urlencoded',
+                    ],
+                    'form_params' => ['code' => $booking->code],
+                ]);
+
+                return [
+                    'booking_id' => $booking->id,
+                    'response' => json_decode($response->getBody(), true),
+                ];
+            });
         } catch (\Throwable $th) {
-            return null;
+            Log::error("Cancel booking failed: {$th->getMessage()}");
+            return ['error' => 'An error occurred during cancellation.'];
         }
     }
 
@@ -488,9 +508,13 @@ class BookingController extends Controller
         // Xử lý trạng thái hủy
         if ($status == $statusConfig['cancel']) {
             $this->cancelBooking($orderCode);
-            $booking = Booking::where('order_code', $orderCode)->first();
 
-            if ($booking) {
+            $bookings = Booking::where('order_code', $orderCode)->get();
+            if ($bookings->isEmpty()) {
+                return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
+            }
+
+            foreach ($bookings as $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
                 $mailData = [
                     'booking_id'    => $data[0]['booking_id'],
@@ -501,20 +525,32 @@ class BookingController extends Controller
                     'to'            => $data[0]['to'],
                     'seats'         => $data[0]['seats'],
                     'fare'          => $data[0]['fare'],
-                    'amount_booking' => $data[0]['amount_booking'],
+                    'amount_booking'=> $data[0]['amount_booking'],
                     'pickup_time'   => $data[0]['pickup_time'],
                     'status'        => $data[0]['status'],
                 ];
+                // dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-            return $this->updateSessionAndRespond($statusConfig['cancel'], 'Success', '/payment-result/' . $booking->order_code);
+
+            return $this->updateSessionAndRespond(
+                $statusConfig['cancel'],
+                'Success',
+                '/payment-result/' . $orderCode
+            );
         }
+
         // Xử lý trạng thái chờ
         else if ($status == $statusConfig['pending']) {
-            $booking = Booking::where('order_code', $orderCode)->first();
-            if ($booking) {
-                $booking->status = $statusConfig['pending'];
-                $booking->save();
+            $booking = Booking::where('order_code', $orderCode)->update([
+                'status' => $statusConfig['pending']
+            ]);
+
+            $bookings = Booking::where('order_code', $orderCode)->get();
+            if ($bookings->isEmpty()) {
+                return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
+            }
+            foreach ($bookings as $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
                 $mailData = [
                     'booking_id'    => $data[0]['booking_id'],
@@ -529,9 +565,11 @@ class BookingController extends Controller
                     'pickup_time'   => $data[0]['pickup_time'],
                     'status'        => $data[0]['status'],
                 ];
+                // dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
+
+            return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $orderCode);
         }
         // Xử lý trạng thái giữ chỗ
         else if ($response->successful() && $status == $statusConfig['reserve']) {
@@ -541,37 +579,52 @@ class BookingController extends Controller
 
             if ($result != null) {
                 $amount = intval(str_replace([',', '+'], '', $result['money']));
-                $booking = Booking::where(['order_code' => $orderCode, 'price' => $amount])->first();
+                $records = DB::table('booking')
+                    ->where('order_code', $orderCode)
+                    ->selectRaw('SUM(price) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
+                    ->groupBy('order_code')
+                    ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
+                    ->get();
+                // Nếu tìm thấy các bản ghi thỏa mãn
+                if ($records->isNotEmpty()) {
+                    foreach ($records as $record) {
+                        $ids = explode(',', $record->ids);
+                        $bookings = Booking::whereIn('id', $ids)->get();
+                        // Xử lý từng trường hợp
+                        foreach ($bookings as $booking) {
+                            // Gọi API, cập nhật trạng thái và gửi email
+                            $paymentBooking = $this->paymentBooking($booking->booking_code);
+                            $status = $paymentBooking ? $statusConfig['paid'] : $statusConfig['reserve'];
 
-                if ($booking) {
-                    $paymentBooking = $this->paymentBooking($booking->booking_code);
-                    if ($paymentBooking != null) {
-                        $booking->ticket_code = $paymentBooking['ticket_code'];
-                        $booking->vxr_transaction_id = $paymentBooking['vxr_transaction_id'];
-                        $booking->status = $statusConfig['paid'];
-                        $booking->save();
+                            $booking->update([
+                                'ticket_code' => $paymentBooking['ticket_code'],
+                                'vxr_transaction_id' => $paymentBooking['vxr_transaction_id'],
+                                'status' => $status,
+                            ]);
 
-                        $data = $this->getInfoBookings($booking->booking_code);
-                        $mailData = [
-                            'booking_id'    => $data[0]['booking_id'],
-                            'description'   => $data[0]['description'],
-                            'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                                ? $data[0]['drop_off_info']
-                                : $data[0]['drop_off_transfer_info'],
-                            'to'            => $data[0]['to'],
-                            'seats'         => $data[0]['seats'],
-                            'fare'          => $data[0]['fare'],
-                            'amount_booking' => $data[0]['amount_booking'],
-                            'pickup_time'   => $data[0]['pickup_time'],
-                            'status'        => $data[0]['status'],
-                        ];
-                        Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
+                            if ($status === $statusConfig['paid']) {
+                                $data = $this->getInfoBookings($booking->booking_code);
+                                $mailData = [
+                                    'booking_id'    => $data[0]['booking_id'],
+                                    'description'   => $data[0]['description'],
+                                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                                        ? $data[0]['drop_off_info']
+                                        : $data[0]['drop_off_transfer_info'],
+                                    'to'            => $data[0]['to'],
+                                    'seats'         => $data[0]['seats'],
+                                    'fare'          => $data[0]['fare'],
+                                    'amount_booking' => $data[0]['amount_booking'],
+                                    'pickup_time'   => $data[0]['pickup_time'],
+                                    'status'        => $data[0]['status'],
+                                ];
+                                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
+                            }
+                        }
 
-                        return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $booking->order_code);
-                    } else {
-                        return $this->updateSessionAndRespond($statusConfig['reserve'], 'Success', '/payment-result/' . $booking->order_code);
+                        return $this->updateSessionAndRespond($status, 'Success', '/payment-result/' . $orderCode);
                     }
                 } else {
+                    // Không tìm thấy bản ghi nào thỏa mãn
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
                 }
             } else {

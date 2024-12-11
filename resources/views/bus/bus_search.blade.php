@@ -8,10 +8,8 @@
     <link href="{{ asset('css/search-styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/bus-styles.css') }}" rel="stylesheet">
     <link href="{{ asset('css/bus-mobile.css') }}" rel="stylesheet">
-    <link crossorigin="anonymous"
-        href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
-        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ=="
-        referrerpolicy="no-referrer" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
+        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <link href="{{ asset('css/loading.css') }}" rel="stylesheet">
 @endsection
 
@@ -27,65 +25,84 @@
             <div class="sidebar-filter" id="sidebar-filter">
                 <button class="close-button-filter" onclick="toggleMenuFilter()">✖</button>
                 <div class="left-filter left-filter-mmenu">
-                    @if(!empty(session('dataSeat')))
-                    <div class="left-filter-mmenu" style="margin-bottom: 10px;">
-                        <div class="card">
-                            <div class="card-header bg-primary text-white">
-                                <h5 class="mb-0">Thông tin vé đi</h5>
+                    {{-- Chuyến về --}}
+                    <div class="wrap-route-return">
+                        @if (!empty(session('dataSeat')))
+                            <div class="left-filter-mmenu" style="margin-bottom: 10px;">
+                                <div class="card">
+                                    <div class="card-header bg-orange text-white">
+                                        <h5 class="mb-0">Thông tin vé đi</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Thời gian</h6>
+                                            <p>{{ formatDateTime(session('dataSeat')['date_to'], 'D, d/m', 0, 0, 'vi') }} -
+                                                {{ formatDateTime(session('dataSeat')['date_from'], 'D, d/m', 0, 0, 'vi') }}</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Số lượng hành khách</h6>
+                                            <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
+                                        </div>
+                                        <div class="mb-3">
+                                            <h6 class="text-muted">Giá vé</h6>
+                                            <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
+                                        </div>
+                                        <div class="collapse border border-0" id="collapse-return-route">
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Chuyến từ</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['bus_from_place'] }} - {{ session('dataSeat')['bus_to_place'] }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Mã ghế</h6>
+                                                <p class="fw-bold text-primary">{{ implode(', ', array_keys(session('dataSeat')['seatData']['seatList'])) }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Điểm đón</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <h6 class="text-muted">Điểm trả</h6>
+                                                <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-outline-primary" data-bs-target="#collapse-return-route" data-bs-toggle="collapse" id="btn-collapse-return"
+                                                type="button">Xem chi
+                                                tiết</button>
+                                            <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <h6 class="text-muted">Thời gian</h6>
-                                    <p>{{session('dataSeat')['date_from'] }} - {{session('dataSeat')['date_to'] }}</p>
-                                </div>
-                                <div class="mb-3">
-                                    <h6 class="text-muted">Số lượng hành khách</h6>
-                                    <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
-                                </div>
-                                <div class="mb-3">
-                                    <h6 class="text-muted">Giá vé</h6>
-                                    <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare'] )}}</p>
-                                </div>
-                                <div class="d-grid gap-2">
-                                    <button class="btn btn-primary" type="button">Xem chi tiết</button>
-                                </div>
-                            </div>
-                        </div>
+                        @endif
                     </div>
-                    @endif
                     <div class="wrap-arrange-top">
                         <div class="text-arrange">
                             <h3>Sắp xếp</h3>
                         </div>
                         <div class="radio-group sort-options">
                             <div class="form-check d-flex align-items-center">
-                                <input checked class="form-check-input array_filter-radio" id="defaul" name="opt_array"
-                                    type="radio" value="rating:desc">
+                                <input checked class="form-check-input array_filter-radio" id="defaul" name="opt_array" type="radio" value="rating:desc">
                                 <label class="form-check-label ms-2" for="defaul">Mặc định</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array"
-                                    type="radio" value="time:asc">
+                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc">
                                 <label class="form-check-label ms-2" for="timeAsc">Giờ đi sớm nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="timeDesc" name="opt_array"
-                                    type="radio" value="time:desc">
+                                <input class="form-check-input array_filter-radio" id="timeDesc" name="opt_array" type="radio" value="time:desc">
                                 <label class="form-check-label ms-2" for="timeDesc">Giờ đi muộn nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="ratingDesc" name="opt_array"
-                                    type="radio" value="rating:desc">
+                                <input class="form-check-input array_filter-radio" id="ratingDesc" name="opt_array" type="radio" value="rating:desc">
                                 <label class="form-check-label ms-2" for="ratingDesc">Đánh giá cao nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="fareAsc" name="opt_array"
-                                    type="radio" value="fare:asc">
+                                <input class="form-check-input array_filter-radio" id="fareAsc" name="opt_array" type="radio" value="fare:asc">
                                 <label class="form-check-label ms-2" for="fareAsc">Giá tăng dần</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="fareDesc" name="opt_array"
-                                    type="radio" value="fare:desc">
+                                <input class="form-check-input array_filter-radio" id="fareDesc" name="opt_array" type="radio" value="fare:desc">
                                 <label class="form-check-label ms-2" for="fareDesc">Giá giảm dần</label>
                             </div>
                         </div>
@@ -108,12 +125,10 @@
                                                 <div class="slider-rail"></div>
                                                 <div class="slider-track" style="left: 0%; width: 100%;"></div>
                                                 <div class="slider-step"></div>
-                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0"
-                                                    class="slider-handle slider-handle-1" role="slider"
-                                                    style="left: 0%;" tabindex="0">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0" class="slider-handle slider-handle-1" role="slider" style="left: 0%;"
+                                                    tabindex="0">
                                                 </div>
-                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24"
-                                                    class="slider-handle slider-handle-2" role="slider"
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider"
                                                     style="left: 100%;" tabindex="0">
                                                 </div>
                                                 <div class="slider-mark"></div>
@@ -122,14 +137,12 @@
                                         <div class="input-group">
                                             <div class="input-item">
                                                 <p class="input-label">Từ</p>
-                                                <input class="input-time from-time" id="fromTime" type="text"
-                                                    value="00:00">
+                                                <input class="input-time from-time" id="fromTime" type="text" value="00:00">
                                             </div>
                                             <div class="divider"></div>
                                             <div class="input-item">
                                                 <p class="input-label">Đến</p>
-                                                <input class="input-time to-time" id="toTime" type="text"
-                                                    value="24:00">
+                                                <input class="input-time to-time" id="toTime" type="text" value="24:00">
                                             </div>
                                         </div>
                                     </div>
@@ -141,14 +154,12 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-nhaxe">
-                                    <input class="ant-input inputText" id="companySearchInput"
-                                        placeholder="Tìm trong danh sách công ty" type="text" value="">
+                                    <input class="ant-input inputText" id="companySearchInput" placeholder="Tìm trong danh sách công ty" type="text" value="">
                                     <div class="checkbox-group" id="companyList">
                                         @foreach ($list_company_count as $companyId => $companyData)
                                             <label class="checkbox-item list-search_filter">
                                                 <span class="checkbox-wrapper">
-                                                    <input class="checkbox-input select_company" type="checkbox"
-                                                        value="{{ $companyData['id'] }}">
+                                                    <input class="checkbox-input select_company" type="checkbox" value="{{ $companyData['id'] }}">
                                                     <span class="checkbox-inner"></span>
                                                 </span>
                                                 <span>{{ $companyData['name'] }} ({{ $companyData['count'] }})</span>
@@ -167,15 +178,12 @@
                                         <div class="custom-slider-container">
                                             <div class="custom-slider">
                                                 <div class="custom-slider-rail"></div>
-                                                <div class="custom-slider-track custom-slider-track-1"
-                                                    style="left: 0%; width: 100%;"></div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0"
-                                                    class="custom-slider-handle custom-slider-handle-1" role="slider"
+                                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
                                                     style="left: 0%;" tabindex="0">
                                                 </div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000"
-                                                    class="custom-slider-handle custom-slider-handle-2" role="slider"
-                                                    style="left: 100%;" tabindex="0"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
+                                                    role="slider" style="left: 100%;" tabindex="0"></div>
                                             </div>
                                         </div>
                                         <div class="custom-value-info custom-value-left">0&nbsp;₫</div>
@@ -189,8 +197,7 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-nhaxe">
-                                    <input class="ant-input inputText" id="ppSearchInput"
-                                        placeholder="Tìm trong danh sách" type="text" value="">
+                                    <input class="ant-input inputText" id="ppSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="ppDistrictList">
                                         <ul class="cus-tree">
                                             @foreach ($list_pp_districts as $districtName => $info)
@@ -198,9 +205,7 @@
                                                     <div class="d-flex align-items-center">
                                                         <span class="tree-switcher show-pp_district_name">
                                                             <i class="cusicon tree-switcher-icon">
-                                                                <svg aria-hidden="true" fill="currentColor"
-                                                                    height="1em" viewBox="0 0 1024 1024"
-                                                                    width="1em">
+                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
                                                                     <path
                                                                         d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                                     </path>
@@ -208,9 +213,7 @@
                                                             </i>
                                                         </span>
                                                         <span class="tree-checkbox">
-                                                            <input
-                                                                class="form-check-input tree-checkbox-inner select_pp_district"
-                                                                type="checkbox" value="{{ $districtName }}">
+                                                            <input class="form-check-input tree-checkbox-inner select_pp_district" type="checkbox" value="{{ $districtName }}">
                                                         </span>
                                                         <span class="tree-content district-name" for="pp_district">
                                                             {{ $districtName }} ({{ $info['count'] }})
@@ -221,9 +224,8 @@
                                                         @foreach ($info['names']->unique() as $name => $count)
                                                             <li class="tree-treenode-switcher d-flex">
                                                                 <span class="tree-checkbox">
-                                                                    <input
-                                                                        class="form-check-input tree-checkbox-inner select_pp_district_name"
-                                                                        type="checkbox" value="{{ $name }}">
+                                                                    <input class="form-check-input tree-checkbox-inner select_pp_district_name" type="checkbox"
+                                                                        value="{{ $name }}">
                                                                 </span>
                                                                 <span class="tree-content district-name">
                                                                     {{ $name }}({{ $count }})
@@ -243,8 +245,7 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-diemtra">
-                                    <input class="ant-input inputText" id="dpSearchInput"
-                                        placeholder="Tìm trong danh sách" type="text" value="">
+                                    <input class="ant-input inputText" id="dpSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="dpDistrictList">
                                         <ul class="cus-tree">
                                             @foreach ($list_dp_districts as $districtName => $info)
@@ -252,9 +253,7 @@
                                                     <div class="d-flex align-items-center">
                                                         <span class="tree-switcher show-dp_district_name">
                                                             <i class="cusicon tree-switcher-icon">
-                                                                <svg aria-hidden="true" fill="currentColor"
-                                                                    height="1em" viewBox="0 0 1024 1024"
-                                                                    width="1em">
+                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
                                                                     <path
                                                                         d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                                     </path>
@@ -262,9 +261,7 @@
                                                             </i>
                                                         </span>
                                                         <span class="tree-checkbox">
-                                                            <input
-                                                                class="form-check-input tree-checkbox-inner select_dp_district"
-                                                                type="checkbox" value="{{ $districtName }}">
+                                                            <input class="form-check-input tree-checkbox-inner select_dp_district" type="checkbox" value="{{ $districtName }}">
                                                         </span>
                                                         <span class="tree-content district-name" for="pp_district">
                                                             {{ $districtName }} ({{ $info['count'] }})
@@ -275,9 +272,8 @@
                                                         @foreach ($info['names']->unique() as $name => $count)
                                                             <li class="tree-treenode-switcher d-flex">
                                                                 <span class="tree-checkbox">
-                                                                    <input
-                                                                        class="form-check-input tree-checkbox-inner select_dp_district_name"
-                                                                        type="checkbox" value="{{ $name }}">
+                                                                    <input class="form-check-input tree-checkbox-inner select_dp_district_name" type="checkbox"
+                                                                        value="{{ $name }}">
                                                                 </span>
                                                                 <span class="tree-content district-name">
                                                                     {{ $name }} ({{ $count }})
@@ -301,15 +297,13 @@
                                         <div class="filter-item-content-n">
                                             <p class="base__Body02-sc-1tvbuqk-23 gymsWw color--darkness">Số ghế trống</p>
                                             <div class="quantity-input-n">
-                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj"
-                                                    disabled="" id="seat_decrease" type="button">
+                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj" disabled="" id="seat_decrease" type="button">
                                                     <i aria-hidden="true" class="fa fa-minus-square"></i>
                                                 </button>
                                                 <div class="quantity-value-n">
                                                     <p class="color--darkness" id="quantity-value">1</p>
                                                 </div>
-                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj"
-                                                    id="seat_increase" type="button">
+                                                <button class="ant-btn-n QuantityInput__RoundButton-sc-5ap7dx-1 bVEmRj" id="seat_increase" type="button">
                                                     <i aria-hidden="true" class="fa fa-plus-circle"></i>
                                                 </button>
                                             </div>
@@ -324,14 +318,12 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-diemtra">
-                                    <input class="ant-input inputText" id="vehicle_typeSearchInput"
-                                        placeholder="Tìm trong danh sách" type="text" value="">
+                                    <input class="ant-input inputText" id="vehicle_typeSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="checkbox-group" id="list_vehicle_typeList">
                                         @foreach ($list_vehicle_type as $vehicleType => $count)
                                             <label class="checkbox-item list-search_filter">
                                                 <span class="ant-checkbox-n">
-                                                    <input class="ant-checkbox-input-n" type="checkbox"
-                                                        value="{{ $vehicleType }}">
+                                                    <input class="ant-checkbox-input-n" type="checkbox" value="{{ $vehicleType }}">
                                                     <span class="ant-checkbox-inner-n"></span>
                                                 </span>
                                                 <span>{{ $vehicleType }} ({{ $count }})</span>
@@ -352,8 +344,7 @@
                                             @foreach ($data['seat_types'] as $seat_type)
                                                 <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                                     <span class="ant-checkbox-b">
-                                                        <input class="ant-checkbox-input-b selectSeat_type"
-                                                            type="checkbox" value="{{ $seat_type }}">
+                                                        <input class="ant-checkbox-input-b selectSeat_type" type="checkbox" value="{{ $seat_type }}">
                                                         <span class="ant-checkbox-inner-b"></span>
                                                     </span>
                                                     <span>{{ $seat_group }} ({{ $data['count'] }})</span>
@@ -377,8 +368,7 @@
                                             <span class="fa fa-star"></span>
                                             <span class="fa fa-star"></span>
                                             <span class="fa fa-star"></span>
-                                            <span style="color: rgb(20, 20, 20);">trở lên (<span
-                                                    id="rating-count">1</span>)</span>
+                                            <span style="color: rgb(20, 20, 20);">trở lên (<span id="rating-count">1</span>)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -402,13 +392,11 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0"
-                            data-bs-dismiss="modal" type="button"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="label-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn chỉ được đặt tối đa 3 ghế cho mỗi lần đặt</div>
                         <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
@@ -430,13 +418,11 @@
             </div>
         </div>
         {{-- Modal thông báo tối thiểu --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
-                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0"
-                            data-bs-dismiss="modal" type="button"></button>
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
                         <div class="conent-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn ít nhất một ghế để tiếp tục</div>
                         <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
@@ -446,8 +432,7 @@
         </div>
 
         <!-- Modal HTML -->
-        <div aria-hidden="true" aria-labelledby="addressModalLabel" class="modal fade" id="addressModal"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -456,8 +441,7 @@
                     </div>
                     <div class="modal-body">
                         <!-- Input for searching address -->
-                        <input class="form-control" id="addressInput" oninput="searchAddress()"
-                            placeholder="Nhập địa chỉ" type="text" />
+                        <input class="form-control" id="addressInput" oninput="searchAddress()" placeholder="Nhập địa chỉ" type="text" />
                         <!-- List of suggested addresses -->
                         <ul class="list-group mt-3" id="addressList"></ul>
                     </div>
@@ -468,8 +452,7 @@
             </div>
         </div>
 
-        <div aria-hidden="true" aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal"
-            tabindex="-1">
+        <div aria-hidden="true" aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -477,8 +460,7 @@
                         <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                     </div>
                     <div class="modal-body">
-                        <input class="form-control" id="dropoffInput" oninput="searchDropoffAddress()"
-                            placeholder="Nhập địa chỉ" type="text" />
+                        <input class="form-control" id="dropoffInput" oninput="searchDropoffAddress()" placeholder="Nhập địa chỉ" type="text" />
                         <ul class="list-group mt-2" id="dropoffList"></ul> <!-- Danh sách kết quả -->
                     </div>
                     <div class="modal-footer">
@@ -527,7 +509,7 @@
         </div>
         {{-- Popup show ticker --}}
         <div class="payment-info">
-            <button {{-- onclick="this.parentElement.style.display='none';" --}} class="close-btn border-0" id="btn_close_popup_ticker" type="button">
+            <button class="close-btn border-0" id="btn_close_popup_ticker" type="button">
                 <span>&times;</span>
             </button>
 
@@ -553,13 +535,14 @@
                                     $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] }}">{{ $data['seatInfo']['pickup'] }}</span>
+                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
                                     <span>→</span>
-                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
+                                    <span class="text-infomation fw-bold ms-2"
+                                        title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
                                 </div>
 
                                 <div class="text-muted">
-                                    {{ $data['selectedPickupPoint']['real_time'] }}
+                                    {{ $data['selectedPickupPoint']['real_time'] ?? $data['selectedTranferPoint']['real_time'] }}
                                 </div>
                             </div>
                         </div>
@@ -575,8 +558,7 @@
     <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         $("#check_session").click(() => {
             const session_info = @json(session('info_booking', null));
@@ -587,14 +569,34 @@
             } else {
                 console.log('Không có session');
             }
-        })
+        });
+
+        function cancelReturnRoute() {
+            $.ajax({
+                url: '/bookingconfirmation/ve-xe-khach/return-route',
+                type: 'POST',
+                data: {
+                    isRemove: true,
+                },
+                success: function(response) {
+                    if (response.backUrl) {
+                        window.location.href = response.backUrl;
+                    } else {
+                        location.reload();
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Lỗi khi gửi dữ liệu:", error);
+                }
+            });
+        }
 
         function handelChangeTicker(order_code) {
             $('.btn_payment_cancel').attr('disabled', true).html(`
-                <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+            <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                 <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
-            </svg>
-            `);
+            </svg>`);
+
             fetch('{{ route('booking.update') }}', {
                     method: 'POST',
                     headers: {
@@ -671,36 +673,60 @@
 
         let urlCurrent = window.location.href;
 
-        function loadDataSearchBus(pageNumber = 1, pageSize = 8) {
+        function loadDataSearchBus(pageNumber = 1, isButtonClick = false) {
             $('.wrap-filter .right-filter').html(`<div class='container loading-wrap-page'>@include('components._loading')</div>`);
-            let busFromName = localStorage.getItem('bus_select_from_name');
-            let busToName = localStorage.getItem('bus_select_to_name');
-            let data = {
-                "bus_to": localStorage.getItem('bus_select_to'),
-                "bus_from": localStorage.getItem('bus_select_from'),
-                "date_to": localStorage.getItem('bus_date_to'),
-                "date_from": localStorage.getItem('bus_date_from'),
-                "page": localStorage.getItem('pageNumber') ?? pageNumber,
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // Hàm lấy giá trị từ URL hoặc LocalStorage
+            const getParamOrStorage = (key, storageKey) => {
+                const value = isButtonClick ? localStorage.getItem(storageKey) : urlParams.get(key) || localStorage.getItem(storageKey);
+                if (urlParams.get(key)) localStorage.setItem(storageKey, value);
+                return value;
+            };
+
+            let finalPage;
+            if (isButtonClick) {
+                finalPage = pageNumber;
+                localStorage.setItem('pageNumber', finalPage);
+            } else {
+                finalPage = urlParams.get('page') || localStorage.getItem('pageNumber') || pageNumber;
+                localStorage.setItem('pageNumber', finalPage);
             }
-            // Change url follow data api
-            let queryParams = new URLSearchParams(data).toString();
-            let newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${queryParams}`;
+
+            const data = {
+                "bus_to": getParamOrStorage('bus_to', 'bus_select_to'),
+                "bus_from": getParamOrStorage('bus_from', 'bus_select_from'),
+                "date_to": getParamOrStorage('date_to', 'bus_date_to'),
+                "date_from": getParamOrStorage('date_from', 'bus_date_from') || '',
+                "page": finalPage,
+            };
+
+            const busFromName = getParamOrStorage('bus_from_name', 'bus_select_from_name');
+            const busToName = getParamOrStorage('bus_to_name', 'bus_select_to_name');
+
+            // Cập nhật URL
+            const newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${new URLSearchParams(data).toString()}`;
             history.pushState(null, '', newUrl);
 
+            // Gọi API
             fetch(`/api/search/xe-khach?${new URLSearchParams(data).toString()}`)
                 .then(response => response.json())
                 .then(data => {
                     $('.wrap-filter .right-filter').html(data.dataHTML);
                 });
         }
-        loadDataSearchBus();
-
-        $("#bus_date_from").change(function() {
-            alert("The text has been changed.");
-        });
-
+        loadDataSearchBus(localStorage.getItem('pageNumber') ?? 1);
 
         $(document).ready(function() {
+            // Collapse return route
+            $('.wrap-route-return').on('show.bs.collapse', '#collapse-return-route', function() {
+                $('#btn-collapse-return').text('Ẩn thông tin');
+            });
+
+            $('.wrap-route-return').on('hide.bs.collapse', '#collapse-return-route', function() {
+                $('#btn-collapse-return').text('Xem chi tiết');
+            });
+
             // Chọn hành khách
             const searchContainer = $('.search-container');
             const passengerSelection = $('.passenger-selection');
@@ -827,8 +853,7 @@
             });
 
             $('.custom-tree-title').on('click', function() {
-                $(this).parent().find('.custom-tree-switcher').toggleClass(
-                    'custom-tree-switcher_close custom-tree-switcher_open');
+                $(this).parent().find('.custom-tree-switcher').toggleClass('custom-tree-switcher_close custom-tree-switcher_open');
             });
             // Tieu chi
             $('.checkbox-group-n .ant-checkbox-n').on('click', function() {
@@ -912,10 +937,10 @@
             $('.list-distance-item').on('click', function() {
                 const lat = $(this).data('map-lat');
                 const lon = $(this).data('map-lon');
-                const googleMapsUrl =
-                    `https://www.google.com/maps/search/${lat}+${lon}/@${lat},${lon},17z?entry=ttu`;
+                const googleMapsUrl = `https://www.google.com/maps/search/${lat}+${lon}/@${lat},${lon},17z?entry=ttu`;
                 window.open(googleMapsUrl, '_blank');
             });
+
             // Rating tab
             $('.wrap-filter').on('click', '.nav-link.rating-tab', function() {
                 let companyId = $(this).data('company-id');
@@ -1080,73 +1105,50 @@
                         dataType: 'json',
                         success: function(data) {
                             maxSeatChoosed = data.maxSeatChoosed;
-                            $(`#modals-warning`).find('.conent-warning').html(
-                                `Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`
-                                );
-                            $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`)
-                                .html(data.dataHTML);
+                            $(`#modals-warning`).find('.conent-warning').html(`Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`);
+                            $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
                             $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
                                 .on('click', function() {
-                                    let elThumb = $(this).children(
-                                        '.seat-thumbnail');
+                                    let elThumb = $(this).children('.seat-thumbnail');
                                     const seatCode = $(this).data('seat-code');
                                     const fullCode = $(this).data('full-code');
                                     const seatGroups = $(this).data('seat-groups');
 
                                     if (seatGroups && seatGroups.length > 0) {
-                                        $(".right-steps-content").off("click",
-                                            ".right-group-chosen").on("click",
-                                            ".right-group-chosen",
+                                        $(".right-steps-content").off("click", ".right-group-chosen").on("click", ".right-group-chosen",
                                             function() {
-                                                const modalId = $(this).closest(
-                                                    ".modal").attr("id");
-                                                const $ul = $(
-                                                    `#${modalId} .list-group`
-                                                    );
-                                                $ul.find(".right-group-chosen")
-                                                    .removeClass("active");
+                                                const modalId = $(this).closest(".modal").attr("id");
+                                                const $ul = $(`#${modalId} .list-group`);
+                                                $ul.find(".right-group-chosen").removeClass("active");
                                                 $(this).addClass("active");
                                             });
 
-                                        $(".right-steps-content").off("click",
-                                            ".btn-close-group").on("click",
-                                            ".btn-close-group",
+                                        $(".right-steps-content").off("click", ".btn-close-group").on("click", ".btn-close-group",
                                             function() {
-                                                elThumb.removeClass(
-                                                    "seat-selected");
+                                                elThumb.removeClass("seat-selected");
                                                 delete proxies[keyId][seatCode];
                                             });
 
                                         // Sự kiện click vào nút "Xác nhận"
-                                        $(".right-steps-content").off("click",
-                                            ".btn-confirm-seat").on("click",
-                                            ".btn-confirm-seat",
+                                        $(".right-steps-content").off("click", ".btn-confirm-seat").on("click", ".btn-confirm-seat",
                                             function() {
                                                 // Xác định modal hiện tại từ `id`
-                                                elThumb.addClass(
-                                                    "seat-selected");
-                                                const modalId = $(this).closest(
-                                                    ".modal").attr("id");
-                                                const activeItem = $(
-                                                    `#${modalId} .right-group-chosen.active`
-                                                    );
+                                                elThumb.addClass("seat-selected");
+                                                const modalId = $(this).closest(".modal").attr("id");
+                                                const activeItem = $(`#${modalId} .right-group-chosen.active`);
 
                                                 if (activeItem.length > 0) {
-                                                    const selectedCode =
-                                                        activeItem.data("code");
-                                                    const selectedFare =
-                                                        activeItem.data("fare");
+                                                    const selectedCode = activeItem.data("code");
+                                                    const selectedFare = activeItem.data("fare");
                                                     proxies[keyId][seatCode] = {
                                                         fullCode: `${fullCode}|${selectedCode}`,
                                                         fareSeat: selectedFare,
                                                         seatCode: seatCode,
                                                     };
                                                     console.log(proxies[keyId]);
-                                                    $(this).closest(".modal")
-                                                        .modal('hide');
+                                                    $(this).closest(".modal").modal('hide');
                                                 } else {
-                                                    alert(
-                                                        "Vui lòng chọn một mục trước khi xác nhận!");
+                                                    alert("Vui lòng chọn một mục trước khi xác nhận!");
                                                 }
                                             });
                                     } else {
@@ -1154,8 +1156,7 @@
                                         if (elThumb.hasClass("seat-selected")) {
                                             proxies[keyId][seatCode] = {
                                                 fullCode: fullCode,
-                                                fareSeat: $(this).data(
-                                                    'fare-seat'),
+                                                fareSeat: $(this).data('fare-seat'),
                                                 seatCode: seatCode,
                                             };
                                         } else {
@@ -1165,31 +1166,23 @@
                                     }
                                 });
 
-                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                .hide();
-                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                .hide();
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).hide();
+                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
 
                             $(`#item-bus-${keyId} .next-step`).on('click', function() {
                                 if (Object.keys(proxies[keyId]).length > 0) {
-                                    $(`.ticket-step-collapse #step1-${keyId}`)
-                                        .removeClass('active');
-                                    $(`.ticket-step-collapse #step2-${keyId}`)
-                                        .addClass('active');
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                        .show();
-                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                        .show();
+                                    $(`.ticket-step-collapse #step1-${keyId}`).removeClass('active');
+                                    $(`.ticket-step-collapse #step2-${keyId}`).addClass('active');
+                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).show();
+                                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).show();
                                     $(this).hide();
                                 } else {
                                     $(`#modals-warning-no`).modal('show');
                                 }
                             });
 
-                            $(`#item-bus-${keyId} .confirm-step`).on("click", function(
-                                e) {
-                                const session_info =
-                                    @json(session('info_booking', null));
+                            $(`#item-bus-${keyId} .confirm-step`).on("click", function(e) {
+                                const session_info = @json(session('info_booking', null));
 
                                 if (session_info) {
                                     $(`#modals_cancel_ticker`).modal('show');
@@ -1198,33 +1191,23 @@
                                     console.log('Không có session');
                                 }
 
-                                const urlParams = new URLSearchParams(window
-                                    .location.search);
+                                const urlParams = new URLSearchParams(window.location.search);
                                 const dateFrom = urlParams.get('date_from');
-                                const busFrom = urlParams.get(
-                                'bus_from'); // Lấy giá trị của 'bus_from'
-                                const busTo = urlParams.get(
-                                'bus_to'); // Lấy giá trị của 'bus_to'
+                                const busFrom = urlParams.get('bus_from'); // Lấy giá trị của 'bus_from'
+                                const busTo = urlParams.get('bus_to'); // Lấy giá trị của 'bus_to'
                                 const dateTo = urlParams.get('date_to');
 
-                                const checkDropElement = $(
-                                    `input[name='rdioCheckDrop-${keyId}']:checked`
-                                    );
-                                const checkTransferElement = $(
-                                    `input[name='rdioCheckTransfer-${keyId}']:checked`
-                                    );
+                                const checkDropElement = $(`input[name='rdioCheckDrop-${keyId}']:checked`);
+                                const checkTransferElement = $(`input[name='rdioCheckTransfer-${keyId}']:checked`);
 
                                 const checkDropValue = checkDropElement.val()
-                                const checkDropName = checkDropElement.data(
-                                    'name');
+                                const checkDropName = checkDropElement.data('name');
 
-                                const checkTransferValue = checkTransferElement
-                                    .val();
-                                const checkTransferName = checkTransferElement
-                                    .data('name');
+                                const checkTransferValue = checkTransferElement.val();
+                                const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
-                                const fullCodeVal = Object.values(seats).map(
-                                    seat => seat.fullCode);
+                                const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
+
                                 let dataSeat = {
                                     trip_code: tripCode,
                                     unchoosable: unchoosable,
@@ -1235,36 +1218,28 @@
                                     }),
                                     // Thêm các tham số URL vào dataSeat
                                     bus_from: busFrom,
+                                    bus_from_place: $("#bus_from_input option:selected").attr("data-name"),
                                     bus_to: busTo,
+                                    bus_to_place: $("#bus_to_input option:selected").attr("data-name"),
                                     date_from: dateFrom,
                                     date_to: dateTo,
                                 }
-                                const selectedPickupEl = $(
-                                    `input[name='rdioPickupPoint-${keyId}']:checked`
-                                    );
-                                const selectedPickupValue = selectedPickupEl
-                                    .val();
-                                const selectedPickupName = selectedPickupEl
-                                    .data('name');
-                                const selectedPickupId = selectedPickupEl.attr(
-                                    'id');
-                                const textareaEl = selectedPickupEl.closest(
-                                    '.form-check').find('textarea');
+                                const selectedPickupEl = $(`input[name='rdioPickupPoint-${keyId}']:checked`);
+                                const selectedPickupValue = selectedPickupEl.val();
+                                const selectedPickupName = selectedPickupEl.data('name');
+                                const selectedPickupId = selectedPickupEl.attr('id');
+                                const textareaEl = selectedPickupEl.closest('.form-check').find('textarea');
 
-                                if (textareaEl.length && !textareaEl.val()
-                                    .trim()) {
+                                if (textareaEl.length && !textareaEl.val().trim()) {
                                     // Nếu textarea tồn tại và rỗng, báo lỗi
                                     textareaEl.addClass('is-invalid').focus();
-                                    textareaEl.after(
-                                        '<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>'
-                                        );
+                                    textareaEl.after('<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>');
                                     e.preventDefault();
                                     return;
                                 } else {
                                     // Xóa lỗi nếu textarea hợp lệ
                                     textareaEl.removeClass('is-invalid');
-                                    textareaEl.next('.invalid-feedback')
-                                    .remove();
+                                    textareaEl.next('.invalid-feedback').remove();
                                 }
 
                                 if (selectedPickupId.includes('Transfer')) {
@@ -1283,33 +1258,22 @@
                                     };
                                 }
 
-                                const selectedDropoffEl = $(
-                                    `input[name='rdioDropoff-${keyId}']:checked`
-                                    );
-                                const selectedDropValue = selectedDropoffEl
-                                .val();
-                                const selectedDropName = selectedDropoffEl.data(
-                                    'name');
-                                const selectedDropId = selectedDropoffEl.attr(
-                                    'id');
-                                const textareaDropEl = selectedDropoffEl
-                                    .closest('.form-check').find('textarea');
+                                const selectedDropoffEl = $(`input[name='rdioDropoff-${keyId}']:checked`);
+                                const selectedDropValue = selectedDropoffEl.val();
+                                const selectedDropName = selectedDropoffEl.data('name');
+                                const selectedDropId = selectedDropoffEl.attr('id');
+                                const textareaDropEl = selectedDropoffEl.closest('.form-check').find('textarea');
 
-                                if (textareaDropEl.length && !textareaDropEl
-                                    .val().trim()) {
+                                if (textareaDropEl.length && !textareaDropEl.val().trim()) {
                                     // Nếu textarea tồn tại và rỗng, báo lỗi
-                                    textareaDropEl.addClass('is-invalid')
-                                    .focus();
-                                    textareaDropEl.after(
-                                        '<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>'
-                                        );
+                                    textareaDropEl.addClass('is-invalid').focus();
+                                    textareaDropEl.after('<div class="invalid-feedback">Vui lòng nhập địa chỉ trung chuyển.</div>');
                                     e.preventDefault();
                                     return;
                                 } else {
                                     // Xóa lỗi nếu textarea hợp lệ
                                     textareaDropEl.removeClass('is-invalid');
-                                    textareaDropEl.next('.invalid-feedback')
-                                        .remove();
+                                    textareaDropEl.next('.invalid-feedback').remove();
                                 }
 
                                 if (selectedDropId.includes('TransferArrive')) {
@@ -1329,30 +1293,74 @@
                                 }
                                 if (dateFrom) {
                                     $('#bus_swap_button').click();
-                                    const currentValue = $("#bus_date_from")
-                                        .val();
+                                    const currentValue = $("#bus_date_from").val();
                                     $('#bus_date_to').val(currentValue);
-                                    console.log(currentValue);
                                     $("#bus_date_from").val("");
+
                                     $.ajax({
-                                        url: '/bookingconfirmation/ve-xe-khach/goHome', // Đảm bảo URL đúng
+                                        url: '/bookingconfirmation/ve-xe-khach/return-route',
                                         type: 'POST',
                                         data: {
-                                            dataSeat: JSON.stringify(
-                                                dataSeat
-                                                ), // Serialize dataSeat thành JSON string
+                                            dataSeat: JSON.stringify(dataSeat),
+                                            backUrl: window.location.href,
                                         },
                                         success: function(response) {
-                                            console.log(
-                                                "Dữ liệu đã được lưu vào session:",
-                                                response);
+                                            console.log("Dữ liệu đã được lưu vào session:", response);
+                                            const html =
+                                                `<div class="left-filter-mmenu" style="margin-bottom: 10px;">
+                                                    <div class="card">
+                                                        <div class="card-header bg-orange text-white">
+                                                            <h5 class="mb-0">Thông tin vé đi</h5>
+                                                        </div>
+                                                        <div class="card-body">
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Thời gian</h6>
+                                                                <p>${dataSeat.date_to} - ${dataSeat.date_from}</p>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Số lượng hành khách</h6>
+                                                                <p>${Object.keys(JSON.parse(dataSeat.seatData).seatList).length} người</p>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <h6 class="text-muted">Giá vé</h6>
+                                                                <p class="fw-bold text-primary">${formatCurrency(JSON.parse(dataSeat.seatData).totalFare)}</p>
+                                                            </div>
+                                                            <div class="collapse border border-0" id="collapse-return-route">
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Chuyến từ</h6>
+                                                                    <p class="text-primary">${dataSeat.bus_from_place} - ${dataSeat.bus_to_place}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Mã ghế</h6>
+                                                                    <p class="text-primary fw-bold">${Object.keys(JSON.parse(dataSeat.seatData).seatList).join(', ')}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Điểm đón</h6>
+                                                                    <p class="text-primary">${dataSeat.pickup ?? dataSeat.tranfer}</p>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <h6 class="text-muted">Điểm trả</h6>
+                                                                    <p class="text-primary">${dataSeat.drop_off_info ?? dataSeat.drop_off_transfer_info}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-grid gap-2">
+                                                                <button class="btn btn-outline-primary" id="btn-collapse-return" data-bs-target="#collapse-return-route" data-bs-toggle="collapse" type="button">Xem chi
+                                                                    tiết</button>
+                                                                <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>`;
+
+                                            $('.wrap-route-return').html(html);
                                             $("#bus_search").click();
+                                            window.scrollTo({
+                                                top: 0,
+                                                behavior: 'smooth'
+                                            });
                                         },
-                                        error: function(xhr, status,
-                                            error) {
-                                            console.error(
-                                                "Lỗi khi gửi dữ liệu:",
-                                                error);
+                                        error: function(xhr, status, error) {
+                                            console.error("Lỗi khi gửi dữ liệu:", error);
                                         }
                                     });
                                 } else {
@@ -1369,9 +1377,7 @@
                                         }));
                                     });
 
-                                    const csrfToken = $(
-                                            'meta[name="csrf-token"]')
-                                        .attr('content');
+                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
                                     form.append($('<input>', {
                                         type: 'hidden',
                                         name: '_token',
@@ -1383,16 +1389,11 @@
                             })
 
                             $(`#item-bus-${keyId} .back-step`).on('click', function() {
-                                $(`.ticket-step-collapse #step2-${keyId}`)
-                                    .removeClass('active');
-                                $(`.ticket-step-collapse #step1-${keyId}`)
-                                    .addClass('active');
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`)
-                                    .hide();
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.next-step`)
-                                    .show();
-                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`)
-                                    .hide();
+                                $(`.ticket-step-collapse #step2-${keyId}`).removeClass('active');
+                                $(`.ticket-step-collapse #step1-${keyId}`).addClass('active');
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).hide();
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.next-step`).show();
+                                $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
                             });
                             // Trường hợp unchoosed
                             if ($(`.ticket-step-collapse #step1-${keyId} .seat-group-selection`).length > 0) {
@@ -1765,7 +1766,7 @@
             }
 
             // Sắp xếp các phần tử theo data-time
-            curren_array.sort(function (a, b) {
+            curren_array.sort(function(a, b) {
                 let timeA = new Date($(a).attr('data-time'));
                 let timeB = new Date($(b).attr('data-time'));
 
@@ -1780,7 +1781,7 @@
             });
 
             // Cập nhật thứ tự (order) cho các phần tử sau khi sắp xếp
-            curren_array.each(function (index, e) {
+            curren_array.each(function(index, e) {
                 $(e).css('order', index);
             });
         }
@@ -1788,21 +1789,20 @@
         // Pickup select change
         $(document).on('change', '#select_pickup', (element) => {
             let value = $('#select_pickup').val();
-            sortItems('.item-pick-up', value);  // Gọi hàm sort cho phần tử pickup
+            sortItems('.item-pick-up', value); // Gọi hàm sort cho phần tử pickup
         });
 
         // Dropoff select change
         $(document).on('change', '#dropoff_point', (element) => {
             let value = $('#dropoff_point').val();
-            sortItems('.item-dropoff', value);  // Gọi hàm sort cho phần tử dropoff
+            sortItems('.item-dropoff', value); // Gọi hàm sort cho phần tử dropoff
         });
-
     </script>
     <script src="{{ asset('js/search_component.js') }}"></script>
     <script>
         // Remove event click in search component
         $("#bus_search").off('click').click(() => {
-            loadDataSearchBus();
+            loadDataSearchBus(1, true);
         })
     </script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>
