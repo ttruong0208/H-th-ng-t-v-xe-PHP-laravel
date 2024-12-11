@@ -403,7 +403,7 @@ class BookingController extends Controller
                         'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
                         'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
-                        'type'              => config('apps.common.type_booking.one_way'),
+                        'type'              => config('apps.common.type_booking.bus'),
                     ]
                 );
             }
@@ -514,9 +514,24 @@ class BookingController extends Controller
                 return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
             }
 
-            foreach ($bookings as $booking) {
+            foreach ($bookings as $kye => $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMail($data));
+                $mailData = [
+                    'booking_id'    => $data[0]['booking_id'],
+                    'description'   => $data[0]['description'],
+                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                        ? $data[0]['drop_off_info']
+                        : $data[0]['drop_off_transfer_info'],
+                    'to'            => $data[0]['to'],
+                    'seats'         => $data[0]['seats'],
+                    'fare'          => $data[0]['fare'],
+                    'amount_booking'=> $data[0]['amount_booking'],
+                    'pickup_time'   => $data[0]['pickup_time'],
+                    'status'        => $data[0]['status'],
+                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                ];
+                // dd($data ,$mailData);
+                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
 
             return $this->updateSessionAndRespond(
@@ -536,9 +551,24 @@ class BookingController extends Controller
             if ($bookings->isEmpty()) {
                 return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
             }
-            foreach ($bookings as $booking) {
+            foreach ($bookings as $kye => $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
-                Mail::to($booking->customer_email)->send(new ExampleMail($data));
+                $mailData = [
+                    'booking_id'    => $data[0]['booking_id'],
+                    'description'   => $data[0]['description'],
+                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                        ? $data[0]['drop_off_info']
+                        : $data[0]['drop_off_transfer_info'],
+                    'to'            => $data[0]['to'],
+                    'seats'         => $data[0]['seats'],
+                    'fare'          => $data[0]['fare'],
+                    'amount_booking'=> $data[0]['amount_booking'],
+                    'pickup_time'   => $data[0]['pickup_time'],
+                    'status'        => $data[0]['status'],
+                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                ];
+                // dd($data ,$mailData);
+                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
 
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $orderCode);
@@ -557,15 +587,13 @@ class BookingController extends Controller
                     ->groupBy('order_code')
                     ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
                     ->get();
-
-
                 // Nếu tìm thấy các bản ghi thỏa mãn
                 if ($records->isNotEmpty()) {
                     foreach ($records as $record) {
                         $ids = explode(',', $record->ids);
                         $bookings = Booking::whereIn('id', $ids)->get();
                         // Xử lý từng trường hợp
-                        foreach ($bookings as $booking) {
+                        foreach ($bookings as $kye => $booking) {
                             // Gọi API, cập nhật trạng thái và gửi email
                             $paymentBooking = $this->paymentBooking($booking->booking_code);
                             $status = $paymentBooking ? $statusConfig['paid'] : $statusConfig['reserve'];
@@ -577,7 +605,22 @@ class BookingController extends Controller
                             ]);
 
                             if ($status === $statusConfig['paid']) {
-                                Mail::to($booking->customer_email)->send(new ExampleMail($this->getInfoBookings($booking->booking_code)));
+                                $data = $this->getInfoBookings($booking->booking_code);
+                                $mailData = [
+                                    'booking_id'    => $data[0]['booking_id'],
+                                    'description'   => $data[0]['description'],
+                                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                                        ? $data[0]['drop_off_info']
+                                        : $data[0]['drop_off_transfer_info'],
+                                    'to'            => $data[0]['to'],
+                                    'seats'         => $data[0]['seats'],
+                                    'fare'          => $data[0]['fare'],
+                                    'amount_booking'=> $data[0]['amount_booking'],
+                                    'pickup_time'   => $data[0]['pickup_time'],
+                                    'status'        => $data[0]['status'],
+                                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                                ];
+                                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }
                         }
 

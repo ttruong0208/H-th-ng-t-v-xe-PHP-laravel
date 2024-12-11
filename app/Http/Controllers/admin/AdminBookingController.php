@@ -53,7 +53,7 @@ class AdminBookingController extends Controller
     public function showDataTable($type)
     {
         if ($type == 'bus') {
-            $bookings = Booking::where('type', config('apps.common.type_booking.bus'))->get();
+            $bookings = Booking::whereIn('type',[config('apps.common.type_booking.bus'), config('apps.common.type_booking.one_way'), config('apps.common.type_booking.two_way')])->get();
             return response()->json(['data' => $bookings]);
         } elseif ($type == 'train') {
             $bookings = Booking::where('type', config('apps.common.type_booking.train'))->get();
