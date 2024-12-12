@@ -2496,19 +2496,39 @@ li span.tree-switcher {
 }
 
 .trip-Results {
-    display: flex;
     -webkit-box-pack: justify;
     justify-content: space-between;
     -webkit-box-align: center;
     align-items: center;
 }
 
+
+
+.title-thongtinchuyendi{
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.title-thongtinchuyendi button{
+   color: #fff;
+   border: 1px solid #fff;
+}
+
+.title-thongtinchuyendi button:hover{
+    background-color: #fff;
+    color: #f37539;
+ }
+ 
+
 .trip-Results .result-trips-container {
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     display: flex;
     -webkit-box-align: center;
     align-items: center;
     gap: 5px;
+    margin-top: 15px;
 }
 
 .trip-Results-br {
@@ -2578,7 +2598,33 @@ li span.tree-switcher {
     display: none;
 }
 
+.div-wrap-thongtinchuyendi{
+    display: flex;
+    align-items: center;
+}
 
+.div-wrap-thongtinchuyendi p{
+  margin-bottom: 0px;
+}
+
+.div-wrap-thongtinchuyendi h6{
+    margin-bottom: 0px;
+    margin-right: 3px;
+}
+
+.div-thongtinchuyendi{
+    display: flex;
+}
+
+.div-thongtinchuyendi span{
+    margin: 0px 8px;
+}
+
+.div-wrap-chon-huy-chuyenve{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 @media (max-width: 1042px) {
 
     .right-filter #carousel-ads .carousel-inner img {

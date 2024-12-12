@@ -93,7 +93,6 @@
                     <div class="copyright">
                         <h2>CÔNG TY CỔ PHẦN SBAY TRAVEL</h2>
                         <h3>Địa chỉ:  25 An Cư 1, Phường An Hải Bắc, Quận Sơn Trà, TP. Đà Nẵng</h3>
-                        <h3>Giấy chứng nhận ĐKKD số 0402253378 do sở kế hoạch đầu tư Thành Phố Đà Nẵng cấp ngày 29/10/2024</h3>
                         <p>Copyright © 2024 <a href="#">Sbaygroup.com.vn</a></p>
                     </div>
                 </div><!--- END COL -->
