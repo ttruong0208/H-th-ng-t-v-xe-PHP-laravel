@@ -23,10 +23,10 @@ class Helpers
                 $responseData = $res->json();
                 return $isGetAll ? $responseData : ($responseData['data'] ?? []);
             }
+            return $res->json() ?? []; // Trả về mảng rỗng nếu có lỗi
         } catch (\Exception $e) {
             \Log::error("API call failed: " . $e->getMessage());
         }
-        return []; // Trả về mảng rỗng nếu có lỗi
     }
 
     public static function generateCacheKey($nameCache, $url, $queryParams = [])

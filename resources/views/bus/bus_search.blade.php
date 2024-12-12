@@ -535,7 +535,8 @@
                                     $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
+                                    <span class="text-infomation fw-bold me-2"
+                                        title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
                                     <span>→</span>
                                     <span class="text-infomation fw-bold ms-2"
                                         title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
@@ -1096,8 +1097,7 @@
 
                 let tripCode = $(this).data('trip-code');
                 $currentCollapse.on('shown.bs.collapse', function() {
-                    const url =
-                        `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
+                    const url = `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
                     console.log(url);
                     $.ajax({
                         url: url,
@@ -1107,6 +1107,11 @@
                             maxSeatChoosed = data.maxSeatChoosed;
                             $(`#modals-warning`).find('.conent-warning').html(`Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`);
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
+                            // Add tooltips
+                            $(`.ticket-step-collapse#ticket-step-collapse-${keyId} [data-bs-toggle="tooltip"]`).each(function() {
+                                new bootstrap.Tooltip(this);
+                            });
+
                             $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
                                 .on('click', function() {
                                     let elThumb = $(this).children('.seat-thumbnail');
@@ -1477,8 +1482,12 @@
                                     block: 'start'
                                 });
                         },
-                        error: function(jqXHR, textStatus, errorThrown) {
-                            console.error('Error:', textStatus, errorThrown);
+                        error: function(data) {
+                            console.log(data.responseJSON);
+                            $(`.ticket-step[data-bs-target="#ticket-step-collapse-${keyId}"]`).click();
+                            $(`#modals-warning`).find('.label-warning').html(`Lỗi ${data.responseJSON.error.code}`);
+                            $(`#modals-warning`).find('.conent-warning').html(data.responseJSON.error.translated_message);
+                            $(`#modals-warning`).modal('show');
                         }
                     });
 

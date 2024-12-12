@@ -121,13 +121,17 @@
                         </div>
                     </div>
                     <div class="fare-info-l">
-                        <div class="fare-l">Từ {{ formatCurrency($dataRoute['schedules'][0]['fare']['original']) }}
+                        <div class="fare-l">
+                            {{ isset($route['available_seat_info']) && count($route['available_seat_info']['seat_group']) > 1 ? "Từ ": "" }}
+                            {{ $dataRoute['schedules'][0]['fare']['discount'] != -1 ? formatCurrency($dataRoute['schedules'][0]['fare']['discount']) : formatCurrency($dataRoute['schedules'][0]['fare']['original']) }}
                         </div>
-                        <div class="fareSmall">
-                            <div class="small">
-                                {{ $dataRoute['schedules'][0]['fare']['original'] !== $dataRoute['schedules'][0]['fare']['max'] ? formatCurrency($dataRoute['schedules'][0]['fare']['max']) : '' }}
+                        @if($route['discount_score'] > 0)
+                            <div class="fareSmall">
+                                <div class="small">
+                                    {{ formatCurrency($dataRoute['schedules'][0]['fare']['original'])}}
+                                </div>
                             </div>
-                        </div>
+                        @endif
                     </div>
 
                 </div>

@@ -38,7 +38,7 @@ class RouteController extends Controller
             ], 500);
         }
 
-        if(session()->has('dataSeat')) {
+        if (session()->has('dataSeat')) {
             session()->forget('backUrl');
             session()->forget('dataSeat');
         };
@@ -409,6 +409,7 @@ class RouteController extends Controller
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
+        if (isset($seatMap['error'])) return response()->json($seatMap, 400);
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -433,13 +434,7 @@ class RouteController extends Controller
                 }
             }
         }
-
-        // Get chú thích ghế
-        if (isset($seatMap['stage_fares'])) {
-            $idFrom = explode('|', $seatMap['from_area'])[0];
-            $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
-        }
-
+        // dd($seatMap);
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
