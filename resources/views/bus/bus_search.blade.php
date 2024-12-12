@@ -561,17 +561,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        $("#check_session").click(() => {
-            const session_info = @json(session('info_booking', null));
-
-            if (session_info) {
-                console.log('Có session_info:', session_info);
-                $(`#modals_confirm_ticker`).modal('show');
-            } else {
-                console.log('Không có session');
-            }
-        });
-
         function cancelReturnRoute() {
             $.ajax({
                 url: '/bookingconfirmation/ve-xe-khach/return-route',
@@ -1189,7 +1178,7 @@
                             $(`#item-bus-${keyId} .confirm-step`).on("click", function(e) {
                                 const session_info = @json(session('info_booking', null));
 
-                                if (session_info) {
+                                if ($('.payment-info').css('display') === 'block') {
                                     $(`#modals_cancel_ticker`).modal('show');
                                     return false;
                                 } else {
