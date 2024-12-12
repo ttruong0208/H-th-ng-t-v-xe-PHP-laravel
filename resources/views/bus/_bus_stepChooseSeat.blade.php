@@ -36,40 +36,38 @@
                                     {!! renderSeat($seatMap['vehicle']['seat_type'], 'selected') !!}
                                     <span class="seat-name">Đang chọn</span>
                                 </div>
-                                <div class="seat-info">
-                                    {!! renderSeat($seatMap['vehicle']['seat_type']) !!}
-                                    <span class="seat-name">
-                                        <div class="seat-name-group">Ghế trống</div>
-                                        <div class="seat-original">
-                                            @if ($seatMap['stage_fares'][0]['discount_fare'] != $seatMap['stage_fares'][0]['original_fare'])
-                                                <strong>Từ {{ formatCurrency($seatMap['stage_fares'][0]['discount_fare']) }}</strong><br>
-                                                <span class="seat-fare-original ms-3">{{ formatCurrency($seatMap['stage_fares'][0]['original_fare']) }}</span>
-                                            @else
-                                                <strong>Từ {{ formatCurrency($seatMap['stage_fares'][0]['original_fare']) }}</strong>
-                                            @endif
+                                @if (count($seatGroupFare) > 0)
+                                    @foreach ($seatGroupFare as $seatFare)
+                                        <div class="seat-info">
+                                            {!! renderSeat($seatMap['vehicle']['seat_type'], 0, 0, $seatFare['seat_color'] ?? 0) !!}
+                                            <span class="seat-name">
+                                                @if (isset($seatFare['seat_groups']) && count($seatFare['seat_groups']) > 0)
+                                                    @foreach ($seatFare['seat_groups'] as $seat)
+                                                        <div class="seat-name">{{ $seat['seat_group'] }}</div>
+                                                        <div class="seat-original">
+                                                            @if ($seat['fares']['operator_discount'] != null && $seat['fares']['operator_discount'] != 0)
+                                                                <strong>{{ formatCurrency($seat['fare']) }}</strong>
+                                                                <span class="seat-fare-original">{{ formatCurrency($seat['fares']['original']) }}</span>
+                                                            @else
+                                                                <strong>{{ formatCurrency($seat['fare']) }}</strong>
+                                                            @endif
+                                                        </div>
+                                                    @endforeach
+                                                @else
+                                                    <div class="seat-name">{{ $seatFare['seat_group'] }}</div>
+                                                    <div class="seat-original">
+                                                        @if ($seatFare['fares']['operator_discount'] != null && $seatFare['fares']['operator_discount'] != 0)
+                                                            <strong>{{ formatCurrency($seatFare['fare']) }}</strong>
+                                                            <span class="seat-fare-original">{{ formatCurrency($seatFare['fares']['original']) }}</span>
+                                                        @else
+                                                            <strong>{{ formatCurrency($seatFare['fare']) }}</strong>
+                                                        @endif
+                                                    </div>
+                                                @endif
+                                            </span>
                                         </div>
-                                    </span>
-                                </div>
-                                {{-- <div class="seat-info">
-                                    {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-discount') !!}
-                                    <span class="seat-name">
-                                        <div class="seat-name-group">Ghế trống</div>
-                                        <div class="seat-original">
-                                            <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
-                                            <span class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span>
-                                        </div>
-                                    </span>
-                                </div>
-                                <div class="seat-info">
-                                    {!! renderSeat($seatMap['vehicle']['seat_type'], '', 'seat-group') !!}
-                                    <span class="seat-name">
-                                        <div class="seat-name-group">CABIN ĐÔI</div>
-                                        <div class="seat-original">
-                                            <strong>495,000đ</strong>
-                                            <span class="seat-fare-original">550,000đ</span>
-                                        </div>
-                                    </span>
-                                </div> --}}
+                                    @endforeach
+                                @endif
                             </div>
                         @else
                             <div class="seat-note">
@@ -111,7 +109,8 @@
                                                                     </div>
                                                                 </td>
                                                             @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat && $seat['seat_code'] != 'nhà vs')
-                                                                <td class="seat" @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif>
+                                                                <td @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif
+                                                                    class="seat">
                                                                     <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}" data-bs-toggle="modal"
                                                                         @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency($seat['fare'] ?? (int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) }}" @endif
                                                                         class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
@@ -252,13 +251,17 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckPickup-{{ $index }}">{{ $point['name'] }},
                                                 {{ $point['areaDetail']['city_name'] }}</label>
+                                            <!-- Note -->
+                                            <p class="text-form-check-label-t">
+                                                {{ $point['note'] ?? "" }}
+                                            </p>
                                             <!-- Modal Trigger -->
                                             <p class="text-form-check-label-t">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu.' : 'Thu trực tiếp khách.') : '' }}
@@ -266,7 +269,7 @@
                                             <small>
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
                                                 <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
-                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}')">
+                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] ?? 0 }}', '{{ $point['areaDetail']['longitude'] ?? 0 }}')">
                                                     Bản đồ</a>
                                             </small>
                                             <!-- Modal Structure -->
@@ -308,6 +311,10 @@
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">{{ $point['name'] }}</label>
+                                            <!-- Note -->
+                                            <p class="text-form-check-label-t">
+                                                {{ $point['note'] ?? "" }}
+                                            </p>
                                             <p class="text-form-check-label-t">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}.
                                                 {{ $point['unfixed_point'] == 1 ? 'Vui lòng nhập địa chỉ cụ thể muốn được trung chuyển' : '' }}
@@ -354,14 +361,21 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckDropoff-{{ $index }}">{{ $point['name'] }},
                                                 {{ $point['areaDetail']['city_name'] }}</label>
+                                            <!-- Note -->
+                                            <p class="text-form-check-label-t">
+                                                {{ $point['note'] ?? "" }}
+                                            </p>
                                             <!-- Modal Trigger -->
+                                            <p class="text-form-check-label-t">
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu.' : 'Thu trực tiếp khách.') : '' }}
+                                            </p>
                                             <small>
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
                                                 <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
@@ -409,6 +423,10 @@
                                                     chuyển</span>
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">{{ $point['name'] }}</label>
+                                             <!-- Note -->
+                                             <p class="text-form-check-label-t">
+                                                {{ $point['note'] ?? "" }}
+                                            </p>
                                             <p class="text-form-check-label-t">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}.
                                                 {{ $point['unfixed_point'] == 1 ? 'Vui lòng nhập địa chỉ cụ thể muốn được trung chuyển' : '' }}

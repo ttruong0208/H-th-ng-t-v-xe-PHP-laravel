@@ -323,6 +323,9 @@
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
                                             </p>
                                         </div>
@@ -361,6 +364,9 @@
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
                                             </p>
@@ -497,7 +503,11 @@
                                                 {{ $point['name'] }}
                                             </p>
                                         </div>
+
                                         <div class="d-flex flex-column align-items-start text-danger">
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
                                             </p>
@@ -538,6 +548,9 @@
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
                                             </p>
@@ -936,6 +949,9 @@
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
                                             </p>
                                         </div>
@@ -975,6 +991,9 @@
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
                                             </p>
@@ -1113,6 +1132,9 @@
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
                                             </p>
                                         </div>
@@ -1152,6 +1174,9 @@
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
                                                 {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
                                             </p>

@@ -3,7 +3,7 @@
 use Carbon\Carbon;
 
 
-function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'en',  $timezone = 'UTC')
+function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'en',  $timezone = 'Asia/Ho_Chi_Minh')
 {
     try {
         $date = Carbon::parse($dateTimeStr)->setTimezone($timezone);

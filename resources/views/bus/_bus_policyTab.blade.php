@@ -34,7 +34,7 @@
                     <div class="cancellation-line w-100" style="background:rgb(0, 96, 196)">
                     </div>
                     <p class="text-center">
-                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
+                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
                     </p>
                 </div>
                 <div class="cancellation-policy-period w-100">
@@ -52,7 +52,7 @@
                     <div class="cancellation-line w-100" style="background: rgb(255, 199, 0);">
                     </div>
                     <p class="text-center">
-                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
+                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
                     </p>
                 </div>
                 <div class="cancellation-policy-period w-100">
@@ -67,7 +67,7 @@
             </div>
         </div>
     </div>
-    <p><b>Ghi Chú: </b> {{ $cancelPolicy['note'] }}</p>
+    <p><b>Ghi Chú: </b> {{ $cancelPolicy['note'] ?? "Không có." }}</p>
     <hr />
     <div class="d-flex flex-column policy-content-b">
         <h5 class="mb-2">Chính sách nhà xe</h5>

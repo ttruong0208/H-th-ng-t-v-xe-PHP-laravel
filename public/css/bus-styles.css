@@ -1361,12 +1361,14 @@
 }
 
 .form-check .transfer-address,
-.form-check .invalid-feedback {
+.form-check .invalid-feedback,
+.form-check .text-form-check-label-t {
     display: none;
 }
 
 .form-check .radio-point:checked~.transfer-address,
-.form-check .radio-point:checked~.invalid-feedback {
+.form-check .radio-point:checked~.invalid-feedback,
+.form-check .radio-point:checked~.text-form-check-label-t {
     display: block;
 }
 
