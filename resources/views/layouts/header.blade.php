@@ -87,6 +87,7 @@
                 <a href="{{ route('auth.google') }}" class="btn btn-danger w-100" style="text-decoration: none;">
                     Tiếp tục với Google
                 </a>  
+                <a class="btn btn-outline-danger w-100 mt-2"  href="https://sbaygroup.net/login.php">Đăng nhập tới SBAYGROUP.NET</a>
             </div>
         </div>
     </div>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
-    <link href="https://sbaygroup.com/images/logosbaytravel.png" rel="shortcut icon" type="image/x-icon">
+    <link href="http://127.0.0.1:8000/images/sbays-a.jpg" rel="shortcut icon" type="image/x-icon">
     <!-- Meta tag cho SEO -->
     <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="title">
     <meta

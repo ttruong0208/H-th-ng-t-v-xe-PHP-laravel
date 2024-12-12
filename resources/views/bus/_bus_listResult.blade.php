@@ -38,15 +38,17 @@
                                 <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
                             </div>
                         </div>
-                        <div class="div-wrap-thongtinchuyendi mb-3">
-                            <h6>Điểm đón:</h6>
-                            <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi">
+                                <h6>Điểm đón:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi">
+                                <h6>Điểm trả:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
+                            </div>
                         </div>
-                        <div class="div-wrap-thongtinchuyendi">
-                            <h6>Điểm trả:</h6>
-                            <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
-                        </div>
-                       
                     </div>
                 </div>
             </div>
