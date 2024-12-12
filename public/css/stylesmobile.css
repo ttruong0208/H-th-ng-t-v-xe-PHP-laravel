@@ -1062,6 +1062,13 @@
         font-size: 10px;
         white-space: nowrap;
     }
+    .a-gioithieu{
+        padding: 0px 1px;
+        font-size: 13px;
+    }
+    .button-nav p{
+        padding: 0px 8px;
+    }
 }
 
 @media (max-width: 768px) {

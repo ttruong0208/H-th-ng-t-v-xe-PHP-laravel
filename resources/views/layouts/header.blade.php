@@ -20,12 +20,14 @@
                     <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
                         <a target="_blank" href="https://sbay.com.vn/gioi-thieu" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Giới Thiệu</a>
                     </div>
-                    <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item a-gioithieu-none">
-                        <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Vé Tham Quan</a>
-                    </div>
-                    <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none">
-                        <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Du lịch</a>
-                    </div>
+                    @if (Request::is('/'))
+                        <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
+                            <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Vé Tham Quan</a>
+                        </div>
+                        <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none">
+                            <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Du lịch</a>
+                        </div>
+                    @endif
                     <div class="Navbar2__ButtonHotline-sa2air-8 button-nav a-menu-group-item">
                         <p class="base__Headline03-sc-1tvbuqk-15 content-button-nav" data-bs-toggle="modal"
                             data-bs-target="#authModal">
