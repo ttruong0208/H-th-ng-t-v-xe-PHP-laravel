@@ -25,57 +25,6 @@
             <div class="sidebar-filter" id="sidebar-filter">
                 <button class="close-button-filter" onclick="toggleMenuFilter()">✖</button>
                 <div class="left-filter left-filter-mmenu">
-                    {{-- Chuyến về --}}
-                    <div class="wrap-route-return">
-                        @if (!empty(session('dataSeat')))
-                            <div class="left-filter-mmenu" style="margin-bottom: 10px;">
-                                <div class="card">
-                                    <div class="card-header bg-orange text-white">
-                                        <h5 class="mb-0">Thông tin vé đi</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="mb-3">
-                                            <h6 class="text-muted">Thời gian</h6>
-                                            <p>{{ formatDateTime(session('dataSeat')['date_to'], 'D, d/m', 0, 0, 'vi') }} -
-                                                {{ formatDateTime(session('dataSeat')['date_from'], 'D, d/m', 0, 0, 'vi') }}</p>
-                                        </div>
-                                        <div class="mb-3">
-                                            <h6 class="text-muted">Số lượng hành khách</h6>
-                                            <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
-                                        </div>
-                                        <div class="mb-3">
-                                            <h6 class="text-muted">Giá vé</h6>
-                                            <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
-                                        </div>
-                                        <div class="collapse border border-0" id="collapse-return-route">
-                                            <div class="mb-3">
-                                                <h6 class="text-muted">Chuyến từ</h6>
-                                                <p class="text-primary">{{ session('dataSeat')['bus_from_place'] }} - {{ session('dataSeat')['bus_to_place'] }}</p>
-                                            </div>
-                                            <div class="mb-3">
-                                                <h6 class="text-muted">Mã ghế</h6>
-                                                <p class="fw-bold text-primary">{{ implode(', ', array_keys(session('dataSeat')['seatData']['seatList'])) }}</p>
-                                            </div>
-                                            <div class="mb-3">
-                                                <h6 class="text-muted">Điểm đón</h6>
-                                                <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
-                                            </div>
-                                            <div class="mb-3">
-                                                <h6 class="text-muted">Điểm trả</h6>
-                                                <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
-                                            </div>
-                                        </div>
-                                        <div class="d-grid gap-2">
-                                            <button class="btn btn-outline-primary" data-bs-target="#collapse-return-route" data-bs-toggle="collapse" id="btn-collapse-return"
-                                                type="button">Xem chi
-                                                tiết</button>
-                                            <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                    </div>
                     <div class="wrap-arrange-top">
                         <div class="text-arrange">
                             <h3>Sắp xếp</h3>

@@ -995,6 +995,9 @@
 }
 
 @media (max-width: 600px) {
+    .a-gioithieu-none{
+        display: none;
+    }
     .mt-2 {
         flex-direction: column;
         font-size: 13px;
@@ -1059,6 +1062,13 @@
         font-size: 10px;
         white-space: nowrap;
     }
+    .a-gioithieu{
+        padding: 0px 1px;
+        font-size: 13px;
+    }
+    .button-nav p{
+        padding: 0px 8px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -1120,7 +1130,7 @@
         padding: 0px 13px;
     }
     .sidebar-filter {
-        width: 280px;
+        width: 300px;
         height: 100vh;
         background-image: linear-gradient(to right top, #ffa07a, #ffb57d, #ffcb85, #ffe093, #fdf4a5);
         position: fixed;

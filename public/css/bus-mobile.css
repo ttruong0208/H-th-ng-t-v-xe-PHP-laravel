@@ -581,8 +581,13 @@
     .modal .close-button:hover {
         background-color: #0056b3;
     }
+    .padding-thongtinchuyendi{
+        width: 97%;
+        margin: auto;
+    }
 }
 @media (max-width: 605px) {
+   
     .custom-place {
         font-size: 10px;
         white-space: nowrap;
@@ -653,6 +658,12 @@
     }
 }
 @media (max-width: 550px) {
+    .div-thongtinchuyendi{
+        display: block;
+    }
+    .div-thongtinchuyendi span{
+        display: none;
+    }
     .custom-hour {
         font-size: 15px;
     }

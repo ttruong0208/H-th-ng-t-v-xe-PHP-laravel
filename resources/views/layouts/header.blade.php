@@ -1,7 +1,9 @@
 <header>
     <div class="total-header shadow">
         <div class="left-header">
-            <button class="menu-button-filter" id="menuButton" onclick="toggleMenuFilter()">☰</button>
+            @if (Request::is('route-search/xe-khach', 'route-search/tau-hoa'))
+                <button class="menu-button-filter" id="menuButton" onclick="toggleMenuFilter()">☰</button>
+            @endif
             <div class="logo-header">
                 <a class="sss" href="/">
                     <img src="{{ asset('images/logosbaytravel.png') }}" alt="logo">
@@ -10,25 +12,23 @@
             <div class="slogan-header">
                 <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1> 
             </div>
+            
         </div>
         <ul class="right-header nav">
-            <li class="menu-group-item" id="btn-hotline">
-                <div class="Navbar2__ButtonHotline-sa2air-8 button-nav">
-                    <div class="material-icons-wrapper md-20 icon-phone">
-                        <i class="fa fa-phone" aria-hidden="true"></i>
-                    </div>
-                    <p class="base__Headline03-sc-1tvbuqk-15 content-button-nav"> <a href="tel:0967041900">
-                        Hotline 24/7</a></p>
-                </div>
-                <div class="contact-dropdown">
-                    <i class="fa fa-phone" aria-hidden="true"></i> Hotline 1:<a href="tel:0967041900">
-                        0967041900</a><br>
-                    <i class="fa fa-phone" aria-hidden="true"></i> Hotline 2:<a href="tel:0967041900"> 0967041900</a>
-                </div>
-            </li>
             @guest
                 <li class="menu-group-item">
-                    <div class="Navbar2__ButtonHotline-sa2air-8 button-nav">
+                    <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
+                        <a target="_blank" href="https://sbay.com.vn/gioi-thieu" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Giới Thiệu</a>
+                    </div>
+                    @if (Request::is('/'))
+                        <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
+                            <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Vé Tham Quan</a>
+                        </div>
+                        <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none">
+                            <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Du lịch</a>
+                        </div>
+                    @endif
+                    <div class="Navbar2__ButtonHotline-sa2air-8 button-nav a-menu-group-item">
                         <p class="base__Headline03-sc-1tvbuqk-15 content-button-nav" data-bs-toggle="modal"
                             data-bs-target="#authModal">
                             Đăng nhập
@@ -87,6 +87,7 @@
                 <a href="{{ route('auth.google') }}" class="btn btn-danger w-100" style="text-decoration: none;">
                     Tiếp tục với Google
                 </a>  
+                <a class="btn btn-outline-danger w-100 mt-2"  href="https://sbaygroup.net/login.php">Đăng nhập tới SBAYGROUP.NET</a>
             </div>
         </div>
     </div>

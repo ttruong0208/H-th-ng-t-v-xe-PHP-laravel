@@ -1,12 +1,66 @@
-<div class="pe-3 ps-3 trip-Results">
+<div class="trip-Results">
+    <div class="wrap-route-return">
+        @if (!empty(session('dataSeat')))
+            <div class="padding-thongtinchuyendi">
+                <div class="card">
+                    <div class="card-header bg-orange text-white title-thongtinchuyendi">
+                        <h5 class="mb-0">Thông tin vé đi</h5>
+                        <div class="gap-2 div-wrap-chon-huy-chuyenve">
+                            <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Thời gian:</h6>
+                                <p>{{ formatDateTime(session('dataSeat')['date_to'], 'D, d/m/y', 0, 0, 'vi') }} -
+                                    {{ formatDateTime(session('dataSeat')['date_from'], 'D, d/m/y', 0, 0, 'vi') }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Chuyến từ:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['bus_from_place'] }} - {{ session('dataSeat')['bus_to_place'] }}</p>
+                            </div>
+                        </div>
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Mã ghế:</h6>
+                                <p class="fw-bold text-primary">{{ implode(', ', array_keys(session('dataSeat')['seatData']['seatList'])) }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Giá vé:</h6>
+                                <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Số lượng hành khách:</h6>
+                                <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
+                            </div>
+                        </div>
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi">
+                                <h6>Điểm đón:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi">
+                                <h6>Điểm trả:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+    </div>
     <div class="result-trips-container">
         <p class="trip-Results-br color--darkness">
             @if(!empty(session('dataSeat')))
-            <h4>Chọn chuyến về</h4>
+            <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
             @else
             <h4>Chọn chuyến đi</h4>
             @endif
-            Kết quả: {{ $total }} chuyến
         </p>
     </div>
 </div>
@@ -65,50 +119,82 @@
     @endforeach
 </div>
 @if ($totalPages > 1)
-<nav class="d-flex justify-content-center">
-    <ul class="pagination">
-        {{-- Previous Page Link --}}
-        @if ($currentPage > 1)
-        <li class="page-item">
-            <a class="page-link"
-                href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
-                rel="prev">
-                <i class="fa-solid fa-chevron-left"></i>
-            </a>
-        </li>
-        @else
-        <li class="page-item disabled">
-            <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
-        </li>
-        @endif
+    <nav class="d-flex justify-content-center">
+        <ul class="pagination">
+            {{-- Nút Previous --}}
+            @if ($currentPage > 1)
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
+                       rel="prev">
+                       <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </li>
+            @else
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
+                </li>
+            @endif
 
-        {{-- Pagination Elements --}}
-        @for ($i = 1; $i <= $totalPages; $i++)
-        <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
-            <a class="page-link"
-                href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
-        </li>
-        @endfor
+            @php
+                $maxPagesToShow = 3;
+                $half = floor($maxPagesToShow / 2);
+                $start = $currentPage - $half;
+                $end = $currentPage + $half;
+                if ($start < 1) {
+                    $start = 1;
+                    $end = min($maxPagesToShow, $totalPages);
+                }
 
-        {{-- Next Page Link --}}
-        @if ($currentPage < $totalPages)
-        <li class="page-item">
-            <a class="page-link"
-                href="javascript:void(0);"
-                 onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
-                rel="next"><i class="fa-solid fa-chevron-right"></i>
-            </a>
-        </li>
-        @else
-        <li class="page-item disabled">
-            <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
-        </li>
-        @endif
-    </ul>
-</nav>
+                if ($end > $totalPages) {
+                    $end = $totalPages;
+                    $start = max($totalPages - $maxPagesToShow + 1, 1);
+                }
+            @endphp
+            @if ($start > 1)
+                <li class="page-item">
+                    <a class="page-link" href="javascript:void(0);" onclick="loadDataSearchBus(1, true)">1</a>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            @endif
+            @for ($i = $start; $i <= $end; $i++)
+                <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
+                </li>
+            @endfor
+            @if ($end < $totalPages)
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $totalPages }}, true)">{{ $totalPages }}</a>
+                </li>
+            @endif
+            @if ($currentPage < $totalPages)
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
+                       rel="next">
+                       <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </li>
+            @else
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
+                </li>
+            @endif
+        </ul>
+    </nav>
 @endif
+
 
 <script>
     function handleUtilitiesTab(id, seat_template_id) {
