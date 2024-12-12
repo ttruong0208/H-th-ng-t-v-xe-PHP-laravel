@@ -1,12 +1,64 @@
-<div class="pe-3 ps-3 trip-Results">
+<div class="trip-Results">
+    <div class="wrap-route-return">
+        @if (!empty(session('dataSeat')))
+            <div class="padding-thongtinchuyendi">
+                <div class="card">
+                    <div class="card-header bg-orange text-white title-thongtinchuyendi">
+                        <h5 class="mb-0">Thông tin vé đi</h5>
+                        <div class="gap-2 div-wrap-chon-huy-chuyenve">
+                            <button class="btn btn-outline-danger" onclick="cancelReturnRoute()" type="button">Huỷ chuyến về</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Thời gian:</h6>
+                                <p>{{ formatDateTime(session('dataSeat')['date_to'], 'D, d/m/y', 0, 0, 'vi') }} -
+                                    {{ formatDateTime(session('dataSeat')['date_from'], 'D, d/m/y', 0, 0, 'vi') }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Chuyến từ:</h6>
+                                <p class="text-primary">{{ session('dataSeat')['bus_from_place'] }} - {{ session('dataSeat')['bus_to_place'] }}</p>
+                            </div>
+                        </div>
+                        <div class="div-thongtinchuyendi">
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Mã ghế:</h6>
+                                <p class="fw-bold text-primary">{{ implode(', ', array_keys(session('dataSeat')['seatData']['seatList'])) }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Giá vé:</h6>
+                                <p class="fw-bold text-primary">{{ formatCurrency(session('dataSeat')['seatData']['totalFare']) }}</p>
+                            </div>
+                            <span>-</span>
+                            <div class="div-wrap-thongtinchuyendi mb-3">
+                                <h6>Số lượng hành khách:</h6>
+                                <p>{{ count(session('dataSeat')['seatData']['seatList']) }} người</p>
+                            </div>
+                        </div>
+                        <div class="div-wrap-thongtinchuyendi mb-3">
+                            <h6>Điểm đón:</h6>
+                            <p class="text-primary">{{ session('dataSeat')['pickup'] ?? session('dataSeat')['transfer'] }}</p>
+                        </div>
+                        <div class="div-wrap-thongtinchuyendi">
+                            <h6>Điểm trả:</h6>
+                            <p class="text-primary">{{ session('dataSeat')['drop_off_info'] ?? session('dataSeat')['drop_off_transfer_info'] }}</p>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+        @endif
+    </div>
     <div class="result-trips-container">
         <p class="trip-Results-br color--darkness">
             @if(!empty(session('dataSeat')))
-            <h4>Chọn chuyến về</h4>
+            <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
             @else
             <h4>Chọn chuyến đi</h4>
             @endif
-            Kết quả: {{ $total }} chuyến
         </p>
     </div>
 </div>
