@@ -516,21 +516,25 @@ class BookingController extends Controller
 
             foreach ($bookings as $kye => $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
+                $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
                 $mailData = [
                     'booking_id'    => $data[0]['booking_id'],
                     'description'   => $data[0]['description'],
                     'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                        ? $data[0]['drop_off_info']
+                        ? $data[0]['from']
                         : $data[0]['drop_off_transfer_info'],
                     'to'            => $data[0]['to'],
                     'seats'         => $data[0]['seats'],
-                    'fare'          => $data[0]['fare'],
-                    'amount_booking'=> $data[0]['amount_booking'],
+                    'fare'          =>  $fare,
+                    'amount_booking' => $data[0]['amount_booking'],
                     'pickup_time'   => $data[0]['pickup_time'],
                     'status'        => $data[0]['status'],
-                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ',
+                    'email'         => $data[0]['customer']['email'],
+                    'name'          => $data[0]['customer']['name'],
+                    'phone'         => $data[0]['customer']['phone'],
                 ];
-                // dd($data ,$mailData);
+                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
 
@@ -553,21 +557,25 @@ class BookingController extends Controller
             }
             foreach ($bookings as $kye => $booking) {
                 $data = $this->getInfoBookings($booking->booking_code);
+                $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
                 $mailData = [
                     'booking_id'    => $data[0]['booking_id'],
                     'description'   => $data[0]['description'],
                     'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                        ? $data[0]['drop_off_info']
+                        ? $data[0]['from']
                         : $data[0]['drop_off_transfer_info'],
                     'to'            => $data[0]['to'],
                     'seats'         => $data[0]['seats'],
-                    'fare'          => $data[0]['fare'],
-                    'amount_booking'=> $data[0]['amount_booking'],
+                    'fare'          =>  $fare,
+                    'amount_booking' => $data[0]['amount_booking'],
                     'pickup_time'   => $data[0]['pickup_time'],
                     'status'        => $data[0]['status'],
-                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ',
+                    'email'         => $data[0]['customer']['email'],
+                    'name'          => $data[0]['customer']['name'],
+                    'phone'         => $data[0]['customer']['phone'],
                 ];
-                // dd($data ,$mailData);
+                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
 
@@ -606,20 +614,25 @@ class BookingController extends Controller
 
                             if ($status === $statusConfig['paid']) {
                                 $data = $this->getInfoBookings($booking->booking_code);
+                                $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
                                 $mailData = [
                                     'booking_id'    => $data[0]['booking_id'],
                                     'description'   => $data[0]['description'],
                                     'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                                        ? $data[0]['drop_off_info']
+                                        ? $data[0]['from']
                                         : $data[0]['drop_off_transfer_info'],
                                     'to'            => $data[0]['to'],
                                     'seats'         => $data[0]['seats'],
-                                    'fare'          => $data[0]['fare'],
-                                    'amount_booking'=> $data[0]['amount_booking'],
+                                    'fare'          =>  $fare,
+                                    'amount_booking' => $data[0]['amount_booking'],
                                     'pickup_time'   => $data[0]['pickup_time'],
                                     'status'        => $data[0]['status'],
-                                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ'
+                                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ',
+                                    'email'         => $data[0]['customer']['email'],
+                                    'name'          => $data[0]['customer']['name'],
+                                    'phone'         => $data[0]['customer']['phone'],
                                 ];
+                                //  dd($data ,$mailData);
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }
                         }
