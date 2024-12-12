@@ -119,50 +119,82 @@
     @endforeach
 </div>
 @if ($totalPages > 1)
-<nav class="d-flex justify-content-center">
-    <ul class="pagination">
-        {{-- Previous Page Link --}}
-        @if ($currentPage > 1)
-        <li class="page-item">
-            <a class="page-link"
-                href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
-                rel="prev">
-                <i class="fa-solid fa-chevron-left"></i>
-            </a>
-        </li>
-        @else
-        <li class="page-item disabled">
-            <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
-        </li>
-        @endif
+    <nav class="d-flex justify-content-center">
+        <ul class="pagination">
+            {{-- Nút Previous --}}
+            @if ($currentPage > 1)
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
+                       rel="prev">
+                       <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                </li>
+            @else
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
+                </li>
+            @endif
 
-        {{-- Pagination Elements --}}
-        @for ($i = 1; $i <= $totalPages; $i++)
-        <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
-            <a class="page-link"
-                href="javascript:void(0);"
-                onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
-        </li>
-        @endfor
+            @php
+                $maxPagesToShow = 3;
+                $half = floor($maxPagesToShow / 2);
+                $start = $currentPage - $half;
+                $end = $currentPage + $half;
+                if ($start < 1) {
+                    $start = 1;
+                    $end = min($maxPagesToShow, $totalPages);
+                }
 
-        {{-- Next Page Link --}}
-        @if ($currentPage < $totalPages)
-        <li class="page-item">
-            <a class="page-link"
-                href="javascript:void(0);"
-                 onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
-                rel="next"><i class="fa-solid fa-chevron-right"></i>
-            </a>
-        </li>
-        @else
-        <li class="page-item disabled">
-            <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
-        </li>
-        @endif
-    </ul>
-</nav>
+                if ($end > $totalPages) {
+                    $end = $totalPages;
+                    $start = max($totalPages - $maxPagesToShow + 1, 1);
+                }
+            @endphp
+            @if ($start > 1)
+                <li class="page-item">
+                    <a class="page-link" href="javascript:void(0);" onclick="loadDataSearchBus(1, true)">1</a>
+                </li>
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+            @endif
+            @for ($i = $start; $i <= $end; $i++)
+                <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
+                </li>
+            @endfor
+            @if ($end < $totalPages)
+                <li class="page-item disabled">
+                    <span class="page-link">...</span>
+                </li>
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $totalPages }}, true)">{{ $totalPages }}</a>
+                </li>
+            @endif
+            @if ($currentPage < $totalPages)
+                <li class="page-item">
+                    <a class="page-link"
+                       href="javascript:void(0);"
+                       onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
+                       rel="next">
+                       <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </li>
+            @else
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
+                </li>
+            @endif
+        </ul>
+    </nav>
 @endif
+
 
 <script>
     function handleUtilitiesTab(id, seat_template_id) {
