@@ -41,14 +41,12 @@
                                     <span class="seat-name">
                                         <div class="seat-name-group">Ghế trống</div>
                                         <div class="seat-original">
-                                            @if (!empty($seatGroupFare))
-                                                @foreach ($seatGroupFare['group_fares'] as $fare)
-                                                    <strong>{{ formatCurrency($fare) }}</strong><br>
-                                                @endforeach
+                                            @if ($seatMap['stage_fares'][0]['discount_fare'] != $seatMap['stage_fares'][0]['original_fare'])
+                                                <strong>Từ {{ formatCurrency($seatMap['stage_fares'][0]['discount_fare']) }}</strong><br>
+                                                <span class="seat-fare-original ms-3">{{ formatCurrency($seatMap['stage_fares'][0]['original_fare']) }}</span>
                                             @else
-                                                <strong>{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fare']) }}</strong>
+                                                <strong>Từ {{ formatCurrency($seatMap['stage_fares'][0]['original_fare']) }}</strong>
                                             @endif
-                                            {{-- <span class="seat-fare-original">{{ formatCurrency($seatTemplateMap[0]['seats'][0]['fares']['original']) }}</span> --}}
                                         </div>
                                     </span>
                                 </div>
@@ -112,17 +110,19 @@
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], 'unselected', '') !!}
                                                                     </div>
                                                                 </td>
-                                                            @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat)
-                                                                <td class="seat">
-                                                                    <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}"
-                                                                            data-bs-toggle="modal" @endif
+                                                            @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat && $seat['seat_code'] != 'nhà vs')
+                                                                <td class="seat" @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif>
+                                                                    <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}" data-bs-toggle="modal"
+                                                                        @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency($seat['fare'] ?? (int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) }}" @endif
                                                                         class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                        data-fare-seat="{{ $seat['fares']['original'] ?? $seat['fare'] }}" data-full-code="{{ $seat['full_code'] }}"
-                                                                        data-seat-code="{{ $seat['seat_code'] }}" data-seat-groups='@json($seat['seat_groups'] ?? [])'>
+                                                                        data-fare-seat="{{ $seat['fare'] ?? (int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount'] }}"
+                                                                        data-full-code="{{ $seat['full_code'] }}" data-seat-code="{{ $seat['seat_code'] }}"
+                                                                        data-seat-groups='@json($seat['seat_groups'] ?? [])'>
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
                                                                     @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
-                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="seat-group-{{ $seat['seat_code'] }}">
+                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
+                                                                            id="seat-group-{{ $seat['seat_code'] }}">
                                                                             <div class="modal-dialog modal-dialog-new modal-dialog-centered">
                                                                                 <div class="modal-content">
                                                                                     <div class="wrap-content">
@@ -138,7 +138,8 @@
                                                                                         <ul class="list-group list-group-horizontal border-0 w-100">
                                                                                             @foreach ($seat['seat_groups'] as $i => $val)
                                                                                                 <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}"
-                                                                                                    data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] }}">
+                                                                                                    data-code="{{ $val['seat_group_id'] }}"
+                                                                                                    data-fare="{{ $val['fare'] ?? (int) $val['fares']['original'] - (int) $val['fares']['operator_discount'] }}">
                                                                                                     <p class="text-chosen-t">{{ $val['seat_group'] }}</p>
                                                                                                     <p class="text-chosen-b">{{ formatCurrency($val['fare']) }}</p>
                                                                                                 </li>
@@ -183,10 +184,10 @@
                                                     {!! renderSeat($seats[0]['seat_type'], '', '', $seats[0]['seat_color']) !!}
                                                     <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare) }}</div>
                                                 </div>
-                                                <div class="seat-quantity-input" data-key="{{ $keyId }}" data-fare="{{$fare}}" data-seats="{{ json_encode($seats) }}"
-                                                    data-unchoosable="{{ $unchoosable }}">
+                                                <div class="seat-quantity-input" data-fare="{{ $fare }}" data-key="{{ $keyId }}"
+                                                    data-seats="{{ json_encode($seats) }}" data-unchoosable="{{ $unchoosable }}">
                                                     <i class="fas fa-minus-circle qty-sub-icon"></i>
-                                                    <span data-max-value={{ count($seats) }} class="qty-value">0</span>
+                                                    <span class="qty-value" data-max-value={{ count($seats) }}>0</span>
                                                     <i class="fas fa-plus-circle qty-plus-icon"></i>
                                                 </div>
                                             </div>
@@ -249,7 +250,8 @@
                             <div class="container-group-items-pick-up-point" id="items-pick-up-point">
                                 @foreach ($pickupPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
+                                            data-time="{{ $point['real_time'] }}">
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
@@ -299,7 +301,8 @@
                                 {{-- {{ dd($transferPoints) }} --}}
                                 @foreach ($transferPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
+                                            data-time="{{ $point['real_time'] }}">
                                             <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransfer-{{ $index }}"
                                                 name="rdioPickupPoint-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -349,7 +352,8 @@
                             <div class="container-group-items-pick-up-point d-flex flex-column" id="items-dropoff-point">
                                 @foreach ($dropOffPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}" style="height: 200px; display: inline-table;">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
+                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
@@ -397,10 +401,12 @@
                                 {{-- {{ dd($dropOffPoints) }} --}}
                                 @foreach ($transferArrivePoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{$point['real_time']}}" style="height: 200px; display: inline-table;">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
+                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
                                             <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}"
                                                 name="rdioDropoff-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
-                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
+                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung
+                                                    chuyển</span>
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">{{ $point['name'] }}</label>
                                             <p class="text-form-check-label-t">
