@@ -341,7 +341,7 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -354,7 +354,7 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa ghế ở giá tiền hiện tại --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -367,7 +367,7 @@
             </div>
         </div>
         {{-- Modal thông báo tối thiểu --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -381,7 +381,7 @@
         </div>
 
         <!-- Modal HTML -->
-        <div aria-hidden="true" aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
+        <div aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -401,7 +401,7 @@
             </div>
         </div>
 
-        <div aria-hidden="true" aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
+        <div aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -421,7 +421,7 @@
     </div>
     @if (session('info_booking'))
         {{-- Modal thông báo đang có ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -439,7 +439,7 @@
             </div>
         </div>
         {{-- Modal thông báo hủy ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -1056,6 +1056,9 @@
                             maxSeatChoosed = data.maxSeatChoosed;
                             $(`#modals-warning`).find('.conent-warning').html(`Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`);
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
+                            // Show notification
+                            if ($(`#item-bus-${keyId} #modals-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-noti-route`).modal('show');
+                            if ($(`#item-bus-${keyId} #modals-impotant-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-impotant-noti-route`).modal('show');
                             // Add tooltips
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId} [data-bs-toggle="tooltip"]`).each(function() {
                                 new bootstrap.Tooltip(this);
@@ -1432,11 +1435,15 @@
                                 });
                         },
                         error: function(data) {
-                            console.log(data.responseJSON);
-                            $(`.ticket-step[data-bs-target="#ticket-step-collapse-${keyId}"]`).click();
-                            $(`#modals-warning`).find('.label-warning').html(`Lỗi ${data.responseJSON.error.code}`);
-                            $(`#modals-warning`).find('.conent-warning').html(data.responseJSON.error.translated_message);
-                            $(`#modals-warning`).modal('show');
+                            if(data.responseJSON.error) {
+                                $(`.ticket-step[data-bs-target="#ticket-step-collapse-${keyId}"]`).click();
+                                $(`#modals-warning`).find('.label-warning').html(`Lỗi ${data.responseJSON.error.code}`);
+                                $(`#modals-warning`).find('.conent-warning').html(data.responseJSON.error.translated_message);
+                                $(`#modals-warning`).modal('show');
+                            } else {
+                                console.log(data);
+
+                            }
                         }
                     });
 

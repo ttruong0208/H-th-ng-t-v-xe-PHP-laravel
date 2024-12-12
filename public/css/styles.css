@@ -7,6 +7,10 @@ body {
     background: #f37539 !important;
 }
 
+.tooltip {
+    z-index: 1050 !important; /* Thấp hơn modal */
+}
+
 .btn-back-home:hover {
     border: none;
 }
