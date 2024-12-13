@@ -20,7 +20,7 @@
                 </div>
             </div>
             <div class="trust-message">
-                <p class="trust-message-text"><i class="fas fa-shield-alt"></i> Vexere cam kết giữ đúng chỗ của bạn.</p>
+                <p class="trust-message-text"><i class="fas fa-shield-alt"></i> Sbay cam kết giữ đúng chỗ của bạn.</p>
             </div>
             <div class="container-steps-content">
                 <div class="wrap-steps-content">
@@ -251,7 +251,8 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-name="{{ $point['name'] }}"
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
+                                                data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
@@ -260,18 +261,18 @@
                                                 {{ $point['areaDetail']['city_name'] }}</label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
-                                                {{ $point['note'] ?? "" }}
+                                                {{ $point['note'] ?? '' }}
                                             </p>
                                             <!-- Modal Trigger -->
                                             <p class="text-form-check-label-t">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu.' : 'Thu trực tiếp khách.') : '' }}
+                                                {{ $point['surcharge'] > 0 ? ($point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
-                                            <small>
+                                            <div class="form-check-label-map">
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
                                                 <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
                                                     onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] ?? 0 }}', '{{ $point['areaDetail']['longitude'] ?? 0 }}')">
                                                     Bản đồ</a>
-                                            </small>
+                                            </div>
                                             <!-- Modal Structure -->
                                             <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
                                                 <div class="modal-dialog modal-lg">
@@ -306,25 +307,26 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}">
-                                            <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransfer-{{ $index }}"
-                                                name="rdioPickupPoint-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
+                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
+                                                id="rdioCheckTransfer-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
+                                                value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">{{ $point['name'] }}</label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
-                                                {{ $point['note'] ?? "" }}
+                                                {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="text-form-check-label-t">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}.
+                                                {{ $point['surcharge'] > 0 ? ($point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : 'Miễn phí' }}.
                                                 {{ $point['unfixed_point'] == 1 ? 'Vui lòng nhập địa chỉ cụ thể muốn được trung chuyển' : '' }}
                                             </p>
                                             <p class="text-form-check-label-b">Đón tận nơi trong {{ $point['areaDetail']['city_name'] }},
                                                 {{ $point['areaDetail']['state_name'] }}</p>
                                             <b><i class="fa-solid fa-location-dot"></i>{{ $point['areaDetail']['city_name'] }}, {{ $point['areaDetail']['state_name'] }}</b>
                                             @if ($point['unfixed_point'] == 1)
-                                                <textarea class="ant-input transfer-address" id="transferAddress-{{ $keyId }}" name="transferNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm đón" required
-                                                    style="border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="transferAddress-{{ $keyId }}" name="transferNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm đón" required
+                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                         </div>
                                     @else
@@ -361,7 +363,8 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-name="{{ $point['name'] }}"
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
+                                                data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
                                                 value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
@@ -370,18 +373,18 @@
                                                 {{ $point['areaDetail']['city_name'] }}</label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
-                                                {{ $point['note'] ?? "" }}
+                                                {{ $point['note'] ?? '' }}
                                             </p>
                                             <!-- Modal Trigger -->
                                             <p class="text-form-check-label-t">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu.' : 'Thu trực tiếp khách.') : '' }}
+                                                {{ $point['surcharge'] > 0 ? ($point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
-                                            <small>
+                                            <div class="form-check-label-map">
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
                                                 <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
                                                     onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">
                                                     Bản đồ</a>
-                                            </small>
+                                            </div>
                                             <!-- Modal Structure -->
                                             <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}"
                                                 tabindex="-1">
@@ -417,26 +420,28 @@
                                     @if (isset($point['areaDetail']))
                                         <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
                                             data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input class="form-check-input radio-point" data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}"
-                                                name="rdioDropoff-{{ $keyId }}" type="radio" value="{{ $point['point_id'] }}">
+                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}"
+                                                data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}" name="rdioDropoff-{{ $keyId }}"
+                                                type="radio" value="{{ $point['point_id'] }}">
                                             <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung
                                                     chuyển</span>
                                             </div>
                                             <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">{{ $point['name'] }}</label>
-                                             <!-- Note -->
-                                             <p class="text-form-check-label-t">
-                                                {{ $point['note'] ?? "" }}
+                                            <!-- Note -->
+                                            <p class="text-form-check-label-t">
+                                                {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="text-form-check-label-t">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}.
+                                                {{ $point['surcharge'] > 0 ? ($point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : 'Miễn phí' }}.
                                                 {{ $point['unfixed_point'] == 1 ? 'Vui lòng nhập địa chỉ cụ thể muốn được trung chuyển' : '' }}
                                             </p>
                                             <p class="text-form-check-label-b">Đón tận nơi trong {{ $point['areaDetail']['city_name'] }},
-                                                {{ $point['areaDetail']['state_name'] }}</p>
+                                                {{ $point['areaDetail']['state_name'] }}
+                                            </p>
                                             <b><i class="fa-solid fa-location-dot"></i>{{ $point['areaDetail']['city_name'] }}, {{ $point['areaDetail']['state_name'] }}</b>
                                             @if ($point['unfixed_point'] == 1)
-                                                <textarea class="ant-input transfer-address" id="transferArriveAddress-{{ $keyId }}" name="transferArriveNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm trả"
-                                                    required style="border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="transferArriveAddress-{{ $keyId }}" name="transferArriveNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm trả"
+                                                    required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                         </div>
                                     @else
