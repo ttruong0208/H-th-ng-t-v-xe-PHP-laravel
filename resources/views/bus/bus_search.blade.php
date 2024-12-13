@@ -372,8 +372,22 @@
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
                         <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
-                        <div class="conent-warning fw-bold">Thông báo</div>
+                        <div class="label-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn ít nhất một ghế để tiếp tục</div>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         {{-- Modal thông báo tối thiểu cho điểm đón/trả --}}
+         <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-points" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Thông báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn tối thiểu 2 ghế cho vị trí đón/trả này</div>
                         <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                     </div>
                 </div>
@@ -1153,6 +1167,7 @@
                                 const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
                                 const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
+                                const numberOfSeats = fullCodeVal.length;
 
                                 let dataSeat = {
                                     trip_code: tripCode,
@@ -1174,6 +1189,7 @@
                                 const selectedPickupValue = selectedPickupEl.val();
                                 const selectedPickupName = selectedPickupEl.data('name');
                                 const selectedPickupId = selectedPickupEl.attr('id');
+                                const selectedPickupMinCustomer = selectedPickupEl.attr('data-min-custommer');
                                 const textareaEl = selectedPickupEl.closest('.form-check').find('textarea');
 
                                 if (textareaEl.length && !textareaEl.val().trim()) {
@@ -1208,6 +1224,7 @@
                                 const selectedDropValue = selectedDropoffEl.val();
                                 const selectedDropName = selectedDropoffEl.data('name');
                                 const selectedDropId = selectedDropoffEl.attr('id');
+                                const selectedDropMinCustomer = selectedDropoffEl.attr('data-min-custommer');
                                 const textareaDropEl = selectedDropoffEl.closest('.form-check').find('textarea');
 
                                 if (textareaDropEl.length && !textareaDropEl.val().trim()) {
@@ -1237,6 +1254,19 @@
                                         drop_off_point_id: selectedDropValue,
                                     };
                                 }
+
+                                // Check min_custommer by dropoff & pickup
+                                if(selectedPickupMinCustomer && numberOfSeats < selectedPickupMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí đón này yêu cầu tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                    $('#modals-warning-points').modal('show');
+                                    return;
+                                }
+                                if(selectedDropMinCustomer && numberOfSeats < selectedDropMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí trả này yêu cầu tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                    $('#modals-warning-points').modal('show');
+                                    return;
+                                }
+
                                 if (dateFrom) {
                                     $('#bus_swap_button').click();
                                     const currentValue = $("#bus_date_from").val();
