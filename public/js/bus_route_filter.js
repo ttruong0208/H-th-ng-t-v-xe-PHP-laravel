@@ -42,6 +42,8 @@ function loadSearchListBus(url, data) {
         method: "GET",
         data: data,
         success: function (response) {
+            console.log(response);
+            
             $(".wrap-filter .right-filter").html(response.dataHTML);
         },
         error: function (xhr, status, error) {
@@ -251,6 +253,8 @@ $(document).ready(function () {
 
     // Hàm áp dụng bộ lọc và sắp xếp
     function applyFilters(sortValue) {
+        console.log(window.location.href);
+        
         // khai báo
         var busTo = $("#bus_to").val();
         var busToPlace = $("#bus_to_input option:selected").attr("data-name");
@@ -323,33 +327,63 @@ $(document).ready(function () {
             selectedDP.push(parentDistrict);
         });
 
-        var data = {
-            bus_from: busFrom,
-            bus_to: busTo,
-            date_from: dateFrom,
-            date_to: dateTo,
-            time_min: fromTime,
-            time_max: toTime,
-            fare_min: minValue,
-            fare_max: maxValue,
-            pp_district: selectedPP.join(","),
-            pp_district_name: selectedPP_name.join(","),
-            dp_district: selectedDP.join(","),
-            dp_district_name: selectedDP_name.join(","),
-            company_id: selectedCompany.join(","),
-            seat_type: selectedSeatType.join(","),
-            rating_min: selectedRating,
-            available_seat_min: seat_min,
-            sort: sortValue,
-        };
-        // console.log(data);
+        var urlParams = new URLSearchParams(window.location.search);
 
-        var url = `/api/search/xe-khach?q=${convertToSlug(
-            busFromPlace
-        )}-to-${convertToSlug(busToPlace)}`;
+        var data = {
+            bus_from: urlParams.get('busFrom') ?? busFrom,
+            bus_to: urlParams.get('busTo') ?? busTo,
+            date_from: urlParams.get('date_from') ?? dateFrom,
+            date_to: urlParams.get('date_to') ?? dateTo,
+            time_min: urlParams.get('fromTime') ?? fromTime,
+            time_max: urlParams.get('toTime') ?? toTime,
+            fare_min: urlParams.get('minValue') ?? minValue,
+            fare_max: urlParams.get('maxValue') ?? maxValue,
+            pp_district: urlParams.get('selectedPP') ?? selectedPP.join(","),
+            pp_district_name: urlParams.get('selectedPP_name') ?? selectedPP_name.join(","),
+            dp_district: urlParams.get('selectedDP') ?? selectedDP.join(","),
+            dp_district_name: urlParams.get('selectedDP_name') ?? selectedDP_name.join(","),
+            company_id: urlParams.get('selectedCompany') ?? selectedCompany.join(","),
+            seat_type: urlParams.get('selectedSeatType') ?? selectedSeatType.join(","),
+            rating_min: urlParams.get('selectedRating') ?? selectedRating,
+            available_seat_min: urlParams.get('seat_min') ?? seat_min,
+            sort: urlParams.get('sortValue') ?? sortValue,
+            page: urlParams.get('page') ?? localStorage.getItem('pageNumber') ?? 1, // Nếu không có thì gán mặc định là 1
+        };
+        console.log(data);
+
+        var url = `/api/search/xe-khach?q=${convertToSlug(busFromPlace)}-to-${convertToSlug(busToPlace)}`;
+
+        function toQueryString(obj) { 
+            return Object.keys(obj) .filter(key => obj[key] !== null && obj[key] !== undefined && obj[key] !== "") 
+            .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(obj[key])}`) 
+            .join('&'); 
+        }
+        var queryString = toQueryString(data); 
+        var currentUrl = window.location.href.split('?')[0]; 
+        var newUrl = `${currentUrl}?${queryString}`; // Change URL without reloading the page 
+        history.pushState(null, '', newUrl);
 
         loadSearchListBus(url, data);
     }
+
+    // function updateURLParams(key, value) {
+    //     var url = window.location.href;  // Lấy URL hiện tại
+    //     var regex = new RegExp("([?&])" + key + "=.*?(&|#|$)", "i");  // Tạo regex để tìm key trong URL
+    //     if (url.match(regex)) {
+    //         // Nếu key đã tồn tại, thay thế giá trị của nó
+    //         url = url.replace(regex, '$1' + key + "=" + value + '$2');
+    //     } else {
+    //         // Nếu key không tồn tại, thêm key và value vào URL
+    //         var hash = '';
+    //         if (url.indexOf('#') !== -1) {
+    //             hash = url.replace(/.*#/, '#');
+    //             url = url.replace(/#.*/, '');
+    //         }
+    //         var separator = url.indexOf('?') !== -1 ? "&" : "?";
+    //         url = url + separator + key + "=" + value + hash;
+    //     }
+    //     window.history.pushState({}, '', url);  // Cập nhật URL mà không tải lại trang
+    // }  
 
     // hiển thị tên điểm đến, điểm đón danh mục con trong quận/ huyện
     $(".show-dp_district_name").on("click", function () {
