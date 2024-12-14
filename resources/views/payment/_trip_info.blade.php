@@ -115,7 +115,7 @@
                                         <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                             <div class="d-flex flex-column w-100  flex-column-wrap">
                                                 <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
-                                                    {{ session('outbound')['selectedPickupPoint']['areaDetail']['state_name'] ?? session('outbound')['selectedTranferPoint']['areaDetail']['state_name'] }}
+                                                    {{ session('outbound')['selectedPickupPoint']['name'] ?? session('outbound')['selectedTranferPoint']['name'] }}
                                                 </p>
                                                 <p class="text-muted mb-0 address-pickup" style="font-size: 10px; line-height: 12px;">
                                                     {{ session('outbound')['selectedPickupPoint']['areaDetail']['address'] ?? session('outbound')['selectedTranferPoint']['areaDetail']['address'] }},
@@ -130,7 +130,7 @@
                                         </div>
                                     </div>
                                     <!--end row -->
-                                    <div aria-controls="changeRight" class="d-flex pointer d-flex-pointer" data-bs-target="#changeRight" data-bs-toggle="offcanvas">
+                                    <div aria-controls="changeRight" class="d-flex pointer d-flex-pointer mt-2" data-bs-target="#changeRight" data-bs-toggle="offcanvas">
                                         <div class="d-flex flex-column justify-content-between">
                                             <div class="text-nowrap mx-auto text-center">
                                                 <p class="fw-bold mb-0 time-drop">
@@ -152,8 +152,8 @@
                                         </div>
                                         <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                             <div class="d-flex flex-column w-100 flex-column-wrap">
-                                                <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
-                                                    {{ session('outbound')['selectedDropPoint']['areaDetail']['state_name'] ?? session('outbound')['selectedTranferArrivePoint']['areaDetail']['state_name'] }}
+                                                <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
+                                                    {{ session('outbound')['selectedDropPoint']['name'] ?? session('outbound')['selectedTranferArrivePoint']['name'] }}
                                                 </p>
                                                 <p class="text-muted mb-0 address-drop" style="font-size: 10px; line-height: 12px;">
                                                     {{ session('outbound')['selectedDropPoint']['areaDetail']['address'] ?? session('outbound')['selectedTranferArrivePoint']['areaDetail']['address'] }},
@@ -243,7 +243,7 @@
                                         <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                             <div class="d-flex flex-column w-100  flex-column-wrap">
                                                 <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
-                                                    {{ session('return')['selectedPickupPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['state_name'] }}
+                                                    {{ session('return')['selectedPickupPoint']['name'] ?? session('return')['selectedTranferPoint']['name'] }}
                                                 </p>
                                                 <p class="text-muted mb-0 address-pickup" style="font-size: 10px; line-height: 12px;">
                                                     {{ session('return')['selectedPickupPoint']['areaDetail']['address'] ?? session('return')['selectedTranferPoint']['areaDetail']['address'] }},
@@ -258,7 +258,7 @@
                                         </div>
                                     </div>
                                     <!--end row -->
-                                    <div aria-controls="changeRightReturn" class="d-flex pointer d-flex-pointer" data-bs-target="#changeRightReturn" data-bs-toggle="offcanvas">
+                                    <div aria-controls="changeRightReturn" class="d-flex pointer d-flex-pointer mt-2" data-bs-target="#changeRightReturn" data-bs-toggle="offcanvas">
                                         <div class="d-flex flex-column justify-content-between">
                                             <div class="text-nowrap mx-auto text-center">
                                                 <p class="fw-bold mb-0 time-drop">
@@ -281,7 +281,7 @@
                                         <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                             <div class="d-flex flex-column w-100 flex-column-wrap">
                                                 <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
-                                                    {{ session('return')['selectedDropPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['state_name'] }}
+                                                    {{ session('return')['selectedDropPoint']['name'] ?? session('return')['selectedTranferArrivePoint']['name'] }}
                                                 </p>
                                                 <p class="text-muted mb-0 address-drop" style="font-size: 10px; line-height: 12px;">
                                                     {{ session('return')['selectedDropPoint']['areaDetail']['address'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['address'] }},
