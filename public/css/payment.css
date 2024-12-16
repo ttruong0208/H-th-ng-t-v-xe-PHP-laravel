@@ -283,8 +283,8 @@ body {
     border-color: rgb(255, 211, 51);
     color: #000;
     width: 100%;
-    padding: 10px 20px;
-    font-size: 16px;
+    padding: 10px 5px;
+    font-size: 14px;
     text-align: center;
     font-weight: bold;
 }
@@ -940,7 +940,7 @@ body {
         padding-top: 90px;
     }
     .countdown-timer {
-        top: 37px;
+        top: 62px;
         font-size: 14px;
     }
     .route-item .text-muted {
@@ -1074,8 +1074,13 @@ body {
     .offcanvas.offcanvas-end {
         width: 100%;
     }
+    .custom-payment-button{
+        padding: 10px 5px;
+        font-size: 14px;
+    }
 }
 @media only screen and (max-width: 550px) {
+ 
     body {
         padding-top: 100px;
     }

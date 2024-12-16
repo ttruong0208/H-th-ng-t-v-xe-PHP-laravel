@@ -189,10 +189,10 @@
 
         <div class="fixed-payment-button">
             <div class="d-flex justify-content-center align-items-center flex-wrap payment-info-container">
-                <div class="total-money-section">
+                {{-- <div class="total-money-section">
                     <p class="total-money mb-0" onclick="toggleModal()">Tổng tiền:
-                        {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow">^</span></p>
-                </div>
+                        {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow"></span></p>
+                </div> --}}
                 <div class="d-flex justify-content-center align-items-center w-75">
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3"
                         onclick="handleChangeStatusBooking('{{ session('train_booking')['order_code'] }}', {{ config('apps.common.status_booking.cancel') }})">

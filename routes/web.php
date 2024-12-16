@@ -79,7 +79,7 @@ Route::prefix('/admin')->group(function () {
     Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 });
 
-Route::get('/', [RouteController::class, 'index'])->name('home');
+Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
 
 Route::get('bai-viet/{slug}', [BlogControllers::class, 'show'])->name('blog.content');
 
