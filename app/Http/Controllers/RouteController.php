@@ -38,7 +38,7 @@ class RouteController extends Controller
             ], 500);
         }
 
-        if(session()->has('dataSeat')) {
+        if (session()->has('dataSeat')) {
             session()->forget('backUrl');
             session()->forget('dataSeat');
         };
@@ -124,7 +124,7 @@ class RouteController extends Controller
         }
 
         $all_area = $this->getAllRoute($token);
-        $urlRoute = $this->route_url . '/v2/route?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo;
+        $urlRoute = $this->route_url . '/v2/route?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo . '$filter[online_ticket]=1';
 
         $queryParams = [
             'page' => $request->query('page', 1), // Phân trang (mặc định là trang 1)
@@ -409,6 +409,7 @@ class RouteController extends Controller
 
         $urlSeatMap = $this->main_url . "/v3/trip/seat_map?trip_code=" . $tripCode;
         $seatMap = Helpers::getDataApi($token, $urlSeatMap);
+        if (isset($seatMap['error'])) return response()->json($seatMap, 400);
         $allSeatData = [];
         if ($unchoosable == 1 && isset($seatMap['coach_seat_template']) > 0) {
             foreach ($seatMap['coach_seat_template'] as $template) {
@@ -433,13 +434,13 @@ class RouteController extends Controller
                 }
             }
         }
-
-        // Get chú thích ghế
-        if (isset($seatMap['stage_fares'])) {
-            $idFrom = explode('|', $seatMap['from_area'])[0];
-            $seatGroupFare = collect($seatMap['stage_fares'])->firstWhere('from', $idFrom);
-        }
-
+        // Get chú thích
+        $groupFares = collect($seatMap['coach_seat_template'])
+            ->pluck('seats')
+            ->flatten(1)
+            ->groupBy('fare')
+            ->map->first();
+        // dd($groupFares);
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
@@ -455,7 +456,7 @@ class RouteController extends Controller
                 "dropOffPoints" => $seatMap['drop_off_points_at_arrive'] ?? [],
                 "transferArrivePoints" => $seatMap['transfer_points_at_arrive'] ?? [],
                 "seatMap" => $seatMap,
-                "seatGroupFare" => $seatGroupFare ?? [],
+                "seatGroupFare" => $groupFares ?? [],
                 "keyId" => $keyId,
             ])->render(),
         ]);
@@ -490,6 +491,7 @@ class RouteController extends Controller
             'filter[rating][min]' => $request->query('rating_min') ?? null, // Lọc theo rating tối thiểu
             'filter[available_seat][min]' =>  $request->query('available_seat_min') ?? null, // Lọc theo số lượng ghế trống tối thiểu
             'filter[rating][max]' => 5, // Lọc theo rating tối đa
+            'filter[online_ticket]' => 1, // Lọc chuyến xe hỗ trợ đặt vé online
             'page' => $request->query('page') ?? 1,
             'pagesize' => $request->query('pagesize') ?? 8,
             'sort' => $request->query('sort') ?? "time:asc", // Sort theo giờ (time:asc/time:desc), rating (rating:asc), giá (fare:asc),

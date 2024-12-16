@@ -1361,20 +1361,30 @@
 }
 
 .form-check .transfer-address,
-.form-check .invalid-feedback {
+.form-check .invalid-feedback,
+.form-check .text-form-check-label-t {
     display: none;
+    margin: 0;
+    padding: 0;
 }
 
 .form-check .radio-point:checked~.transfer-address,
-.form-check .radio-point:checked~.invalid-feedback {
+.form-check .radio-point:checked~.invalid-feedback,
+.form-check .radio-point:checked~.text-form-check-label-t {
     display: block;
 }
 
 .form-check-label-title {
     color: rgb(72, 72, 72);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 20px;
+}
+
+.form-check-label-map {
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 15px;
 }
 
 .point_id-1 {
@@ -2309,9 +2319,9 @@ body h6 {
 
 .container-group-items-pick-up-point {
     width: 100%;
-    max-height: 290px;
+    max-height: 350px;
     overflow: hidden auto;
-    padding: 10px 78px 10px 16px !important;
+    padding: 10px 20px 10px 16px !important;
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -2518,7 +2528,7 @@ li span.tree-switcher {
     background-color: #fff;
     color: #f37539;
  }
- 
+
 
 .trip-Results .result-trips-container {
     margin-bottom: 10px;

@@ -341,7 +341,7 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -354,7 +354,7 @@
             </div>
         </div>
         {{-- Modal thông báo tối đa ghế ở giá tiền hiện tại --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-fares" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -367,12 +367,12 @@
             </div>
         </div>
         {{-- Modal thông báo tối thiểu --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-no" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
                         <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
-                        <div class="conent-warning fw-bold">Thông báo</div>
+                        <div class="label-warning fw-bold">Thông báo</div>
                         <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn ít nhất một ghế để tiếp tục</div>
                         <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
                     </div>
@@ -380,8 +380,22 @@
             </div>
         </div>
 
+         {{-- Modal thông báo tối thiểu cho điểm đón/trả --}}
+         <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-points" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="d-flex flex-column position-relative">
+                        <button aria-label="Close" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal" type="button"></button>
+                        <div class="label-warning fw-bold">Thông báo</div>
+                        <div class="conent-warning mt-2 mb-2 p-2">Bạn phải chọn tối thiểu 2 ghế cho vị trí đón/trả này</div>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Đã hiểu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Modal HTML -->
-        <div aria-hidden="true" aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
+        <div aria-labelledby="addressModalLabel" class="modal fade" id="addressModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -401,7 +415,7 @@
             </div>
         </div>
 
-        <div aria-hidden="true" aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
+        <div aria-labelledby="dropoffModalLabel" class="modal fade" id="dropoffModal" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -421,7 +435,7 @@
     </div>
     @if (session('info_booking'))
         {{-- Modal thông báo đang có ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals_confirm_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -439,7 +453,7 @@
             </div>
         </div>
         {{-- Modal thông báo hủy ticker --}}
-        <div aria-hidden="true" aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals_cancel_ticker" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -484,7 +498,8 @@
                                     $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
+                                    <span class="text-infomation fw-bold me-2"
+                                        title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
                                     <span>→</span>
                                     <span class="text-infomation fw-bold ms-2"
                                         title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
@@ -509,17 +524,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        $("#check_session").click(() => {
-            const session_info = @json(session('info_booking', null));
-
-            if (session_info) {
-                console.log('Có session_info:', session_info);
-                $(`#modals_confirm_ticker`).modal('show');
-            } else {
-                console.log('Không có session');
-            }
-        });
-
         function cancelReturnRoute() {
             $.ajax({
                 url: '/bookingconfirmation/ve-xe-khach/return-route',
@@ -1045,8 +1049,7 @@
 
                 let tripCode = $(this).data('trip-code');
                 $currentCollapse.on('shown.bs.collapse', function() {
-                    const url =
-                        `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
+                    const url = `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
                     console.log(url);
                     $.ajax({
                         url: url,
@@ -1056,6 +1059,14 @@
                             maxSeatChoosed = data.maxSeatChoosed;
                             $(`#modals-warning`).find('.conent-warning').html(`Bạn chỉ được đặt tối đa ${maxSeatChoosed} ghế cho mỗi lần đặt`);
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
+                            // Show notification
+                            if ($(`#item-bus-${keyId} #modals-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-noti-route`).modal('show');
+                            if ($(`#item-bus-${keyId} #modals-impotant-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-impotant-noti-route`).modal('show');
+                            // Add tooltips
+                            $(`.ticket-step-collapse#ticket-step-collapse-${keyId} [data-bs-toggle="tooltip"]`).each(function() {
+                                new bootstrap.Tooltip(this);
+                            });
+
                             $(`.ticket-step-collapse #step1-${keyId} .seat-choose-item.seat-container[data-disabled="false"]`)
                                 .on('click', function() {
                                     let elThumb = $(this).children('.seat-thumbnail');
@@ -1133,7 +1144,7 @@
                             $(`#item-bus-${keyId} .confirm-step`).on("click", function(e) {
                                 const session_info = @json(session('info_booking', null));
 
-                                if (session_info) {
+                                if ($('.payment-info').css('display') === 'block') {
                                     $(`#modals_cancel_ticker`).modal('show');
                                     return false;
                                 } else {
@@ -1156,6 +1167,7 @@
                                 const checkTransferName = checkTransferElement.data('name');
                                 const seats = Object.assign({}, proxies[keyId]);
                                 const fullCodeVal = Object.values(seats).map(seat => seat.fullCode);
+                                const numberOfSeats = fullCodeVal.length;
 
                                 let dataSeat = {
                                     trip_code: tripCode,
@@ -1177,6 +1189,7 @@
                                 const selectedPickupValue = selectedPickupEl.val();
                                 const selectedPickupName = selectedPickupEl.data('name');
                                 const selectedPickupId = selectedPickupEl.attr('id');
+                                const selectedPickupMinCustomer = selectedPickupEl.attr('data-min-custommer');
                                 const textareaEl = selectedPickupEl.closest('.form-check').find('textarea');
 
                                 if (textareaEl.length && !textareaEl.val().trim()) {
@@ -1211,6 +1224,7 @@
                                 const selectedDropValue = selectedDropoffEl.val();
                                 const selectedDropName = selectedDropoffEl.data('name');
                                 const selectedDropId = selectedDropoffEl.attr('id');
+                                const selectedDropMinCustomer = selectedDropoffEl.attr('data-min-custommer');
                                 const textareaDropEl = selectedDropoffEl.closest('.form-check').find('textarea');
 
                                 if (textareaDropEl.length && !textareaDropEl.val().trim()) {
@@ -1240,6 +1254,19 @@
                                         drop_off_point_id: selectedDropValue,
                                     };
                                 }
+
+                                // Check min_custommer by dropoff & pickup
+                                if(selectedPickupMinCustomer && numberOfSeats < selectedPickupMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí đón này yêu cầu tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                    $('#modals-warning-points').modal('show');
+                                    return;
+                                }
+                                if(selectedDropMinCustomer && numberOfSeats < selectedDropMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí trả này yêu cầu tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                    $('#modals-warning-points').modal('show');
+                                    return;
+                                }
+
                                 if (dateFrom) {
                                     $('#bus_swap_button').click();
                                     const currentValue = $("#bus_date_from").val();
@@ -1426,8 +1453,16 @@
                                     block: 'start'
                                 });
                         },
-                        error: function(jqXHR, textStatus, errorThrown) {
-                            console.error('Error:', textStatus, errorThrown);
+                        error: function(data) {
+                            if(data.responseJSON.error) {
+                                $(`.ticket-step[data-bs-target="#ticket-step-collapse-${keyId}"]`).click();
+                                $(`#modals-warning`).find('.label-warning').html(`Lỗi ${data.responseJSON.error.code}`);
+                                $(`#modals-warning`).find('.conent-warning').html(data.responseJSON.error.translated_message);
+                                $(`#modals-warning`).modal('show');
+                            } else {
+                                console.log(data);
+
+                            }
                         }
                     });
 

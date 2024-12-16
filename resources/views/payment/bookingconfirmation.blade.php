@@ -25,6 +25,7 @@
                             <input name="trip_code" type="hidden" value="{{ $seatInfo['trip_code'] }}">
                             <input name="seats" type="hidden" value="{{ $seatInfo['seat'] }}">
                             <input name="price" type="hidden" value="{{ $seatTicket['totalFare'] }}">
+
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
                                 <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">
@@ -56,7 +57,6 @@
                                 @endif
                             @endif
                             <input name="dataTo" type="hidden" value="{{ $dataTo }}">
-
                             <input name="dataFrom" type="hidden" value="{{ $dataFrom }}">
                             {{-- end set data booking for form --}}
 
