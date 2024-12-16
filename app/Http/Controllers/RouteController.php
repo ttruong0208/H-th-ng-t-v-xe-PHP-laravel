@@ -10,6 +10,7 @@ use App\Models\Banner;
 use Illuminate\Pagination\LengthAwarePaginator;
 use App\Models\BlogPostModel;
 use App\Models\Slider;
+use Carbon\Carbon;
 
 class RouteController extends Controller
 {
@@ -111,9 +112,9 @@ class RouteController extends Controller
     // Search default routes
     public function busRouteSearch(Request $request)
     {
-        $busTo = $request->query('bus_to') ? (int)($request->query('bus_to')) : "";
-        $busFrom = $request->query('bus_from') ? (int)$request->query('bus_from') : "";
-        $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : "";
+        $busTo = $request->query('bus_to') ? (int)($request->query('bus_to')) : "29";
+        $busFrom = $request->query('bus_from') ? (int)$request->query('bus_from') : "24 ";
+        $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : Carbon::today()->format('Y-m-d');
         $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : "";
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
@@ -564,11 +565,11 @@ class RouteController extends Controller
     /* -----------------------  TRAIN FUNC  -------------------------------- */
     public function trainRouteSearch(Request $request)
     {
-        $trainTo = $request->query('train_to', '');
-        $trainFrom = $request->query('train_from', '');
-        $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : '';
+        $trainTo = $request->query('train_to', 'HNO');
+        $trainFrom = $request->query('train_from', 'SGO');
+        $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : Carbon::today()->format('Y-m-d');
         $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
-        $quantity = $request->quantity;
+        $quantity = $request->quantity ?? 1;
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
         if (!$token) {
