@@ -17,21 +17,25 @@ class Booking extends Model
         'trip_code',
         'seats',
         'price',
+        'surcharge_pickup', // số tiền phụ thu điểm đón
+        'surcharge_type_pickup', // 1: nhà xe thu => ko cộng tiền vào Tổng, 2: vexere thu => phải cộng vào tiền Tổng
+        'surcharge_drop', // số tiền phụ thu điểm về 
+        'surcharge_type_drop', // 
         'status',
-        'code', // Trả về của train: Đây là order_code trả về khi payment xong
+        'code',
         'booking_code',
         'tickets',
         'ticket_code', // Trả về của bus: Đây là ticket_code trả về khi payment xong
         'vxr_transaction_id', // Trả về của bus: Đây là vxr_transaction_id trả về khi payment xong
-        'pickup_id', // Tàu là picket_date
+        'pickup_id', // lưu chung cho pickup_id và trung chuyển
+        'pickup_info', // điểm đón 
+        'drop_off_id', // lưu chung cho pickup_id và trung chuyển
         'drop_off_info',
-        'drop_off_point_id',
         'customer_name',
         'customer_phone',
         'customer_email',
         'user_id',
-        'type', // 0: Bus / 1: Train
-        'passengers' // Mảng hành khách chỉ có ở train
+        'type', // 2 vs 3 là chguyeens đi hoặc vềvề
     ];
 
     public function user()
