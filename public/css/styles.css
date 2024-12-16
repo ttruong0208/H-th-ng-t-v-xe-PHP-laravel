@@ -1245,6 +1245,10 @@ a {
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+.wrap-coach-train-toatau{
+    justify-content: center !important;
+}
+
 @media only screen and (max-width:768px) {
     .footer .social_profile ul li a {
         margin-right: 10px;
@@ -1365,7 +1369,7 @@ a {
 }
 
 .menu-group-item{
-    display: flex;
+    display: flex !important;
     align-items: center;
 }
 
@@ -1535,6 +1539,7 @@ body .material-icons-wrapper.md-20{
 .slogan-header h1{
     font-size: 15px;
     margin-bottom: 0rem;
+    margin-top: 0px;
 }
 
 .copyright h3{

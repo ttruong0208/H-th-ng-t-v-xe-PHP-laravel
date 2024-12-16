@@ -2,7 +2,7 @@
 @if (session()->has('outbound'))
     <!-- Chi tiết chuyến đi-->
     <div aria-labelledby="tripDetailsRightLabel" class="offcanvas offcanvas-end outbound" id="tripDetailsRight" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 70px; padding: 16px; background-color: #f37539;">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -76,9 +76,9 @@
                                     <p class="fw-bold mb-0" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
                                     <div class="fw-bold">{{ implode(', ', array_keys($seatTicket['seatList'])) }}</div>
                                     </p>
-                                    <img alt="icon-expand-less" class="icon-expand-less ls-is-cached lazyloaded"
+                                    {{-- <img alt="icon-expand-less" class="icon-expand-less ls-is-cached lazyloaded"
                                         data-src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" height="20"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20">
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20"> --}}
                                 </div>
                             </div>
                             <div class="d-flex flex-column gap-2 mt-2 overflow-auto">
@@ -162,7 +162,7 @@
                                     <p class="fw-bold mb-0" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
                                         {{ number_format($seatTicket['totalFare'], 0, ',', '.') }} đ
                                     </p>
-                                    <img alt="icon-expand-less" height="20" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20">
+                                    {{-- <img alt="icon-expand-less" height="20" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20"> --}}
                                 </div>
                             </div>
 
@@ -251,7 +251,7 @@
         <!-- Close button -->
         <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
             <button aria-label="Close" class="btn   fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2" data-bs-dismiss="offcanvas"
-                style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background-color: #f37539; border-color: #f37539;"
                 type="button">
                 <span>Đóng</span>
             </button>
@@ -259,7 +259,7 @@
     </div>
     <!-- Thay đổi điểm đón chiều đi -->
     <div aria-labelledby="changeRightLabel" class="offcanvas offcanvas-end outbound" id="changeRight" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 70px; padding: 16px; background-color: #f37539; ">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -427,7 +427,7 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button aria-label="Close" class="btn btn-warning text-black   fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
+            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
                 data-bs-dismiss="offcanvas" id="btn-update-pickup" type="button">
                 <span>Cập nhật</span>
             </button>
@@ -436,7 +436,7 @@
 
     <!-- Thay điểm trả chiều đi -->
     <div aria-labelledby="changeLeftLabel" class="offcanvas offcanvas-end outbound" id="changeLeft" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 70px; padding: 16px; background-color: #f37539; ">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -499,7 +499,7 @@
                                         </div>
                                         <div class="d-flex flex-column align-items-start text-danger">
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe thu' : 'Thu trực tiếp khách') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -605,7 +605,7 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button aria-label="Close" class="btn btn-warning text-black   fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
+            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
                 data-bs-dismiss="offcanvas" id="btn-update-dropoff" type="button">
                 <span>Cập nhật</span>
             </button>
@@ -616,7 +616,7 @@
 @if (session()->has('return'))
     <!-- Chi tiết chuyến về -->
     <div aria-labelledby="tripDetailsRightLabel" class="offcanvas offcanvas-end return" id="tripDetailsRightReturn" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 70px; padding: 16px; background-color: #f37539;">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -872,7 +872,7 @@
     </div>
     <!-- Thay đổi điểm đón chiều về -->
     <div aria-labelledby="changeRightLabelReturn" class="offcanvas offcanvas-end return" id="changeRightReturn" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 72px; padding: 16px; background-color: #f37539;">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -1041,7 +1041,7 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button aria-label="Close" class="btn btn-warning text-black   fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
+            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
                 data-bs-dismiss="offcanvas" id="btn-update-pickup-return" type="button">
                 <span>Cập nhật</span>
             </button>
@@ -1050,7 +1050,7 @@
 
     <!-- Thay điểm trả chiều về -->
     <div aria-labelledby="changeLeftLabelReturn" class="offcanvas offcanvas-end return" id="changeLeftReturn" style="width: 560px;" tabindex="-1">
-        <div class="d-flex flex-row align-items-center bg-primary" style="min-height: 72px; padding: 16px;">
+        <div class="d-flex flex-row align-items-center" style="min-height: 72px; padding: 16px; background-color: #f37539;">
             <div aria-label="Close" class="pointer text-white" data-bs-dismiss="offcanvas" style="width: 24px; height: 24px;">
                 <i class="fa-solid fa-angle-left p-1"></i>
             </div>
@@ -1219,7 +1219,7 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button aria-label="Close" class="btn btn-warning text-black   fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
+            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
                 data-bs-dismiss="offcanvas" id="btn-update-dropoff-return" type="button">
                 <span>Cập nhật</span>
             </button>

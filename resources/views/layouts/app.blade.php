@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
-    <link href="{{ asset('images/sbays-a.jpg') }}" rel="shortcut icon" type="image/x-icon">
+    <link href="{{ asset('images/1.png') }}" rel="shortcut icon" type="image/x-icon">
     <!-- Meta tag cho SEO -->
     <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="title">
     <meta
