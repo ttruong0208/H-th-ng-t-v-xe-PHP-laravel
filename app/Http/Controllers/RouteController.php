@@ -149,7 +149,7 @@ class RouteController extends Controller
         // Thông tim tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         // dd($res_routes);
-        $list_routes = $res_routes['data'];
+        $list_routes = $res_routes['data'] ?? [];
 
         //dữ liệu trong fillter
         $dp_points = collect($list_routes)
@@ -233,10 +233,10 @@ class RouteController extends Controller
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
             "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             "params" => $params,
-            'currentPage' => $res_routes['page'],
-            'pageSize' => $res_routes['page_size'],
-            'total' => $res_routes['total'],
-            'totalPages' => $res_routes['total_pages'],
+            'currentPage' => $res_routes['page'] ?? 1,
+            'pageSize' => $res_routes['page_size'] ?? 8,
+            'total' => $res_routes['total'] ?? 0,
+            'totalPages' => $res_routes['total_pages'] ?? 1,
             "list_areass" => $all_area['bus'],
             'list_pp_districts' => $dp_points,
             'list_dp_districts' => $dd_points,
