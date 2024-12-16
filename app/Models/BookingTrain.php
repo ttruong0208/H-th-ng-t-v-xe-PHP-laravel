@@ -19,7 +19,7 @@ class BookingTrain extends Model
         'booking_code',
         'tickets',
         'pickup_date',
-        'ticket_code', // Trả về của bus: Đây là ticket_code trả về khi payment xong
+        'route_name',
         'customer_name',
         'customer_phone',
         'customer_email',

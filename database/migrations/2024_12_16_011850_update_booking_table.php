@@ -21,11 +21,11 @@ return new class extends Migration
             $table->integer('drop_off_id')->nullable()->after('pickup_info'); // lưu chung cho drop_off_id và trung chuyển
             
             // Sửa đổi cột hiện có
-            $table->string('drop_off_point_id')->nullable()->change(); // Thay đổi kiểu dữ liệu drop_off_point_id nếu cần
             $table->string('type')->nullable()->change(); // Bổ sung nullable cho cột type nếu chưa có
 
             // Xóa cột không còn dùng 
             $table->dropColumn('passengers');
+            $table->dropColumn('drop_off_point_id');
         });
     }
 

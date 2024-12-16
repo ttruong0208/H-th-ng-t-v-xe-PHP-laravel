@@ -7,6 +7,7 @@ use App\Helpers\helpers;
 use App\Mail\ExampleMail;
 use App\Mail\ExampleMailTrain;
 use App\Models\Booking;
+use App\Models\BookingTrain;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
@@ -404,8 +405,9 @@ class BookingController extends Controller
                         'tickets'           => implode(',', $responseBody['data'][0]['tickets'] ?? []),
                         'price'             => $outbound['seatTicket']['totalFare'],
                         'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'pickup_info'       => $outbound['seatInfo']['pickup'] ?? $request->transfer,
                         'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
-                        'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.one_way'),
                     ],
@@ -423,8 +425,9 @@ class BookingController extends Controller
                         'tickets'           => implode(',', $responseBody['data'][1]['tickets']),
                         'price'             => $return['seatTicket']['totalFare'],
                         'pickup_id'         => $return['seatInfo']['pickup_id'] ?? $request->return_transfer_id,
+                        'pickup_info'       => $return['seatInfo']['pickup'] ?? $request->return_transfer,
                         'drop_off_info'     => $return['seatInfo']['drop_off_info'] ?? $request->return_drop_off_transfer_info,
-                        'drop_off_point_id' => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
+                        'drop_off_id'       => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.two_way'),
                     ]
@@ -446,8 +449,9 @@ class BookingController extends Controller
                         'tickets'           => implode(',', $responseBody['data']['tickets'] ?? []),
                         'price'             => $outbound['seatTicket']['totalFare'],
                         'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'pickup_info'       => $outbound['seatInfo']['pickup'] ?? $request->transfer,
                         'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
-                        'drop_off_point_id' => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.bus'),
                     ]
@@ -605,21 +609,21 @@ class BookingController extends Controller
                 $data = $this->getInfoBookings($booking->booking_code);
                 $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
                 $mailData = [
-                    'booking_id'    => $data[0]['booking_id'],
-                    'description'   => $data[0]['description'],
-                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                        ? $data[0]['from']
-                        : $data[0]['drop_off_transfer_info'],
-                    'to'            => $data[0]['to'],
-                    'seats'         => $data[0]['seats'],
-                    'fare'          =>  $fare,
+                    'booking_id'     => $data[0]['booking_id'],
+                    'description'    => $data[0]['description'],
+                    'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                                        ? $data[0]['from']
+                                        : $data[0]['drop_off_transfer_info'],
+                    'to'             => $data[0]['to'],
+                    'seats'          => $data[0]['seats'],
+                    'fare'           =>  $fare,
                     'amount_booking' => $data[0]['amount_booking'],
-                    'pickup_time'   => $data[0]['pickup_time'],
-                    'status'        => $data[0]['status'],
-                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ',
-                    'email'         => $data[0]['customer']['email'],
-                    'name'          => $data[0]['customer']['name'],
-                    'phone'         => $data[0]['customer']['phone'],
+                    'pickup_time'    => $data[0]['pickup_time'],
+                    'status'         => $data[0]['status'],
+                    'status_type'    => ($kye == 0) ? 'ĐI' : 'VỀ',
+                    'email'          => $data[0]['customer']['email'],
+                    'name'           => $data[0]['customer']['name'],
+                    'phone'          => $data[0]['customer']['phone'],
                 ];
                 //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
@@ -662,21 +666,21 @@ class BookingController extends Controller
                                 $data = $this->getInfoBookings($booking->booking_code);
                                 $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
                                 $mailData = [
-                                    'booking_id'    => $data[0]['booking_id'],
-                                    'description'   => $data[0]['description'],
-                                    'from' => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                                        ? $data[0]['from']
-                                        : $data[0]['drop_off_transfer_info'],
-                                    'to'            => $data[0]['to'],
-                                    'seats'         => $data[0]['seats'],
-                                    'fare'          =>  $fare,
+                                    'booking_id'     => $data[0]['booking_id'],
+                                    'description'    => $data[0]['description'],
+                                    'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                                                        ? $data[0]['from']
+                                                        : $data[0]['drop_off_transfer_info'],
+                                    'to'             => $data[0]['to'],
+                                    'seats'          => $data[0]['seats'],
+                                    'fare'           =>  $fare,
                                     'amount_booking' => $data[0]['amount_booking'],
-                                    'pickup_time'   => $data[0]['pickup_time'],
-                                    'status'        => $data[0]['status'],
-                                    'status_type'   => ($kye == 0) ? 'ĐI' : 'VỀ',
-                                    'email'         => $data[0]['customer']['email'],
-                                    'name'          => $data[0]['customer']['name'],
-                                    'phone'         => $data[0]['customer']['phone'],
+                                    'pickup_time'    => $data[0]['pickup_time'],
+                                    'status'         => $data[0]['status'],
+                                    'status_type'    => ($kye == 0) ? 'ĐI' : 'VỀ',
+                                    'email'          => $data[0]['customer']['email'],
+                                    'name'           => $data[0]['customer']['name'],
+                                    'phone'          => $data[0]['customer']['phone'],
                                 ];
                                 //  dd($data ,$mailData);
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
@@ -891,7 +895,7 @@ class BookingController extends Controller
         $data_booking['seats'] = json_decode($data_booking['seats'], true);
         $data_booking['data'] = json_decode($data_booking['data'], true);
 
-        $booking = Booking::create([
+        $booking = BookingTrain::create([
             'order_code'        => 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4),
             'trip_code'         => $data_booking['trip_code'],
             'type'              => config('apps.common.type_booking.train'),
@@ -904,9 +908,9 @@ class BookingController extends Controller
             'booking_code'      => $data_booking['booking_code'], // booking code
             'tickets'           => $request->ticket_ids ?? [], // ticket_id đang booking
             'price'             => ((int)$request->price * 1000),
-            'pickup_id'         => $request->pickup_date,
-            'drop_off_info'     => $data_booking['name'],
-            'drop_off_point_id' => $data_booking['passengers'][0]['train_ticket']['from'] ?? "",
+            'pickup_date'       => $request->pickup_date,
+            'route_name'        => $data_booking['name'],
+            'drop_off_id'       => $data_booking['passengers'][0]['train_ticket']['from'] ?? "",
             'passengers'        => json_encode($data_booking['passengers']),
             'status'            => config('apps.common.status_booking.reserve'),
         ]);
@@ -939,7 +943,7 @@ class BookingController extends Controller
     {
         try {
             $data_booking = session('train_booking')['data_order'];
-            $booking = Booking::where(['order_code' => $order_code])->first();
+            $booking = BookingTrain::where(['order_code' => $order_code])->first();
             $booking->status = config('apps.common.status_booking.cancel');
             $booking->save();
 
@@ -1209,7 +1213,7 @@ class BookingController extends Controller
         // Xử lý trạng thái Bỏ khoá chỗ ngồi trước 10 - Tàu k hỗ trợ huỷ vé onl => đến ga để huỷ
         if ($status == $statusConfig['cancel']) {
             $this->releaseBooking($orderCode);
-            $booking = Booking::where('order_code', $orderCode)->first();
+            $booking = BookingTrain::where('order_code', $orderCode)->first();
             // if ($booking) {
             //     $data = $this->getInfoBookingsTrain($booking->booking_code);
             //     Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
@@ -1219,11 +1223,11 @@ class BookingController extends Controller
         // Xử lý trạng thái chờ
         else if ($status == $statusConfig['pending']) {
 
-            $booking = Booking::where(['order_code' => $orderCode])->first();
+            $booking = BookingTrain::where(['order_code' => $orderCode])->first();
             if ($booking) {
                 $booking->status = $statusConfig['pending'];
                 $booking->save();
-                $data = $this->getInfoBookingsTrain($booking->booking_code);
+                // $data = $this->getInfoBookingsTrain($booking->booking_code);
                 // Mail::to($booking->customer_email)->send(new ExampleMailTrain($data));
             }
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $booking->order_code);
@@ -1236,7 +1240,7 @@ class BookingController extends Controller
 
             if ($result != null) {
                 $amount = intval(str_replace([',', '+'], '', $result['money']));
-                $booking = Booking::where(['order_code' => $orderCode, 'price' => $amount])->first();
+                $booking = BookingTrain::where(['order_code' => $orderCode, 'price' => $amount])->first();
                 if ($booking) {
                     $paymentBooking = $this->paymentTrainBooking($booking->booking_code);
                     // dd($paymentBooking);
