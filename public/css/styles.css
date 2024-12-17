@@ -910,7 +910,7 @@ html [type="button"] {
 
 
 body #main-content {
-    min-height: calc(100vh - 200px);
+    min-height: calc(100vh - 300px);
 }
 
 .content-vexere {
@@ -1276,8 +1276,8 @@ a {
 }
 
 .footer .copyright {
-    margin-top: 70px;
-    padding-top: 40px;
+    margin-top: 10px;
+    padding-top: 20px;
     color: #fff;
     font-size: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.4);
@@ -1548,6 +1548,7 @@ body .material-icons-wrapper.md-20{
 
 .copyright h3{
     font-size: 16px;
+    padding: 5px 0px !important;
 }
 
 .div-sapxep-diemon{
@@ -1567,12 +1568,20 @@ body .material-icons-wrapper.md-20{
 #chatbot-new {
     position: fixed;
     right: 10px;
-    bottom: 15px;
+    bottom: 5px;
     z-index: 10000000;
 }
 
+#chatbot-new .fa-phone{
+    font-size: 25px;
+}
+
 #chatbot-new img {
-    border-radius: 50%;
+    width: 33px;
+    height: 33px;
+    background-color: #fff;
+    z-index: 10;
+    border-radius: 30%;
 }
 
 #chatbot-new a {
@@ -1586,6 +1595,7 @@ body .material-icons-wrapper.md-20{
     position: relative;
     z-index: 2;
     transition: background-color 0.4s ease;
+    margin-bottom: 10px;
 }
 
 #chatbot-new i {
@@ -1656,3 +1666,8 @@ body .material-icons-wrapper.md-20{
     color: #f37539 !important;
     transition: .5s all !important;
 }
+
+/* .show{
+    opacity: 1 !important;
+    background-color: rgba(0, 0, 0, 0.314) !important;
+} */

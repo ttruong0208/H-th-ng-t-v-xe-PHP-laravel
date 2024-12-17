@@ -7,7 +7,7 @@
 <body>
 
 <script type="text/javascript">  
-   var sbay_result_url = 'https://vexere.sbaygroup.com/planeWidget.php?Request=';
+   var sbay_result_url = 'https://sbaygroup.com/planeWidget.php?Request=';
    var sbay_domain_connect = window.location.hostname;//'bun1.sbay.com.vn';
    (function () {
        var sbay_script_document = document.createElement("script");
