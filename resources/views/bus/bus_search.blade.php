@@ -30,12 +30,12 @@
                             <h3>Sắp xếp</h3>
                         </div>
                         <div class="radio-group sort-options">
-                            <div class="form-check d-flex align-items-center">
+                            {{-- <div class="form-check d-flex align-items-center">
                                 <input checked class="form-check-input array_filter-radio" id="defaul" name="opt_array" type="radio" value="rating:desc">
                                 <label class="form-check-label ms-2" for="defaul">Mặc định</label>
-                            </div>
+                            </div> --}}
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc">
+                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc" checked>
                                 <label class="form-check-label ms-2" for="timeAsc">Giờ đi sớm nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
@@ -105,15 +105,7 @@
                                 <div class="filter-content filter-content-nhaxe">
                                     <input class="ant-input inputText" id="companySearchInput" placeholder="Tìm trong danh sách công ty" type="text" value="">
                                     <div class="checkbox-group" id="companyList">
-                                        @foreach ($list_company_count as $companyId => $companyData)
-                                            <label class="checkbox-item list-search_filter">
-                                                <span class="checkbox-wrapper">
-                                                    <input class="checkbox-input select_company" type="checkbox" value="{{ $companyData['id'] }}">
-                                                    <span class="checkbox-inner"></span>
-                                                </span>
-                                                <span>{{ $companyData['name'] }} ({{ $companyData['count'] }})</span>
-                                            </label>
-                                        @endforeach
+                                        {{-- load data api filters --}}
                                     </div>
                                 </div>
                             </div>
@@ -149,41 +141,7 @@
                                     <input class="ant-input inputText" id="ppSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="ppDistrictList">
                                         <ul class="cus-tree">
-                                            @foreach ($list_pp_districts as $districtName => $info)
-                                                <li class="tree-treenode-switcher list-search_filter">
-                                                    <div class="d-flex align-items-center">
-                                                        <span class="tree-switcher show-pp_district_name">
-                                                            <i class="cusicon tree-switcher-icon">
-                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
-                                                                    <path
-                                                                        d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
-                                                                    </path>
-                                                                </svg>
-                                                            </i>
-                                                        </span>
-                                                        <span class="tree-checkbox">
-                                                            <input class="form-check-input tree-checkbox-inner select_pp_district" type="checkbox" value="{{ $districtName }}">
-                                                        </span>
-                                                        <span class="tree-content district-name" for="pp_district">
-                                                            {{ $districtName }} ({{ $info['count'] }})
-                                                        </span>
-                                                    </div>
-                                                    <!-- tên địa điểm -->
-                                                    <ul class="tree-child-tree d-none">
-                                                        @foreach ($info['names']->unique() as $name => $count)
-                                                            <li class="tree-treenode-switcher d-flex">
-                                                                <span class="tree-checkbox">
-                                                                    <input class="form-check-input tree-checkbox-inner select_pp_district_name" type="checkbox"
-                                                                        value="{{ $name }}">
-                                                                </span>
-                                                                <span class="tree-content district-name">
-                                                                    {{ $name }}({{ $count }})
-                                                                </span>
-                                                            </li>
-                                                        @endforeach
-                                                    </ul>
-                                                </li>
-                                            @endforeach
+                                            {{-- load list api filter --}}
                                         </ul>
                                     </div>
                                 </div>
@@ -197,41 +155,7 @@
                                     <input class="ant-input inputText" id="dpSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
                                     <div class="groupKind" id="dpDistrictList">
                                         <ul class="cus-tree">
-                                            @foreach ($list_dp_districts as $districtName => $info)
-                                                <li class="tree-treenode-switcher list-search_filter">
-                                                    <div class="d-flex align-items-center">
-                                                        <span class="tree-switcher show-dp_district_name">
-                                                            <i class="cusicon tree-switcher-icon">
-                                                                <svg aria-hidden="true" fill="currentColor" height="1em" viewBox="0 0 1024 1024" width="1em">
-                                                                    <path
-                                                                        d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
-                                                                    </path>
-                                                                </svg>
-                                                            </i>
-                                                        </span>
-                                                        <span class="tree-checkbox">
-                                                            <input class="form-check-input tree-checkbox-inner select_dp_district" type="checkbox" value="{{ $districtName }}">
-                                                        </span>
-                                                        <span class="tree-content district-name" for="pp_district">
-                                                            {{ $districtName }} ({{ $info['count'] }})
-                                                        </span>
-                                                    </div>
-                                                    <!-- tên địa điểm -->
-                                                    <ul class="tree-child-tree d-none">
-                                                        @foreach ($info['names']->unique() as $name => $count)
-                                                            <li class="tree-treenode-switcher d-flex">
-                                                                <span class="tree-checkbox">
-                                                                    <input class="form-check-input tree-checkbox-inner select_dp_district_name" type="checkbox"
-                                                                        value="{{ $name }}">
-                                                                </span>
-                                                                <span class="tree-content district-name">
-                                                                    {{ $name }} ({{ $count }})
-                                                                </span>
-                                                            </li>
-                                                        @endforeach
-                                                    </ul>
-                                                </li>
-                                            @endforeach
+                                            {{-- load list api filter --}}
                                         </ul>
                                     </div>
                                 </div>
@@ -267,17 +191,9 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content filter-content-diemtra">
-                                    <input class="ant-input inputText" id="vehicle_typeSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
+                                    {{-- <input class="ant-input inputText" id="vehicle_typeSearchInput" placeholder="Tìm trong danh sách" type="text" value=""> --}}
                                     <div class="checkbox-group" id="list_vehicle_typeList">
-                                        @foreach ($list_vehicle_type as $vehicleType => $count)
-                                            <label class="checkbox-item list-search_filter">
-                                                <span class="ant-checkbox-n">
-                                                    <input class="ant-checkbox-input-n" type="checkbox" value="{{ $vehicleType }}">
-                                                    <span class="ant-checkbox-inner-n"></span>
-                                                </span>
-                                                <span>{{ $vehicleType }} ({{ $count }})</span>
-                                            </label>
-                                        @endforeach
+                                        {{-- load list api filter --}}
                                     </div>
                                 </div>
                             </div>
@@ -288,18 +204,11 @@
                                     <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
                                 </div>
                                 <div class="filter-content">
-                                    <div class="group-items-b">
-                                        @foreach ($list_seat_type as $seat_group => $data)
-                                            @foreach ($data['seat_types'] as $seat_type)
-                                                <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                                    <span class="ant-checkbox-b">
-                                                        <input class="ant-checkbox-input-b selectSeat_type" type="checkbox" value="{{ $seat_type }}">
-                                                        <span class="ant-checkbox-inner-b"></span>
-                                                    </span>
-                                                    <span>{{ $seat_group }} ({{ $data['count'] }})</span>
-                                                </label>
-                                            @endforeach
-                                        @endforeach
+                                    <input class="ant-input inputText" id="seatTypeSearchInput" placeholder="Tìm trong danh sách" type="text" value="">
+                                    <div class="groupKind" id="seatTypeList">
+                                        <ul class="cus-tree">
+                                            <!-- Nội dung sẽ được gắn từ updateSeatTypeFilter -->
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
@@ -640,51 +549,6 @@
         });
 
         let urlCurrent = window.location.href;
-
-        function loadDataSearchBus(pageNumber = 1, isButtonClick = false) {
-            $('.wrap-filter .right-filter').html(`<div class='container loading-wrap-page'>@include('components._loading')</div>`);
-            const urlParams = new URLSearchParams(window.location.search);
-
-            // Hàm lấy giá trị từ URL hoặc LocalStorage
-            const getParamOrStorage = (key, storageKey) => {
-                const value = isButtonClick ? localStorage.getItem(storageKey) : urlParams.get(key) || localStorage.getItem(storageKey);
-                if (urlParams.get(key)) localStorage.setItem(storageKey, value);
-                return value;
-            };
-
-            let finalPage;
-            if (isButtonClick) {
-                finalPage = pageNumber;
-                localStorage.setItem('pageNumber', finalPage);
-            } else {
-                finalPage = urlParams.get('page') || localStorage.getItem('pageNumber') || pageNumber;
-                localStorage.setItem('pageNumber', finalPage);
-            }
-
-            const data = {
-                "bus_to": getParamOrStorage('bus_to', 'bus_select_to'),
-                "bus_from": getParamOrStorage('bus_from', 'bus_select_from'),
-                "date_to": getParamOrStorage('date_to', 'bus_date_to'),
-                "date_from": getParamOrStorage('date_from', 'bus_date_from') || '',
-                "page": finalPage,
-            };
-
-            const busFromName = getParamOrStorage('bus_from_name', 'bus_select_from_name');
-            const busToName = getParamOrStorage('bus_to_name', 'bus_select_to_name');
-
-            // Cập nhật URL
-            const newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${new URLSearchParams(data).toString()}`;
-            history.pushState(null, '', newUrl);
-
-            // Gọi API
-            fetch(`/api/search/xe-khach?${new URLSearchParams(data).toString()}`)
-                .then(response => response.json())
-                .then(data => {
-                    $('.wrap-filter .right-filter').html(data.dataHTML);
-                });
-        }
-        loadDataSearchBus(localStorage.getItem('pageNumber') ?? 1);
-
         $(document).ready(function() {
             // Collapse return route
             $('.wrap-route-return').on('show.bs.collapse', '#collapse-return-route', function() {
@@ -1798,4 +1662,11 @@
         })
     </script>
     <script src="{{ asset('js/bus_route_filter.js') }}"></script>
+    <script>
+
+        searchBuses();
+        $("#bus_search").off('click').click(() => {
+            searchBuses(1);
+        })
+    </script>
 @endpush

@@ -59,7 +59,7 @@
             @if(!empty(session('dataSeat')))
             <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
             @else
-            <h4>Chọn chuyến đi</h4>
+            <h4 id="total-route">Có 5 chuyến đi</h4>
             @endif
         </p>
     </div>
@@ -83,7 +83,7 @@
     @if ($key == 0)
     <div id="carousel-ads" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
         <div class="carousel-inner mb-3">
-            @foreach($sliders as $key => $banner)
+            {{-- @foreach($sliders as $key => $banner)
             <a href="#" class="carousel-item {{ $key == 0 ? 'active' : ''}}">
                 <picture>
                     <source media="(max-width: 600px)"
@@ -92,7 +92,7 @@
                     <img src="{{asset('storage/images/slider/'. optional($banner)->slide_path)}}">
                 </picture>
             </a>
-            @endforeach
+            @endforeach --}}
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carousel-ads"
             data-bs-slide="prev">
@@ -126,7 +126,7 @@
                 <li class="page-item">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="loadDataSearchBus({{ $currentPage - 1 }}, true)"
+                       onclick="searchBuses({{ $currentPage - 1 }}, true)"
                        rel="prev">
                        <i class="fa-solid fa-chevron-left"></i>
                     </a>
@@ -154,7 +154,7 @@
             @endphp
             @if ($start > 1)
                 <li class="page-item">
-                    <a class="page-link" href="javascript:void(0);" onclick="loadDataSearchBus(1, true)">1</a>
+                    <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1)">1</a>
                 </li>
                 <li class="page-item disabled">
                     <span class="page-link">...</span>
@@ -164,7 +164,7 @@
                 <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="loadDataSearchBus({{ $i }}, true)">{{ $i }}</a>
+                       onclick="searchBuses({{ $i }})">{{ $i }}</a>
                 </li>
             @endfor
             @if ($end < $totalPages)
@@ -174,14 +174,14 @@
                 <li class="page-item">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="loadDataSearchBus({{ $totalPages }}, true)">{{ $totalPages }}</a>
+                       onclick="searchBuses({{ $totalPages }})">{{ $totalPages }}</a>
                 </li>
             @endif
             @if ($currentPage < $totalPages)
                 <li class="page-item">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="loadDataSearchBus({{ $currentPage + 1 }}, true)"
+                       onclick="searchBuses({{ $currentPage + 1 }})"
                        rel="next">
                        <i class="fa-solid fa-chevron-right"></i>
                     </a>
