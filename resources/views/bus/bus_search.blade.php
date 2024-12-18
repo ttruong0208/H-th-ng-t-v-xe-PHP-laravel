@@ -5,9 +5,9 @@
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/search-styles.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/bus-styles.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/bus-mobile.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/search-styles.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset('css/bus-styles.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset('css/bus-mobile.css') }}?v=1.0.1" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
         integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <link href="{{ asset('css/loading.css') }}" rel="stylesheet">
@@ -1654,14 +1654,14 @@
             sortItems('.item-dropoff', value); // Gọi hàm sort cho phần tử dropoff
         });
     </script>
-    <script src="{{ asset('js/search_component.js') }}"></script>
+    <script src="{{ asset('js/search_component.js') }}?v=1.0.1"></script>
     <script>
         // Remove event click in search component
         $("#bus_search").off('click').click(() => {
             loadDataSearchBus(1, true);
         })
     </script>
-    <script src="{{ asset('js/bus_route_filter.js') }}"></script>
+    <script src="{{ asset('js/bus_route_filter.js') }}?v=1.0.1"></script>
     <script>
 
         searchBuses();
