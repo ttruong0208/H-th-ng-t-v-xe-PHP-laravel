@@ -35,7 +35,8 @@ class Booking extends Model
         'customer_phone',
         'customer_email',
         'user_id',
-        'type', // 2 vs 3 là chguyeens đi hoặc vềvề
+        'type', // 2 vs 3 là chguyeens đi hoặc về
+        'expires_at',
     ];
 
     public function user()

@@ -139,13 +139,13 @@
                 </div>
             </div>
         </div>
-        <div class="collapse ticket-step-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-step-collapse-{{ $key }}">
+        <div class="collapse ticket-step-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-step-collapse-{{ $key }}" data-key="{{ $key }}">
             {{-- Load tab step  --}}
             <div class="loading-wrap">
                 @include('components._loading');
             </div>
         </div>
-        <div class="collapse ticket-detail-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-detail-collapse-{{ $key }}">
+        <div class="collapse ticket-detail-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-detail-collapse-{{ $key }}" data-key="{{ $key }}">
             <hr>
             <div class="container ticket-detail-container ps-3 pe-3">
                 <ul class="nav nav-pills mb-1 pills-ticket-tab custom-nav" role="tablist">

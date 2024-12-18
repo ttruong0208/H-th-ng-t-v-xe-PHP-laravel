@@ -14,6 +14,8 @@ use GuzzleHttp\Client;
 use App\Helpers\helpers;
 use App\Http\Controllers\BookingController;
 use App\Mail\ExampleMail;
+use App\Models\BookingTrain;
+use Exception;
 use GuzzleHttp\Exception\RequestException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -59,6 +61,16 @@ class AdminBookingController extends Controller
             $bookings = Booking::where('type', config('apps.common.type_booking.train'))->get();
             return response()->json(['data' => $bookings]);
         }
+    }
+
+    public function showTrainIndex () {
+        return view('admin.booking.booking_train');
+    }
+
+    public function showDataTrainTable ()
+    {
+        $bookings = BookingTrain::get();
+        return response()->json(['data' => $bookings]);
     }
 
     public function showDataTransactionsTable() {
@@ -165,18 +177,45 @@ class AdminBookingController extends Controller
     }
     }
     
-        public function edit($id)
-        {
+    public function edit($id)
+    {
+        // Kiểm tra order_code trong bảng booking trước
+        $infoBooking = Booking::where('id', $id)->first();
 
-            $user = DB::table('booking')->where('id', $id)->first();
-
-
-            if ($user) {
-                return response()->json(['success' => true, 'user' => $user]);
-            } else {
-                return response()->json(['success' => false, 'error' => 'Không tìm thấy người dùng.'], 404);
-            }
+        // Nếu không tìm thấy, trả về lỗi 404
+        if (!$infoBooking) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Không tìm thấy thông tin đặt vé'
+            ], 404);
         }
+    
+        // Nếu tìm thấy, trả về dữ liệu
+        return response()->json([
+            'success' => true,
+            'user' => $infoBooking
+        ]);
+    }
+
+    public function editTrain($id)
+    {
+        // Kiểm tra order_code trong bảng booking trước
+        $infoBooking = BookingTrain::where('id', $id)->first();
+
+        // Nếu không tìm thấy, trả về lỗi 404
+        if (!$infoBooking) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Không tìm thấy thông tin đặt vé'
+            ], 404);
+        }
+    
+        // Nếu tìm thấy, trả về dữ liệu
+        return response()->json([
+            'success' => true,
+            'user' => $infoBooking
+        ]);
+    }
 
     public function update(Request $request, $id)
     {
@@ -192,7 +231,7 @@ class AdminBookingController extends Controller
             'price' => 'required|string',
             'pickup_id' => 'nullable|string',
             'droff_off_info' => 'nullable|string',
-            'droff_off_point_id' => 'nullable|string',
+            'droff_off_id' => 'nullable|string',
             'status' => 'required|string',
         ]);
 
@@ -249,7 +288,7 @@ class AdminBookingController extends Controller
         $booking->price             = $request->price;
         $booking->pickup_id         = $request->pickup_id;
         $booking->drop_off_info     = $request->droff_off_info;
-        $booking->drop_off_point_id = $request->droff_off_point_id;
+        $booking->drop_off_id       = $request->droff_off_id;
         $booking->save();
 
         return response()->json([
@@ -258,7 +297,85 @@ class AdminBookingController extends Controller
         ]);
     }
 
-    public function showTrain(Request $request, $id)
+    public function updateTrain(Request $request, $id)
+    {
+        // Xác thực dữ liệu đầu vào
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'required|string|max:20',
+            'seats' => 'required|string',
+            'code' => 'nullable|string',
+            'booking_code' => 'nullable|string',
+            'ticket' => 'required|string',
+            'price' => 'required|string',
+            'pickup_id' => 'nullable|string',
+            'droff_off_info' => 'nullable|string',
+            'droff_off_point_id' => 'nullable|string',
+            'status' => 'required|string',
+        ]);
+
+        // Lấy thông tin booking theo ID
+        $booking = BookingTrain::where('id', $id)->first();
+
+        // Nếu không tìm thấy booking
+        if (!$booking) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Không tìm thấy thông tin đặt chỗ.'
+            ], 404);
+        }
+
+        $bookingController = new BookingController();
+        $dataBooking = $bookingController->getInfoBookings($booking->booking_code);
+        // dd($dataBooking);
+        if ($request->status == config('apps.common.status_booking.paid')) {
+            $paymentBooking = $bookingController->paymentBooking($booking->booking_code);
+            if ($paymentBooking != null) {
+                $booking->ticket_code = $paymentBooking['ticket_code'];
+                $booking->vxr_transaction_id = $paymentBooking['vxr_transaction_id'];
+                $booking->status = config('apps.common.status_booking.paid');
+                // Mail::to($booking->customer_email)->send(new ExampleMail($dataBooking));
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy Booking'
+                ]);
+            }
+        } else if ($request->status == config('apps.common.status_booking.cancel')) {
+            $cancelBooking = $bookingController->cancelBooking($booking->booking_code);
+            if ($cancelBooking != null) {
+                $booking->status = config('apps.common.status_booking.cancel');
+                // Mail::to($booking->customer_email)->send(new ExampleMail($dataBooking));
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Booking đã bị huỷ"
+                ]);
+            }
+        } else {
+            $booking->status = $request->status;
+        }
+        
+        $booking->customer_name     = $request->name;
+        $booking->customer_email    = $request->email;
+        $booking->customer_phone    = $request->phone;
+        $booking->seats             = $request->seats;
+        $booking->code              = $request->code;
+        $booking->booking_code      = $request->booking_code;
+        $booking->tickets           = $request->ticket;
+        $booking->price             = $request->price;
+        $booking->pickup_date       = $request->pickup_date;
+        $booking->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Cập nhật thông tin đặt chỗ thành công.'
+        ]);
+    }
+
+
+    public function showTrainDetail(Request $request, $id)
     {
         $clientGroups  = [
             'ADT' => 'Người lớn',
@@ -336,7 +453,7 @@ class AdminBookingController extends Controller
 
         // Lấy dữ liệu từ cơ sở dữ liệu
         try {
-            $booking = Booking::where('booking_code', $id)->first();
+            $booking = BookingTrain::where('booking_code', $id)->first();
 
             if (!$booking) {
                 return view('admin.booking.booking_train_detail', [
@@ -393,6 +510,9 @@ class AdminBookingController extends Controller
                         'trip_code' => $booking->trip_code,
                         'order_code' => $booking->order_code,
                         'booking_code' => $booking->booking_code,
+                    ],
+                    'route_info' => [
+                        'route_name' => $booking->route_name,
                     ],
                     'created_at' => $booking->created_at,
                     'updated_at' => $booking->updated_at,

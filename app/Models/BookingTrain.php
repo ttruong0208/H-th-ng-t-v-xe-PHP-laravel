@@ -24,6 +24,7 @@ class BookingTrain extends Model
         'customer_phone',
         'customer_email',
         'user_id',
-        'passengers' // Mảng hành khách chỉ có ở train
+        'passengers', // Mảng hành khách chỉ có ở train
+        'expires_at',
     ];
 }

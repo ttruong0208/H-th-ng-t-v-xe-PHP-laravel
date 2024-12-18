@@ -410,6 +410,7 @@ class BookingController extends Controller
                         'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.one_way'),
+                        'expires_at'        => now()->addMinutes(10),
                     ],
                     [
                         // lưu vé về
@@ -430,6 +431,7 @@ class BookingController extends Controller
                         'drop_off_id'       => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.two_way'),
+                        'expires_at'        => now()->addMinutes(10),
                     ]
                 ];
                 Booking::createMany($data);
@@ -454,6 +456,7 @@ class BookingController extends Controller
                         'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
                         'status'            => config('apps.common.status_booking.reserve'),
                         'type'              => config('apps.common.type_booking.bus'),
+                        'expires_at'        => now()->addMinutes(10),
                     ]
                 );
             }
@@ -466,18 +469,7 @@ class BookingController extends Controller
 
             return redirect()->route('payment');
         } catch (RequestException $e) {
-            if ($e->hasResponse()) {
-                $statusCode = $e->getResponse()->getStatusCode();
-                $errorMessage = $e->getResponse()->getBody()->getContents();
-
-                return response()->json([
-                    'error' => 'Client error',
-                    'status_code' => $statusCode,
-                    'message' => $errorMessage
-                ], $statusCode);
-            } else {
-                return response()->json(['error' => 'Request failed'], 500);
-            }
+            return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
         }
     }
 
@@ -913,6 +905,7 @@ class BookingController extends Controller
             'drop_off_id'       => $data_booking['passengers'][0]['train_ticket']['from'] ?? "",
             'passengers'        => json_encode($data_booking['passengers']),
             'status'            => config('apps.common.status_booking.reserve'),
+            'expires_at'        => now()->addMinutes(10),
         ]);
 
         $booking->save();

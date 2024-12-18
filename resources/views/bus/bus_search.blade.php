@@ -524,6 +524,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
         integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
+        let proxies = {};
+        let listSeatChoosed = {};
+        let totalFare = 0;
+        let unchoosable = 0;
+        let config = "";
+        let maxSeatChoosed = 3;
+
         function cancelReturnRoute() {
             $.ajax({
                 url: '/bookingconfirmation/ve-xe-khach/return-route',
@@ -564,6 +571,14 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.code == 200) {
+                        // Tìm collapse đang mở
+                        const activeCollapse = $('.ticket-step-collapse.collapse.show');
+                        if (activeCollapse.length > 0) {
+                            // Lấy keyId từ id của collapse
+                            // Lấy id của collapse đang mở từ element
+                            const keyId = activeCollapse.data('key');
+                            delete proxies[keyId];
+                        }
                         localStorage.removeItem("countdownEndTime");
                         $('#bus_search').click();
                         $('.btn_payment_cancel').attr('disabled', false).text('Hủy đơn hàng');
@@ -965,13 +980,6 @@
                         console.error('Eror:', error);
                     });
             });
-
-            let proxies = {};
-            let listSeatChoosed = {};
-            let totalFare = 0;
-            let unchoosable = 0;
-            let config = "";
-            let maxSeatChoosed = 3;
 
             function createProxyForSeatChoosed(keyId) {
                 return new Proxy({}, {
