@@ -154,7 +154,7 @@
             @endphp
             @if ($start > 1)
                 <li class="page-item">
-                    <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1, true)">1</a>
+                    <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1)">1</a>
                 </li>
                 <li class="page-item disabled">
                     <span class="page-link">...</span>
@@ -164,7 +164,7 @@
                 <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="searchBuses({{ $i }}, true)">{{ $i }}</a>
+                       onclick="searchBuses({{ $i }})">{{ $i }}</a>
                 </li>
             @endfor
             @if ($end < $totalPages)
@@ -174,14 +174,14 @@
                 <li class="page-item">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="searchBuses({{ $totalPages }}, true)">{{ $totalPages }}</a>
+                       onclick="searchBuses({{ $totalPages }})">{{ $totalPages }}</a>
                 </li>
             @endif
             @if ($currentPage < $totalPages)
                 <li class="page-item">
                     <a class="page-link"
                        href="javascript:void(0);"
-                       onclick="searchBuses({{ $currentPage + 1 }}, true)"
+                       onclick="searchBuses({{ $currentPage + 1 }})"
                        rel="next">
                        <i class="fa-solid fa-chevron-right"></i>
                     </a>

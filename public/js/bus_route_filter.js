@@ -148,7 +148,7 @@ function searchBuses(pageNumber, ...params) {
         .then((response) => response.json())
         .then((result) => {
             $(".wrap-filter .right-filter").html(result.dataHTML);
-            $("#total-route").text(`Có ${result.total} chuyến đi`);
+            $("#total-route").text(result.total > 0 ? `Có ${result.total} chuyến đi` : `Không có chuyến đi nào`);
             if (result.filters) {
                 updateCompanyFilter(result.filters.companies);
                 updatePickupPointFilter(result.filters.pickup_points);

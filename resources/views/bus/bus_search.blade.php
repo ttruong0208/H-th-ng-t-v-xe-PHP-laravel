@@ -549,50 +549,6 @@
         });
 
         let urlCurrent = window.location.href;
-
-        // function loadDataSearchBus(pageNumber, pageSize = 8) {
-        //     // var urlParams = new URLSearchParams(window.location.search);
-        //     let urlParams = new URLSearchParams(window.location.search);
-
-        //     let busFromName = localStorage.getItem('bus_select_from_name');
-        //     let busToName = localStorage.getItem('bus_select_to_name');
-
-        //     var data = {
-        //         bus_from: urlParams.get('bus_from') ?? localStorage.getItem('bus_select_from'),
-        //         bus_to: urlParams.get('bus_to') ?? localStorage.getItem('bus_select_to'),
-        //         date_from: urlParams.get('date_from') ?? localStorage.getItem('bus_date_from'),
-        //         date_to: urlParams.get('date_to') ?? localStorage.getItem('bus_date_to'),
-        //         time_min: urlParams.get('time_min') ?? '',
-        //         time_max: urlParams.get('time_max') ?? '',
-        //         fare_min: urlParams.get('fare_min') ?? '',
-        //         fare_max: urlParams.get('fare_max') ?? '',
-        //         pp_district: urlParams.get('pp_district') ?? '',
-        //         pp_district_name: urlParams.get('pp_district_name') ?? '',
-        //         dp_district: urlParams.get('dp_district') ?? '',
-        //         dp_district_name: urlParams.get('dp_district_name') ?? '',
-        //         company_id: urlParams.get('company_id') ?? '',
-        //         seat_type: urlParams.get('seat_type') ?? '',
-        //         rating_min: urlParams.get('rating_min') ?? '',
-        //         available_seat_min: urlParams.get('available_seat_min') ?? '',
-        //         sort: urlParams.get('sort') ?? '',
-        //         page: (pageNumber != urlParams.get('page') ? pageNumber : urlParams.get('page')) ?? urlParams.get('page') ?? localStorage.getItem('pageNumber') ?? pageNumber ?? 1, // Nếu không có thì gán mặc định là 1
-        //     };
-        //     // Change url follow data api
-        //     // console.log(data);
-
-        //     let queryParams = new URLSearchParams(data).toString();
-        //     let newUrl = `/route-search/xe-khach?q=${convertToSlug(busFromName)}-den-${convertToSlug(busToName)}&${queryParams}`;
-        //     history.pushState(null, '', newUrl);
-
-        //     // Gọi API
-        //     fetch(`/api/search/xe-khach?${new URLSearchParams(data).toString()}`)
-        //         .then(response => response.json())
-        //         .then(data => {
-        //             $('.wrap-filter .right-filter').html(data.dataHTML);
-        //         });
-        // }
-        // loadDataSearchBus(localStorage.getItem('pageNumber') ?? 1);
-
         $(document).ready(function() {
             // Collapse return route
             $('.wrap-route-return').on('show.bs.collapse', '#collapse-return-route', function() {
