@@ -161,6 +161,7 @@ function searchBuses(pageNumber, ...params) {
 
 // load api filter nhà xe
 function updateCompanyFilter(listCompanyCount) {
+    let urlParams = new URLSearchParams(window.location.search);
     var selectedCompany = urlParams.get("company_id") ? urlParams.get("company_id").split(",") : [];
     $(".select_company:checked").each(function () {
         let currentValue = $(this).val();
