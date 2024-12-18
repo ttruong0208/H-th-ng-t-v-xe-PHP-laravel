@@ -126,7 +126,7 @@
                         </li>
                         <li>
                             <a class="nav-link group flex items-center py-3 {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}"
-                                href="/admin/booking/bus-train/train">
+                                href="/admin/booking/train">
                                 <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking train</span>
                             </a>
                         </li>

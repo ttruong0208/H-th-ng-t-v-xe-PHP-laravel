@@ -1,22 +1,25 @@
 <ul class="nav nav-pills nav-airline" id="pills-tab" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 1 ? 'active' : '' }}" id="pills-bus-tab" data-bs-toggle="pill"
-            data-bs-target="#pills-bus" type="button" role="tab" aria-controls="pills-bus" aria-selected="true"><i
-                class="fa-solid fa-bus-simple"></i> <span>Xe
-                khách</span></button>
+        <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button"
+            role="tab" aria-controls="pills-plane" aria-selected="{{ $key == 2 ? 'true' : 'false' }}"><i class="fa fa-plane" aria-hidden="true"></i> <span>Máy bay</span></button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button"
-            role="tab" aria-controls="pills-plane" aria-selected="false"><i class="fa fa-plane"
-                aria-hidden="true"></i> <span>Máy bay</span></button>
+        <button class="nav-link {{ $key == 1 ? 'active' : '' }}" id="pills-bus-tab" data-bs-toggle="pill"
+            data-bs-target="#pills-bus" type="button" role="tab" aria-controls="pills-bus" aria-selected="{{ $key == 1 ? 'true' : 'false' }}"><i
+                class="fa-solid fa-bus-simple"></i> <span>Xe khách</span></button>
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 3 ? 'active' : '' }}" id="pills-train-tab" data-bs-toggle="pill"
-            data-bs-target="#pills-train" type="button" role="tab" aria-controls="pills-train" aria-selected="false"><i
+            data-bs-target="#pills-train" type="button" role="tab" aria-controls="pills-train" aria-selected="{{ $key == 3 ? 'true' : 'false' }}"><i
                 class="fa fa-train" aria-hidden="true"></i> <span>Tàu hỏa</span></button>
     </li>
 </ul>
 <div class="tab-content" id="pills-tabContent">
+    <div class="tab-pane fade {{ $key == 2 ? 'show active' : '' }}" id="pills-plane" role="tabpanel" aria-labelledby="pills-plane-tab" tabindex="0">
+        <div class="ant-row-flex search-widget-inner-content">
+            {{-- @include('plane.plane_template') --}}
+        </div>
+    </div>
     <div class="tab-pane fade {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel"
         aria-labelledby="pills-bus-tab" tabindex="0">
         <div class="ant-row-flex search-widget-inner-content">
@@ -100,11 +103,6 @@
             <div class="right-search-widget-inner-content">
                 <button id="bus_search">Tìm kiếm</button>
             </div>
-        </div>
-    </div>
-    <div class="tab-pane fade" id="pills-plane" role="tabpanel" aria-labelledby="pills-plane-tab" tabindex="0">
-        <div class="ant-row-flex search-widget-inner-content">
-            {{-- @include('plane.plane_template') --}}
         </div>
     </div>
     <div class="tab-pane fade {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel"
@@ -230,10 +228,10 @@
             var currentPath = window.location.pathname;
 
             // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
-            if (currentPath === '/route-search/may-bay') {
+            if (currentPath === '/') {
                 return;
             } else {
-                window.location.href = '/route-search/may-bay';
+                window.location.href = '/';
             }
         });
 
@@ -243,8 +241,8 @@
             // Lấy path hiện tại
             var currentPath = window.location.pathname;
 
-            // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
-            if (currentPath === '/route-search/may-bay') {
+            // Kiểm tra xem path có phải là "/" hay không
+            if (currentPath === '/') {
                 window.location.href = '/route-search/tau-hoa';
             }
         });
@@ -255,8 +253,8 @@
             // Lấy path hiện tại
             var currentPath = window.location.pathname;
 
-            // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
-            if (currentPath === '/route-search/may-bay') {
+            // Kiểm tra xem path có phải là "/" hay không
+            if (currentPath === '/') {
                 window.location.href = '/route-search/xe-khach';
             }
         });

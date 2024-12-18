@@ -65,7 +65,7 @@
                             <div class="mt-6 space-y-1 text-white-dark">
                                 <!-- Trạng thái đơn hàng -->
                                 @php  
-                                    switch($arrayData['status']) {
+                                    switch((int)$arrayData['status']) {
                                         case 1: echo '<span class="badge bg-info">Chưa chuyển</span>'; break;
                                         case 2: echo '<span class="badge bg-warning">Đợi thanh toán</span>'; break;
                                         case 3: echo '<span class="badge bg-secondary">Hoàn vé</span>'; break;
@@ -87,7 +87,7 @@
                                     <div>Ga đi: {{ $arrayData['tickets'][0]['from_location'] }} </div>
                                     <div>Ga đến: {{ $arrayData['tickets'][0]['to_location'] }}</div>
                                 @else
-                                    <div>Ga đi - Ga đến: {{ $arrayData['drop_off_info']}} </div>
+                                    <div>Ga đi - Ga đến: {{ $arrayData['route_info']['route_name']}} </div>
                                 @endif
                             </div>
                         </div>

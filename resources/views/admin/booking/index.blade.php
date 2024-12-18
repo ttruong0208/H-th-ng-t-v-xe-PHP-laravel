@@ -19,6 +19,7 @@
                             <th>Giá tiền</th>
                             <th>Trạng thái</th>
                             <th>Ngày tạo</th>
+                            <th>Hết hạn lúc</th>
                             <th>Chức năng</th>
                         </tr>
                     </thead>
@@ -185,7 +186,7 @@
                             <input id="droff_off_info_e" type="text" placeholder="Nhập drop off info" class="form-input">
                         </div>
                         <div class="mb-5">
-                            <label for="droff_off_point_id_e">Drop Off Point </label>
+                            <label for="droff_off_point_id_e">Drop Off Id</label>
                             <input id="droff_off_point_id_e" type="text" placeholder="Nhập Drop Off Point" class="form-input">
                         </div>
                         <div class="mb-5">
@@ -196,6 +197,7 @@
                                 <option value="3">Hoàn vé</option>
                                 <option value="4">Hoàn thành</option>
                                 <option value="5">Đã hủy</option>
+                                <option value="6">Hết hạn</option>
                               </select>
                         </div>
 
@@ -249,7 +251,8 @@
                             case 3: return '<span class="badge bg-secondary">Hoàn vé</span>';
                             case 4: return '<span class="badge bg-success">Hoàn thành</span>';
                             case 5: return '<span class="badge bg-dark">Đã hủy</span>';
-                            default: return '<span class="badge bg-secondary">Unknown</span>';
+                            case 6: return '<span class="badge bg-secondary">Hết hạn</span>';
+                            default: return '<span class="badge bg-light text-secondary">Unknown</span>';
                         }
                     }
                 },
@@ -263,6 +266,16 @@
                         }
                     }
                 },  
+                {
+                    data: 'expires_at',
+                    render: function (data, type) {
+                        if (type === 'display' || type === 'filter') {
+                            return formatDate(data);
+                        } else {
+                            return new Date(data).getTime();
+                        }
+                    }
+                },
                 {
                     data: null,
                     orderable: false,

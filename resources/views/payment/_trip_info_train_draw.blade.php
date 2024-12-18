@@ -1,8 +1,8 @@
 <!---------------------------------- Drawer ---------------------------------->
 <!-- Chi tiết chuyến đi-->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="tripDetailsRight" aria-labelledby="tripDetailsRightLabel"
-    style="width: 560px;">
-    <div class="d-flex flex-row align-items-center" style="min-height: 72px; padding: 16px; background-color: rgb(254 175 68);">
+    style="width: 100%; max-width: 500px;">
+    <div class="d-flex flex-row align-items-center" style="min-height: 70px; padding: 16px; background-color: #f37539;">
         <div class="pointer text-white" style="width: 24px; height: 24px;" data-bs-dismiss="offcanvas" aria-label="Close">
             <i class="fa-solid fa-angle-left p-1"></i>
         </div>
@@ -97,12 +97,12 @@
                                 <p class="fw-bold mb-0" style="font-size: 14px; line-height: 20px; letter-spacing: 0px">
                                 <div class="fw-bold">{{ implode(', ', array_keys($seatList)) }}</div>
                                 </p>
-                                <img class="icon-expand-less"
+                                {{-- <img class="icon-expand-less"
                                     src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg"
-                                    alt="icon-expand-less" width="20" height="20">
+                                    alt="icon-expand-less" width="20" height="20"> --}}
                             </div>
                         </div>
-                        <div class="d-flex flex-column gap-2 mt-2 overflow-auto">
+                        {{-- <div class="d-flex flex-column gap-2 mt-2 overflow-auto">
                             <div class="d-flex justify-content-end">
                                 @foreach ($seatList as $id => $ticket)
                                     <p class="fw-normal mb-0"
@@ -111,9 +111,9 @@
                                     </p>
                                 @endforeach
                             </div>
-                        </div>
-                        <div class="coupon-container-train pt-2 pb-2 mb-2 nav nav-pills"
-                            style="width: 500px">
+                        </div> --}}
+                        <div class="coupon-container-train pt-2 pb-2 mb-2 nav nav-pills khoangtau-none"
+                            style="width: 100%; max-width: 500px;">
                             <div class="locomotive">
                                 <div class="boxTrain"> </div>
                                 <div class="textTrain">{{$segments['train_number']}}</div>
@@ -157,7 +157,7 @@
                                             {{-- List template seat  --}}
                                             <div class="right-steps-train">
                                                 <div class="border border-1 rounded-3 p-2">
-                                                    <div class="wrap-coach-train">
+                                                    <div class="wrap-coach-train wrap-coach-train-toatau">
                                                         @if (count($seatMap['data']['coach_seat_template']) > 0)
                                                             @foreach ($seatMap['data']['coach_seat_template'] as $i => $val)
                                                                 <div class="coach-train">
@@ -371,7 +371,7 @@
     <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
         <button type="button" data-bs-dismiss="offcanvas" aria-label="Close"
             class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
-            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);">
+            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background-color: #f37539; border-color: f37539;">
             <span>Đóng</span>
         </button>
     </div>

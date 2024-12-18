@@ -49,6 +49,12 @@
     }
 }
 
+@media (max-width: 500px) {
+    .khoangtau-none{
+        display: none !important;
+    }
+}
+
 @media (max-width: 576px) {
     .container {
         width: auto !important;
@@ -1132,7 +1138,7 @@
     .sidebar-filter {
         width: 300px;
         height: 100vh;
-        background-image: linear-gradient(to right top, #ffa07a, #ffb57d, #ffcb85, #ffe093, #fdf4a5);
+        background: #f37539;
         position: fixed;
         top: 0;
         left: 0;

@@ -10,9 +10,8 @@
                 </a>
             </div>
             <div class="slogan-header">
-                <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1> 
+                <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1>
             </div>
-            
         </div>
         <ul class="right-header nav">
             @guest
@@ -74,7 +73,6 @@
         </ul>
     </div>
 </header>
-
 <!-- Modal Login/Register -->
 <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
@@ -87,46 +85,14 @@
                 <a href="{{ route('auth.google') }}" class="btn btn-danger w-100" style="text-decoration: none;">
                     Tiếp tục với Google
                 </a>  
-                <a class="btn btn-outline-danger w-100 mt-2"  href="https://sbaygroup.net/login.php">Đăng nhập tới SBAYGROUP.NET</a>
+                <a class="btn btn-outline-danger w-100 mt-2"  href="https://sbaygroup.net/login.php">Đăng nhập tài khoản Đại Lý</a>
             </div>
         </div>
     </div>
 </div>
-
 @auth
     @php
         $user = Auth::user();
     @endphp
-
-    {{-- @if (is_null($user->phone))
-        <div class="modal fade" id="addPhonenumberModal" tabindex="-1" aria-labelledby="addPhonenumberModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="addPhonenumberModalLabel">Xác thực số điện thoại</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-4">
-                            <label for="phoneNumber" class="form-label m-0">Số điện thoại</label>
-                            <div class="input-group mb-4">
-                                <select class="form-select flex-shrink-1" style="max-width: 120px" id="add_phoneCode"
-                                    aria-label="Phone code">
-                                    <option value="84" selected>(Viet Nam) +84</option>
-                                    <option value="01">(A) +01</option>
-                                    <option value="02">(B) +02</option>
-                                </select>
-                                <input type="text" name="phone" class="form-control flex-grow-1"
-                                    style="flex-grow: 1;" id="add_phoneNumber" placeholder="Số điện thoại">
-                            </div>
-                        </div>
-                        <button id="btn-phone-auth" type="button" class="btn btn-primary w-100"
-                            data-url="{{ route('auth.addPhone') }}">Tiếp tục</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endif --}}
 @endauth
 
