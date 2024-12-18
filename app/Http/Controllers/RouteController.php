@@ -149,82 +149,7 @@ class RouteController extends Controller
         // Thông tim tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         // dd($res_routes);
-        $list_routes = $res_routes['data'];
-
-        //dữ liệu trong fillter
-        $dp_points = collect($list_routes)
-            ->flatMap(function ($route) {
-                return isset($route['route']['pickup_points'])
-                    ? collect($route['route']['pickup_points'])->map(function ($point) {
-                        return [
-                            'district' => $point['district'],
-                            'name' => $point['name'] ?? null, // Lấy cột name nếu tồn tại
-                        ];
-                    })
-                    : collect([]);
-            })
-            ->groupBy('district')
-            ->map(function ($group) {
-                return [
-                    'count' => $group->count(),
-                    'names' => $group->pluck('name')->filter()->countBy()
-                ];
-            });
-        $dd_points = collect($list_routes)
-            ->flatMap(function ($route) {
-                return isset($route['route']['dropoff_points'])
-                    ? collect($route['route']['dropoff_points'])->map(function ($point) {
-                        return [
-                            'district' => $point['district'],
-                            'name' => $point['name'] ?? null,
-                        ];
-                    })
-                    : collect([]);
-            })
-            ->groupBy('district')
-            ->map(function ($group) {
-                return [
-                    'count' => $group->count(),
-                    'names' => $group->pluck('name')->filter()->countBy()
-                ];
-            });
-        $companyCounts = collect($list_routes)
-            ->groupBy('company.id')
-            ->map(function ($group) {
-                return [
-                    'id' => $group->first()['company']['id'],
-                    'name' => $group->first()['company']['name'],
-                    'count' => $group->count()
-                ];
-            });
-        $company_name = $companyCounts->sortBy('name');
-        $vehicle_type = collect($list_routes)
-            ->flatMap(function ($route) {
-                return isset($route['route']['schedules'])
-                    ? collect($route['route']['schedules'])->pluck('vehicle_type')
-                    : collect([]);
-            })->countBy();
-        $seatTypes = collect($list_routes)
-            ->pluck('available_seat_info') // Lấy mảng available_seat_info
-            ->map(function ($seatInfo) {
-                return [
-                    // Kiểm tra nếu 'seat_type' có tồn tại
-                    'seat_type' => isset($seatInfo['seat_type']) ? collect($seatInfo['seat_type'])->keys()->first() : null,
-                    // Kiểm tra nếu 'seat_group' có tồn tại
-                    'seat_group' => isset($seatInfo['seat_group']) ? collect($seatInfo['seat_group'])->keys()->first() : null,
-                ];
-            })
-            // Loại bỏ các phần tử có seat_group hoặc seat_type là null
-            ->filter(function ($seatInfo) {
-                return !is_null($seatInfo['seat_group']) && !is_null($seatInfo['seat_type']);
-            })
-            ->groupBy('seat_group') // Nhóm dữ liệu theo seat_group
-            ->map(function ($group) {
-                return [
-                    'count' => $group->count(),
-                    'seat_types' => $group->pluck('seat_type')->unique()->values() // Lấy các seat_type
-                ];
-            });
+        $list_routes = $res_routes['data'] ?? [];
 
         return view("bus.bus_search", [
             "fromtoPlace" => $request->query('q', null),
@@ -233,16 +158,11 @@ class RouteController extends Controller
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
             "person_type_list" => $all_area['train']['person_type_list'] ?? [],
             "params" => $params,
-            'currentPage' => $res_routes['page'],
-            'pageSize' => $res_routes['page_size'],
-            'total' => $res_routes['total'],
-            'totalPages' => $res_routes['total_pages'],
+            'currentPage' => $res_routes['page'] ?? 1,
+            'pageSize' => $res_routes['page_size'] ?? 0,
+            'total' => $res_routes['total'] ?? 0,
+            'totalPages' => $res_routes['total_pages'] ?? 0,
             "list_areass" => $all_area['bus'],
-            'list_pp_districts' => $dp_points,
-            'list_dp_districts' => $dd_points,
-            'list_company_count' => $company_name,
-            'list_vehicle_type' => $vehicle_type,
-            'list_seat_type' => $seatTypes,
         ]);
     }
 
@@ -481,6 +401,7 @@ class RouteController extends Controller
         }
 
         $urlRoute = $this->route_url . '/v2/route?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo;
+        $urlFilter = $this->route_url . '/v2/route/filter_statistic?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo;
         $queryParams = [];
         //---Lọc--
         $queryParams = [
@@ -488,14 +409,21 @@ class RouteController extends Controller
             'filter[time][max]' => $request->query('time_max') ?? null, // Lọc theo thời gian kết thúc HH:mm
             'filter[fare][min]' => $request->query('fare_min') ?? null, // Lọc theo giá vé tối thiểu
             'filter[fare][max]' => $request->query('fare_max') ?? null, // Lọc theo giá vé tối đa
-            'filter[rating][min]' => $request->query('rating_min') ?? null, // Lọc theo rating tối thiểu
             'filter[available_seat][min]' =>  $request->query('available_seat_min') ?? null, // Lọc theo số lượng ghế trống tối thiểu
+            'filter[rating][min]' => $request->query('rating_min') ?? 1, // Lọc theo rating tối thiểu
             'filter[rating][max]' => 5, // Lọc theo rating tối đa
             'filter[online_ticket]' => 1, // Lọc chuyến xe hỗ trợ đặt vé online
             'page' => $request->query('page') ?? 1,
-            'pagesize' => $request->query('pagesize') ?? 8,
+            'pagesize' => $request->query('pagesize') ?? 6,
             'sort' => $request->query('sort') ?? "time:asc", // Sort theo giờ (time:asc/time:desc), rating (rating:asc), giá (fare:asc),
         ];
+
+        // Thêm các tham số vào URL Fillter
+        foreach ($queryParams as $key => $value) {
+            if ($value !== null) {;
+                $urlFilter .= '&' . $key . '=' . $value;
+            }
+        }
         //Lọc tên địa điểm đón
         foreach ($pickupPointsDistrict as $key => $district) {
             $queryParams["filter[pickup_points][$key][district]"] = $district;
@@ -519,6 +447,8 @@ class RouteController extends Controller
         foreach ($seatType as $key => $seat_name) {
             $queryParams["filter[seat_type][$key]"] = $seat_name;
         }
+        // Lọc loại xe
+        $queryParams["filter[limousine]"] = $request->query('limousine') ?? null;// Lọc theo loại xe;
         // Thêm các tham số vào URL
         foreach ($queryParams as $key => $value) {
             if ($value !== null) {
@@ -534,16 +464,20 @@ class RouteController extends Controller
 
         // Thông tin tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
-        $list_routes = $res_routes['data'];
-
-        // Tính tổng số chuyến đi cho tất cả trang
-        $totalAll = $res_routes['total'];
-        // get slider
-        $sliders = Slider::take(5)->get();
+        $res_filters = Helpers::getDataApi($token, $urlFilter);
+        // dd($res_routes);
+        $list_routes = $res_routes['data'] ?? [];
 
         return response()->json([
             "message" => "success",
-            'total' => $totalAll, // Tổng số chuyến đi
+            'filters' => [
+                'pickup_points' => $res_filters['pickup_points'],
+                'dropoff_points' =>  $res_filters['dropoff_points'],
+                'companies' =>  $res_filters['companies']['data'],
+                'vehicle_types' => $res_filters['vehicle_types'] ?? [],
+                'template_seats' => $res_filters['template_seats'] ?? [],
+            ],
+            'total' => count($list_routes) > 0 ? $res_filters['total'] : count($list_routes),  // Tổng số chuyến đi
             'dataHTML' => view('bus._bus_listResult', [
                 "list_routes" => $list_routes,
                 "params" => (object)[
@@ -554,9 +488,8 @@ class RouteController extends Controller
                 ],
                 'currentPage' => $res_routes['page'],
                 'pageSize' => $res_routes['page_size'],
-                'total' => $totalAll, // Cập nhật tổng số chuyến
+                'total' => $res_filters['total'], // Cập nhật tổng số chuyến
                 'totalPages' => $res_routes['total_pages'],
-                'sliders' => $sliders,
             ])->render(),
         ], 200);
     }
