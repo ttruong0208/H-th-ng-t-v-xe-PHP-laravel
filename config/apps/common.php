@@ -6,6 +6,7 @@ return [
         'refund' => 3,   // hoàn tiền
         'paid' => 4,    // Đã thanh toán
         'cancel' => 5, // Hủy đặt vé
+        'expired' => 6, // Hết hạn đặt vé
     ],
     'type_booking' => [
         'bus' => 0,

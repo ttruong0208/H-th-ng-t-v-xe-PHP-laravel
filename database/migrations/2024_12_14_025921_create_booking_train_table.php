@@ -28,6 +28,7 @@ return new class extends Migration
             $table->tinyText('pickup_date')->nullable();
             $table->tinyText('route_name');
             $table->json('passengers');
+            $table->timestamp('expires_at')->nullable();
             $table->timestamps();
         });
     }

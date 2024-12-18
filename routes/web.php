@@ -71,10 +71,14 @@ Route::prefix('/admin')->group(function () {
         Route::get('/bus-train/{param}', [AdminBookingController::class, 'index'])->name('admin.booking');
         Route::get('/get-data-table/{type}', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');
         Route::get('/get-data-transaction-table', [AdminBookingController::class, 'showDataTransactionsTable'])->name('admin.booking.dataTransactionTable');
+        Route::get('/get-data-train-table', [AdminBookingController::class, 'showDataTrainTable'])->name('admin.booking.dataTrainTable');
         Route::get('/bus/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.detail');
-        Route::get('train/{id}', [AdminBookingController::class, 'showTrain']);
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
+        Route::get('/train', [AdminBookingController::class, 'showTrainIndex'])->name('admin.booking.train');
+        Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
+        Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
+        Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');
     });
     Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 });

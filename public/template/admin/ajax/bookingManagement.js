@@ -75,7 +75,7 @@ $(document).ready(function () {
             pickup_id: $("#pickup_id_e").val(),
 
             droff_off_info: $("#droff_off_info_e").val(),
-            droff_off_point_id: $("#droff_off_point_id_e").val(),
+            droff_off_id: $("#droff_off_point_id_e").val(),
             status: $("#status_e").val(),
         };
 
@@ -160,9 +160,9 @@ function openEditUserModal(Id) {
                 $("#price_e").val(data.user.price);
                 $("#pickup_id_e").val(data.user.pickup_id);
                 $("#droff_off_info_e").val(data.user.drop_off_info);
-                $("#droff_off_point_id_e").val(data.user.drop_off_point_id);
+                $("#droff_off_point_id_e").val(data.user.drop_off_id);
 
-                if (data.user.status == 4 || data.user.status == 5) { // disabled khi status là cancel và đã hoàn thành 
+                if (data.user.status == '4' || data.user.status == '5' || data.user.status == '6') { // disabled khi status là cancel và đã hoàn thành 
                     $("#status_e").attr("disabled", true);
                 } else {
                     $("#status_e").attr("disabled", false);
