@@ -50,7 +50,6 @@ class UpdateExpiredBookings extends Command
 
         } catch (\Exception $e) {
             Log::error('Lỗi khi cập nhật đơn đặt vé hết hạn: ' . $e->getMessage());
-
         }
     }
 } 
