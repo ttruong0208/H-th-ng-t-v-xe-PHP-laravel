@@ -35,7 +35,7 @@
                                 <label class="form-check-label ms-2" for="defaul">Mặc định</label>
                             </div> --}}
                             <div class="form-check d-flex align-items-center">
-                                <input class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc" checked>
+                                <input checked class="form-check-input array_filter-radio" id="timeAsc" name="opt_array" type="radio" value="time:asc">
                                 <label class="form-check-label ms-2" for="timeAsc">Giờ đi sớm nhất</label>
                             </div>
                             <div class="form-check d-flex align-items-center">
@@ -77,8 +77,8 @@
                                                 <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0" class="slider-handle slider-handle-1" role="slider" style="left: 0%;"
                                                     tabindex="0">
                                                 </div>
-                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider"
-                                                    style="left: 100%;" tabindex="0">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider" style="left: 100%;"
+                                                    tabindex="0">
                                                 </div>
                                                 <div class="slider-mark"></div>
                                             </div>
@@ -289,8 +289,8 @@
             </div>
         </div>
 
-         {{-- Modal thông báo tối thiểu cho điểm đón/trả --}}
-         <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-points" tabindex="-1">
+        {{-- Modal thông báo tối thiểu cho điểm đón/trả --}}
+        <div aria-labelledby="modals-warningLabel" class="modal fade" id="modals-warning-points" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="d-flex flex-column position-relative">
@@ -933,7 +933,8 @@
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId}`).html(data.dataHTML);
                             // Show notification
                             if ($(`#item-bus-${keyId} #modals-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-noti-route`).modal('show');
-                            if ($(`#item-bus-${keyId} #modals-impotant-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-impotant-noti-route`).modal('show');
+                            if ($(`#item-bus-${keyId} #modals-impotant-noti-route`).length > 0) $(`#item-bus-${keyId} #modals-impotant-noti-route`)
+                                .modal('show');
                             // Add tooltips
                             $(`.ticket-step-collapse#ticket-step-collapse-${keyId} [data-bs-toggle="tooltip"]`).each(function() {
                                 new bootstrap.Tooltip(this);
@@ -1128,13 +1129,15 @@
                                 }
 
                                 // Check min_custommer by dropoff & pickup
-                                if(selectedPickupMinCustomer && numberOfSeats < selectedPickupMinCustomer) {
-                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí đón này yêu cầu tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                if (selectedPickupMinCustomer && numberOfSeats < selectedPickupMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(
+                                        `Vị trí đón này yêu cầu tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
                                     $('#modals-warning-points').modal('show');
                                     return;
                                 }
-                                if(selectedDropMinCustomer && numberOfSeats < selectedDropMinCustomer) {
-                                    $('#modals-warning-points').find('.conent-warning').html(`Vị trí trả này yêu cầu tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                if (selectedDropMinCustomer && numberOfSeats < selectedDropMinCustomer) {
+                                    $('#modals-warning-points').find('.conent-warning').html(
+                                        `Vị trí trả này yêu cầu tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
                                     $('#modals-warning-points').modal('show');
                                     return;
                                 }
@@ -1144,6 +1147,10 @@
                                     const currentValue = $("#bus_date_from").val();
                                     $('#bus_date_to').val(currentValue);
                                     $("#bus_date_from").val("");
+
+                                    const url = new URL(window.location.href);
+                                    url.searchParams.delete("date_from");
+                                    window.history.replaceState({}, "", url.toString());
 
                                     $.ajax({
                                         url: '/bookingconfirmation/ve-xe-khach/return-route',
@@ -1326,7 +1333,7 @@
                                 });
                         },
                         error: function(data) {
-                            if(data.responseJSON.error) {
+                            if (data.responseJSON.error) {
                                 $(`.ticket-step[data-bs-target="#ticket-step-collapse-${keyId}"]`).click();
                                 $(`#modals-warning`).find('.label-warning').html(`Lỗi ${data.responseJSON.error.code}`);
                                 $(`#modals-warning`).find('.conent-warning').html(data.responseJSON.error.translated_message);

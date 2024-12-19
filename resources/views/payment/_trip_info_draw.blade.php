@@ -62,7 +62,8 @@
                             <p class="fw-normal text-nowrap mb-0" style="line-height: 20px; letter-spacing: 0px;">
                                 Số lượng
                             </p>
-                            <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
+                            <span class="fw-medium text-end mb-0" data-seat-count="{{ count($seatTicket['seatList']) }}" id="seat-count-outbound"
+                                style="font-size: 14px; line-height: 20px;">
                                 {{ count($seatTicket['seatList']) }} vé
                             </span>
                         </div>
@@ -160,7 +161,7 @@
                                     Tạm tính
                                 </p>
                                 <div class="d-flex align-items-center gap-sm-1">
-                                    <p class="fw-bold mb-0" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
+                                    <p class="fw-bold mb-0" id="totalFateAllOutbound" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
                                         {{ number_format($seatTicket['totalFare'], 0, ',', '.') }} đ
                                     </p>
                                     {{-- <img alt="icon-expand-less" height="20" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20"> --}}
@@ -180,12 +181,12 @@
                                         @endforeach
                                     </div>
                                 </div>
-                                <div class="d-flex justify-content-between mt-1">
+                                {{-- <div class="d-flex justify-content-between mt-1">
                                     <p class="label color--darkness">Bảo hiểm chuyến đi</p>
                                     <div class="text-end">
                                         <p class="mb-0">60.000đ đ</p>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                         <div aria-controls="changeRight" class="d-flex flex-column gap-2" data-bs-target="#changeRight" data-bs-toggle="offcanvas">
@@ -203,29 +204,29 @@
                                     </p>
                                 @endif
                             </div>
-                            <div class="gap-1 d-flex flex-column mb-0">
+                            <div class="gap-1 d-flex flex-column mb-0 outbound">
                                 <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedPickupPoint['areaDetail']['state_name'] ?? $selectedTranferPoint['areaDetail']['state_name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal name-pickup" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedPickupPoint['name'] ?? $selectedTranferPoint['name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal mb-0 text-secondary address-pickup" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedPickupPoint['areaDetail']['address'] ?? $selectedTranferPoint['areaDetail']['address'] }},
                                     {{ $selectedPickupPoint['areaDetail']['city_name'] ?? $selectedTranferPoint['areaDetail']['city_name'] }}</p>
-                                <p class="mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal mb-0 text-secondary note-pickup" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedPickupPoint['note'] ?? '' }}
                                 </p>
-                                @if ($selectedPickupPoint['surcharge'] > 0)
-                                    <span class="badge text-bg-warning"
-                                        style="width: min-content;">{{ $selectedPickupPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu' }}</span>
-                                @endif
+                                <span class="badge text-bg-warning surcharge-pickup {{ $selectedPickupPoint['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
+                                    style="width: min-content;">
+                                    {{ $selectedPickupPoint['surcharge'] > 0 ? ($selectedPickupPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
-                                    Dự kiến đón lúc: {{ formatDateTime($selectedPickupPoint['real_time'] ?? $selectedTranferPoint['real_time'], 'H:i d/m/Y') }}
+                                    Dự kiến đón lúc:
+                                    <span class="time-pickup">{{ formatDateTime($selectedPickupPoint['real_time'] ?? $selectedTranferPoint['real_time'], 'H:i d/m/Y') }}</span>
                                 </span>
                             </div>
                         </div>
-                        {{-- row --}}
                         <div aria-controls="changeLeft" class="d-flex flex-column gap-2" data-bs-target="#changeLeft" data-bs-toggle="offcanvas">
                             <div class="d-flex justify-content-between">
                                 <div class="d-flex gap-1 align-items-center">
@@ -241,26 +242,26 @@
                                     </p>
                                 @endif
                             </div>
-                            <div class="gap-1 d-flex flex-column mb-0">
-                                <p class="  mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                            <div class="gap-1 d-flex flex-column mb-0 outbound">
+                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedDropPoint['areaDetail']['state_name'] ?? $selectedTranferArrivePoint['areaDetail']['state_name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal name-drop" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedDropPoint['name'] ?? $selectedTranferArrivePoint['name'] }}
                                 </p>
-                                <p class="  mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal mb-0 text-secondary address-drop" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedDropPoint['areaDetail']['address'] ?? $selectedTranferArrivePoint['areaDetail']['address'] }},
                                     {{ $selectedDropPoint['areaDetail']['city_name'] ?? $selectedTranferArrivePoint['areaDetail']['city_name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal mb-0 text-secondary note-drop" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ $selectedDropPoint['note'] ?? '' }}
                                 </p>
-                                @if ($selectedDropPoint['surcharge'] > 0)
-                                    <span class="badge text-bg-warning"
-                                        style="width: min-content;">{{ $selectedDropPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu' }}</span>
-                                @endif
+                                <span class="badge text-bg-warning surcharge-drop {{ $selectedDropPoint['surcharge'] > 0 ? 'd-block' : 'd-none' }}" style="width: min-content;">
+                                    {{ $selectedDropPoint['surcharge'] > 0 ? ($selectedDropPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
-                                    Dự kiến trả lúc: {{ formatDateTime($selectedDropPoint['real_time'] ?? $selectedTranferArrivePoint['real_time'], 'H:i d/m/Y') }}
+                                    Dự kiến trả lúc:
+                                    <span class="time-drop">{{ formatDateTime($selectedDropPoint['real_time'] ?? $selectedTranferArrivePoint['real_time'], 'H:i d/m/Y') }}</span>
                                 </span>
                             </div>
                         </div>
@@ -272,8 +273,7 @@
         <!-- Close button -->
         <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
             <button aria-label="Close" class="btn   fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2" data-bs-dismiss="offcanvas"
-                style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background-color: #f37539; border-color: #f37539;"
-                type="button">
+                style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background-color: #f37539; border-color: #f37539;" type="button">
                 <span>Đóng</span>
             </button>
         </div>
@@ -324,9 +324,11 @@
                     <label
                         class="d-flex align-items-start mb-0 point-item {{ isset($selectedPickupPoint['point_id']) && $selectedPickupPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedPickupPoint['point_id']) && $selectedPickupPoint['point_id'] == $point['point_id'] ? 'checked' : '' }} class="form-check-input"
+                        <input {{ isset($selectedPickupPoint['point_id']) && $selectedPickupPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
-                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}" id="rdPickupPoint-{{ $key }}"
+                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdPickupPoint-{{ $key }}"
                             name="rdPickupPoint" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
@@ -347,7 +349,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -366,9 +368,11 @@
                 @foreach ($transfer_points as $key => $point)
                     <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferPoint['point_id']) && $selectedTranferPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedTranferPoint['point_id']) && $selectedTranferPoint['point_id'] == $point['point_id'] ? 'checked' : '' }} class="form-check-input"
+                        <input {{ isset($selectedTranferPoint['point_id']) && $selectedTranferPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
-                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}" id="rdTranfPoint-{{ $key }}"
+                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranfPoint-{{ $key }}"
                             name="rdPickupPoint" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
@@ -389,7 +393,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -409,39 +413,39 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    @if ($point['unfixed_point'] == 1)
-                        <!-- Thay đổi vị trí trung chuyển -->
-                        <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPoint-{{ $key }}"
-                            style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
-                            <div class="offcanvas-header d-flex w-100 justify-content-center">
-                                <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
-                            </div>
-                            <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
-                                <div class="p-3">
-                                    <div class="mb-3">
-                                        <textarea class="ant-input transfer-address w-100" id="transferAddress-{{ $key }}" maxlength="255" minlength="10" name="transferNonFixed"
-                                            placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
-                                        <div class="text-danger mt-2"></div>
+                        @if ($point['unfixed_point'] == 1)
+                            <!-- Thay đổi vị trí trung chuyển -->
+                            <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPoint-{{ $key }}"
+                                style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                    <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
+                                </div>
+                                <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                    <div class="p-3">
+                                        <div class="mb-3">
+                                            <textarea class="ant-input transfer-address w-100" id="transferAddress-{{ $key }}" maxlength="255" minlength="10" name="transferNonFixed"
+                                                placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                            <div class="text-danger mt-2"></div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                    <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                        data-bs-dismiss="offcanvas"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Đóng</span>
+                                    </button>
+                                    <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                        data-key="{{ $key }}" data-target="rdTranfPoint-{{ $key }}"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Cập nhập</span>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
-                                <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
-                                    data-bs-dismiss="offcanvas"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Đóng</span>
-                                </button>
-                                <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
-                                    data-key="{{ $key }}" data-target="rdTranfPoint-{{ $key }}"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Cập nhập</span>
-                                </button>
-                            </div>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>
@@ -454,8 +458,8 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
-                data-bs-dismiss="offcanvas" id="btn-update-pickup" type="button">
+            <button aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2" data-bs-dismiss="offcanvas"
+                id="btn-update-pickup" style="background-color: #f37539; color: #fff !important;" type="button">
                 <span>Cập nhật</span>
             </button>
         </div>
@@ -506,9 +510,11 @@
                     <label
                         class="d-flex align-items-start mb-0 point-item {{ isset($selectedDropPoint['point_id']) && $selectedDropPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedDropPoint['point_id']) && $selectedDropPoint['point_id'] == $point['point_id'] ? 'checked' : '' }} class="form-check-input"
+                        <input {{ isset($selectedDropPoint['point_id']) && $selectedDropPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers='{{ $point['surcharge_tiers'] }}' @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
-                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}" id="rdDropPoint-{{ $key }}"
+                            data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdDropPoint-{{ $key }}"
                             name="rdDropPoint" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
@@ -524,10 +530,12 @@
                                                 {{ $point['name'] }}
                                             </p>
                                         </div>
-
                                         <div class="d-flex flex-column align-items-start text-danger">
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe thu' : 'Thu trực tiếp khách') : '' }}
+                                                {{ $point['note'] ?? '' }}
+                                            </p>
+                                            <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -547,10 +555,11 @@
                     <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferArrivePoint['point_id']) && $selectedTranferArrivePoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
                         <input {{ isset($selectedTranferArrivePoint['point_id']) && $selectedTranferArrivePoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
-                            class="form-check-input"
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
-                            id="rdTranferArrivePoint-{{ $key }}" name="rdDropPoint" type="radio" value="{{ $point['point_id'] }}" />
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranferArrivePoint-{{ $key }}"
+                            name="rdDropPoint" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -570,7 +579,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -591,39 +600,39 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    @if ($point['unfixed_point'] == 1)
-                        <!-- Thay đổi vị trí trung chuyển -->
-                        <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressArrivePoint-{{ $key }}"
-                            style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
-                            <div class="offcanvas-header d-flex w-100 justify-content-center">
-                                <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
-                            </div>
-                            <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
-                                <div class="p-3">
-                                    <div class="mb-3">
-                                        <textarea class="ant-input transfer-address w-100" id="transferArriveAddress-{{ $key }}" maxlength="255" minlength="10" name="transferArriveNonFixed"
-                                            placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
-                                        <div class="text-danger mt-2"></div>
+                        @if ($point['unfixed_point'] == 1)
+                            <!-- Thay đổi vị trí trung chuyển -->
+                            <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressArrivePoint-{{ $key }}"
+                                style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                    <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
+                                </div>
+                                <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                    <div class="p-3">
+                                        <div class="mb-3">
+                                            <textarea class="ant-input transfer-address w-100" id="transferArriveAddress-{{ $key }}" maxlength="255" minlength="10" name="transferArriveNonFixed"
+                                                placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                            <div class="text-danger mt-2"></div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                    <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                        data-bs-dismiss="offcanvas"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Đóng</span>
+                                    </button>
+                                    <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                        data-key="{{ $key }}" data-target="rdTranferArrivePoint-{{ $key }}"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Cập nhập</span>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
-                                <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
-                                    data-bs-dismiss="offcanvas"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Đóng</span>
-                                </button>
-                                <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
-                                    data-key="{{ $key }}" data-target="rdTranferArrivePoint-{{ $key }}"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Cập nhập</span>
-                                </button>
-                            </div>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>
@@ -636,8 +645,8 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
-                data-bs-dismiss="offcanvas" id="btn-update-dropoff" type="button">
+            <button aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2" id="btn-update-dropoff"
+                style="background-color: #f37539; color: #fff !important;" type="button">
                 <span>Cập nhật</span>
             </button>
         </div>
@@ -707,7 +716,8 @@
                             <p class="fw-normal text-nowrap mb-0" style="line-height: 20px; letter-spacing: 0px;">
                                 Số lượng
                             </p>
-                            <span class="fw-medium text-end mb-0" style="font-size: 14px; line-height: 20px;">
+                            <span class="fw-medium text-end mb-0" data-seat-count="{{ count(session('return')['seatTicket']['seatList']) }}" id="seat-count-return"
+                                style="font-size: 14px; line-height: 20px;">
                                 {{ count(session('return')['seatTicket']['seatList']) }} vé
                             </span>
                         </div>
@@ -802,7 +812,7 @@
                                     Tạm tính
                                 </p>
                                 <div class="d-flex align-items-center gap-sm-1">
-                                    <p class="fw-bold mb-0" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
+                                    <p class="fw-bold mb-0" id="totalFateAllReturn" style="font-size: 14px;  line-height: 20px; letter-spacing: 0px">
                                         {{ number_format(session('return')['seatTicket']['totalFare'], 0, ',', '.') }} đ
                                     </p>
                                     <img alt="icon-expand-less" height="20" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_less.svg" width="20">
@@ -845,20 +855,27 @@
                                     </p>
                                 @endif
                             </div>
-                            <div class="gap-1 d-flex flex-column mb-0">
+                            <div class="gap-1 d-flex flex-column mb-0 return">
                                 <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedPickupPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['state_name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal name-pickup" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedPickupPoint']['name'] ?? session('return')['selectedTranferPoint']['name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal mb-0 text-secondary address-pickup" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedPickupPoint']['areaDetail']['address'] ?? session('return')['selectedTranferPoint']['areaDetail']['address'] }},
                                     {{ session('return')['selectedPickupPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['city_name'] }}
                                 </p>
+                                <p class="mb-0 fw-normal mb-0 text-secondary note-pickup" style="line-height: 20px; letter-spacing: 0px;">
+                                    {{ session('return')['selectedPickupPoint']['note'] ?? '' }}
+                                </p>
+                                <span class="badge text-bg-warning surcharge-pickup {{ session('return')['selectedPickupPoint']['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
+                                    style="width: min-content;">
+                                    {{ session('return')['selectedPickupPoint']['surcharge'] > 0 ? (session('return')['selectedPickupPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến đón lúc:
-                                    {{ formatDateTime(session('return')['selectedPickupPoint']['real_time'] ?? session('return')['selectedTranferPoint']['real_time'], 'H:i d/m/Y') }}
+                                    <span class="time-pickup">{{ formatDateTime(session('return')['selectedPickupPoint']['real_time'] ?? session('return')['selectedTranferPoint']['real_time'], 'H:i d/m/Y') }}</span>
                                 </span>
                             </div>
                         </div>
@@ -878,20 +895,27 @@
                                     </p>
                                 @endif
                             </div>
-                            <div class="gap-1 d-flex flex-column mb-0">
+                            <div class="gap-1 d-flex flex-column mb-0 return">
                                 <p class="  mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedDropPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['state_name'] }}
                                 </p>
-                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="mb-0 fw-normal name-drop" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedDropPoint']['name'] ?? session('return')['selectedTranferArrivePoint']['name'] }}
                                 </p>
-                                <p class="  mb-0 fw-normal mb-0 text-secondary" style="line-height: 20px; letter-spacing: 0px;">
+                                <p class="  mb-0 fw-normal mb-0 text-secondary address-drop" style="line-height: 20px; letter-spacing: 0px;">
                                     {{ session('return')['selectedDropPoint']['areaDetail']['address'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['address'] }},
                                     {{ session('return')['selectedDropPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['city_name'] }}
                                 </p>
+                                <p class="mb-0 fw-normal mb-0 text-secondary note-drop" style="line-height: 20px; letter-spacing: 0px;">
+                                    {{ session('return')['selectedDropPoint']['note'] ?? '' }}
+                                </p>
+                                <span class="badge text-bg-warning surcharge-drop {{ session('return')['selectedDropPoint']['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
+                                    style="width: min-content;">
+                                    {{ session('return')['selectedDropPoint']['surcharge'] > 0 ? (session('return')['selectedDropPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến trả lúc:
-                                    {{ formatDateTime(session('return')['selectedDropPoint']['real_time'] ?? session('return')['selectedTranferArrivePoint']['real_time'], 'H:i d/m/Y') }}
+                                    <span class="time-drop">{{ formatDateTime(session('return')['selectedDropPoint']['real_time'] ?? session('return')['selectedTranferArrivePoint']['real_time'], 'H:i d/m/Y') }}</span>
                                 </span>
                             </div>
                         </div>
@@ -957,10 +981,11 @@
                         data-id="{{ $key }}">
                         <input
                             {{ isset(session('return')['selectedPickupPoint']['point_id']) && session('return')['selectedPickupPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
-                            class="form-check-input"
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
-                            id="rdPickupPointReturn-{{ $key }}" name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdPickupPointReturn-{{ $key }}"
+                            name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -980,7 +1005,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -1001,10 +1026,11 @@
                         data-id="{{ $key }}">
                         <input
                             {{ isset(session('return')['selectedTranferPoint']['point_id']) && session('return')['selectedTranferPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
-                            class="form-check-input"
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
-                            id="rdTranfPointReturn-{{ $key }}" name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranfPointReturn-{{ $key }}"
+                            name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -1024,7 +1050,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : 'Miễn phí' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -1044,39 +1070,39 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    @if ($point['unfixed_point'] == 1)
-                        <!-- Thay đổi vị trí trung chuyển -->
-                        <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPointReturn-{{ $key }}"
-                            style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
-                            <div class="offcanvas-header d-flex w-100 justify-content-center">
-                                <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
-                            </div>
-                            <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
-                                <div class="p-3">
-                                    <div class="mb-3">
-                                        <textarea class="ant-input transfer-address w-100" id="transferAddressReturn-{{ $key }}" maxlength="255" minlength="10" name="transferNonFixedReturn"
-                                            placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
-                                        <div class="text-danger mt-2"></div>
+                        @if ($point['unfixed_point'] == 1)
+                            <!-- Thay đổi vị trí trung chuyển -->
+                            <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPointReturn-{{ $key }}"
+                                style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                    <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
+                                </div>
+                                <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                    <div class="p-3">
+                                        <div class="mb-3">
+                                            <textarea class="ant-input transfer-address w-100" id="transferAddressReturn-{{ $key }}" maxlength="255" minlength="10" name="transferNonFixedReturn"
+                                                placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                            <div class="text-danger mt-2"></div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                    <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                        data-bs-dismiss="offcanvas"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Đóng</span>
+                                    </button>
+                                    <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                        data-key="{{ $key }}" data-target="rdTranfPointReturn-{{ $key }}"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Cập nhập</span>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
-                                <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
-                                    data-bs-dismiss="offcanvas"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Đóng</span>
-                                </button>
-                                <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
-                                    data-key="{{ $key }}" data-target="rdTranfPointReturn-{{ $key }}"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Cập nhập</span>
-                                </button>
-                            </div>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>
@@ -1089,8 +1115,8 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
-                data-bs-dismiss="offcanvas" id="btn-update-pickup-return" type="button">
+            <button aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2" id="btn-update-pickup-return"
+                style="background-color: #f37539; color: #fff !important;" type="button">
                 <span>Cập nhật</span>
             </button>
         </div>
@@ -1143,10 +1169,11 @@
                         data-id="{{ $key }}">
                         <input
                             {{ isset(session('return')['selectedDropPoint']['point_id']) && session('return')['selectedDropPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
-                            class="form-check-input"
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
-                            id="rdDropPointReturn-{{ $key }}" name="rdDropPointReturn" type="radio" value="{{ $point['id'] }}" />
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdDropPointReturn-{{ $key }}"
+                            name="rdDropPointReturn" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -1166,7 +1193,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : '' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -1187,9 +1214,10 @@
                         data-id="{{ $key }}">
                         <input
                             {{ isset(session('return')['selectedTranferArrivePoint']['point_id']) && session('return')['selectedTranferArrivePoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
-                            class="form-check-input"
+                            @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
+                            data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
                             id="rdTranferArrivePointReturn-{{ $key }}" name="rdDropPointReturn" type="radio" value="{{ $point['point_id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
@@ -1210,7 +1238,7 @@
                                                 {{ $point['note'] ?? '' }}
                                             </p>
                                             <p class="fw-normal mb-1" style="line-height: 16px; font-size: 12px;">
-                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xa thu' : 'Thu trực tiếp khách') : 'Miễn phí' }}
+                                                {{ $point['surcharge'] > 0 ? (formatCurrency($point['surcharge']) . $point['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : 'Miễn phí' }}
                                             </p>
                                         </div>
                                         <div class="d-flex flex-column align-items-start ">
@@ -1231,39 +1259,39 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    @if ($point['unfixed_point'] == 1)
-                        <!-- Thay đổi vị trí trung chuyển -->
-                        <div aria-labelledby="offcanvasBottomLabelReturn" class="offcanvas offcanvas-bottom" id="changeAddressArrivePointReturn-{{ $key }}"
-                            style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
-                            <div class="offcanvas-header d-flex w-100 justify-content-center">
-                                <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
-                            </div>
-                            <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
-                                <div class="p-3">
-                                    <div class="mb-3">
-                                        <textarea class="ant-input transfer-address w-100" id="transferArriveAddressReturn-{{ $key }}" maxlength="255" minlength="10" name="transferArriveNonFixed"
-                                            placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
-                                        <div class="text-danger mt-2"></div>
+                        @if ($point['unfixed_point'] == 1)
+                            <!-- Thay đổi vị trí trung chuyển -->
+                            <div aria-labelledby="offcanvasBottomLabelReturn" class="offcanvas offcanvas-bottom" id="changeAddressArrivePointReturn-{{ $key }}"
+                                style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                    <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ trung chuyển</h5>
+                                </div>
+                                <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                    <div class="p-3">
+                                        <div class="mb-3">
+                                            <textarea class="ant-input transfer-address w-100" id="transferArriveAddressReturn-{{ $key }}" maxlength="255" minlength="10" name="transferArriveNonFixed"
+                                                placeholder="Nhập địa chỉ trung chuyển" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                            <div class="text-danger mt-2"></div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                    <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                        data-bs-dismiss="offcanvas"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Đóng</span>
+                                    </button>
+                                    <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                        data-key="{{ $key }}" data-target="rdTranferArrivePointReturn-{{ $key }}"
+                                        style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                        type="button">
+                                        <span>Cập nhập</span>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
-                                <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
-                                    data-bs-dismiss="offcanvas"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Đóng</span>
-                                </button>
-                                <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
-                                    data-key="{{ $key }}" data-target="rdTranferArrivePointReturn-{{ $key }}"
-                                    style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
-                                    type="button">
-                                    <span>Cập nhập</span>
-                                </button>
-                            </div>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>
@@ -1276,8 +1304,8 @@
                     Báo cáo với chúng tôi
                 </p>
             </div>
-            <button style="background-color: #f37539; color: #fff !important;" aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2"
-                data-bs-dismiss="offcanvas" id="btn-update-dropoff-return" type="button">
+            <button aria-label="Close" class="btn text-black fw-bold d-flex align-items-center justify-content-center w-100 rounded-pill py-2" id="btn-update-dropoff-return"
+                style="background-color: #f37539; color: #fff !important;" type="button">
                 <span>Cập nhật</span>
             </button>
         </div>

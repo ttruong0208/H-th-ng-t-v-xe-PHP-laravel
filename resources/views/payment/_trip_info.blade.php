@@ -9,7 +9,12 @@
                         ? (session('return')['seatTicket']['totalFare'] ?? 0) + (session('outbound')['seatTicket']['totalFare'] ?? 0)
                         : session('outbound')['seatTicket']['totalFare'] ?? 0;
                 @endphp
-                <p class="fw-bold fs-5 mb-0">{{ number_format($totalFare, 0, ',', '.') }} đ</p>
+                {{-- {{ dd(session('outbound')) }} --}}
+                <p @if (session()->has('return')) data-total-fare-return="{{ session('return')['seatTicket']['totalFare'] ?? 0 }}"
+                        data-ticket-fare-return="{{ session('return')['seatTicket']['totalFare'] - (session('return')['seatTicket']['totalSurPickup'] ?? (session('return')['seatTicket']['totalSurDrop'] ?? 0)) }}" @endif
+                    class="fw-bold fs-5 mb-0"
+                    data-ticket-fare-outbound="{{ session('outbound')['seatTicket']['totalFare'] - (session('outbound')['seatTicket']['totalSurPickup'] ?? (session('outbound')['seatTicket']['totalSurDrop'] ?? 0)) }}"
+                    data-total-fare-outbound="{{ session('outbound')['seatTicket']['totalFare'] }}" id="totalFateAll">{{ number_format($totalFare, 0, ',', '.') }} đ</p>
                 <i class="fa-solid fa-angle-down p-1" id="totalAmount"></i>
             </div>
         </div>
@@ -23,25 +28,31 @@
                         <p class="mb-0 "><span class="badge text-bg-primary">Chuyến đi</span> {{ formatCurrency($val['fareSeat']) }} x 1 vé</p>
                     @endforeach
                     {{-- Hiển thị giá tiền phụ thu chuyến đi --}}
-                    @if (isset(session('outbound')['seatTicket']['totalSurPickup']))
-                        <p class="mb-0 "><span class="badge text-bg-warning">Phụ thu điểm đón</span> {{ formatCurrency(session('outbound')['seatTicket']['totalSurPickup']) }}</p>
-                    @endif
-                    @if (isset(session('outbound')['seatTicket']['totalSurDrop']))
-                        <p class="mb-0 "><span class="badge text-bg-warning">Phụ thu điểm trả</span> {{ formatCurrency(session('outbound')['seatTicket']['totalSurDrop']) }}</p>
-                    @endif
+                    <p class="mb-0 surcharge {{ !isset(session('outbound')['seatTicket']['totalSurPickup']) ? 'd-none' : '' }}">
+                        <span class="badge text-bg-warning">Phụ thu điểm đón</span>
+                        <span id="totalSurPickupOutBound">{{ formatCurrency(session('outbound')['seatTicket']['totalSurPickup'] ?? 0) }}</span>
+                    </p>
+                    <p class="mb-0 surcharge {{ !isset(session('outbound')['seatTicket']['totalSurDrop']) ? 'd-none' : '' }}">
+                        <span class="badge text-bg-warning">Phụ thu điểm trả</span>
+                        <span id="totalSurDropOutBound">{{ formatCurrency(session('outbound')['seatTicket']['totalSurDrop'] ?? 0) }}</span>
+                    </p>
                     {{-- Giá tiền chuyến về --}}
                     @if (!empty(session('return')))
                         @foreach (session('return')['seatTicket']['seatList'] as $key => $val)
-                            <p class="mb-0 "><span class="badge text-bg-info">Chuyến về</span> {{ formatCurrency($val['fareSeat']) }} x 1</p>
+                            <p class="mb-0 "><span class="badge text-bg-info">Chuyến về</span> {{ formatCurrency($val['fareSeat']) }} x 1 vé</p>
                         @endforeach
                     @endif
                     {{-- Hiển thị giá tiền phụ thụ chuyến về  --}}
-                    @if (isset(session('return')['seatTicket']['totalSurPickup']))
-                        <p class="mb-0 "><span class="badge text-bg-warning">Phụ thu điểm đón</span> {{ formatCurrency(session('return')['seatTicket']['totalSurPickup']) }}</p>
-                    @endif
-                    @if (isset(session('return')['seatTicket']['totalSurDrop']))
-                        <p class="mb-0 "><span class="badge text-bg-warning">Phụ thu điểm trả</span> {{ formatCurrency(session('return')['seatTicket']['totalSurDrop']) }}</p>
-                    @endif
+                    <p class="mb-0 return-surcharge {{ !isset(session('return')['seatTicket']['totalSurPickup']) ? 'd-none' : '' }}">
+                        <span class="badge text-bg-warning">Phụ thu điểm đón</span>
+                        <span id="totalSurPickupReturn">{{ formatCurrency(session('return')['seatTicket']['totalSurPickup'] ?? 0) }}</span>
+                    </p>
+
+                    <p class="mb-0 return-surcharge {{ !isset(session('return')['seatTicket']['totalSurDrop']) ? 'd-none' : '' }}">
+                        <span class="badge text-bg-warning"> Phụ thu điểm trả</span>
+                        <span id="totalSurDropReturn">{{ formatCurrency(session('return')['seatTicket']['totalSurDrop'] ?? 0) }}</span>
+                    </p>
+
                 </div>
             </div>
         </div>
@@ -152,7 +163,7 @@
                                         </div>
                                         <div class="d-flex gap-2 mx-auto justify-content-between w-100">
                                             <div class="d-flex flex-column w-100 flex-column-wrap">
-                                                <p class="fw-bold mb-1 lh-1 name-pickup" style="font-size: 12px;">
+                                                <p class="fw-bold mb-1 lh-1 name-drop" style="font-size: 12px;">
                                                     {{ session('outbound')['selectedDropPoint']['name'] ?? session('outbound')['selectedTranferArrivePoint']['name'] }}
                                                 </p>
                                                 <p class="text-muted mb-0 address-drop" style="font-size: 10px; line-height: 12px;">
@@ -258,7 +269,8 @@
                                         </div>
                                     </div>
                                     <!--end row -->
-                                    <div aria-controls="changeRightReturn" class="d-flex pointer d-flex-pointer mt-2" data-bs-target="#changeRightReturn" data-bs-toggle="offcanvas">
+                                    <div aria-controls="changeRightReturn" class="d-flex pointer d-flex-pointer mt-2" data-bs-target="#changeRightReturn"
+                                        data-bs-toggle="offcanvas">
                                         <div class="d-flex flex-column justify-content-between">
                                             <div class="text-nowrap mx-auto text-center">
                                                 <p class="fw-bold mb-0 time-drop">

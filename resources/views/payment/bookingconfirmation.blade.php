@@ -25,6 +25,10 @@
                             <input name="trip_code" type="hidden" value="{{ $seatInfo['trip_code'] }}">
                             <input name="seats" type="hidden" value="{{ $seatInfo['seat'] }}">
                             <input name="price" type="hidden" value="{{ $seatTicket['totalFare'] }}">
+                            <input name="surcharge_pickup" type="hidden" value="{{ $seatTicket['totalSurPickup'] ?? 0 }}">
+                            <input name="surcharge_type_pickup" type="hidden" value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
+                            <input name="surcharge_drop" type="hidden" value="{{ $seatTicket['totalSurDrop'] ?? 0 }}">
+                            <input name="surcharge_type_drop" type="hidden" value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
 
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
@@ -41,6 +45,11 @@
                                 <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
                             @endif
                             @if (session()->has('return'))
+                                <input name="return_price" type="hidden" value="{{ session('return')['seatTicket']['totalFare'] }}">
+                                <input name="return_surcharge_pickup" type="hidden" value="{{ session('return')['seatTicket']['totalSurPickup'] ?? 0 }}">
+                                <input name="return_surcharge_type_pickup" type="hidden" value="{{ session('return')['seatTicket']['surchargeTypePickup'] ?? 0 }}">
+                                <input name="return_surcharge_drop" type="hidden" value="{{ session('return')['seatTicket']['totalSurDrop'] ?? 0 }}">
+                                <input name="return_surcharge_type_drop" type="hidden" value="{{ session('return')['seatTicket']['surchargeTypeDrop'] ?? 0 }}">
                                 @if (isset(session('return')['seatInfo']['pickup_id']))
                                     <input name="return_pickup" type="hidden" value="{{ session('return')['seatInfo']['pickup'] }}">
                                     <input name="return_pickup_id" type="hidden" value="{{ session('return')['seatInfo']['pickup_id'] }}">
@@ -388,6 +397,14 @@
             });
         });
 
+        function formatCurrency(number) {
+            return number.toLocaleString('vi-VN', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).replace(/\s₫/, '') + 'đ';
+        }
+
+
         $(document).ready(function() {
             // Xác thực form
             $.validator.addMethod("validateWords", function(value) {
@@ -451,13 +468,63 @@
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
                 }
             });
+
             // Outbound
-            $('#btn-update-pickup').on('click', function() {
+            $('#btn-update-pickup').on('click', function(e) {
+                e.preventDefault();
                 const pickupInput = $('input[name="rdPickupPoint"]:checked');
+                const parentDiv = pickupInput.closest('.point-item');
+                const transferArriveAddressTextArea = parentDiv.find(`#transferAddress-${parentDiv.data('id')}`);
+                if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
+                    $(`#changeAddressPoint-${parentDiv.data('id')}`).offcanvas('show');
+                    return 0;
+                }
                 const selectedValue = pickupInput.val();
                 const name = pickupInput.data('name');
                 const readTime = pickupInput.data('real-time');
                 const address = pickupInput.attr('data-address');
+                const seatCount = $('#seat-count-outbound').data('seat-count');
+                const surcharge = pickupInput.data('surcharge');
+                const surchargeType = pickupInput.data('surcharge-type');
+                const surchargeTiers = pickupInput.data('surcharge-tiers') ?? [];
+                let surchargeTotal = 0;
+
+                // Tính toán surcharge dựa trên các tiers
+                if (surchargeTiers.length > 0) {
+                    surchargeTiers.forEach((tier) => {
+                        const from = parseInt(tier.from) || 0;
+                        const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
+                        const surcharge = parseInt(tier.surcharge) || 0;
+                        const unit = tier.unit || 'group';
+
+                        if (seatCount > from && (to === null || to == "" || seatCount <= to)) {
+                            if (unit === 'ticket') {
+                                // Surcharge theo từng vé
+                                surchargeTotal += surcharge * seatCount;
+                            } else if (unit === 'group') {
+                                // Surcharge cố định cho nhóm
+                                surchargeTotal += surcharge;
+                            }
+                        }
+                    });
+                }
+                // Set giá tiền ở giao diện
+                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
+                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                if (surchargeTotal > 0) {
+                    $('#totalSurPickupOutBound').closest('.surcharge').removeClass('d-none');
+                    $('#totalSurPickupOutBound').text(formatCurrency(surchargeTotal));
+                } else {
+                    $('#totalSurPickupOutBound').closest('.surcharge').addClass('d-none');
+                }
+                $('#totalFateAll').text(formatCurrency(totalFare));
+                $('#totalFateAllOutbound').text(formatCurrency(totalFare));
+
+                // Set giá tiền ở form post
+                $('input[name="surcharge_pickup"]').val(surchargeTotal);
+                $('input[name="surcharge_type_pickup"]').val(surchargeType);
 
                 if ($('input[name="pickup_id"]').length > 0) {
                     $('input[name="pickup"]').val(name);
@@ -468,18 +535,78 @@
                     $('input[name="transfer_id"]').val(selectedValue);
                 }
 
-                $('.outbound .d-flex.pointer .time-pickup').text(readTime);
-                $('.outbound .d-flex.pointer .name-pickup').text(name);
-                $('.outbound .d-flex.pointer .address-pickup').text(address);
-
+                $('.outbound .time-pickup').text(readTime);
+                $('.outbound .note-pickup').hide();
+                if(parseInt(surcharge) > 0) {
+                    $('.outbound .surcharge-pickup').removeClass('d-none').addClass('d-block');
+                    $('.outbound .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                } else {
+                    $('.outbound .surcharge-pickup').removeClass('d-block').addClass('d-none');
+                }
+                $('.outbound .name-pickup').text(name);
+                $('.outbound .address-pickup').text(address);
+                $('#changeRight').offcanvas('hide');
             });
 
-            $('#btn-update-dropoff').on('click', function() {
+            $('#btn-update-dropoff').on('click', function(e) {
+                e.preventDefault();
                 const dropInput = $('input[name="rdDropPoint"]:checked');
+                const parentDiv = dropInput.closest('.point-item');
+                const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddress-${parentDiv.data('id')}`);
+                if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
+                    $(`#changeAddressArrivePoint-${parentDiv.data('id')}`).offcanvas('show');
+                    return 0;
+                }
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
                 const address = dropInput.attr('data-address');
+
+                const seatCount = parseInt($('#seat-count-outbound').data('seat-count'));
+                const surcharge = dropInput.data('surcharge');
+                const surchargeType = dropInput.data('surcharge-type');
+                const surchargeTiers = dropInput.data('surcharge-tiers') ?? [];
+                let surchargeTotal = 0;
+
+                // Tính toán surcharge dựa trên các tiers
+                if (surchargeTiers.length > 0) {
+                    surchargeTiers.forEach((tier) => {
+                        const from = parseInt(tier.from) || 0;
+                        const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
+                        const surcharge = parseInt(tier.surcharge) || 0;
+                        const unit = tier.unit || 'group';
+
+                        if (seatCount >= from && (to === null || to == "" || seatCount <= to)) {
+                            if (unit === 'ticket') {
+                                // Surcharge theo từng vé
+                                surchargeTotal += surcharge * seatCount;
+                            } else if (unit === 'group') {
+                                // Surcharge cố định cho nhóm
+                                surchargeTotal += surcharge;
+                            }
+                        }
+                    });
+                }
+
+                // Set lại giá cho giao diện
+                const totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                const ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
+                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                console.log(totalFare, surchargeTotal);
+
+                if (surchargeTotal > 0) {
+                    $('#totalSurDropOutBound').closest('.surcharge').removeClass('d-none');
+                    $('#totalSurDropOutBound').text(formatCurrency(surchargeTotal));
+                } else {
+                    $('#totalSurDropOutBound').closest('.surcharge').addClass('d-none');
+                }
+                $('#totalFateAll').text(formatCurrency(totalFare));
+                $('#totalFateAllOutbound').text(formatCurrency(totalFare));
+
+                // Set giá tiền ở form post
+                $('input[name="surcharge_drop"]').val(surchargeTotal);
+                $('input[name="surcharge_type_drop"]').val(surchargeType);
 
                 if ($('input[name="drop_off_info"]').length > 0) {
                     $('input[name="drop_off_info"]').val(selectedValue);
@@ -490,9 +617,17 @@
                     $('input[name="arrive_transfer_id"]').val(selectedValue);
                 }
 
-                $('.outbound .d-flex.pointer .time-drop').text(readTime);
-                $('.outbound .d-flex.pointer .name-drop').text(name);
-                $('.outbound .d-flex.pointer .address-drop').text(address);
+                $('.outbound .time-drop').text(readTime);
+                $('.outbound .note-drop').hide();
+                if(parseInt(surcharge) > 0) {
+                    $('.outbound .surcharge-drop').removeClass('d-none').addClass('d-block');
+                    $('.outbound .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                } else {
+                    $('.outbound .surcharge-drop').removeClass('d-block').addClass('d-none');
+                }
+                $('.outbound .name-drop').text(name);
+                $('.outbound .address-drop').text(address);
+                $('#changeLeft').offcanvas('hide');
             });
             // remove action in all items
             $('.outbound .address-points.pickup-points').on('click', '.point-item', function() {
@@ -500,7 +635,6 @@
                 $(this).addClass('active');
                 $(this).closest('.address-points').find('input[name="rdPickupPoint"]').prop('checked', false)
                 $(this).find('input[name="rdPickupPoint"]').prop('checked', true);
-                console.log("Address:", $(this));
             });
 
             $('.outbound .address-points.dropoff-points').on('click', '.point-item', function() {
@@ -508,9 +642,8 @@
                 $(this).addClass('active');
                 $(this).closest('.address-points').find('input[name="rdDropPoint"]').prop('checked', false)
                 $(this).find('input[name="rdDropPoint"]').prop('checked', true);
-                console.log("Address:", $(this));
-                // Add show canvas click btn
             });
+
             $('.outbound .address-points .btn-change-address').on('click', function(event) {
                 event.stopPropagation();
                 var targetId = $(this).attr('href');
@@ -557,12 +690,61 @@
             });
 
             // Return
-            $('#btn-update-pickup-return').on('click', function() {
+            $('#btn-update-pickup-return').on('click', function(e) {
+                e.preventDefault();
                 const pickupInput = $('input[name="rdPickupPointReturn"]:checked');
+                const parentDiv = pickupInput.closest('.point-item');
+                const transferArriveAddressTextArea = parentDiv.find(`#transferAddressReturn-${parentDiv.data('id')}`);
+                if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
+                    $(`#changeAddressPointReturn-${parentDiv.data('id')}`).offcanvas('show');
+                    return 0;
+                }
                 const selectedValue = pickupInput.val();
                 const name = pickupInput.data('name');
                 const readTime = pickupInput.data('real-time');
                 const address = pickupInput.attr('data-address');
+                const seatCount = $('#seat-count-return').data('seat-count');
+                const surcharge = pickupInput.data('surcharge');
+                const surchargeType = pickupInput.data('surcharge-type');
+                const surchargeTiers = pickupInput.data('surcharge-tiers') ?? [];
+                let surchargeTotal = 0;
+
+                // Tính toán surcharge dựa trên các tiers
+                if (surchargeTiers.length > 0) {
+                    surchargeTiers.forEach((tier) => {
+                        const from = parseInt(tier.from) || 0;
+                        const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
+                        const surcharge = parseInt(tier.surcharge) || 0;
+                        const unit = tier.unit || 'group';
+
+                        if (seatCount > from && (to === null || to == "" || seatCount <= to)) {
+                            if (unit === 'ticket') {
+                                // Surcharge theo từng vé
+                                surchargeTotal += surcharge * seatCount;
+                            } else if (unit === 'group') {
+                                // Surcharge cố định cho nhóm
+                                surchargeTotal += surcharge;
+                            }
+                        }
+                    });
+                }
+                // Set giá tiền ở giao diện
+                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
+                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                if (surchargeTotal > 0) {
+                    $('#totalSurPickupReturn').closest('.return-surcharge').removeClass('d-none');
+                    $('#totalSurPickupReturn').text(formatCurrency(surchargeTotal));
+                } else {
+                    $('#totalSurPickupReturn').closest('.return-surcharge').addClass('d-none');
+                }
+                $('#totalFateAll').text(formatCurrency(totalFare));
+                $('#totalFateAllReturn').text(formatCurrency(totalFare));
+
+                // Set giá tiền ở form post
+                $('input[name="return_surcharge_pickup"]').val(surchargeTotal);
+                $('input[name="return_surcharge_type_pickup"]').val(surchargeType);
 
                 if ($('input[name="return_pickup_id"]').length > 0) {
                     $('input[name="return_pickup"]').val(name);
@@ -573,18 +755,79 @@
                     $('input[name="return_transfer_id"]').val(selectedValue);
                 }
 
-                $('.return .d-flex.pointer .time-pickup').text(readTime);
-                $('.return .d-flex.pointer .name-pickup').text(name);
-                $('.return .d-flex.pointer .address-pickup').text(address);
+                $('.return .time-pickup').text(readTime);
+                $('.return .note-pickup').hide();
+                if(parseInt(surcharge) > 0) {
+                    $('.return .surcharge-pickup').removeClass('d-none').addClass('d-block');
+                    $('.return .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                } else {
+                    $('.return .surcharge-pickup').removeClass('d-block').addClass('d-none');
+                }
+                $('.return .name-pickup').text(name);
+                $('.return .address-pickup').text(address);
+                $('#changeRightReturn').offcanvas('hide');
 
             });
 
-            $('#btn-update-dropoff-return').on('click', function() {
+            $('#btn-update-dropoff-return').on('click', function(e) {
+                e.preventDefault();
                 const dropInput = $('input[name="rdDropPointReturn"]:checked');
+                const parentDiv = dropInput.closest('.point-item');
+                const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddressReturn-${parentDiv.data('id')}`);
+                if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
+                    $(`#changeAddressArrivePointReturn-${parentDiv.data('id')}`).offcanvas('show');
+                    return 0;
+                }
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
                 const address = dropInput.attr('data-address');
+
+                const seatCount = parseInt($('#seat-count-return').data('seat-count'));
+                const surcharge = dropInput.data('surcharge');
+                const surchargeType = dropInput.data('surcharge-type');
+                const surchargeTiers = dropInput.data('surcharge-tiers') ?? [];
+                let surchargeTotal = 0;
+
+                // Tính toán surcharge dựa trên các tiers
+                if (surchargeTiers.length > 0) {
+                    surchargeTiers.forEach((tier) => {
+                        const from = parseInt(tier.from) || 0;
+                        const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
+                        const surcharge = parseInt(tier.surcharge) || 0;
+                        const unit = tier.unit || 'group';
+
+                        if (seatCount >= from && (to === null || to == "" || seatCount <= to)) {
+                            if (unit === 'ticket') {
+                                // Surcharge theo từng vé
+                                surchargeTotal += surcharge * seatCount;
+                            } else if (unit === 'group') {
+                                // Surcharge cố định cho nhóm
+                                surchargeTotal += surcharge;
+                            }
+                        }
+                    });
+                }
+
+                // Set lại giá cho giao diện
+                const totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                const ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
+                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                console.log(totalFare, surchargeTotal);
+
+                if (surchargeTotal > 0) {
+                    $('#totalSurPickupReturn').closest('.return-surcharge').removeClass('d-none');
+                    $('#totalSurPickupReturn').text(formatCurrency(surchargeTotal));
+                } else {
+                    $('#totalSurPickupReturn').closest('.return-surcharge').addClass('d-none');
+                }
+                $('#totalFateAll').text(formatCurrency(totalFare));
+                $('#totalFateAllOutbound').text(formatCurrency(totalFare));
+
+                // Set giá tiền ở form post
+                $('input[name="return_surcharge_drop"]').val(surchargeTotal);
+                $('input[name="return_surcharge_type_drop"]').val(surchargeType);
 
                 if ($('input[name="return_drop_off_info"]').length > 0) {
                     $('input[name="return_drop_off_info"]').val(selectedValue);
@@ -594,10 +837,17 @@
                     $('input[name="return_drop_off_transfer_info"]').val(addressParts[0]);
                     $('input[name="return_arrive_transfer_id"]').val(selectedValue);
                 }
-
-                $('.return .d-flex.pointer .time-drop').text(readTime);
-                $('.return .d-flex.pointer .name-drop').text(name);
-                $('.return .d-flex.pointer .address-drop').text(address);
+                $('.return .time-drop').text(readTime);
+                $('.return .note-drop').hide();
+                if(parseInt(surcharge) > 0) {
+                    $('.return .surcharge-drop').removeClass('d-none').addClass('d-block');
+                    $('.return .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                } else {
+                    $('.return .surcharge-drop').removeClass('d-block').addClass('d-none');
+                }
+                $('.return .name-drop').text(name);
+                $('.return .address-drop').text(address);
+                $('#changeLeftReturn').offcanvas('hide');
             });
             // remove action in all items
             $('.return .address-points.pickup-points').on('click', '.point-item', function() {
