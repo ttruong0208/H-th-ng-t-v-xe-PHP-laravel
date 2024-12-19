@@ -30,26 +30,21 @@ class UpdateExpiredBookingsTrain extends Command
      */
     public function handle()
     {
-        try {
-            Log::info('Đang kiểm tra các đơn đặt vé tàu hết hạn...');
+        Log::info('Đang kiểm tra các đơn đặt vé tàu hết hạn...');
 
-            $expiredBookings = BookingTrain::whereDate('created_at', Carbon::today())
-                ->where('expires_at', '<=', Carbon::now())
-                ->where(function($query) {
-                    $query->where('status', config('apps.common.status_booking.pending'))
-                          ->orWhere('status', config('apps.common.status_booking.reserve')); 
-                })
-            ->get();
+        $expiredBookings = BookingTrain::whereDate('created_at', Carbon::today())
+            ->where('expires_at', '<=', Carbon::now())
+            ->where(function($query) {
+                $query->where('status', config('apps.common.status_booking.pending'))
+                      ->orWhere('status', config('apps.common.status_booking.reserve')); 
+            })
+        ->get();
 
-            foreach ($expiredBookings as $booking) {
-                $booking->status = config('apps.common.status_booking.expired');
-                $booking->save();
-            }
-
-            Log::info('Đã cập nhật các đơn đặt vé tàu hết hạn thành công.');
-
-        } catch (\Exception $e) {
-            Log::error('Lỗi khi cập nhật đơn đặt vé tàu hết hạn: ' . $e->getMessage());
+        foreach ($expiredBookings as $booking) {
+            $booking->status = config('apps.common.status_booking.expired');
+            $booking->save();
         }
+
+        Log::info('Đã cập nhật các đơn đặt vé tàu hết hạn thành công.');
     }
 } 
