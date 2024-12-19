@@ -30,8 +30,6 @@ class UpdateExpiredBookingsTrain extends Command
      */
     public function handle()
     {
-        Log::info('Đang kiểm tra các đơn đặt vé tàu hết hạn...');
-
         $expiredBookings = BookingTrain::whereDate('created_at', Carbon::today())
             ->where('expires_at', '<=', Carbon::now())
             ->where(function($query) {
@@ -44,7 +42,5 @@ class UpdateExpiredBookingsTrain extends Command
             $booking->status = config('apps.common.status_booking.expired');
             $booking->save();
         }
-
-        Log::info('Đã cập nhật các đơn đặt vé tàu hết hạn thành công.');
     }
 } 
