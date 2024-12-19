@@ -1655,18 +1655,10 @@
         });
     </script>
     <script src="{{ asset('js/search_component.js') }}?v=1.0.1"></script>
-    <script>
-        // Remove event click in search component
-        $("#bus_search").off('click').click(() => {
-            loadDataSearchBus(1, true);
-        })
-    </script>
     <script src="{{ asset('js/bus_route_filter.js') }}?v=1.0.1"></script>
     <script>
-
-        searchBuses();
         $("#bus_search").off('click').click(() => {
-            searchBuses(1);
+            searchBuses();
         })
     </script>
 @endpush
