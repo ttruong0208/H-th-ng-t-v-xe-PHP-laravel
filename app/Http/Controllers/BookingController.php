@@ -103,9 +103,6 @@ class BookingController extends Controller
                     $point['address'] = $name;
                     $point['areaDetail']['address'] = $name;
                 }
-                if (isset($point['surcharge_tiers']) && !empty($point['surcharge_tiers'])) {
-                    $point['surcharge_tiers'] = json_decode($point['surcharge_tiers'], true);
-                }
                 return $point;
             }
         }
@@ -115,6 +112,7 @@ class BookingController extends Controller
     public function index(Request $request)
     {
         $seatInfo = $request->all();
+        // dd($seatInfo);
         $tripCode = [];
         if (!empty(session('dataSeat'))) {
             $dataSeat = session('dataSeat');
@@ -157,6 +155,7 @@ class BookingController extends Controller
             if ($selectedPick && $selectedPick['surcharge'] > 0) {
                 $seatCount = count($seatData['seatList']);
                 $surchargeTotal = 0;
+                $selectedPick['surcharge_tiers'] = json_decode($selectedPick['surcharge_tiers'] ?? [], true);
                 if (!empty($selectedPick['surcharge_tiers'])) {
                     foreach ($selectedPick['surcharge_tiers'] as $tier) {
                         $from = $tier['from'] ?? 0;
@@ -165,7 +164,7 @@ class BookingController extends Controller
                         $unit = $tier['unit'] ?? 'group';
 
                         // Kiểm tra xem số ghế có nằm trong khoảng này không
-                        if ($seatCount > $from && ($to === null || $seatCount <= $to)) {
+                        if ($seatCount > $from && ($to === null || $to == "" || $seatCount <= $to)) {
                             if ($unit === 'ticket') {
                                 // Surcharge theo từng vé
                                 $surchargeTotal += $surcharge * $seatCount;
@@ -185,13 +184,14 @@ class BookingController extends Controller
             if ($selectedDrop && $selectedDrop['surcharge'] > 0) {
                 $seatCount = count($seatData['seatList']);
                 $surchargeTotal = 0;
+                $selectedDrop['surcharge_tiers'] = json_decode($selectedDrop['surcharge_tiers'] ?? [], true);
                 if (!empty($selectedDrop['surcharge_tiers'])) {
                     foreach ($selectedDrop['surcharge_tiers'] as $tier) {
                         $from = $tier['from'] ?? 0;
                         $to = $tier['to'] ?? null;
                         $surcharge = $tier['surcharge'] ?? 0;
                         $unit = $tier['unit'] ?? 'group';
-                        if ($seatCount > $from && ($to === null || $seatCount <= $to)) {
+                        if ($seatCount >= $from && ($to === null || $to == "" || $seatCount <= $to)) {
                             if ($unit === 'ticket') {
                                 $surchargeTotal += $surcharge * $seatCount;
                             } elseif ($unit === 'group') {
@@ -221,7 +221,6 @@ class BookingController extends Controller
                 'seatTemplateMap' => $seatMap['coach_seat_template'] ?? [],
             ];
         }
-        // dd($sessionData);
         // Lưu dữ liệu vào session
         session([
             'outbound' => $sessionData['outbound'] ?? null,
@@ -251,6 +250,7 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
+        // dd($data_booking);
         // chuyến đi
         $dataDecodeTo = json_decode($data_booking['dataTo'], true);
         if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
@@ -393,45 +393,53 @@ class BookingController extends Controller
                 $data = [
                     [
                         // lưu vé đi
-                        'order_code'        => $order_code,
-                        'trip_code'         => $outbound['seatInfo']['trip_code'],
-                        'user_id'           => Auth::user() ? Auth::id() : null,
-                        'customer_phone'    => $request->customer_phone,
-                        'customer_name'     => $request->customer_name,
-                        'customer_email'    => $request->customer_email,
-                        'seats'             => $outbound['seatInfo']['seat'],
-                        'code'              => $responseBody['data'][0]['code'] ?? '',
-                        'booking_code'      => $responseBody['data'][0]['booking_code'] ?? '',
-                        'tickets'           => implode(',', $responseBody['data'][0]['tickets'] ?? []),
-                        'price'             => $outbound['seatTicket']['totalFare'],
-                        'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
-                        'pickup_info'       => $outbound['seatInfo']['pickup'] ?? $request->transfer,
-                        'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
-                        'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
-                        'status'            => config('apps.common.status_booking.reserve'),
-                        'type'              => config('apps.common.type_booking.one_way'),
-                        'expires_at'        => now()->addMinutes(10),
+                        'order_code'            => $order_code,
+                        'trip_code'             => $outbound['seatInfo']['trip_code'],
+                        'user_id'               => Auth::user() ? Auth::id() : null,
+                        'customer_phone'        => $request->customer_phone,
+                        'customer_name'         => $request->customer_name,
+                        'customer_email'        => $request->customer_email,
+                        'seats'                 => $outbound['seatInfo']['seat'],
+                        'code'                  => $responseBody['data'][0]['code'] ?? '',
+                        'booking_code'          => $responseBody['data'][0]['booking_code'] ?? '',
+                        'tickets'               => implode(',', $responseBody['data'][0]['tickets'] ?? []),
+                        'price'                 => $outbound['seatTicket']['totalFare'],
+                        'surcharge_pickup'      => $outbound['seatTicket']['totalSurPickup'] ?? 0,
+                        'surcharge_type_pickup' => $outbound['seatTicket']['surchargeTypePickup'] ?? 0,
+                        'surcharge_drop'        => $outbound['seatTicket']['totalSurDrop'] ?? 0,
+                        'surcharge_type_drop'   => $outbound['seatTicket']['surchargeTypeDrop'] ?? 0,
+                        'pickup_id'             => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'pickup_info'           => $outbound['seatInfo']['pickup'] ?? $request->transfer,
+                        'drop_off_info'         => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
+                        'drop_off_id'           => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'status'                => config('apps.common.status_booking.reserve'),
+                        'type'                  => config('apps.common.type_booking.one_way'),
+                        'expires_at'            => now()->addMinutes(10),
                     ],
                     [
                         // lưu vé về
-                        'order_code'        => $order_code,
-                        'trip_code'         => $return['seatInfo']['trip_code'],
-                        'user_id'           => Auth::user() ? Auth::id() : null,
-                        'customer_phone'    => $request->customer_phone,
-                        'customer_name'     => $request->customer_name,
-                        'customer_email'    => $request->customer_email,
-                        'seats'             => $return['seatInfo']['seat'],
-                        'code'              => $responseBody['data'][1]['code'],
-                        'booking_code'      => $responseBody['data'][1]['booking_code'],
-                        'tickets'           => implode(',', $responseBody['data'][1]['tickets']),
-                        'price'             => $return['seatTicket']['totalFare'],
-                        'pickup_id'         => $return['seatInfo']['pickup_id'] ?? $request->return_transfer_id,
-                        'pickup_info'       => $return['seatInfo']['pickup'] ?? $request->return_transfer,
-                        'drop_off_info'     => $return['seatInfo']['drop_off_info'] ?? $request->return_drop_off_transfer_info,
-                        'drop_off_id'       => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
-                        'status'            => config('apps.common.status_booking.reserve'),
-                        'type'              => config('apps.common.type_booking.two_way'),
-                        'expires_at'        => now()->addMinutes(10),
+                        'order_code'            => $order_code,
+                        'trip_code'             => $return['seatInfo']['trip_code'],
+                        'user_id'               => Auth::user() ? Auth::id() : null,
+                        'customer_phone'        => $request->customer_phone,
+                        'customer_name'         => $request->customer_name,
+                        'customer_email'        => $request->customer_email,
+                        'seats'                 => $return['seatInfo']['seat'],
+                        'code'                  => $responseBody['data'][1]['code'],
+                        'booking_code'          => $responseBody['data'][1]['booking_code'],
+                        'tickets'               => implode(',', $responseBody['data'][1]['tickets']),
+                        'price'                 => $return['seatTicket']['totalFare'],
+                        'surcharge_pickup'      => $return['seatTicket']['totalSurPickup'] ?? 0,
+                        'surcharge_type_pickup' => $return['seatTicket']['surchargeTypePickup'] ?? 0,
+                        'surcharge_drop'        => $return['seatTicket']['totalSurDrop'] ?? 0,
+                        'surcharge_type_drop'   => $return['seatTicket']['surchargeTypeDrop'] ?? 0,
+                        'pickup_id'             => $return['seatInfo']['pickup_id'] ?? $request->return_transfer_id,
+                        'pickup_info'           => $return['seatInfo']['pickup'] ?? $request->return_transfer,
+                        'drop_off_info'         => $return['seatInfo']['drop_off_info'] ?? $request->return_drop_off_transfer_info,
+                        'drop_off_id'           => $return['seatInfo']['drop_off_point_id'] ??  $request->return_arrive_transfer_id,
+                        'status'                => config('apps.common.status_booking.reserve'),
+                        'type'                  => config('apps.common.type_booking.two_way'),
+                        'expires_at'            => now()->addMinutes(10),
                     ]
                 ];
                 Booking::createMany($data);
@@ -439,24 +447,28 @@ class BookingController extends Controller
                 Booking::create(
                     [
                         // lưu một chiều
-                        'order_code'        => $order_code,
-                        'trip_code'         => $outbound['seatInfo']['trip_code'],
-                        'user_id'           => Auth::user() ? Auth::id() : null,
-                        'customer_phone'    => $request->customer_phone,
-                        'customer_name'     => $request->customer_name,
-                        'customer_email'    => $request->customer_email,
-                        'seats'             => $outbound['seatInfo']['seat'],
-                        'code'              => $responseBody['data']['code'] ?? '',
-                        'booking_code'      => $responseBody['data']['booking_code'] ?? '',
-                        'tickets'           => implode(',', $responseBody['data']['tickets'] ?? []),
-                        'price'             => $outbound['seatTicket']['totalFare'],
-                        'pickup_id'         => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
-                        'pickup_info'       => $outbound['seatInfo']['pickup'] ?? $request->transfer,
-                        'drop_off_info'     => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
-                        'drop_off_id'       => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
-                        'status'            => config('apps.common.status_booking.reserve'),
-                        'type'              => config('apps.common.type_booking.bus'),
-                        'expires_at'        => now()->addMinutes(10),
+                        'order_code'            => $order_code,
+                        'trip_code'             => $outbound['seatInfo']['trip_code'],
+                        'user_id'               => Auth::user() ? Auth::id() : null,
+                        'customer_phone'        => $request->customer_phone,
+                        'customer_name'         => $request->customer_name,
+                        'customer_email'        => $request->customer_email,
+                        'seats'                 => $outbound['seatInfo']['seat'],
+                        'code'                  => $responseBody['data']['code'] ?? '',
+                        'booking_code'          => $responseBody['data']['booking_code'] ?? '',
+                        'tickets'               => implode(',', $responseBody['data']['tickets'] ?? []),
+                        'price'                 => $outbound['seatTicket']['totalFare'],
+                        'surcharge_pickup'      => $outbound['seatTicket']['totalSurPickup'] ?? 0,
+                        'surcharge_type_pickup' => $outbound['seatTicket']['surchargeTypePickup'] ?? 0,
+                        'surcharge_drop'        => $outbound['seatTicket']['totalSurDrop'] ?? 0,
+                        'surcharge_type_drop'   => $outbound['seatTicket']['surchargeTypeDrop'] ?? 0,
+                        'pickup_id'             => $outbound['seatInfo']['pickup_id'] ?? $request->transfer_id,
+                        'pickup_info'           => $outbound['seatInfo']['pickup'] ?? $request->transfer,
+                        'drop_off_info'         => $outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info,
+                        'drop_off_id'           => $outbound['seatInfo']['drop_off_point_id'] ?? $request->arrive_transfer_id,
+                        'status'                => config('apps.common.status_booking.reserve'),
+                        'type'                  => config('apps.common.type_booking.bus'),
+                        'expires_at'            => now()->addMinutes(10),
                     ]
                 );
             }
@@ -604,8 +616,8 @@ class BookingController extends Controller
                     'booking_id'     => $data[0]['booking_id'],
                     'description'    => $data[0]['description'],
                     'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                                        ? $data[0]['from']
-                                        : $data[0]['drop_off_transfer_info'],
+                        ? $data[0]['from']
+                        : $data[0]['drop_off_transfer_info'],
                     'to'             => $data[0]['to'],
                     'seats'          => $data[0]['seats'],
                     'fare'           =>  $fare,
@@ -661,8 +673,8 @@ class BookingController extends Controller
                                     'booking_id'     => $data[0]['booking_id'],
                                     'description'    => $data[0]['description'],
                                     'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                                                        ? $data[0]['from']
-                                                        : $data[0]['drop_off_transfer_info'],
+                                        ? $data[0]['from']
+                                        : $data[0]['drop_off_transfer_info'],
                                     'to'             => $data[0]['to'],
                                     'seats'          => $data[0]['seats'],
                                     'fare'           =>  $fare,

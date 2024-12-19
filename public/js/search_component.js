@@ -1,13 +1,6 @@
-function updateBusDropdownList(
-    inputValue,
-    inputElement,
-    dropdownListElement,
-    filter
-) {
-    if(dropdownListElement) dropdownListElement.innerHTML = "";
-    const filteredCities = busCities.filter((city) =>
-        city.name.toLowerCase().includes(filter.toLowerCase())
-    );
+function updateBusDropdownList(inputValue, inputElement, dropdownListElement, filter) {
+    if (dropdownListElement) dropdownListElement.innerHTML = "";
+    const filteredCities = busCities.filter((city) => city.name.toLowerCase().includes(filter.toLowerCase()));
     filteredCities.forEach((city) => {
         const item = document.createElement("li");
         item.className = "custom-dropdown-item";
@@ -34,12 +27,7 @@ function updateBusDropdownList(
 function setupBusInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     inputElement?.addEventListener("focus", function () {
         dropdownMenu.style.display = "block";
-        updateBusDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateBusDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 
     inputElement?.addEventListener("blur", function () {
@@ -49,22 +37,12 @@ function setupBusInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     });
 
     inputElement?.addEventListener("input", function () {
-        updateBusDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateBusDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 
     inputElement?.addEventListener("click", function () {
         dropdownMenu.style.display = "block";
-        updateBusDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateBusDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 }
 
@@ -74,18 +52,14 @@ $(document).on("mousedown", ".custom-dropdown-item", function () {
 
 const busFrom = document.getElementById("bus_from");
 const busFromInput = document.getElementById("bus_from_input");
-const busFromDropdownMenu = document.querySelector(
-    ".custom-bus-from-select-wrapper .bus-dropdown-menu"
-);
+const busFromDropdownMenu = document.querySelector(".custom-bus-from-select-wrapper .bus-dropdown-menu");
 const busFromDropdownList = document.getElementById("dropdown_list_bus_from");
 
 setupBusInput(busFrom, busFromInput, busFromDropdownMenu, busFromDropdownList);
 
 const busTo = document.getElementById("bus_to");
 const busToInput = document.getElementById("bus_to_input");
-const busToDropdownMenu = document.querySelector(
-    ".custom-bus-to-select-wrapper .bus-dropdown-menu"
-);
+const busToDropdownMenu = document.querySelector(".custom-bus-to-select-wrapper .bus-dropdown-menu");
 const busToDropdownList = document.getElementById("dropdown_list_bus_to");
 
 setupBusInput(busTo, busToInput, busToDropdownMenu, busToDropdownList);
@@ -146,14 +120,8 @@ var train_select_from = new SlimSelect({
 function saveSelections() {
     localStorage.setItem("bus_select_from", bus_select_from.getSelected());
     localStorage.setItem("bus_select_to", bus_select_to.getSelected());
-    localStorage.setItem(
-        "bus_select_from_name",
-        $("#bus_from_input option:selected").attr("data-name")
-    );
-    localStorage.setItem(
-        "bus_select_to_name",
-        $("#bus_to_input option:selected").attr("data-name")
-    );
+    localStorage.setItem("bus_select_from_name", $("#bus_from_input option:selected").attr("data-name"));
+    localStorage.setItem("bus_select_to_name", $("#bus_to_input option:selected").attr("data-name"));
 
     busFrom.value = bus_select_from.getSelected();
     busTo.value = bus_select_to.getSelected();
@@ -228,16 +196,9 @@ updateBusDropdownList(busFrom, busFromInput, busFromDropdownList, "");
 updateBusDropdownList(busTo, busToInput, busToDropdownList, "");
 
 // TRAIN ///
-function updateTrainDropdownList(
-    inputValue,
-    inputElement,
-    dropdownListElement,
-    filter
-) {
-    if(dropdownListElement) dropdownListElement.innerHTML = "";
-    const filteredCities = trainStations.filter((city) =>
-        city.station_name.toLowerCase().includes(filter.toLowerCase())
-    );
+function updateTrainDropdownList(inputValue, inputElement, dropdownListElement, filter) {
+    if (dropdownListElement) dropdownListElement.innerHTML = "";
+    const filteredCities = trainStations.filter((city) => city.station_name.toLowerCase().includes(filter.toLowerCase()));
     filteredCities.forEach((city) => {
         const item = document.createElement("li");
         item.className = "custom-dropdown-item";
@@ -263,12 +224,7 @@ function updateTrainDropdownList(
 function setupTrainInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     inputElement?.addEventListener("focus", function () {
         dropdownMenu.style.display = "block";
-        updateTrainDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 
     inputElement?.addEventListener("blur", function () {
@@ -278,22 +234,12 @@ function setupTrainInput(inputValue, inputElement, dropdownMenu, dropdownList) {
     });
 
     inputElement?.addEventListener("input", function () {
-        updateTrainDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 
     inputElement?.addEventListener("click", function () {
         dropdownMenu.style.display = "block";
-        updateTrainDropdownList(
-            inputValue,
-            inputElement,
-            dropdownList,
-            inputElement.value
-        );
+        updateTrainDropdownList(inputValue, inputElement, dropdownList, inputElement.value);
     });
 }
 $(document).on("mousedown", ".custom-dropdown-item", function () {
@@ -302,31 +248,15 @@ $(document).on("mousedown", ".custom-dropdown-item", function () {
 // train Form
 const trainFrom = document.getElementById("train_from");
 const trainFromInput = document.getElementById("train_from_input");
-const trainFromDropdownMenu = document.querySelector(
-    ".custom-train-from-select-wrapper .train-dropdown-menu"
-);
-const trainFromDropdownList = document.getElementById(
-    "dropdown_list_train_from"
-);
-setupTrainInput(
-    trainFrom,
-    trainFromInput,
-    trainFromDropdownMenu,
-    trainFromDropdownList
-);
+const trainFromDropdownMenu = document.querySelector(".custom-train-from-select-wrapper .train-dropdown-menu");
+const trainFromDropdownList = document.getElementById("dropdown_list_train_from");
+setupTrainInput(trainFrom, trainFromInput, trainFromDropdownMenu, trainFromDropdownList);
 // train To
 const trainTo = document.getElementById("train_to");
 const trainToInput = document.getElementById("train_to_input");
-const trainToDropdownMenu = document.querySelector(
-    ".custom-train-to-select-wrapper .train-dropdown-menu"
-);
+const trainToDropdownMenu = document.querySelector(".custom-train-to-select-wrapper .train-dropdown-menu");
 const trainToDropdownList = document.getElementById("dropdown_list_train_to");
-setupTrainInput(
-    trainTo,
-    trainToInput,
-    trainToDropdownMenu,
-    trainToDropdownList
-);
+setupTrainInput(trainTo, trainToInput, trainToDropdownMenu, trainToDropdownList);
 // Hoán đổi giá trị của hai ô nhập liệu
 const trainSwapButton = document.getElementById("train_swap_button");
 trainSwapButton?.addEventListener("click", function () {
@@ -358,45 +288,11 @@ updateTrainDropdownList(trainTo, trainToInput, trainToDropdownList, "");
 
 // Config
 const vn = {
-    days: [
-        "Chủ Nhật",
-        "Thứ Hai",
-        "Thứ Ba",
-        "Thứ Tư",
-        "Thứ Năm",
-        "Thứ Sáu",
-        "Thứ Bảy",
-    ],
+    days: ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
     daysShort: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
     daysMin: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
-    months: [
-        "Tháng Một",
-        "Tháng Hai",
-        "Tháng Ba",
-        "Tháng Tư",
-        "Tháng Năm",
-        "Tháng Sáu",
-        "Tháng Bảy",
-        "Tháng Tám",
-        "Tháng Chín",
-        "Tháng Mười",
-        "Tháng Mười Một",
-        "Tháng Mười Hai",
-    ],
-    monthsShort: [
-        "Th1",
-        "Th2",
-        "Th3",
-        "Th4",
-        "Th5",
-        "Th6",
-        "Th7",
-        "Th8",
-        "Th9",
-        "Th10",
-        "Th11",
-        "Th12",
-    ],
+    months: ["Tháng Một", "Tháng Hai", "Tháng Ba", "Tháng Tư", "Tháng Năm", "Tháng Sáu", "Tháng Bảy", "Tháng Tám", "Tháng Chín", "Tháng Mười", "Tháng Mười Một", "Tháng Mười Hai"],
+    monthsShort: ["Th1", "Th2", "Th3", "Th4", "Th5", "Th6", "Th7", "Th8", "Th9", "Th10", "Th11", "Th12"],
     today: "Hôm Nay",
     clear: "Bỏ chọn ngày về",
     dateFormat: "dd/mm/yyyy",
@@ -410,9 +306,7 @@ function getFormattedDate(dayInput) {
     const date = today.getDate();
     const month = today.getMonth() + 1;
     const year = today.getFullYear();
-    const formattedDate = `${dayName}, ${date
-        .toString()
-        .padStart(2, "0")}/${month.toString().padStart(2, "0")}/${year}`;
+    const formattedDate = `${dayName}, ${date.toString().padStart(2, "0")}/${month.toString().padStart(2, "0")}/${year}`;
     return formattedDate;
 }
 
@@ -530,12 +424,25 @@ $(document).ready(function () {
         },
     });
 
+    let clearDateFrom = {
+        content: 'Xoá ngày về',
+        className: 'custom-button-classname',
+        onClick: (dp) => {
+            $('#bus_date_from').val("");
+            localStorage.removeItem("bus_date_from");
+            const url = new URL(window.location.href);
+            url.searchParams.delete("date_from");
+            window.history.replaceState({}, "", url.toString());
+            dp.hide();
+        }
+    };
+
     new AirDatepicker(".data-add-input", {
         locale: vn,
         dateFormat: "E, dd/MM/yyyy",
         autoClose: true,
         minDate: dataSelected,
-        buttons: ["clear"],
+        buttons: [clearDateFrom],
         // isMobile: true,
         onRenderCell: function ({ date, cellType }) {
             if (cellType === "day") {
@@ -580,11 +487,7 @@ $("#bus_search").click(() => {
         date_to: dateTo,
     };
 
-    var url =
-        "/route-search/xe-khach?q=" +
-        convertToSlug(busFromPlace) +
-        "-den-" +
-        convertToSlug(busToPlace);
+    var url = "/route-search/xe-khach?q=" + convertToSlug(busFromPlace) + "-den-" + convertToSlug(busToPlace);
     var queryString = $.param(data);
     url += "&" + queryString;
     window.location.href = url;
@@ -594,14 +497,10 @@ $("#train_search").click(() => {
     var trainTo = $("#train_to_input").val();
     var trainToPlace = $("#train_to_input option:selected").attr("data-name");
     var trainFrom = $("#train_from_input").val();
-    var trainFromPlace = $("#train_from_input option:selected").attr(
-        "data-name"
-    );
+    var trainFromPlace = $("#train_from_input option:selected").attr("data-name");
     var dateTo = $("#train_date_to").val();
     var dateFrom = $("#train_date_from").val();
-    var quantity =
-        JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ??
-        $("#total-user").text();
+    var quantity = JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ?? $("#total-user").text();
 
     var data = {
         train_from: trainFrom,
@@ -610,19 +509,11 @@ $("#train_search").click(() => {
         date_to: dateTo,
         quantity: quantity,
     };
-    var url =
-        "/route-search/tau-hoa?q=" +
-        convertToSlug(trainFromPlace) +
-        "-to-" +
-        convertToSlug(trainToPlace);
+    var url = "/route-search/tau-hoa?q=" + convertToSlug(trainFromPlace) + "-to-" + convertToSlug(trainToPlace);
     var queryString = $.param(data);
     url += "&" + queryString;
     // Check type children
-    const hasOtherThanChild =
-        userPresent.adult.valuePrefix > 0 ||
-        userPresent.student.valuePrefix > 0 ||
-        userPresent.seniors.valuePrefix > 0 ||
-        userPresent.unionMember.valuePrefix > 0;
+    const hasOtherThanChild = userPresent.adult.valuePrefix > 0 || userPresent.student.valuePrefix > 0 || userPresent.seniors.valuePrefix > 0 || userPresent.unionMember.valuePrefix > 0;
 
     if (!hasOtherThanChild && userPresent.child.valuePrefix > 0) {
         $("#md-warning-child").modal("show");
