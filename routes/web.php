@@ -84,6 +84,7 @@ Route::prefix('/admin')->group(function () {
 });
 
 Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
+// Route::get('/index', [RouteController::class, 'index'])->name('home.index');
 
 Route::get('bai-viet/{slug}', [BlogControllers::class, 'show'])->name('blog.content');
 

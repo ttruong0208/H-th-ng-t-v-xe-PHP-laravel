@@ -4,7 +4,7 @@ function updateBusDropdownList(
     dropdownListElement,
     filter
 ) {
-    dropdownListElement.innerHTML = "";
+    if(dropdownListElement) dropdownListElement.innerHTML = "";
     const filteredCities = busCities.filter((city) =>
         city.name.toLowerCase().includes(filter.toLowerCase())
     );
@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 const busSwapButton = document.getElementById("bus_swap_button");
-busSwapButton.addEventListener("click", function () {
+busSwapButton?.addEventListener("click", function () {
     const fromValue = busFromInput.value;
     const toValue = busToInput.value;
     const temp = fromValue;
@@ -234,7 +234,7 @@ function updateTrainDropdownList(
     dropdownListElement,
     filter
 ) {
-    dropdownListElement.innerHTML = "";
+    if(dropdownListElement) dropdownListElement.innerHTML = "";
     const filteredCities = trainStations.filter((city) =>
         city.station_name.toLowerCase().includes(filter.toLowerCase())
     );
@@ -329,7 +329,7 @@ setupTrainInput(
 );
 // Hoán đổi giá trị của hai ô nhập liệu
 const trainSwapButton = document.getElementById("train_swap_button");
-trainSwapButton.addEventListener("click", function () {
+trainSwapButton?.addEventListener("click", function () {
     const fromValue = trainFromInput.value;
     const toValue = trainToInput.value;
     const temp = fromValue;

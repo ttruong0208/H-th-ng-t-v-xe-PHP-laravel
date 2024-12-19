@@ -125,20 +125,6 @@ class RouteController extends Controller
         }
 
         $all_area = $this->getAllRoute($token);
-        $urlRoute = $this->route_url . '/v2/route?filter[from]=' . $busFrom . '&filter[to]=' . $busTo . '&filter[date]=' . $dateTo . '$filter[online_ticket]=1';
-
-        $queryParams = [
-            'page' => $request->query('page', 1), // Phân trang (mặc định là trang 1)
-            'pagesize' => $request->query('pagesize', 8), // Số phần tử mỗi trang (mặc định là 20)
-        ];
-
-        // Thêm các tham số vào URL
-        foreach ($queryParams as $key => $value) {
-            if ($value !== null) {
-                $urlRoute .= '&' . $key . '=' . $value;
-            }
-        }
-
         // Lấy thông tin từ params
         $params = (object)([
             'busFrom' => (object)$all_area['bus']->where('id', (int)$busFrom)->first(),
@@ -147,23 +133,18 @@ class RouteController extends Controller
             'dateFrom' => $dateFrom,
         ]);
 
-        // Thông tim tuyến đường
-        $res_routes = Helpers::getDataApi($token, $urlRoute, true);
-        // dd($res_routes);
-        $list_routes = $res_routes['data'] ?? [];
-
         return view("bus.bus_search", [
-            "fromtoPlace" => $request->query('q', null),
-            "list_routes" => $list_routes,
-            "list_areas" => $all_area['bus'],
+            "fromtoPlace" => $request->query('q', null) ?? "",
+            "list_routes" => $list_routes ?? [],
+            "list_areas" => $all_area['bus'] ?? [],
             "list_areas_train" => $all_area['train']['train_stations_list'] ?? [],
             "person_type_list" => $all_area['train']['person_type_list'] ?? [],
-            "params" => $params,
+            "params" => $params ?? [],
             'currentPage' => $res_routes['page'] ?? 1,
             'pageSize' => $res_routes['page_size'] ?? 0,
             'total' => $res_routes['total'] ?? 0,
             'totalPages' => $res_routes['total_pages'] ?? 0,
-            "list_areass" => $all_area['bus'],
+            "list_areass" => $all_area['bus'] ?? [],
         ]);
     }
 

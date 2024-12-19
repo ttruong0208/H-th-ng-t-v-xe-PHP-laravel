@@ -18,30 +18,32 @@ $(document).ready(function () {
 // Lấy các giá trị cần thiết từ DOM (nếu có)
 function searchBuses(pageNumber, ...params) {
     let urlParams = new URLSearchParams(window.location.search);
-    var busFrom = $("#bus_from").val() || urlParams.get("bus_from");
-    var busTo = $("#bus_to").val() || urlParams.get("bus_to");
-    var dateFrom = $("#bus_date_from").val() || urlParams.get("date_from");
-    var dateTo = $("#bus_date_to").val() || urlParams.get("date_to");
+    let busFrom = $("#bus_from").val() || urlParams.get("bus_from");
+    let busFromPlace = $("#bus_from_input option:selected").attr("data-name");
+    let busToPlace = $("#bus_to_input option:selected").attr("data-name");
 
-    var selectedPP = urlParams.get("pp_district") ? urlParams.get("pp_district").split(",") : [];
-    var selectedPPName = urlParams.get("pp_district_name") ? urlParams.get("pp_district_name").split(",") : [];
-    var selectedDP = urlParams.get("dp_district") ? urlParams.get("dp_district").split(",") : [];
-    var selectedDPName = urlParams.get("dp_district_name") ? urlParams.get("dp_district_name").split(",") : [];
-    var selectedCompany = urlParams.get("company_id") ? urlParams.get("company_id").split(",") : [];
-    var selectedSeatType = urlParams.get("seat_type") ? urlParams.get("seat_type").split(",") : [];
-    var selectedVehicleType = urlParams.get("limousine") ?? "";
-    var selectedRating = urlParams.get("rating_min") ?? 1;
+    let busTo = $("#bus_to").val() || urlParams.get("bus_to");
+    let dateFrom = $("#bus_date_from").val() || urlParams.get("date_from");
+    let dateTo = $("#bus_date_to").val() || urlParams.get("date_to");
+
+    let selectedPP = urlParams.get("pp_district") ? urlParams.get("pp_district").split(",") : [];
+    let selectedPPName = urlParams.get("pp_district_name") ? urlParams.get("pp_district_name").split(",") : [];
+    let selectedDP = urlParams.get("dp_district") ? urlParams.get("dp_district").split(",") : [];
+    let selectedDPName = urlParams.get("dp_district_name") ? urlParams.get("dp_district_name").split(",") : [];
+    let selectedCompany = urlParams.get("company_id") ? urlParams.get("company_id").split(",") : [];
+    let selectedSeatType = urlParams.get("seat_type") ? urlParams.get("seat_type").split(",") : [];
+    let selectedVehicleType = urlParams.get("limousine") ?? "";
+    let selectedRating = urlParams.get("rating_min") ?? 1;
     // Lấy giá trị filter khác
     const minValueText = $(".custom-value-left").text().replace("₫", "").trim();
     const maxValueText = $(".custom-value-right").text().replace("₫", "").trim();
     const minValue = parseFloat(minValueText.replace(/[\.,]/g, "")) || urlParams.get("fare_min");
     const maxValue = parseFloat(maxValueText.replace(/[\.,]/g, "")) || urlParams.get("fare_max");
-
     const seatMin = $("#seat_min").val() || urlParams.get("available_seat_min");
 
     // Tạo data object
-    var data = {
-        q: urlParams.get("q") || "",
+    let data = {
+        q: convertToSlug(busFromPlace) + "-den-" + convertToSlug(busToPlace) ?? urlParams.get("q") ?? "",
         bus_from: busFrom,
         bus_to: busTo,
         date_from: dateFrom,
@@ -91,7 +93,7 @@ function searchBuses(pageNumber, ...params) {
     }
 
     // Tạo query string và cập nhật URL
-    var queryString = "";
+    let queryString = "";
     if (params[0]?.clear === true) {
         // Lấy các giá trị mặc định
         const defaults = {
@@ -110,8 +112,8 @@ function searchBuses(pageNumber, ...params) {
 
     } else {
         queryString = toQueryString(data);
-        var currentUrl = window.location.href.split("?")[0];
-        var newUrl = `${currentUrl}?${queryString}`;
+        let currentUrl = window.location.href.split("?")[0];
+        let newUrl = `${currentUrl}?${queryString}`;
         history.pushState(null, "", newUrl);
         console.log("queryString: ", queryString);
     }
@@ -162,7 +164,7 @@ function searchBuses(pageNumber, ...params) {
 // load api filter nhà xe
 function updateCompanyFilter(listCompanyCount) {
     let urlParams = new URLSearchParams(window.location.search);
-    var selectedCompany = urlParams.get("company_id") ? urlParams.get("company_id").split(",") : [];
+    let selectedCompany = urlParams.get("company_id") ? urlParams.get("company_id").split(",") : [];
     $(".select_company:checked").each(function () {
         let currentValue = $(this).val();
         if (!selectedCompany.includes(currentValue)) {
@@ -220,8 +222,8 @@ function updateCompanyFilter(listCompanyCount) {
 // load api filter pickup points
 function updatePickupPointFilter(listPickupDistricts) {
     let urlParams = new URLSearchParams(window.location.search);
-    var selectedPP = urlParams.get("pp_district") ? urlParams.get("pp_district").split(",") : [];
-    var selectedPPName = urlParams.get("pp_district_name") ? urlParams.get("pp_district_name").split(",") : [];
+    let selectedPP = urlParams.get("pp_district") ? urlParams.get("pp_district").split(",") : [];
+    let selectedPPName = urlParams.get("pp_district_name") ? urlParams.get("pp_district_name").split(",") : [];
 
     // Kiểm tra nếu không có dữ liệu
     if (!listPickupDistricts || listPickupDistricts.length === 0) {
@@ -448,8 +450,8 @@ function updatePickupPointFilter(listPickupDistricts) {
 // load api filter dropoff points
 function updateDropoffPointFilter(listDropoffDistricts) {
     let urlParams = new URLSearchParams(window.location.search);
-    var selectedDP = urlParams.get("dp_district") ? urlParams.get("dp_district").split(",") : [];
-    var selectedDPName = urlParams.get("dp_district_name") ? urlParams.get("dp_district_name").split(",") : [];
+    let selectedDP = urlParams.get("dp_district") ? urlParams.get("dp_district").split(",") : [];
+    let selectedDPName = urlParams.get("dp_district_name") ? urlParams.get("dp_district_name").split(",") : [];
 
     // Kiểm tra nếu không có dữ liệu
     if (!listDropoffDistricts || Object.keys(listDropoffDistricts).length === 0) {
@@ -675,7 +677,7 @@ function updateDropoffPointFilter(listDropoffDistricts) {
 // load api filter type bus
 function updateVehicleTypeFilter(listVehicleType) {
     let urlParams = new URLSearchParams(window.location.search);
-    var selectedVehicleType = urlParams.get("limousine") ?? ""; // Giá trị ban đầu từ URL
+    let selectedVehicleType = urlParams.get("limousine") ?? ""; // Giá trị ban đầu từ URL
 
     // Kiểm tra nếu không có dữ liệu
     if (!listVehicleType || listVehicleType.length === 0) {
@@ -726,7 +728,7 @@ function updateVehicleTypeFilter(listVehicleType) {
 // load api filter type seat
 function updateSeatTypeFilter(listSeatType) {
     let urlParams = new URLSearchParams(window.location.search);
-    var selectedSeatType = urlParams.get("seat_type") ? urlParams.get("seat_type").split(",") : [];
+    let selectedSeatType = urlParams.get("seat_type") ? urlParams.get("seat_type").split(",") : [];
 
     $(".selectSeat_type:checked").each(function () {
         let currentValue = $(this).val();
@@ -821,13 +823,13 @@ function formatCurrency(value) {
 
 /*----------------------- Filter ----------------------------------------- */
 let quantity = parseInt(urlParams.get("available_seat_min")) || 1;
-var selectedRating = parseInt(urlParams.get("rating_min")) || 1;
+let selectedRating = parseInt(urlParams.get("rating_min")) || 1;
 let debounceTimeout; // Biến lưu timeout cho debounce
 const DEBOUNCE_DELAY = 300; // Thời gian debounce (300ms)
 $(document).ready(function () {
     //---------------------Sắp xếp  ---------------------
     $(".array_filter-radio").on("change", function () {
-        var selectedValue = $('input[name="opt_array"]:checked').val();
+        let selectedValue = $('input[name="opt_array"]:checked').val();
         console.log("Giá trị được chọn: " + selectedValue);
         searchBuses("", { sortValue: selectedValue });
     });
@@ -1005,7 +1007,6 @@ $(document).ready(function () {
     // Set giá trị mặc định cho slider là từ 0:00 đến 6:00
     const defaultFrom = timeToHours(urlParams.get("time_min") ?? "0"); // Giờ bắt đầu
     const defaultTo = timeToHours(urlParams.get("time_max") ?? "24"); // Giờ kết thúc
-    console.log("Time: ", defaultFrom, defaultTo);
 
     handle1.style.left = (defaultFrom / max) * 100 + "%"; // 0%
     handle2.style.left = (defaultTo / max) * 100 + "%"; // 25%
