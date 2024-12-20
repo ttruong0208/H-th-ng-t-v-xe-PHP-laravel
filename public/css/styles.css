@@ -1381,6 +1381,10 @@ a {
     margin: 0px 5px;
 }
 
+.text-giave-tt{
+    font-weight: 800;
+}
+
 .sidebar-filter.active-filter {
     transform: translateX(0);
 }
@@ -1397,6 +1401,37 @@ a {
 /* Spinner styles */
 .spinner {
     animation: rotator 1.4s linear infinite;
+}
+
+.div-show-home.show{
+    opacity: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.modal.div-show-home{
+    background: rgba(0, 0, 0, 0.3) !important;
+    width: 100% !important;
+}
+
+.div-show-home.show .modal-content{
+    max-width: 450px !important;
+}
+
+.modal-header{
+    width: 100% !important;
+}
+
+.modal-header h5{
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+.div-show-home.show .btn{
+    background-color: #f37539 !important;
+    border-color: #f37539;
+    color: #fff !important;
 }
 
 @keyframes rotator {
@@ -1570,6 +1605,14 @@ body .material-icons-wrapper.md-20{
     right: 10px;
     bottom: 5px;
     z-index: 10000000;
+   
+}
+
+#chatbot-new span{
+    color: #fff !important;
+    z-index: 10000000000;
+    font-size: 14px;
+    font-weight: bold;
 }
 
 #chatbot-new .fa-phone{
