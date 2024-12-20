@@ -132,6 +132,7 @@ class BookingController extends Controller
         foreach ($tripCode as $index => $code) {
             $urlSeatMap = "{$this->main_url}/v3/trip/seat_map?trip_code={$code}";
             $seatMap = Helpers::getDataApi($token, $urlSeatMap);
+            $companyImg = Helpers::cacheData("company_{$seatMap['company_id']}", $token, "{$this->main_url}/v3/company/{$seatMap['company_id']}/image", [], 3600 * 24);
 
             // Dữ liệu các điểm từ seatMap
             $pickup_points = $seatMap['pickup_points'] ?? [];
@@ -208,6 +209,7 @@ class BookingController extends Controller
             // Lưu dữ liệu theo chuyến đi hoặc chuyến về
             $sessionData[$index === 0 ? 'outbound' : 'return'] = [
                 'seatInfo' => $currentSeatInfo,
+                'company' => $companyImg,
                 'seatTicket' => $seatData,
                 'seatMap' => $seatMap,
                 'pickup_points' => $pickup_points,
@@ -230,6 +232,7 @@ class BookingController extends Controller
         return view('payment.bookingconfirmation', [
             "seatInfo" => session('outbound')['seatInfo'],
             "seatTicket" => session('outbound')['seatTicket'],
+            "company" => session('outbound')['company'],
             "seatMap" => session('outbound')['seatMap'],
             'pickup_points' => session('outbound')['pickup_points'],
             'transfer_points' => session('outbound')['transfer_points'],
@@ -250,7 +253,6 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
-        // dd($data_booking);
         // chuyến đi
         $dataDecodeTo = json_decode($data_booking['dataTo'], true);
         if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
@@ -484,6 +486,45 @@ class BookingController extends Controller
             return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
         }
     }
+
+    public function getMechanismRefund($order_code)
+    {
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $bookings = Booking::where('order_code', $order_code)->get();
+
+        if (count($bookings) == 0) {
+            return response()->json([
+                'error' => 'No bookings found',
+            ], 404);
+        }
+
+        if ($token == null) {
+            return response()->json([
+                'error' => 'Failed to retrieve token',
+            ], 500);
+        }
+
+        try {
+            $client = new Client();
+            $response = $client->get($this->main_url . '/v3/booking/refund?code=' . $bookings[0]->booking_code, [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                ],
+            ]);
+
+            $data = json_decode($response->getBody()->getContents(), true);
+            return response()->json([
+                'policy' => $data['data'] ?? 'Không có chính sách hoàn tiền nào được tìm thấy.',
+                'info' => $bookings,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Failed to fetch refund policy',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    }
+
 
     public function paymentBooking($bookingCode)
     {
