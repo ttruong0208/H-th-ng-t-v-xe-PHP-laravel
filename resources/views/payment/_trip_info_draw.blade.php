@@ -204,26 +204,46 @@
                                     </p>
                                 @endif
                             </div>
+                            @php
+                                $pickupState = $selectedPickupPoint['areaDetail']['state_name'] ?? $selectedTranferPoint['areaDetail']['state_name'];
+                                $pickupName = $selectedPickupPoint['name'] ?? $selectedTranferPoint['name'];
+                                $pickupAddress = $selectedPickupPoint['areaDetail']['address'] ?? $selectedTranferPoint['areaDetail']['address'];
+                                $pickupCity = $selectedPickupPoint['areaDetail']['city_name'] ?? $selectedTranferPoint['areaDetail']['city_name'];
+                                $pickupNote = $selectedPickupPoint['note'] ?? $selectedTranferPoint['note'];
+
+                                $pickupSurchargeText = '';
+                                if (isset($selectedPickupPoint['surcharge']) && $selectedPickupPoint['surcharge'] > 0) {
+                                    $pickupSurchargeText = $selectedPickupPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                } elseif (isset($selectedTranferPoint['surcharge']) && $selectedTranferPoint['surcharge'] > 0) {
+                                    $pickupSurchargeText = $selectedTranferPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                }
+
+                                $pickupSurchargeClass =
+                                    (isset($selectedPickupPoint['surcharge']) && $selectedPickupPoint['surcharge'] > 0) ||
+                                    (isset($selectedTranferPoint['surcharge']) && $selectedTranferPoint['surcharge'] > 0)
+                                        ? 'd-block'
+                                        : 'd-none';
+                                $pickupTime = formatDateTime($selectedPickupPoint['real_time'] ?? $selectedTranferPoint['real_time'], 'H:i d/m/Y');
+                            @endphp
                             <div class="gap-1 d-flex flex-column mb-0 outbound">
                                 <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedPickupPoint['areaDetail']['state_name'] ?? $selectedTranferPoint['areaDetail']['state_name'] }}
+                                    {{ $pickupState }}
                                 </p>
                                 <p class="mb-0 fw-normal name-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedPickupPoint['name'] ?? $selectedTranferPoint['name'] }}
+                                    {{ $pickupName }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary address-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedPickupPoint['areaDetail']['address'] ?? $selectedTranferPoint['areaDetail']['address'] }},
-                                    {{ $selectedPickupPoint['areaDetail']['city_name'] ?? $selectedTranferPoint['areaDetail']['city_name'] }}</p>
-                                <p class="mb-0 fw-normal mb-0 text-secondary note-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedPickupPoint['note'] ?? '' }}
+                                    {{ $pickupAddress }}, {{ $pickupCity }}
                                 </p>
-                                <span class="badge text-bg-warning surcharge-pickup {{ $selectedPickupPoint['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
-                                    style="width: min-content;">
-                                    {{ $selectedPickupPoint['surcharge'] > 0 ? ($selectedPickupPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                <p class="mb-0 fw-normal mb-0 text-secondary note-pickup" style="line-height: 20px; letter-spacing: 0px;">
+                                    {{ $pickupNote }}
+                                </p>
+                                <span class="badge text-bg-warning surcharge-pickup {{ $pickupSurchargeClass }}" style="width: min-content;">
+                                    {{ $pickupSurchargeText }}
                                 </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến đón lúc:
-                                    <span class="time-pickup">{{ formatDateTime($selectedPickupPoint['real_time'] ?? $selectedTranferPoint['real_time'], 'H:i d/m/Y') }}</span>
+                                    <span class="time-pickup">{{ $pickupTime }}</span>
                                 </span>
                             </div>
                         </div>
@@ -242,28 +262,51 @@
                                     </p>
                                 @endif
                             </div>
+                            @php
+                                $dropState = $selectedDropPoint['areaDetail']['state_name'] ?? $selectedTranferArrivePoint['areaDetail']['state_name'];
+                                $dropName = $selectedDropPoint['name'] ?? $selectedTranferArrivePoint['name'];
+                                $dropAddress = $selectedDropPoint['areaDetail']['address'] ?? $selectedTranferArrivePoint['areaDetail']['address'];
+                                $dropCity = $selectedDropPoint['areaDetail']['city_name'] ?? $selectedTranferArrivePoint['areaDetail']['city_name'];
+                                $dropNote = $selectedDropPoint['note'] ?? $selectedTranferArrivePoint['note'];
+
+                                $dropSurchargeText = '';
+                                if (isset($selectedDropPoint['surcharge']) && $selectedDropPoint['surcharge'] > 0) {
+                                    $dropSurchargeText = $selectedDropPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                } elseif (isset($selectedTranferArrivePoint['surcharge']) && $selectedTranferArrivePoint['surcharge'] > 0) {
+                                    $dropSurchargeText = $selectedTranferArrivePoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                }
+
+                                $dropSurchargeClass =
+                                    (isset($selectedDropPoint['surcharge']) && $selectedDropPoint['surcharge'] > 0) ||
+                                    (isset($selectedTranferArrivePoint['surcharge']) && $selectedTranferArrivePoint['surcharge'] > 0)
+                                        ? 'd-block'
+                                        : 'd-none';
+
+                                $dropTime = formatDateTime($selectedDropPoint['real_time'] ?? $selectedTranferArrivePoint['real_time'], 'H:i d/m/Y');
+                            @endphp
+
                             <div class="gap-1 d-flex flex-column mb-0 outbound">
                                 <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedDropPoint['areaDetail']['state_name'] ?? $selectedTranferArrivePoint['areaDetail']['state_name'] }}
+                                    {{ $dropState }}
                                 </p>
                                 <p class="mb-0 fw-normal name-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedDropPoint['name'] ?? $selectedTranferArrivePoint['name'] }}
+                                    {{ $dropName }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary address-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedDropPoint['areaDetail']['address'] ?? $selectedTranferArrivePoint['areaDetail']['address'] }},
-                                    {{ $selectedDropPoint['areaDetail']['city_name'] ?? $selectedTranferArrivePoint['areaDetail']['city_name'] }}
+                                    {{ $dropAddress }}, {{ $dropCity }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary note-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ $selectedDropPoint['note'] ?? '' }}
+                                    {{ $dropNote }}
                                 </p>
-                                <span class="badge text-bg-warning surcharge-drop {{ $selectedDropPoint['surcharge'] > 0 ? 'd-block' : 'd-none' }}" style="width: min-content;">
-                                    {{ $selectedDropPoint['surcharge'] > 0 ? ($selectedDropPoint['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                <span class="badge text-bg-warning surcharge-drop {{ $dropSurchargeClass }}" style="width: min-content;">
+                                    {{ $dropSurchargeText }}
                                 </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến trả lúc:
-                                    <span class="time-drop">{{ formatDateTime($selectedDropPoint['real_time'] ?? $selectedTranferArrivePoint['real_time'], 'H:i d/m/Y') }}</span>
+                                    <span class="time-drop">{{ $dropTime }}</span>
                                 </span>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -855,29 +898,56 @@
                                     </p>
                                 @endif
                             </div>
+                            @php
+                                $returnPickupState =
+                                    session('return')['selectedPickupPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['state_name'];
+                                $returnPickupName = session('return')['selectedPickupPoint']['name'] ?? session('return')['selectedTranferPoint']['name'];
+                                $returnPickupAddress =
+                                    session('return')['selectedPickupPoint']['areaDetail']['address'] ?? session('return')['selectedTranferPoint']['areaDetail']['address'];
+                                $returnPickupCity =
+                                    session('return')['selectedPickupPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['city_name'];
+                                $returnPickupNote = session('return')['selectedPickupPoint']['note'] ?? session('return')['selectedTranferPoint']['note'];
+
+                                $returnSurchargeText = '';
+                                if (isset(session('return')['selectedPickupPoint']['surcharge']) && session('return')['selectedPickupPoint']['surcharge'] > 0) {
+                                    $returnSurchargeText = session('return')['selectedPickupPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                } elseif (isset(session('return')['selectedTranferPoint']['surcharge']) && session('return')['selectedTranferPoint']['surcharge'] > 0) {
+                                    $returnSurchargeText = session('return')['selectedTranferPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                }
+
+                                $returnSurchargeClass =
+                                    (session('return')['selectedPickupPoint']['surcharge'] ?? 0) > 0 || (session('return')['selectedTranferPoint']['surcharge'] ?? 0) > 0
+                                        ? 'd-block'
+                                        : 'd-none';
+
+                                $returnPickupTime = formatDateTime(
+                                    session('return')['selectedPickupPoint']['real_time'] ?? session('return')['selectedTranferPoint']['real_time'],
+                                    'H:i d/m/Y',
+                                );
+                            @endphp
+
                             <div class="gap-1 d-flex flex-column mb-0 return">
                                 <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedPickupPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['state_name'] }}
+                                    {{ $returnPickupState }}
                                 </p>
                                 <p class="mb-0 fw-normal name-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedPickupPoint']['name'] ?? session('return')['selectedTranferPoint']['name'] }}
+                                    {{ $returnPickupName }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary address-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedPickupPoint']['areaDetail']['address'] ?? session('return')['selectedTranferPoint']['areaDetail']['address'] }},
-                                    {{ session('return')['selectedPickupPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferPoint']['areaDetail']['city_name'] }}
+                                    {{ $returnPickupAddress }}, {{ $returnPickupCity }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary note-pickup" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedPickupPoint']['note'] ?? '' }}
+                                    {{ $returnPickupNote }}
                                 </p>
-                                <span class="badge text-bg-warning surcharge-pickup {{ session('return')['selectedPickupPoint']['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
-                                    style="width: min-content;">
-                                    {{ session('return')['selectedPickupPoint']['surcharge'] > 0 ? (session('return')['selectedPickupPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                <span class="badge text-bg-warning surcharge-pickup {{ $returnSurchargeClass }}" style="width: min-content;">
+                                    {{ $returnSurchargeText }}
                                 </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến đón lúc:
-                                    <span class="time-pickup">{{ formatDateTime(session('return')['selectedPickupPoint']['real_time'] ?? session('return')['selectedTranferPoint']['real_time'], 'H:i d/m/Y') }}</span>
+                                    <span class="time-pickup">{{ $returnPickupTime }}</span>
                                 </span>
                             </div>
+
                         </div>
                         {{-- row --}}
                         <div aria-controls="changeLeftReturn" class="d-flex flex-column gap-2" data-bs-target="#changeLeftReturn" data-bs-toggle="offcanvas">
@@ -895,27 +965,55 @@
                                     </p>
                                 @endif
                             </div>
+                            @php
+                                $dropState =
+                                    session('return')['selectedDropPoint']['areaDetail']['state_name'] ??
+                                    session('return')['selectedTranferArrivePoint']['areaDetail']['state_name'];
+                                $dropName = session('return')['selectedDropPoint']['name'] ?? session('return')['selectedTranferArrivePoint']['name'];
+                                $dropAddress =
+                                    session('return')['selectedDropPoint']['areaDetail']['address'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['address'];
+                                $dropCity =
+                                    session('return')['selectedDropPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['city_name'];
+                                $dropNote = session('return')['selectedDropPoint']['note'] ?? session('return')['selectedTranferArrivePoint']['note'];
+
+                                $dropSurchargeText = '';
+                                if (isset(session('return')['selectedDropPoint']['surcharge']) && session('return')['selectedDropPoint']['surcharge'] > 0) {
+                                    $dropSurchargeText = session('return')['selectedDropPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                } elseif (isset(session('return')['selectedTranferArrivePoint']['surcharge']) && session('return')['selectedTranferArrivePoint']['surcharge'] > 0) {
+                                    $dropSurchargeText = session('return')['selectedTranferArrivePoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu';
+                                }
+
+                                $dropSurchargeClass =
+                                    (isset(session('return')['selectedDropPoint']['surcharge']) && session('return')['selectedDropPoint']['surcharge'] > 0) ||
+                                    (isset(session('return')['selectedTranferArrivePoint']['surcharge']) && session('return')['selectedTranferArrivePoint']['surcharge'] > 0)
+                                        ? 'd-block'
+                                        : 'd-none';
+
+                                $dropTime = formatDateTime(
+                                    session('return')['selectedDropPoint']['real_time'] ?? session('return')['selectedTranferArrivePoint']['real_time'],
+                                    'H:i d/m/Y',
+                                );
+                            @endphp
+
                             <div class="gap-1 d-flex flex-column mb-0 return">
-                                <p class="  mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedDropPoint']['areaDetail']['state_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['state_name'] }}
+                                <p class="mb-0 fw-normal" style="line-height: 20px; letter-spacing: 0px;">
+                                    {{ $dropState }}
                                 </p>
                                 <p class="mb-0 fw-normal name-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedDropPoint']['name'] ?? session('return')['selectedTranferArrivePoint']['name'] }}
+                                    {{ $dropName }}
                                 </p>
-                                <p class="  mb-0 fw-normal mb-0 text-secondary address-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedDropPoint']['areaDetail']['address'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['address'] }},
-                                    {{ session('return')['selectedDropPoint']['areaDetail']['city_name'] ?? session('return')['selectedTranferArrivePoint']['areaDetail']['city_name'] }}
+                                <p class="mb-0 fw-normal mb-0 text-secondary address-drop" style="line-height: 20px; letter-spacing: 0px;">
+                                    {{ $dropAddress }}, {{ $dropCity }}
                                 </p>
                                 <p class="mb-0 fw-normal mb-0 text-secondary note-drop" style="line-height: 20px; letter-spacing: 0px;">
-                                    {{ session('return')['selectedDropPoint']['note'] ?? '' }}
+                                    {{ $dropNote }}
                                 </p>
-                                <span class="badge text-bg-warning surcharge-drop {{ session('return')['selectedDropPoint']['surcharge'] > 0 ? 'd-block' : 'd-none' }}"
-                                    style="width: min-content;">
-                                    {{ session('return')['selectedDropPoint']['surcharge'] > 0 ? (session('return')['selectedDropPoint']['surcharge_type'] == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu') : '' }}
+                                <span class="badge text-bg-warning surcharge-drop {{ $dropSurchargeClass }}" style="width: min-content;">
+                                    {{ $dropSurchargeText }}
                                 </span>
                                 <span class="fw-medium mb-0" style="font-size: 14px; line-height: 20px;">
                                     Dự kiến trả lúc:
-                                    <span class="time-drop">{{ formatDateTime(session('return')['selectedDropPoint']['real_time'] ?? session('return')['selectedTranferArrivePoint']['real_time'], 'H:i d/m/Y') }}</span>
+                                    <span class="time-drop">{{ $dropTime }}</span>
                                 </span>
                             </div>
                         </div>
