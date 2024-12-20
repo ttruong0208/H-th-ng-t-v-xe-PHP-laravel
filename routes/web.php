@@ -145,6 +145,7 @@ Route::post('/train/release-seat',  [BookingController::class, 'unlockSeat']);
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/bookingconfirmation/ve-xe-khach/return-route ',  [BookingController::class,'setDataSeat']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
+Route::get('/booking/refund-mechanism/{order_code}',  [BookingController::class, 'getMechanismRefund'])->name('booking.refund.mechanism');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
 Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
 Route::post('/update-booking/ve-tau', [BookingController::class, 'updateBookingTrainStatus'])->name('booking.train.update');

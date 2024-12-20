@@ -89,7 +89,7 @@
                     <div class="d-flex flex-column w-100  gap-3" style="padding: 0px 12px 12px;">
                         <div class="d-flex align-items-center w-100 gap-3 {{ !isset($isPayment) ? 'border-bottom' : '' }} pointer" style="padding: 10px 0px;">
                             <div>
-                                <img alt="avatar" src="https://static.vexere.com/production/images/1689135259785.jpeg" style="width: 58px;height: 36px; border-radius: 4px;">
+                                <img alt="{{ session('outbound')['company'][0]['alt']['vi'] }}" title="{{ session('outbound')['company'][0]['title']['vi'] }}" src="{{ session('outbound')['company'][0]['files']['1000x600']}}" style="width: 58px;height: 36px; border-radius: 4px;">
                             </div>
                             <div class="d-grid align-items-center p-0 flex-grow-1 row-gap-1">
                                 <p class="mb-0 fw-semibold" style="font-size: 14px;">
@@ -217,7 +217,7 @@
                     <div class="d-flex flex-column w-100  gap-3" style="padding: 0px 12px 12px;">
                         <div class="d-flex align-items-center w-100 gap-3 {{ !isset($isPayment) ? 'border-bottom' : '' }} pointer" style="padding: 10px 0px;">
                             <div>
-                                <img alt="avatar" src="https://static.vexere.com/production/images/1689135259785.jpeg" style="width: 58px;height: 36px; border-radius: 4px;">
+                                <img alt="{{ session('return')['company'][0]['alt']['vi'] }}" title="{{ session('return')['company'][0]['title']['vi'] }}" src="{{ session('return')['company'][0]['files']['1000x600']}}" style="width: 58px;height: 36px; border-radius: 4px;">
                             </div>
                             <div class="d-grid align-items-center p-0 flex-grow-1 row-gap-1">
                                 <p class="mb-0 fw-semibold" style="font-size: 14px;">

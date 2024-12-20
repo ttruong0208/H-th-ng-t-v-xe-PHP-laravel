@@ -141,15 +141,20 @@
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
                 `);
-                clearInterval(intervalBookingBus);
+                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                    clearInterval(intervalBookingBus);
+                }
             } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
                 $('#btn_payment_cancel').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
                 `);
-                clearInterval(intervalBookingBus);
+                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                    clearInterval(intervalBookingBus);
+                }
             }
+
             fetch('{{ route('booking.update') }}', {
                     method: 'POST',
                     headers: {
@@ -165,10 +170,14 @@
                 .then(data => {
                     if (data.code == 200) {
                         localStorage.removeItem("countdownEndTime");
-                        clearInterval(intervalBookingBus);
+                        if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                            clearInterval(intervalBookingBus);
+                        }
                         if (isPaymentInBus) {
                             window.location.href = data.url;
-                            clearInterval(intervalBookingBus);
+                            if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                                clearInterval(intervalBookingBus);
+                            }
                             $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
                             $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
                         } else {
