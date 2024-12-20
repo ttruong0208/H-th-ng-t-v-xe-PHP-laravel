@@ -10,6 +10,7 @@
                         : session('outbound')['seatTicket']['totalFare'] ?? 0;
                 @endphp
                 {{-- {{ dd(session('outbound')) }} --}}
+                
                 <p @if (session()->has('return')) data-total-fare-return="{{ session('return')['seatTicket']['totalFare'] ?? 0 }}"
                         data-ticket-fare-return="{{ session('return')['seatTicket']['totalFare'] - (session('return')['seatTicket']['totalSurPickup'] ?? (session('return')['seatTicket']['totalSurDrop'] ?? 0)) }}" @endif
                     class="fw-bold fs-5 mb-0"
@@ -21,9 +22,10 @@
 
         <div class="d-flex flex-column gap-2 d-none" id="showTotalAmount">
             <div class="d-flex justify-content-between">
-                <div class="label color--darkness">Giá vé</div>
-                <div class="text-end">
+                <div class="label color--darkness text-giave-tt">Giá vé</div>
+                <div class="">
                     {{-- Giá tiền chuyến đi --}}
+                    <div class="label color--darkness text-giave-tt">Chi tiết giá vé chuyến đi</div>
                     @foreach (session('outbound')['seatTicket']['seatList'] as $key => $val)
                         <p class="mb-0 "><span class="badge text-bg-primary">Chuyến đi</span> {{ formatCurrency($val['fareSeat']) }} x 1 vé</p>
                     @endforeach
@@ -36,6 +38,7 @@
                         <span class="badge text-bg-warning">Phụ thu điểm trả</span>
                         <span id="totalSurDropOutBound">{{ formatCurrency(session('outbound')['seatTicket']['totalSurDrop'] ?? 0) }}</span>
                     </p>
+                    <div class="label color--darkness text-giave-tt mt-3">Chi tiết giá vé chuyến về</div>
                     {{-- Giá tiền chuyến về --}}
                     @if (!empty(session('return')))
                         @foreach (session('return')['seatTicket']['seatList'] as $key => $val)
@@ -47,12 +50,10 @@
                         <span class="badge text-bg-warning">Phụ thu điểm đón</span>
                         <span id="totalSurPickupReturn">{{ formatCurrency(session('return')['seatTicket']['totalSurPickup'] ?? 0) }}</span>
                     </p>
-
                     <p class="mb-0 return-surcharge {{ !isset(session('return')['seatTicket']['totalSurDrop']) ? 'd-none' : '' }}">
                         <span class="badge text-bg-warning"> Phụ thu điểm trả</span>
                         <span id="totalSurDropReturn">{{ formatCurrency(session('return')['seatTicket']['totalSurDrop'] ?? 0) }}</span>
                     </p>
-
                 </div>
             </div>
         </div>

@@ -6,6 +6,6 @@
         <img src="{{ asset('images/zalo-img-sbay.jpg') }}" alt="zalo">
     </a>   
     <a href="https://sbaygroup.net/cskh" target="_blank">
-        <i class="fa-solid fa-headphones-simple"></i>
+        <span>CSKH</span>
     </a>   
 </div>

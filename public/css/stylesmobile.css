@@ -259,6 +259,16 @@
 }
 
 @media (max-width: 768px) {
+    .a-chinhsach{
+        display: none;
+    }
+    .a-menu-group-item{
+        margin: 0px 3px;
+    }
+
+    .content-button-nav{
+        font-size: 13px;
+    }
 
     .cta-button {
         display: block;

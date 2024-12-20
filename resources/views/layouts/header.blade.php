@@ -13,7 +13,7 @@
                 <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1>
             </div>
         </div>
-        <ul class="right-header nav">
+        <ul class="right-header">
             @guest
                 <li class="menu-group-item">
                     <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
@@ -25,6 +25,9 @@
                         </div>
                         <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none">
                             <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Du lịch</a>
+                        </div>
+                        <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none a-chinhsach">
+                            <a target="_blank" href="https://sbay.com.vn/tin-tuc/chinh-sach-hop-tac-dai-ly-doi-tac/chuong-trinh-hop-tac-dai-ly-ve-may-bay-sbay-viet-nam-n4136" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Chính sách hợp tác</a>
                         </div>
                     @endif
                     <div class="Navbar2__ButtonHotline-sa2air-8 button-nav a-menu-group-item">
@@ -74,7 +77,7 @@
     </div>
 </header>
 <!-- Modal Login/Register -->
-<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+<div class="modal fade div-show-home" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
