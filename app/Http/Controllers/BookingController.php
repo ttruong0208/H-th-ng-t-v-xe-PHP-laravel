@@ -474,10 +474,14 @@ class BookingController extends Controller
                     ]
                 );
             }
+            
+            // Đặt thời gian tồn tại của session là 10 phút
+            $expirationTime = now()->addMinutes(10);
             session([
                 'order_code' => $order_code,
                 'order_price' => $order_price,
                 'info_booking' => $data_booking,
+                'expires_at' => $expirationTime,
                 // 'data_booking' => $data_booking['data'],
             ]);
 

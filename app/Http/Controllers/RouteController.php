@@ -133,6 +133,7 @@ class RouteController extends Controller
             'dateFrom' => $dateFrom,
         ]);
 
+        $this->checkSessionData();
         return view("bus.bus_search", [
             "fromtoPlace" => $request->query('q', null) ?? "",
             "list_routes" => $list_routes ?? [],
@@ -147,6 +148,19 @@ class RouteController extends Controller
             "list_areass" => $all_area['bus'] ?? [],
         ]);
     }
+
+    //  kiểm tra session hết hạn
+    public function checkSessionData()
+    {
+        // dd(session()->all());
+        $expiresAt = session('expires_at');
+        if ($expiresAt && Carbon::parse($expiresAt)->lt(now())) {
+            session()->forget(['info_booking', 'expires_at', 'order_code', 'order_price']);
+            return response()->json(['message' => 'Phiên làm việc đã hết hạn']);
+        }
+        return response()->json(['data' => session('data')]);
+    }
+
 
     public function busInfo($companyId, $type, Request $request)
     {
