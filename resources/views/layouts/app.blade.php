@@ -28,8 +28,8 @@
     <meta content="website" property="og:type">
     <meta content="{{ csrf_token() }}" name="csrf-token">
     <link href="https://sbaygroup.com/" rel="canonical" />
-    <link href="{{ asset('css/styles.css') }}?v=1.0.1" rel="stylesheet">
-    <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset('css/styles.css') }}?v=1.0.2" rel="stylesheet">
+    <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.2" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}?v=1.0.1" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">

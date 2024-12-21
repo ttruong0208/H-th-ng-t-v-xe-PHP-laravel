@@ -300,6 +300,7 @@
 }
 
 @media (max-width: 1040px) {
+
     .wrap-filter {
         display: flex;
         justify-content: space-between;
@@ -308,6 +309,15 @@
         margin-top: 20px;
         flex-wrap: wrap;
         flex-direction: column;
+    }
+
+    #plane_template .wrap-filter{
+        margin-top: -2px;
+    }
+
+    #plane_template .container{
+        padding-right: 13px;
+        padding-left: 13px;
     }
 
     .coupon-container {
@@ -1010,6 +1020,12 @@
     }
 }
 
+@media (max-width: 580px) {
+    #plane_template .wrap-filter {
+        margin-top: -10px;
+    }
+}
+
 @media (max-width: 600px) {
     .a-gioithieu-none{
         display: none;
@@ -1088,6 +1104,10 @@
 }
 
 @media (max-width: 768px) {
+    #plane_template .container{
+        padding-right: 10px;
+        padding-left: 10px;
+    }
     .footer {
         padding-top: 20px;
         padding-bottom: 20px;
@@ -1130,6 +1150,14 @@
     }
 }
 
+@media (max-width: 500px) {
+    #plane_template .container{
+        padding-right: 6px !important;
+        padding-left: 6px !important;
+        padding-top: 0px !important;
+    }
+}
+
 @media (max-width: 1045px) {
    
     .slider-handle {
@@ -1164,9 +1192,17 @@
 
 }
 
-@media (max-width: 1150px) {
+@media (min-width: 992px) {
     #plane_template .container{
         width: 100%;
+        max-width: 1056px !important;
+    }
+}
+
+@media (min-width: 768px) {
+    #plane_template .container{
+        width: 100%;
+        max-width: 1056px !important;
     }
 }
 

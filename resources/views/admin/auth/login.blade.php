@@ -22,7 +22,7 @@
             <div class="card">
                 <div class="card-body text-center">
                     <div class="mb-4 d-flex justify-content-center align-items-center overflow-hidden">
-                        <img class="brand" src="/images/bootstraper-logo.png" alt="bootstraper logo" style="margin-top: -1px">
+                        <img src="https://sbaygroup.com/images/logosbaytravel.png" alt="logo">
                     </div>
                     <h6 class="mb-4 text-muted">Đăng nhập vào tài khoản của bạn</h6>
                     <form action="{{ route('admin.doLogin') }}" method="post">
