@@ -1434,6 +1434,25 @@ a {
     color: #fff !important;
 }
 
+.back-home{
+    padding: 0px 0px 0px 15px;
+}
+
+.back-home a{
+    color: #f37539;
+    font-weight: 900;
+}
+
+.back-home i{
+    padding-right: 5px;
+}
+
+.sbay-widget-search h3{
+    margin-top: 7px;
+    padding-bottom: 11px;
+    padding-left: 15px;
+}
+
 @keyframes rotator {
     0% {
         transform: rotate(0deg);
