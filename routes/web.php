@@ -96,7 +96,7 @@ Route::prefix('/route-search')->group(function () {
     Route::get('/xe-khach',  [RouteController::class, 'busRouteSearch'])->name('route.search.bus');
     Route::get('/tau-hoa', [RouteController::class, 'trainRouteSearch'])->name('route.search.train');
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
-    Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
+    Route::get('/may-bay', [RouteController::class, 'planeTest'])->name('route.search.plane');
 });
 Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'])->name('bus.list.search');
 
