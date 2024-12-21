@@ -323,15 +323,14 @@
             sidebar.classList.toggle("active-filter");
         }
 
-        // $(document).on({
-        //     ajaxStart: function() {
-        //         $('#modal_loading').css('display', 'flex').addClass('is-visible'); // Hiển thị và thêm class
-        //     },
-        //     ajaxStop: function() {
-        //         $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
-        //     }
-        // });
-
+        $(document).on({
+            ajaxStart: function() {
+                $('#modal_loading').css('display', 'flex').addClass('is-visible'); // Hiển thị và thêm class
+            },
+            ajaxStop: function() {
+                $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
+            }
+        });
         $(document).ready(function() {
             var api = $(".sss").peShiner({
                 api: true,
