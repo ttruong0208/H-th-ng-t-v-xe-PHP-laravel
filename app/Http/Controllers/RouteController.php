@@ -537,15 +537,9 @@ class RouteController extends Controller
         ]);
     }
 
-    public function planeTest()
+    public function planeResultSearch()
     {
-        $content = view("plane.plane_result", [
-            "list_areas" => [],
-            "person_type_list" =>  [],
-            'list_routes_train' => [],
-            'list_areas_train' => [],
-            'params' => (object)([]),
-        ])->render();
+        $content = view("plane.plane_result")->render();
 
         return response($content)
             ->header('Access-Control-Allow-Origin', '*')
@@ -556,13 +550,18 @@ class RouteController extends Controller
     // TRAIN
     public function planeRouteSearch()
     {
-        return view("plane.plane_template", [
+        $content =  view("plane.plane_template", [
             "list_areas" => [],
             "person_type_list" =>  [],
             'list_routes_train' => [],
             'list_areas_train' => [],
             'params' => (object)([]),
         ]);
+
+        return response($content)
+            ->header('Access-Control-Allow-Origin', '*')
+            ->header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
     }
 
     public function getSeatMap(Request $request)
