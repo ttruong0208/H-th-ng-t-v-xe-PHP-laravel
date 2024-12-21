@@ -537,6 +537,22 @@ class RouteController extends Controller
         ]);
     }
 
+    public function planeTest()
+    {
+        $content = view("plane.plane_result", [
+            "list_areas" => [],
+            "person_type_list" =>  [],
+            'list_routes_train' => [],
+            'list_areas_train' => [],
+            'params' => (object)([]),
+        ])->render();
+
+        return response($content)
+            ->header('Access-Control-Allow-Origin', '*')
+            ->header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    }
+
     // TRAIN
     public function planeRouteSearch()
     {
