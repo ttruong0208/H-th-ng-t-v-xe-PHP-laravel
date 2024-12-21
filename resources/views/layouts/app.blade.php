@@ -26,7 +26,7 @@
     <meta content="https://sbaygroup.com/" property="og:url">
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" property="og:image">
     <meta content="website" property="og:type">
-    <meta content="{{ csrf_token() }}" name="csrf-token">
+
     <link href="https://sbaygroup.com/" rel="canonical" />
     <link href="{{ asset('css/styles.css') }}?v=1.0.1" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.1" rel="stylesheet">
@@ -34,7 +34,7 @@
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
-    <meta content="{{ csrf_token() }}" name="csrf-token">
+    <link content="{{ csrf_token() }}" name="csrf-token">
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
     <meta
