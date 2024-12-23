@@ -28,7 +28,7 @@
     <meta content="website" property="og:type">
 
     <link href="https://sbaygroup.com/" rel="canonical" />
-    <link href="{{ asset('css/styles.css') }}?v=1.0.3" rel="stylesheet">
+    <link href="{{ asset('css/styles.css') }}?v=1.0.3.5" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.3" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}?v=1.0.1" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
