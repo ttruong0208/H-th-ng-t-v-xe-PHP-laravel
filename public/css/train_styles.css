@@ -268,7 +268,7 @@
 }
 
 .fare-l {
-    font-size: 21px;
+    font-size: 18px;
     color: rgb(36, 116, 229);
     -webkit-box-align: baseline;
     align-items: baseline;
@@ -1268,16 +1268,19 @@
     transition: .5s all;
 }
 
-.total-amount-train .left-total-amount-train span {
-    font-size: 15px;
+.total-amount-train .wrap-total-amount-train {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 14px;
+    padding-right: 8px;
 }
 
 .total-amount-train .right-total-amount-train {
     scroll-behavior: smooth;
     display: flex;
     justify-content: space-between;
-    margin-top: 12px;
-    font-size: 17px;
+    font-size: 15px;
 }
 
 .total-amount-train .right-total-amount-train button {
@@ -1294,7 +1297,6 @@
     display: inline;
     color: rgb(0, 96, 196);
     font-weight: bold;
-    margin-right: 8px;
 }
 
 .left-total-amount-train .left-seat-train {

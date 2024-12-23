@@ -31,7 +31,7 @@
                                 <div class="border-coupon-train ">
                                     <div class="flex-coupon-train">
                                         <div class="count text-center">
-                                            <div class="">{{ $carriage['carriage_number'] }}</div>
+                                            <div class="">{{ $carriage['carriage_name_app'] }}</div>
                                         </div>
                                         <div class="text-coupon-train">
                                             <div class="coupon-exp-train">
@@ -66,7 +66,9 @@
     <div class="left-total-amount-train">
         <div class="right-total-amount-train w-100 d-none">
             <div class="selected-seats"> Ghế: <span class="left-seat-train"></span></div>
-            <div class="text-total-amout"> <span> Tổng cộng: </span><span class="right-total-train">0đ</span>
+            <div class="wrap-total-amount-train">
+                <div class="text-total-discount d-none"> <span> Giảm giá: </span> <span class="ps-1 right-total-discount-train">-0đ</span></div>
+                <div class="text-total-amount"> <span> Tổng cộng:</span> <span class="right-total-train">0đ</span></div>
             </div>
         </div>
         <div>

@@ -474,7 +474,7 @@ class BookingController extends Controller
                     ]
                 );
             }
-            
+
             // Đặt thời gian tồn tại của session là 10 phút
             $expirationTime = now()->addMinutes(10);
             session([
@@ -928,7 +928,6 @@ class BookingController extends Controller
     public function storeTrain(Request $request)
     {
         $data_booking = $request->all();
-        // dd($data_booking);
         //remove session booking information
         session()->forget("seat_info");
         if (empty($data_booking)) {
