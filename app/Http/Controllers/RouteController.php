@@ -133,6 +133,7 @@ class RouteController extends Controller
             'dateFrom' => $dateFrom,
         ]);
 
+        $this->checkSessionData();
         return view("bus.bus_search", [
             "fromtoPlace" => $request->query('q', null) ?? "",
             "list_routes" => $list_routes ?? [],
@@ -147,6 +148,19 @@ class RouteController extends Controller
             "list_areass" => $all_area['bus'] ?? [],
         ]);
     }
+
+    //  kiểm tra session hết hạn
+    public function checkSessionData()
+    {
+        // dd(session()->all());
+        $expiresAt = session('expires_at');
+        if ($expiresAt && Carbon::parse($expiresAt)->lt(now())) {
+            session()->forget(['info_booking', 'expires_at', 'order_code', 'order_price']);
+            return response()->json(['message' => 'Phiên làm việc đã hết hạn']);
+        }
+        return response()->json(['data' => session('data')]);
+    }
+
 
     public function busInfo($companyId, $type, Request $request)
     {
@@ -523,16 +537,31 @@ class RouteController extends Controller
         ]);
     }
 
+    public function planeResultSearch()
+    {
+        $content = view("plane.plane_result")->render();
+
+        return response($content)
+            ->header('Access-Control-Allow-Origin', '*')
+            ->header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    }
+
     // TRAIN
     public function planeRouteSearch()
     {
-        return view("plane.plane_template", [
+        $content =  view("plane.plane_template", [
             "list_areas" => [],
             "person_type_list" =>  [],
             'list_routes_train' => [],
             'list_areas_train' => [],
             'params' => (object)([]),
         ]);
+
+        return response($content)
+            ->header('Access-Control-Allow-Origin', '*')
+            ->header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
     }
 
     public function getSeatMap(Request $request)

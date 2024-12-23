@@ -14,8 +14,11 @@
         <div class="container-airlinetickets position-absolute top-50 start-50 translate-middle shadow">
             @include('components.search_component', [
                 'params' => [],
-                'key' => 1,
+                'key' => 2,
             ])
+            <div class="wrap-filter my-top1">
+                <div class="sbay-widget-search"></div>
+            </div>
         </div>
         <div class="img-slide">
             <img alt="slide" src="{{ asset('storage/images/banner/' . optional($banner_current)->slide_path) }}">
@@ -106,6 +109,18 @@
     @include('components._modal_warning')
 @endsection
 @push('page-scripts')
+    <script type="text/javascript">
+        var sbay_result_url = 'https://sbaygroup.com/route-search/may-bay?Request=';
+        var sbay_domain_connect = window.location.hostname;
+        (function() {
+            var sbay_script_document = document.createElement("script");
+            sbay_script_document.type = "text/javascript";
+            sbay_script_document.async = true;
+            sbay_script_document.src = "https://flight.sbaygroup.com/widget-search-flight.js";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(sbay_script_document, s);
+        })();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
     <script>

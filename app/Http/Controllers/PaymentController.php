@@ -74,20 +74,19 @@ class PaymentController extends Controller
     {
         // Xóa session liên quan đến train_booking
         session()->forget('train_booking');
-    
+
         // Kiểm tra order_code trong bảng booking trước
-        $infoBooking = Booking::where('order_code', $order_code)->first();
-    
+        $infoBooking = Booking::where('order_code', $order_code)->get();
         // Nếu không tìm thấy trong bảng booking, kiểm tra trong bảng booking_train
-        if (!$infoBooking) {
-            $infoBooking = BookingTrain::where('order_code', $order_code)->first();
+        if (count($infoBooking) == 0) {
+            $infoBooking = BookingTrain::where('order_code', $order_code)->get();
         }
-    
+
         // Kiểm tra nếu vẫn không tìm thấy, trả về view với thông báo lỗi
         if (!$infoBooking) {
             return view('payment.payment-result', ['infoBooking' => null, 'error' => 'Order code not found.']);
         }
-    
+
         // Nếu tìm thấy, trả về view với dữ liệu
         return view('payment.payment-result', compact('infoBooking'));
     }

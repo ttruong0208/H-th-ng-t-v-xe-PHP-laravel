@@ -17,6 +17,7 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
+                        <input name="pickup_year" type="hidden" value="{{ formatDateTime($segments['pickup_date'], 'Y/m/d') }}">
                         <form accept-charset="UTF-8" action="{{ route('booking.train.store') }}" id="bookingForm" method="POST">
                             <!-- Thông tin người đi -->
                             <h1 class="fw-bold fs-5 mb-3">Thông tin người đi</h1>
@@ -71,9 +72,10 @@
                                             </div>
                                             {{-- CCCD/CMND --}}
                                             <div class="form-input mb-3">
-                                                <label class="form-label" for="identification-{{ $seatId }}">CMND/CCCD <span class="text-danger">*</span></label>
-                                                <input class="form-control" id="identification-{{ $seatId }}" name="passengers[{{ $i }}][identification]"
-                                                    placeholder="Nhập CMND/CCCD" required type="text">
+                                                <label class="form-label" for="identification-{{ $seatId }}">CMND/CCCD <span
+                                                        class="text-danger">{{ $seat['custommerType'] != 'CHD' ? '*' : '' }}</span></label>
+                                                <input {{ $seat['custommerType'] != 'CHD' ? 'required' : '' }} class="form-control" id="identification-{{ $seatId }}"
+                                                    name="passengers[{{ $i }}][identification]" placeholder="Nhập CMND/CCCD" value="" type="text">
                                                 <div class="error-message text-danger"></div>
                                             </div>
                                             <!-- Vị trí ghế ngồi -->
@@ -172,8 +174,7 @@
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
                             <button class="btn fw-bold rounded-3 w-100" id="submitButton"
-                                style="color: #fff; background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;"
-                                type="submit">
+                                style="color: #fff; background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;" type="submit">
                                 (<span class="text-danger" id="time_train_left">10:00</span>)
                                 <span>Thanh toán</span>
                             </button>
@@ -220,6 +221,12 @@
             }
         }
 
+        $('#totalAmount').on('click', function(e) {
+            e.preventDefault();
+            console.log(e);
+            $('#showTotalAmount').toggleClass('d-none');
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
             const toggleVisibility = (iconId, contentId) => {
                 const $toggleIcon = $(`#${iconId}`);
@@ -236,7 +243,6 @@
             };
 
             // Khởi chạy hàm toggle cho các phần tử với ID phù hợp
-            toggleVisibility('totalAmount', 'showTotalAmount');
             toggleVisibility('totalAmountModal', 'showTotalAmountModal');
 
             const setupOffcanvasOrModal = (triggerId, targetId, isModal = false) => {
@@ -295,23 +301,25 @@
 
             // Kiểm tra năm sinh chung
             $.validator.addMethod("validateBirthYear", function(value) {
-                let currentYear = new Date().getFullYear();
+                const currentDate = $('input[name=pickup_year]').val() ?? new Date();
                 const parts = value.split('/');
                 if (parts.length !== 3) return false; // Không đúng định dạng
-                const birthYear = parseInt(parts[2], 10);
-                if (isNaN(birthYear) || birthYear >= currentYear || birthYear <= 1900) {
+                const birthDate = new Date(parts[2], parts[1] - 1, parts[0]); // Tạo đối tượng Date từ input
+                if (isNaN(birthDate) || birthDate >= currentDate || birthDate.getFullYear() <= 1900) {
                     return false;
                 }
                 return true;
             }, "Năm sinh không hợp lệ. Vui lòng nhập đúng năm.");
 
+
             // Kiểm tra năm sinh trẻ em (< 10 tuổi)
             $.validator.addMethod("validateBirthYearChildren", function(value) {
-                let currentYear = new Date().getFullYear();
+                const currentDate = $('input[name=pickup_year]').val() ?? new Date();
                 const parts = value.split('/');
                 if (parts.length !== 3) return false; // Không đúng định dạng
-                const birthYear = parseInt(parts[2], 10);
-                if (isNaN(birthYear) || birthYear < currentYear - 10 || birthYear >= currentYear) {
+                const birthDate = new Date(parts[2], parts[1] - 1, parts[0]); // Tạo đối tượng Date từ input
+                const age = Math.floor((currentDate - birthDate) / (365.25 * 24 * 60 * 60 * 1000)); // Tính tuổi chính xác
+                if (isNaN(birthDate) || age >= 10 || birthDate >= currentDate) {
                     return false;
                 }
                 return true;
@@ -319,11 +327,12 @@
 
             // Kiểm tra năm sinh người lớn (10 - 59 tuổi)
             $.validator.addMethod("validateBirthYearAdult", function(value) {
-                let currentYear = new Date().getFullYear();
+                const currentDate = new Date($('input[name=pickup_year]').val()) ?? new Date();
                 const parts = value.split('/');
-                if (parts.length !== 3) return false;
-                const birthYear = parseInt(parts[2], 10);
-                if (isNaN(birthYear) || birthYear > currentYear - 10 || birthYear < currentYear - 59) {
+                if (parts.length !== 3) return false; // Không đúng định dạng
+                const birthDate = new Date(parts[2], parts[1] - 1, parts[0]); // Tạo đối tượng Date từ input
+                const age = Math.floor((currentDate - birthDate) / (365.25 * 24 * 60 * 60 * 1000)); // Tính tuổi chính xác
+                if (isNaN(birthDate) || age < 10 || age > 59) {
                     return false;
                 }
                 return true;
@@ -331,11 +340,12 @@
 
             // Kiểm tra năm sinh người già (>= 60 tuổi)
             $.validator.addMethod("validateBirthYearSenior", function(value) {
-                let currentYear = new Date().getFullYear();
+                const currentDate = $('input[name=pickup_year]').val() ?? new Date();
                 const parts = value.split('/');
                 if (parts.length !== 3) return false; // Không đúng định dạng
-                const birthYear = parseInt(parts[2], 10);
-                if (isNaN(birthYear) || birthYear > currentYear - 60 || birthYear > currentYear) {
+                const birthDate = new Date(parts[2], parts[1] - 1, parts[0]); // Tạo đối tượng Date từ input
+                const age = Math.floor((currentDate - birthDate) / (365.25 * 24 * 60 * 60 * 1000)); // Tính tuổi chính xác
+                if (isNaN(birthDate) || age < 60 || birthDate >= currentDate) {
                     return false;
                 }
                 return true;
@@ -366,24 +376,36 @@
                         required: true,
                         validateBirthYearSenior: true,
                     };
+                    mess['passengers[' + i + '][identification]'] = {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    };
                 } else if (custommerType == "ADT") {
                     mess['passengers[' + i + '][birthday]'] = {
                         required: true,
                         validateBirthYearAdult: true,
                     };
+                    mess['passengers[' + i + '][identification]'] = {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    };
+
                 } else {
                     mess['passengers[' + i + '][birthday]'] = {
                         required: true,
                         validateBirthYear: true
                     };
+                    mess['passengers[' + i + '][identification]'] = {
+                        required: true,
+                        digits: true,
+                        minlength: 9,
+                        maxlength: 12
+                    };
                 }
-                mess['passengers[' + i + '][identification]'] = {
-                    required: true,
-                    digits: true,
-                    minlength: 9,
-                    maxlength: 12
-                };
-
             });
 
             passengerCount.forEach(function(custommerType, i) {
@@ -432,12 +454,6 @@
                     customer_email: {
                         required: true,
                         email: true
-                    },
-                    customer_CCCD: {
-                        required: true,
-                        digits: true,
-                        minlength: 9,
-                        maxlength: 12
                     },
                     ...mess
                 },

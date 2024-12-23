@@ -60,7 +60,14 @@
                             <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.ticket') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
                                     height="16" alt="">
-                                <span class="ms-2 fw-medium" style="font-size: 14px;">Đơn hàng của tôi</span>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Vé xe khách của tôi</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.ticket.train') }}">
+                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
+                                    height="16" alt="">
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Vé tàu của tôi</span>
                             </a>
                         </li>
                         <li class="mb-2">

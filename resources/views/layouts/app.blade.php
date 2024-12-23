@@ -26,7 +26,7 @@
     <meta content="https://sbaygroup.com/" property="og:url">
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" property="og:image">
     <meta content="website" property="og:type">
-    <meta content="{{ csrf_token() }}" name="csrf-token">
+
     <link href="https://sbaygroup.com/" rel="canonical" />
     <link href="{{ asset('css/styles.css') }}?v=1.0.3" rel="stylesheet">
     <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.3" rel="stylesheet">
@@ -34,7 +34,7 @@
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
-    <meta content="{{ csrf_token() }}" name="csrf-token">
+    <link content="{{ csrf_token() }}" name="csrf-token">
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
     <meta
@@ -141,15 +141,20 @@
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
                 `);
-                clearInterval(intervalBookingBus);
+                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                    clearInterval(intervalBookingBus);
+                }
             } else if (status == '{{ config('apps.common.status_booking.cancel') }}') {
                 $('#btn_payment_cancel').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
                 </svg>
                 `);
-                clearInterval(intervalBookingBus);
+                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                    clearInterval(intervalBookingBus);
+                }
             }
+
             fetch('{{ route('booking.update') }}', {
                     method: 'POST',
                     headers: {
@@ -165,10 +170,14 @@
                 .then(data => {
                     if (data.code == 200) {
                         localStorage.removeItem("countdownEndTime");
-                        clearInterval(intervalBookingBus);
+                        if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                            clearInterval(intervalBookingBus);
+                        }
                         if (isPaymentInBus) {
                             window.location.href = data.url;
-                            clearInterval(intervalBookingBus);
+                            if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                                clearInterval(intervalBookingBus);
+                            }
                             $('#btn_payment_pending').attr('disabled', false).text('Đã thanh toán');
                             $('#btn_payment_cancel').attr('disabled', false).text('Hủy thanh toán');
                         } else {

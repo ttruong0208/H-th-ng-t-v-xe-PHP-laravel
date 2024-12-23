@@ -65,6 +65,10 @@ const busToDropdownList = document.getElementById("dropdown_list_bus_to");
 setupBusInput(busTo, busToInput, busToDropdownMenu, busToDropdownList);
 
 // Custom Select slim
+let initParams = new URLSearchParams(window.location.search);
+let initBusFrom = initParams.get("bus_from") ? parseInt(initParams.get("bus_from")) : 24;
+let initBusTo = initParams.get("bus_to") ? parseInt(initParams.get("bus_to")) : 29;
+
 var bus_select_from = new SlimSelect({
     select: ".bus_from_input",
     settings: {
@@ -79,6 +83,7 @@ var bus_select_from = new SlimSelect({
         },
     },
 });
+bus_select_from.setSelected(initBusFrom);
 
 var bus_select_to = new SlimSelect({
     select: ".bus_to_input",
@@ -91,6 +96,7 @@ var bus_select_to = new SlimSelect({
         },
     },
 });
+bus_select_to.setSelected(initBusTo);
 
 var train_select_to = new SlimSelect({
     select: ".train_to_input",

@@ -84,7 +84,7 @@ Route::prefix('/admin')->group(function () {
 });
 
 Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
-// Route::get('/index', [RouteController::class, 'index'])->name('home.index');
+Route::get('/index', [RouteController::class, 'index'])->name('home.index');
 
 Route::get('bai-viet/{slug}', [BlogControllers::class, 'show'])->name('blog.content');
 
@@ -96,55 +96,16 @@ Route::prefix('/route-search')->group(function () {
     Route::get('/xe-khach',  [RouteController::class, 'busRouteSearch'])->name('route.search.bus');
     Route::get('/tau-hoa', [RouteController::class, 'trainRouteSearch'])->name('route.search.train');
     Route::post('/sort-tau-hoa', [RouteController::class, 'trainRouteSort'])->name('route.sort.train');
-    Route::get('/may-bay', [RouteController::class, 'planeRouteSearch'])->name('route.search.plane');
+    Route::get('/may-bay', [RouteController::class, 'planeResultSearch'])->name('route.search.plane');
 });
 Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'])->name('bus.list.search');
-
-// Proxy cho file script
-Route::get('/proxy-script', function () {
-    $scriptUrl = 'https://flight.sbaygroup.com/widget-search-flight.js';
-
-    try {
-        $response = Http::get($scriptUrl);
-        // Thay thế nội dung URL trong script
-        $content = str_replace(
-            'https://flight.sbaygroup.com',
-            '/proxy-url?url=https://flight.sbaygroup.com',
-            $response->body()
-        );
-
-        return response($content, $response->status())
-            ->header('Content-Type', 'application/javascript');
-    } catch (\Exception $e) {
-        return response("Error fetching script: " . $e->getMessage(), 500);
-    }
-});
-
-// Proxy để gọi các URL khác
-Route::get('/proxy-url', function (Request $request) {
-    $targetUrl = $request->query('url');
-
-    if (!$targetUrl) {
-        return response("Missing URL parameter.", 400);
-    }
-
-    $cacheKey = 'proxy_url_' . md5($targetUrl);
-    return Cache::remember($cacheKey, now()->addMinutes(30), function () use ($targetUrl) {
-        try {
-            $response = Http::get($targetUrl);
-            return response($response->body(), $response->status())
-                ->header('Content-Type', $response->header('Content-Type', 'application/json'));
-        } catch (\Exception $e) {
-            return response("Error fetching URL: " . $e->getMessage(), 500);
-        }
-    });
-});
 
 Route::match(['get', 'post'], '/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/train/release-seat',  [BookingController::class, 'unlockSeat']);
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
 Route::post('/bookingconfirmation/ve-xe-khach/return-route ',  [BookingController::class,'setDataSeat']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
+Route::get('/booking/refund-mechanism/{order_code}',  [BookingController::class, 'getMechanismRefund'])->name('booking.refund.mechanism');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
 Route::post('/booking-payment/ve-tau',  [BookingController::class, 'storeTrain'])->name('booking.train.store');
 Route::post('/update-booking/ve-tau', [BookingController::class, 'updateBookingTrainStatus'])->name('booking.train.update');
@@ -164,6 +125,7 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/thong-tin', [InfoController::class, 'index'])->name('auth.info');
     Route::get('/thanh-vien', [InfoController::class, 'membership'])->name('auth.membership');
     Route::get('/ve-cua-toi', [InfoController::class, 'getBookingInfo'])->name('auth.ticket');
+    Route::get('/ve-tau-cua-toi', [InfoController::class, 'getBookingTrainInfo'])->name('auth.ticket.train');
     Route::get('/uu-dai', [InfoController::class, 'reward'])->name('auth.reward');
     Route::get('/the-cua-toi', [InfoController::class, 'card'])->name('auth.card');
     Route::get('/nhan-xet', [InfoController::class, 'review'])->name('auth.review');

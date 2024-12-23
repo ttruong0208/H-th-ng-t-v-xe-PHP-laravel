@@ -92,6 +92,42 @@ class InfoController extends Controller
             return $th;
         };
     }
+
+    public function getBookingTrainInfo()
+    {
+        try {
+            if(auth()->check()){
+                $results = [];
+
+                $user = User::find(Auth::id());
+                // dd($user->bookingsTrain);
+                foreach ($user->bookingsTrain as $booking) {
+                    // Post api
+                    $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+                    $uniqueToken = Str::uuid();
+                    $client = new Client();
+                    $response = $client->get( $this->main_url.'/v3/booking?code='. $booking->booking_code, [
+                        'headers' => [
+                            'Postman-Token' => (string) $uniqueToken,
+                            'cache-control' => 'no-cache',
+                            'Authorization' => 'Bearer ' .  $token,
+                        ]
+                    ]);
+                    $responseBody = json_decode($response->getBody(), true);
+                    // array_push($results, $responseBody['data'][0]); 
+                    if (isset($responseBody['data']) && !empty($responseBody['data']) && isset($responseBody['data'][0])) {
+                        array_push($results, $responseBody['data'][0]); 
+                    }
+                }
+                // dd($results);
+                return view('account.ticket_train', ['arrayData' => $user->bookingsTrain]);
+            } else {
+                return redirect()->route('/')->withErrors(['error' => 'Vui lòng đăng nhập tài khoản']);
+            }
+        } catch (\Throwable $th) {
+            return $th;
+        };
+    }
     public function reward()
     {
         return view('account.reward');
