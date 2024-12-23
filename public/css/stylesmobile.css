@@ -1141,6 +1141,12 @@
 }
 
 @media (max-width: 850px) {
+    #plane_template{
+        position: relative;
+    }
+    .bg-planewidget img{
+        display: none;
+    }
     #plane_template .container{
         width: 100%;
     }
