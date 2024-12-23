@@ -7,15 +7,18 @@
     <link href="{{ asset('css/home-style.css') }}" rel="stylesheet">
 @endsection
 @section('content')
-    <div id="plane_template">
-        <div class="container-airlinetickets">
-            @include('components.search_component', [
-                'params' => $params,
-                'key' => 2,
-            ])
-        </div>
-        <div class="wrap-filter my-top1">
-            <div class="sbay-widget-search"></div>
+    <div class="bg-planewidget">
+        <img alt="slide" src="/images/bg.png">
+        <div id="plane_template">
+            <div class="container-airlinetickets">
+                @include('components.search_component', [
+                    'params' => $params,
+                    'key' => 2,
+                ])
+            </div>
+            <div class="wrap-filter my-top1">
+                <div class="sbay-widget-search"></div>
+            </div>
         </div>
     </div>
 @endsection
