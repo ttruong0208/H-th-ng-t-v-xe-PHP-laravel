@@ -19,7 +19,7 @@
             <div class="wrap-filter my-top1">
                 <div class="sbay-widget-search">
                     <div class="plane-preload">
-                        <div class="spinner-border text-danger" role="status" style="width: 5rem; height: 5rem;">
+                        <div class="spinner-border text-danger" role="status" style="width: 3rem; height: 3rem;">
                             <span class="visually-hidden">Loading...</span>
                         </div>
                     </div>
@@ -30,6 +30,24 @@
 @endsection
 @push('page-scripts')
     <script type="text/javascript">
+        $(document).on({
+            ajaxStart: function() {
+                const button = $('.btn.btn-tim-ve');
+                // Thay thế nội dung nút bằng spinner và Loading...
+                button.html(`
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span class="visually-hidden">Loading...</span>
+        `).addClass('disabled').css('pointer-events', 'none'); // Vô hiệu hóa nút
+            },
+            ajaxStop: function() {
+                const button = $('.btn.btn-tim-ve');
+                // Khôi phục nội dung ban đầu của nút
+                button.html(`
+            <i class="fa fa-search" aria-hidden="true"></i> TÌM CHUYẾN BAY
+        `).removeClass('disabled').css('pointer-events', 'auto'); // Kích hoạt lại nút
+            }
+        });
+
         var sbay_result_url = 'https://sbaygroup.com/route-search/may-bay?Request=';
         var sbay_domain_connect = window.location.hostname;
         (function() {
