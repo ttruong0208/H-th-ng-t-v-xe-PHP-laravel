@@ -17,7 +17,13 @@
                 ])
             </div>
             <div class="wrap-filter my-top1">
-                <div class="sbay-widget-search"></div>
+                <div class="sbay-widget-search">
+                    <div class="plane-preload">
+                        <div class="spinner-border text-danger" role="status" style="width: 5rem; height: 5rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
