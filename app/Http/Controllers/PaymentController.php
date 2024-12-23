@@ -77,9 +77,8 @@ class PaymentController extends Controller
 
         // Kiểm tra order_code trong bảng booking trước
         $infoBooking = Booking::where('order_code', $order_code)->get();
-
         // Nếu không tìm thấy trong bảng booking, kiểm tra trong bảng booking_train
-        if (!$infoBooking) {
+        if (count($infoBooking) == 0) {
             $infoBooking = BookingTrain::where('order_code', $order_code)->get();
         }
 

@@ -795,7 +795,7 @@
                 }));
             });
 
-            const csrfToken = $('meta[name="csrf-token"]')
+            const csrfToken = $('link[name="csrf-token"]')
                 .attr('content');
             form.append($('<input>', {
                 type: 'hidden',
@@ -953,12 +953,17 @@
                                 if (response.error) {
                                     alert('Đã xảy ra lỗi: ' + response.error);
                                 } else {
+                                    console.log(response);
                                     // Get discount value & signature
                                     if (response && response.discount_calculation) {
                                         seatData.signature = response.discount_calculation.signature;
+                                        seatData.discount_pt = response.discount_calculation.discount_pt;
+                                        seatData.discount_tg = response.discount_calculation.discount_tg;
+                                        seatData.discount_name = response.discount_name;
                                         seatData.discountFare = (response.discount_calculation.train_fare != seatData.fareSeat) ? response
                                             .discount_calculation.train_fare : seatData.fareSeat;
                                     }
+
                                     // Update UI
                                     seatItem.addClass('seat-selected');
                                     localStorage.setItem('listSeatChoosed', JSON.stringify(listSeatChoosed));
@@ -1038,8 +1043,14 @@
                 .join(', '); // Nối các ghế bằng dấu ','
             // Tính tổng giá
             total = seatValues.reduce((sum, seat) => sum + seat.discountFare, 0);
-
+            totalDiscount = seatValues.reduce((sum, seat) => sum + seat.discount_tg + seat.discount_pt, 0);
             let totalStr = total.toLocaleString('vi-VN', {
+                style: 'decimal',
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            }) + 'đ';
+
+            let totalDiscountStr = totalDiscount.toLocaleString('vi-VN', {
                 style: 'decimal',
                 minimumFractionDigits: 3,
                 maximumFractionDigits: 3
@@ -1047,10 +1058,16 @@
 
             if (selectedSeats.length > 0) {
                 $('.right-total-amount-train').removeClass('d-none').addClass('d-flex');
+                // Show discount
+                if (totalDiscount > 0) {
+                    $('.text-total-discount').removeClass('d-none').addClass('d-flex');
+                    $('.right-total-discount-train').text(`-${totalDiscountStr}`);
+                }
                 $('.right-total-train').text(totalStr);
                 $('.left-seat-train').text(seatNumbers);
             } else {
                 $('.right-total-amount-train').addClass('d-none');
+                $('.text-total-discount').addClass('d-none');
             }
         }
 

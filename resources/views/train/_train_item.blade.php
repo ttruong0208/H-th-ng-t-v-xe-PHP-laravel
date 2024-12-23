@@ -1,16 +1,12 @@
-    <div id="item-train-{{ $key }}" data-pickup-date="{{ $route['pickup_date'] }}"
-        data-trip-id="{{ $route['trip_id'] }}" data-train-id="{{ $route['train_id'] }}"
-        data-physical-train-id="{{ $route['physical_train_id'] }}" data-segments="{{ json_encode($route['segments']) }}"
-        data-carriages="{{ json_encode($route['carriage_list']) }}"
-        data-train-name="{{ $route['departure_place'] . ' - ' . $route['arrival_place'] }}">
+    <div data-carriages="{{ json_encode($route['carriage_list']) }}" data-physical-train-id="{{ $route['physical_train_id'] }}" data-pickup-date="{{ $route['pickup_date'] }}"
+        data-segments="{{ json_encode($route['segments']) }}" data-train-id="{{ $route['train_id'] }}"
+        data-train-name="{{ $route['departure_place'] . ' - ' . $route['arrival_place'] }}" data-trip-id="{{ $route['trip_id'] }}" id="item-train-{{ $key }}">
         <div class="container-l">
             <div class="ticket-container-l">
                 <div class="ticket-body-l">
                     <div class="ticket-image-l">
-                        <div
-                            class="d-flex align-items-center justify-content-center border border-light rounded-circle">
-                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/logo_dsvn.svg"
-                                alt="logo_dsvn.svg">
+                        <div class="d-flex align-items-center justify-content-center border border-light rounded-circle">
+                            <img alt="logo_dsvn.svg" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/logo_dsvn.svg">
                         </div>
                         <div class="ticket-confirm-l">
                             <i class="fa-solid fa-ticket"></i>Xác nhận tức thì
@@ -20,27 +16,25 @@
                         <div class="ticket-bus-info-l">
                             <div class="train-name-l">{{ $route['company']['name'] }}
                                 <div class="action-l">
-                                    <button type="button" class="ant-btn btn-detail-l ant-btn-link-l"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#ticket-detail-collapse-{{ $key }}" role="button"
-                                        aria-expanded="false"
-                                        aria-controls="ticket-detail-collapse-{{ $key }}">
+                                    <button aria-controls="ticket-detail-collapse-{{ $key }}" aria-expanded="false" class="ant-btn btn-detail-l ant-btn-link-l"
+                                        data-bs-target="#ticket-detail-collapse-{{ $key }}" data-bs-toggle="collapse" role="button" type="button">
                                     </button>
 
                                 </div>
                             </div>
                             <div class="fare-info-l-train">
-                                <div class="fare-l">{{ formatCurrency($route['min_price']) }} -
-                                    {{ formatCurrency($route['max_price']) }}</div>
-
+                                <div class="fare-l">
+                                    {{ formatCurrency($route['min_price']) }} - {{ formatCurrency($route['max_price']) }}
+                                </div>
+                                <span class="discount-l text-decoration-line-through">
+                                    {{ formatCurrency($route['min_price_markup']) }} - {{ formatCurrency($route['max_price_markup']) }}
+                                </span>
                             </div>
                         </div>
                         <div class="from-to-l">
-                            <svg class="location-route-svg-l" xmlns="http://www.w3.org/2000/svg" width="14"
-                                height="74" viewBox="0 0 14 74">
-                                <path fill="none" stroke="#787878" stroke-linecap="round" stroke-width="2"
-                                    stroke-dasharray="0 7" d="M7 13.5v46"></path>
-                                <g fill="none" stroke="#484848" stroke-width="3">
+                            <svg class="location-route-svg-l" height="74" viewBox="0 0 14 74" width="14" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 13.5v46" fill="none" stroke-dasharray="0 7" stroke-linecap="round" stroke-width="2" stroke="#787878"></path>
+                                <g fill="none" stroke-width="3" stroke="#484848">
                                     <circle cx="7" cy="7" r="7" stroke="none"></circle>
                                     <circle cx="7" cy="7" r="5.5"></circle>
                                 </g>
@@ -55,13 +49,11 @@
                                 </div>
                                 <div>
                                     <div class="svg-location">
-                                        <svg class="location-route-svg-l2" xmlns="http://www.w3.org/2000/svg"
-                                            width="100" height="50" viewBox="0 0 90 54">
+                                        <svg class="location-route-svg-l2" height="50" viewBox="0 0 90 54" width="100" xmlns="http://www.w3.org/2000/svg">
 
-                                            <path fill="none" stroke="#787878" stroke-linecap="round"
-                                                stroke-width="3" stroke-dasharray="0 6" d="M8 37h80"></path>
+                                            <path d="M8 37h80" fill="none" stroke-dasharray="0 6" stroke-linecap="round" stroke-width="3" stroke="#787878"></path>
 
-                                            <g fill="none" stroke="#484848" stroke-width="3">
+                                            <g fill="none" stroke-width="3" stroke="#484848">
                                                 <circle cx="3" cy="37" r="7" stroke="none"></circle>
                                                 <circle cx="3" cy="37" r="5.5"></circle>
                                             </g>
@@ -93,28 +85,21 @@
                         <div class="container-action">
                             <div class="action-train">
                                 <div class="action-l" class="button-infor-train">
-                                    <button type="button"
-                                        style=" color: rgb(20, 138, 27);margin-top:10px;border: none; background-color: white;"
-                                        data-bs-toggle="collapse"
-                                        data-bs-target="#ticket-detail-collapse-{{ $key }}"
-                                        aria-expanded="false"
-                                        aria-controls="ticket-detail-collapse-{{ $key }}"
-                                        onclick="toggleCollapse(this)">
+                                    <button aria-controls="ticket-detail-collapse-{{ $key }}" aria-expanded="false"
+                                        data-bs-target="#ticket-detail-collapse-{{ $key }}" data-bs-toggle="collapse" onclick="toggleCollapse(this)"
+                                        style=" color: rgb(20, 138, 27);margin-top:10px;border: none; background-color: white;" type="button">
                                         <span>Thông tin chi tiết </span>
                                         <i aria-label="icon: caret-down" class="anticon anticon-caret-down">
-                                            <svg viewBox="0 0 1024 1024" focusable="false" data-icon="caret-down"
-                                                width="1em" height="1em" fill="currentColor" aria-hidden="true">
-                                                <path
-                                                    d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
+                                            <svg aria-hidden="true" data-icon="caret-down" fill="currentColor" focusable="false" height="1em" viewBox="0 0 1024 1024"
+                                                width="1em">
+                                                <path d="M840.4 300H183.6c-19.7 0-30.7 20.8-18.5 35l328.4 380.8c9.4 10.9 27.5 10.9 37 0L858.9 335c12.2-14.2 1.2-35-18.5-35z">
                                                 </path>
                                             </svg>
                                         </i>
                                     </button>
-                                    <button data-tracking-event="selected_route" type="button"
-                                        class="ant-btn btn-booking-l" data-bs-toggle="collapse"
-                                        data-bs-target="#ticket-step-collapse-{{ $key }}" role="button"
-                                        aria-expanded="false"
-                                        aria-controls="ticket-step-collapse-{{ $key }}" onclick="toggleCollapse(this)">
+                                    <button aria-controls="ticket-step-collapse-{{ $key }}" aria-expanded="false" class="ant-btn btn-booking-l"
+                                        data-bs-target="#ticket-step-collapse-{{ $key }}" data-bs-toggle="collapse" data-tracking-event="selected_route"
+                                        onclick="toggleCollapse(this)" role="button" type="button">
                                         <span class="text-chooseeTrip">Chọn chuyến</span>
                                     </button>
                                 </div>
@@ -151,9 +136,8 @@
                                 <div class="TrainGroupClassItem__Container-sc-1ucei7x-0 compartments">
                                     <div class="inner-container">
                                         <div>
-                                            <div
-                                                class="base__Caption02Highlight-sc-1tvbuqk-12 Numberofcompartments color--darkness">
-                                                Số khoang: {{ $carriage['carriage_number'] }}
+                                            <div class="base__Caption02Highlight-sc-1tvbuqk-12 Numberofcompartments color--darkness">
+                                                Số khoang: {{ $carriage['carriage_name_app'] }}
                                             </div>
                                             <div class="carriage-description">
                                                 {{ $carriage['carriage_description'] }}
@@ -161,8 +145,7 @@
                                         </div>
                                         <div class="bottom-container">
                                             <div class="Hstack">
-                                                <div
-                                                    class="base__Caption02-sc-1tvbuqk-33 priceToTrain color--vex-blue">
+                                                <div class="base__Caption02-sc-1tvbuqk-33 priceToTrain color--vex-blue">
                                                     {{ $carriage['min_price'] }}đ
                                                 </div>
                                             </div>
@@ -181,31 +164,23 @@
                 </div>
             </div>
 
-            <div class="collapse ticket-step-collapse" id="ticket-step-collapse-{{ $key }}"
-                data-bs-parent="#item-bus-{{ $key }}">
-                @include('train._train_stepChooseSeat', [
-                    $key,
-                    'segments' => $route['segments'][0],
-                    'carriage_list' => $route['carriage_list'] ?? [],
-                ])
+            <div class="collapse ticket-step-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-step-collapse-{{ $key }}">
+                @include('train._train_stepChooseSeat', [$key, 'segments' => $route['segments'][0], 'carriage_list' => $route['carriage_list'] ?? []])
             </div>
 
-            <div class="collapse ticket-detail-collapse" id="ticket-detail-collapse-{{ $key }}"
-                data-bs-parent="#item-bus-{{ $key }}">
+            <div class="collapse ticket-detail-collapse" data-bs-parent="#item-bus-{{ $key }}" id="ticket-detail-collapse-{{ $key }}">
                 <hr>
                 <div class="container ticket-detail-container ps-3 pe-3">
                     <ul class="nav-items nav nav-pills mb-1 pills-ticket-tab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="coupon-tab-{{ $key }}" data-bs-toggle="pill"
-                                data-bs-target="#coupon-{{ $key }}" type="button" role="tab"
-                                aria-controls="coupon-{{ $key }}" aria-selected="true">
+                            <button aria-controls="coupon-{{ $key }}" aria-selected="true" class="nav-link active" data-bs-target="#coupon-{{ $key }}"
+                                data-bs-toggle="pill" id="coupon-tab-{{ $key }}" role="tab" type="button">
                                 Các loại ghế ({{ $list_routes_train[$key]['total_carriage'] }})
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="pickup-tab-{{ $key }}" data-bs-toggle="pill"
-                                data-bs-target="#pickup-{{ $key }}" type="button" role="tab"
-                                aria-controls="pickup-{{ $key }}" aria-selected="false">Tiện ích (6)
+                            <button aria-controls="pickup-{{ $key }}" aria-selected="false" class="nav-link" data-bs-target="#pickup-{{ $key }}"
+                                data-bs-toggle="pill" id="pickup-tab-{{ $key }}" role="tab" type="button">Tiện ích (6)
                             </button>
                         </li>
                         {{-- <li class="nav-item" role="presentation">
@@ -217,14 +192,13 @@
 
                     </ul>
                     <div class="tab-content ticket-detail-contentTab">
-                        <div class="tab-pane fade show active active-train coupon-tab" id="coupon-{{ $key }}"
-                            role="tabpanel" aria-labelledby="coupon-tab" tabindex="0">
+                        <div aria-labelledby="coupon-tab" class="tab-pane fade show active active-train coupon-tab" id="coupon-{{ $key }}" role="tabpanel"
+                            tabindex="0">
                             <div class=" d-flex gap-2 ">
                                 <div class="container-select-train">
                                     @foreach ($list_routes_train[$key]['carriage_list'] as $carriage)
                                         <div class="wrap-couponTrain">
-                                            <button class="wrap-coupon btn border py-2 "
-                                                data-btn-id="{{ $carriage['carriage_number'] }}"
+                                            <button class="wrap-coupon btn border py-2 " data-btn-id="{{ $carriage['carriage_number'] }}"
                                                 onclick="highlightNumbers([{{ $carriage['carriage_name_app'] }}], '{{ $carriage['carriage_number'] }}')">
                                                 <p class="mb-0">{{ $carriage['carriage_description'] }}
                                                     ({{ $carriage['available_carriage_seats'] }})
@@ -255,8 +229,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="tab-pane fade pickup-tab" id="pickup-{{ $key }}" role="tabpanel"
-                            aria-labelledby="pickup-tab" tabindex="1">
+                        <div aria-labelledby="pickup-tab" class="tab-pane fade pickup-tab" id="pickup-{{ $key }}" role="tabpanel" tabindex="1">
                             <div class="pt-2">
                                 <div class="row-utility">
                                     <div class="icon-text">
@@ -268,7 +241,7 @@
                                         <span>Free wifi</span>
                                     </div>
                                     <div class="icon-text">
-                                        <i class="fa fa-couch" aria-hidden="true"></i>
+                                        <i aria-hidden="true" class="fa fa-couch"></i>
                                         <span>Điều chỉnh ghế ngồi</span>
                                     </div>
                                     <div class="icon-text">
