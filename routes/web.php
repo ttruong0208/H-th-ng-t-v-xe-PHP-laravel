@@ -165,6 +165,7 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/thong-tin', [InfoController::class, 'index'])->name('auth.info');
     Route::get('/thanh-vien', [InfoController::class, 'membership'])->name('auth.membership');
     Route::get('/ve-cua-toi', [InfoController::class, 'getBookingInfo'])->name('auth.ticket');
+    Route::get('/ve-tau-cua-toi', [InfoController::class, 'getBookingTrainInfo'])->name('auth.ticket.train');
     Route::get('/uu-dai', [InfoController::class, 'reward'])->name('auth.reward');
     Route::get('/the-cua-toi', [InfoController::class, 'card'])->name('auth.card');
     Route::get('/nhan-xet', [InfoController::class, 'review'])->name('auth.review');

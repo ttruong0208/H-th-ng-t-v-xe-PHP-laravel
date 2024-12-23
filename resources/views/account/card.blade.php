@@ -99,7 +99,12 @@
                         <a href="{{ route('auth.ticket') }}" class="list-group-item list-group-item-action">
                             <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="24"
                                 height="16" alt="">
-                            <span>Đơn hàng của tôi</span>
+                            <span>Vé xe khách của tôi</span>
+                        </a>
+                        <a href="{{ route('auth.ticket.train') }}" class="list-group-item list-group-item-action">
+                            <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="24"
+                                height="16" alt="">
+                            <span>Vé tàu của tôi</span>
                         </a>
                         <a href="{{ route('auth.logout') }}" class="list-group-item list-group-item-action"
                             style="cursor: pointer;">

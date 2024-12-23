@@ -27,4 +27,9 @@ class BookingTrain extends Model
         'passengers', // Mảng hành khách chỉ có ở train
         'expires_at',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
