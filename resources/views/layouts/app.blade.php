@@ -50,7 +50,17 @@
     {{-- slim select --}}
     <script src="https://unpkg.com/slim-select@latest/dist/slimselect.min.js"></script>
     <link href="https://unpkg.com/slim-select@latest/dist/slimselect.css" rel="stylesheet">
-
+        @if (Request::is('/'))
+            <style>
+                #plane_template {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+            </style>
+        @endif
     </link>
     @yield('styles')
 </head>
