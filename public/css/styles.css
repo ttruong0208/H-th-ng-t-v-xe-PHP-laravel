@@ -1483,6 +1483,10 @@ a {
     padding-left: 15px;
 }
 
+.dtc-flight-detail-dd{
+    bottom: -13px !important;
+}
+
 @keyframes rotator {
     0% {
         transform: rotate(0deg);
