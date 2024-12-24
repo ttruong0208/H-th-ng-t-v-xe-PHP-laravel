@@ -650,7 +650,7 @@
                 data: {
                     trainId,
                     carriageId,
-                    _token: $('link[name="csrf-token"]').attr('content')
+                    _token: '{{ csrf_token() }}'
                 },
                 beforeSend: function() {
                     cardBodyTrainEl.html(`
@@ -795,7 +795,7 @@
                 }));
             });
 
-            const csrfToken = $('link[name="csrf-token"]')
+            const csrfToken = '{{ csrf_token() }}'
                 .attr('content');
             form.append($('<input>', {
                 type: 'hidden',
@@ -947,7 +947,7 @@
                             type: 'POST',
                             data: {
                                 seat: seatData,
-                                _token: $('link[name="csrf-token"]').attr('content')
+                                _token: '{{ csrf_token() }}'
                             },
                             success: function(response) {
                                 if (response.error) {
