@@ -6,7 +6,7 @@
 @section('content')
     <div id="plane_template">
         <div class="container-airlinetickets">
-            <div class="back-home">
+            <div class="back-home mb-2 ml-3">
                 <a href="/"><i class="fa-solid fa-reply"></i>Quay về</a>
             </div>
             <div class="sbay-widget-search"></div>
