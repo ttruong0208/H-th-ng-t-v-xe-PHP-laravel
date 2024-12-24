@@ -1090,6 +1090,29 @@
 }
 
 @media (max-width: 605px) {
+
+    #plane_template ul.dtc-step li span{
+        font-size: 10px !important;
+    }
+
+    ul.dtc-step li span{
+        font-size: 10px !important;
+    }
+
+    p.SBAY-AirlineCode-Class{
+        max-width: 60px !important;
+    }
+
+    .dtc-footer{
+        padding: 6px 5px !important;
+    }
+
+   
+
+    .dtc-result span{
+        font-size: 11px !important;
+    }
+
     .custom-place {
         font-size: 10px;
         white-space: nowrap;
@@ -1142,7 +1165,7 @@
 
 @media (max-width: 850px) {
     #plane_template{
-        position: relative;
+        position: relative !important;
     }
     .bg-planewidget img{
         display: none;
