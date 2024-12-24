@@ -28,8 +28,8 @@
     <meta content="website" property="og:type">
 
     <link href="https://sbaygroup.com/" rel="canonical" />
-    <link href="{{ asset('css/styles.css') }}?v=1.0.3.5" rel="stylesheet">
-    <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.3" rel="stylesheet">
+    <link href="{{ asset('css/styles.css') }}?v=1.0.5" rel="stylesheet">
+    <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.5" rel="stylesheet">
     <link href="{{ asset('css/lightbox.min.css') }}?v=1.0.1" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
@@ -50,7 +50,17 @@
     {{-- slim select --}}
     <script src="https://unpkg.com/slim-select@latest/dist/slimselect.min.js"></script>
     <link href="https://unpkg.com/slim-select@latest/dist/slimselect.css" rel="stylesheet">
-
+        @if (Request::is('/'))
+            <style>
+                #plane_template {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+            </style>
+        @endif
     </link>
     @yield('styles')
 </head>
