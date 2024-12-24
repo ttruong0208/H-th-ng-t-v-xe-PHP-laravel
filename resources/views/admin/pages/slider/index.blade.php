@@ -99,7 +99,7 @@
                 data: formData,
                 dataType: 'json',
                 headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 success: function(response){
                     console.log(response);
