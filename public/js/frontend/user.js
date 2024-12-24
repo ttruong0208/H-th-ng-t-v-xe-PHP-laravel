@@ -1,7 +1,7 @@
 $(document).ready(function () {
     $.ajaxSetup({
         headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            'X-CSRF-TOKEN': $('link[name="csrf-token"]').attr('content')
         }
     });
     // Xử lý khi người dùng nhấn nút thêm số điện thoại
@@ -20,7 +20,7 @@ $(document).ready(function () {
             type: 'POST',
             data: {
                 phone_number: phoneCode + phoneNumber,
-                _token: $('meta[name="csrf-token"]').attr('content')
+                _token: $('link[name="csrf-token"]').attr('content')
             },
             success: function (response) {
                 if (response.status === 'success') {

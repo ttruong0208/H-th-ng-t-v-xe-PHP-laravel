@@ -65,9 +65,6 @@
                                     <input name="return_arrive_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['arrive_transfer_id'] }}">
                                 @endif
                             @endif
-                            <input name="dataTo" type="hidden" value="{{ $dataTo }}">
-                            <input name="dataFrom" type="hidden" value="{{ $dataFrom }}">
-                            {{-- end set data booking for form --}}
 
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đi <span class="text-danger">*</span></label>

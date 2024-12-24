@@ -181,11 +181,11 @@
                             {{-- value="{!! $params->dateToTrain ?? '' !!}" --}}
                                 class="date-input date-default-train" placeholder="Chọn ngày bắt đầu">
                         </div>
-                        <div class="departure-train-date-right flex-sum-left">
+                        {{-- <div class="departure-train-date-right flex-sum-left">
                             <i class="fa fa-plus" aria-hidden="true"></i>
                             <input type="text" id="train_date_from" class="date-input date-add-train"
                                 placeholder="Thêm ngày về" disabled>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
                 <div class="right-search-widget-inner-content">

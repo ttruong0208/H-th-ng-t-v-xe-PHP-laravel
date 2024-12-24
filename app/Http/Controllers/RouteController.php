@@ -496,7 +496,7 @@ class RouteController extends Controller
         $trainTo = $request->query('train_to', 'HNO');
         $trainFrom = $request->query('train_from', 'SGO');
         $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : Carbon::today()->format('Y-m-d');
-        $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
+        // $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
         $quantity = $request->quantity ?? 1;
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
@@ -523,7 +523,7 @@ class RouteController extends Controller
             'trainFrom' => (object)$train_stations_list->where('station_code', $trainFrom)->first(),
             'trainTo' => (object)$train_stations_list->where('station_code', $trainTo)->first(),
             'dateToTrain' => $dateTo,
-            'dateFromTrain' => $dateFrom,
+            // 'dateFromTrain' => $dateFrom,
         ]);
 
         $list_routes = Helpers::getDataApi($token, $urlRoute);

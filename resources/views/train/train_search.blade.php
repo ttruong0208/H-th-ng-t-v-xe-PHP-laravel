@@ -650,7 +650,7 @@
                 data: {
                     trainId,
                     carriageId,
-                    _token: $('meta[name="csrf-token"]').attr('content')
+                    _token: $('link[name="csrf-token"]').attr('content')
                 },
                 beforeSend: function() {
                     cardBodyTrainEl.html(`
@@ -947,7 +947,7 @@
                             type: 'POST',
                             data: {
                                 seat: seatData,
-                                _token: $('meta[name="csrf-token"]').attr('content')
+                                _token: $('link[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
                                 if (response.error) {
