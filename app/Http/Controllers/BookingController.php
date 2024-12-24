@@ -243,8 +243,8 @@ class BookingController extends Controller
             'selectedDropPoint' => session('outbound')['selectedDropPoint'],
             'selectedTranferArrivePoint' => session('outbound')['selectedTranferArrivePoint'],
             'seatTemplateMap' => session('outbound')['seatTemplateMap'],
-            'dataTo' => json_encode(session('outbound')),
-            'dataFrom' => json_encode(session('return')),
+            // 'dataTo' => json_encode(session('outbound')),
+            // 'dataFrom' => json_encode(session('return')),
 
         ]);
     }
@@ -253,38 +253,36 @@ class BookingController extends Controller
     {
 
         $data_booking = $request->all();
+        $outbound = session('outbound') ?? [];
+        $return = session('outbound') ?? [];
         // chuyến đi
-        $dataDecodeTo = json_decode($data_booking['dataTo'], true);
-        if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
-            $dataDecodeTo['selectedTranferPoint']['address'] = $data_booking['transfer'];
-            $dataDecodeTo['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
-            $dataDecodeTo['seatInfo']['transfer'] = $data_booking['transfer'];
+        if (!isset($outbound) && isset($data_booking['transfer'])) {
+            $outbound['selectedTranferPoint']['address'] = $data_booking['transfer'];
+            $outbound['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
+            $outbound['seatInfo']['transfer'] = $data_booking['transfer'];
         }
 
         if (!isset($data_booking['drop_off_info']) && isset($data_booking['drop_off_transfer_info'])) {
-            $dataDecodeTo['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
-            $dataDecodeTo['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
-            $dataDecodeTo['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
+            $outbound['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
+            $outbound['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
+            $outbound['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
         }
         // chuuyến về
-        $dataDecodeFrom = json_decode($data_booking['dataFrom'], true);
         if (!isset($data_booking['return_pickup']) && isset($data_booking['return_transfer'])) {
-            $dataDecodeFrom['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
-            $dataDecodeFrom['selectedTranferPoint']['areaDetail']['address'] = $data_booking['return_transfer'];
-            $dataDecodeFrom['seatInfo']['transfer'] = $data_booking['return_transfer'];
+            $return['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
+            $return['selectedTranferPoint']['areaDetail']['address'] = $data_booking['return_transfer'];
+            $return['seatInfo']['transfer'] = $data_booking['return_transfer'];
         }
 
         if (!isset($data_booking['return_drop_off_info']) && isset($data_booking['return_drop_off_transfer_info'])) {
-            $dataDecodeFrom['selectedTranferArrivePoint']['address'] = $data_booking['return_drop_off_transfer_info'];
-            $dataDecodeFrom['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
-            $dataDecodeFrom['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
+            $return['selectedTranferArrivePoint']['address'] = $data_booking['return_drop_off_transfer_info'];
+            $return['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
+            $return['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
         }
 
-        $data_booking['dataTo'] = json_encode($dataDecodeTo);
-        $data_booking['dataFrom'] = json_encode($dataDecodeFrom);
+        $data_booking['dataTo'] = json_encode($outbound);
+        $data_booking['dataFrom'] = json_encode($return);
 
-        $outbound = json_decode($data_booking['dataTo'], true);
-        $return = json_decode($data_booking['dataFrom'], true);
         $order_code  = 'HD' . substr(time(), -4) . substr(str_shuffle('0123456789'), 0, 4);
         try {
             // Post api
@@ -383,9 +381,6 @@ class BookingController extends Controller
                     'cache-control' => 'no-cache',
                     'Authorization' => 'Bearer ' .  $token,
                     'Content-Type' => 'application/json',
-                    'accept' => 'application/json, text/plain, */*',
-                    'user-agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36',
-                    'accept-language' => 'vi-VN',
                 ],
                 'body' => json_encode($apiData),
             ]);

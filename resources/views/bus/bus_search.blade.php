@@ -1232,7 +1232,7 @@
                                         }));
                                     });
 
-                                    const csrfToken = $('meta[name="csrf-token"]').attr('content');
+                                    const csrfToken = $('link[name="csrf-token"]').attr('content');
                                     form.append($('<input>', {
                                         type: 'hidden',
                                         name: '_token',
