@@ -1155,7 +1155,7 @@ class BookingController extends Controller
 
         if ($response->successful()) {
             $responseData = $response->json();
-            return isset($responseData['data']) ? reset($responseData['data']['discount_list_calculation']) : [];
+            return isset($responseData['data']) ? reset($responseData['data']['discount_list_calculation']) : 0;
         }
 
         return [];

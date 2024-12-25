@@ -550,12 +550,14 @@ class RouteController extends Controller
     // TRAIN
     public function planeRouteSearch()
     {
+        $banner_current = Banner::where('slide_name', config('apps.common.type_image.banner'))->first();
         $content =  view("plane.plane_template", [
             "list_areas" => [],
             "person_type_list" =>  [],
             'list_routes_train' => [],
             'list_areas_train' => [],
             'params' => (object)([]),
+            'banner_current' => $banner_current,
         ]);
 
         return response($content)

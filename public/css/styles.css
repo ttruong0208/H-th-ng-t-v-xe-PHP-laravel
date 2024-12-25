@@ -10,12 +10,12 @@ body {
 @media (min-width: 769px) {
     .plane-preload {
         position: absolute;
-        top: 58%;
+        top: 41%;
         left: 50%;
         transform: translate(-50%, -50%);
         height: 346px;
         width: 97%;
-        max-width: 1026px;
+        max-width: 1026.5px;
         background-color: white;
         border-bottom-left-radius: 8px;
         border-bottom-right-radius: 8px;
@@ -24,9 +24,10 @@ body {
         align-items: center;
     }
 
-    /* .content {
-        min-height: calc(100vh - 300px);
-    } */
+}
+
+#main-content {
+    min-height: calc(100vh - 400px);
 }
 
 .bg-orange {
@@ -1510,10 +1511,11 @@ a {
 }
 
 .bg-planewidget img {
-    height: 100%;
+    height: calc(100vh - 400px);
+    object-fit: cover;
+    object-position: center;
     width: 100%;
-    min-height: 450px;
-    max-height: 450px;
+    min-height: calc(100vh - 400px);
 }
 
 @keyframes colors {
