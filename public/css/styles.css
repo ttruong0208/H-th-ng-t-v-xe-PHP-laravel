@@ -10,7 +10,7 @@ body {
 @media (min-width: 769px) {
     .plane-preload {
         position: absolute;
-        top: 41%;
+        top: 42%;
         left: 50%;
         transform: translate(-50%, -50%);
         height: 346px;
@@ -495,11 +495,6 @@ body .material-icons-wrapper.md-20 {
     background-color: #fff;
     border-radius: 10px 10px 0px 0px;
     padding: 10px 0px 0px;
-}
-
-.sbay-widget-search {
-    margin-top: -2px;
-
 }
 
 .pill-rating-filter .nav-pills::-webkit-scrollbar {
