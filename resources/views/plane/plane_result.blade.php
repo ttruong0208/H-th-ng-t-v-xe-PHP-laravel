@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Kết quả tìm kiếm vé máy bay')
 @section('styles')
-    <link href="{{ asset('css/home-style.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/home-style.css') }}" rel="stylesheet">
 @endsection
 @section('content')
     <div id="plane_template">

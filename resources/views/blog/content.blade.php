@@ -3,8 +3,8 @@
 @section('title', 'Trang chủ')
 
 @section('styles') <!-- Nếu có styles bổ sung -->
-<link rel="stylesheet" href="{{ asset('css/styles.css') }}">
-<link rel="stylesheet" href="{{ asset('css/stylesmobile.css') }}">
+<link rel="stylesheet" href="{{ asset_ver('css/styles.css') }}">
+<link rel="stylesheet" href="{{ asset_ver('css/stylesmobile.css') }}">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" />
 @endsection

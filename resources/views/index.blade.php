@@ -5,7 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/home-style.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset_ver('css/home-style.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -134,7 +134,7 @@
         const dateToTrain = @json($params->dateToTrain ?? '');
         const dateFromTrain = @json($params->dateFromTrain ?? '');
     </script>
-    <script src="{{ asset('js/search_component.js') }}"></script>
+    <script src="{{ asset_ver('js/search_component.js') }}"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             const cards = document.querySelectorAll('.listben');

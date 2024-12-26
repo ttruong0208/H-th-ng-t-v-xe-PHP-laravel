@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', 'Xác nhận thông tin đặt vé')
 @section('styles')
-    <link href="{{ asset('css/trip-info.css') }}" rel="stylesheet">
-    <link href="{{ asset('template/admin/assets/css/flatpickr.min.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/trip-info.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('template/admin/assets/css/flatpickr.min.css') }}" rel="stylesheet">
 
 @endsection
 @section('content')

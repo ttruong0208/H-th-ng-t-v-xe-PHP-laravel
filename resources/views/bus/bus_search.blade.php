@@ -5,12 +5,12 @@
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/search-styles.css') }}?v=1.0.1" rel="stylesheet">
-    <link href="{{ asset('css/bus-styles.css') }}?v=1.0.1" rel="stylesheet">
-    <link href="{{ asset('css/bus-mobile.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset_ver('css/search-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/bus-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/bus-mobile.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
         integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
-    <link href="{{ asset('css/loading.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/loading.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')

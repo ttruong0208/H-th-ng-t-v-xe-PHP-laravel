@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('title', 'Payment Method')
 @section('styles')
-    <link href="{{ asset('css/payment.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/trip-info.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/payment.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/trip-info.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')

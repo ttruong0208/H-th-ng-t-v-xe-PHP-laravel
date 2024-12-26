@@ -698,6 +698,7 @@
 }
 
 .image-tab .carousel-icon {
+    position: absolute;
     border-radius: 50%;
     background-color: black;
     width: 50px;
@@ -705,6 +706,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.image-tab .carousel-icon i {
+    color: white; /* Đổi màu chữ thành màu trắng */
 }
 
 .image-tab .carousel-inner {
@@ -720,7 +726,8 @@
 }
 
 .image-tab .carousel-caption {
-    background-color: #5858587e;
+    background-color: #00000082;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4);
     padding: 4px;
     font-weight: 600;
     border-radius: 8px;

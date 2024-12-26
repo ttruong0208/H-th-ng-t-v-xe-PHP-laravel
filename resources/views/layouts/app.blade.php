@@ -28,9 +28,9 @@
     <meta content="website" property="og:type">
 
     <link href="https://sbaygroup.com/" rel="canonical" />
-    <link href="{{ asset('css/styles.css') }}?v=1.1.0" rel="stylesheet">
-    <link href="{{ asset('css/stylesmobile.css') }}?v=1.0.6" rel="stylesheet">
-    <link href="{{ asset('css/lightbox.min.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset_ver('css/styles.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/stylesmobile.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/lightbox.min.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
@@ -91,7 +91,7 @@
         crossorigin="anonymous"></script>
     <script src="{{ asset('js/lightbox.min.js') }}"></script>
     {{-- user account --}}
-    <script src="{{ asset('js/frontend/user.js') }}"></script>
+    <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
     <script>
         function convertToSlug(text) {
             return text
