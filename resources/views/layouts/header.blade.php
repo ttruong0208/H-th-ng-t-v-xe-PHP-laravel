@@ -39,7 +39,7 @@
                 </li>
             @else
                 <li class="dropdown ms-2" style="cursor: pointer">
-                    <div class="d-flex align-items-center" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="d-flex align-items-center " data-bs-toggle="dropdown" aria-expanded="false" id="show-dangnhap">
                         <div class="profile-icon rounded-circle shadow">
                             <img src="{{ Auth::user()->avatar ?? 'https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg' }}"
                                  width="32" height="32" alt="User Avatar">
@@ -50,28 +50,28 @@
                     <ul class="dropdown-menu dropdown-menu-end"
                         style="border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px;">
                         <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.info') }}">
+                            <a class="dropdown-item" href="{{ route('auth.info') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/account-circle.svg"
                                     width="16" height="16" alt="">
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Thông tin tài khoản</span>
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.ticket') }}">
+                            <a class="dropdown-item" href="{{ route('auth.ticket') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
                                     height="16" alt="">
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé xe khách của tôi</span>
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.ticket.train') }}">
+                            <a class="dropdown-item" href="{{ route('auth.ticket.train') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
                                     height="16" alt="">
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé tàu của tôi</span>
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('auth.logout') }}">
+                            <a class="dropdown-item" href="{{ route('auth.logout') }}">
                                 <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/logout.svg" width="16"
                                     height="16" alt="">
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đăng xuất</span>
