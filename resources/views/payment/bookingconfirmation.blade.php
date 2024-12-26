@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', 'Booking Confirmation')
 @section('styles')
-    <link href="{{ asset('css/trip-info.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/trip-info.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')

@@ -4,7 +4,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/home-style.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/home-style.css') }}" rel="stylesheet">
 @endsection
 @section('content')
 <div class="bg-planewidget">
@@ -69,5 +69,5 @@
             });
         });
     </script>
-    <script src="{{ asset('js/search_component.js') }}"></script>
+    <script src="{{ asset_ver('js/search_component.js') }}"></script>
 @endpush

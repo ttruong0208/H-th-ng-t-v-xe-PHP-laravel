@@ -3,9 +3,9 @@
 @section('styles')
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/search-styles.css') }}?v=1.0.1" rel="stylesheet">
-    <link href="{{ asset('css/train_styles.css') }}?v=1.0.1" rel="stylesheet">
-    <link href="{{ asset('css/train_mobile.css') }}?v=1.0.1" rel="stylesheet">
+    <link href="{{ asset_ver('css/search-styles.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/train_styles.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/train_mobile.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
         integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <!-- lightgallery plugins -->
@@ -447,7 +447,7 @@
         const dateToTrain = @json($params->dateToTrain ?? '');
         const dateFromTrain = @json($params->dateFromTrain ?? '');
     </script>
-    <script src="{{ asset('js/search_component.js') }}?v=1.0.1"></script>
+    <script src="{{ asset_ver('js/search_component.js') }}"></script>
 
     <script>
         localStorage.removeItem('listSeatChoosed');

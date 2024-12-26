@@ -36,6 +36,12 @@ function timeAgo($dateTimeStr)
     return $date->diffForHumans();
 }
 
+function asset_ver($path) {
+    $file = public_path($path);
+    $version = file_exists($file) ? filemtime($file) : time();
+    return asset($path) . '?v=' . $version;
+}
+
 function getTime($dateTimeStr)
 {
     return formatDateTime($dateTimeStr, 'H:i:s');

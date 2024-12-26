@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('styles')
-    <link href="{{ asset('css/payment-result.css') }}" rel="stylesheet">
+    <link href="{{ asset_ver('css/payment-result.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
