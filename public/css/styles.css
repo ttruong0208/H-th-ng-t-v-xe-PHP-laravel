@@ -100,6 +100,14 @@ body {
     gap: 10px;
 }
 
+.right-header li{
+    list-style: none;
+}
+
+#show-dangnhap{
+    display: flex !important;
+}
+
 .slogan-header {
     font-size: 14px;
     font-weight: 700;
@@ -1444,6 +1452,10 @@ a {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+}
+
+.dropdown-menu>li>a{
+    padding: 8px 20px !important;
 }
 
 .modal.div-show-home {
