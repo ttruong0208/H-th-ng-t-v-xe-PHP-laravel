@@ -7,25 +7,25 @@ body {
     display: none;
 }
 
-@media (min-width: 769px) {
-    .plane-preload {
-        position: absolute;
-        top: 42%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        height: 346px;
-        width: 97%;
-        max-width: 1026.5px;
-        background-color: white;
-        border-bottom-left-radius: 8px;
-        border-bottom-right-radius: 8px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+.plane-preload {
+    height: 312.5px;
+    width: 97%;
+    max-width: 1026.5px;
+    background-color: white;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
+@media (min-width: 769px) {
     .bg-planewidget img {
         height: calc(100vh - 100px) !important;
+        min-height: calc(100vh - 100px) !important;
+    }
+
+    #main-content {
         min-height: calc(100vh - 100px) !important;
     }
 
@@ -511,8 +511,10 @@ body .material-icons-wrapper.md-20 {
 }
 
 .sbay-widget-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     margin-top: -4px;
-
 }
 
 .pill-rating-filter .nav-pills::-webkit-scrollbar {
