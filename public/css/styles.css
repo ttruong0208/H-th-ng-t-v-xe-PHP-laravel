@@ -24,6 +24,11 @@ body {
         align-items: center;
     }
 
+    .bg-planewidget img {
+        height: calc(100vh - 100px) !important;
+        min-height: calc(100vh - 100px) !important;
+    }
+
 }
 
 #main-content {

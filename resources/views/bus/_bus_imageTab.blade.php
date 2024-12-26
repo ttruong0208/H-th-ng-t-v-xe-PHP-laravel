@@ -14,14 +14,14 @@
         <button class="carousel-control-prev" type="button"
             data-bs-target="#carousel-img-{{ $key }}" data-bs-slide="prev">
             <div class="carousel-icon">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <i class="fa-solid fa-chevron-right"></i>
                 <span class="visually-hidden">Tiếp theo</span>
             </div>
         </button>
         <button class="carousel-control-next" type="button"
             data-bs-target="#carousel-img-{{ $key }}" data-bs-slide="next">
             <div class="carousel-icon">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <i class="fa-solid fa-chevron-left"></i>
                 <span class="visually-hidden">Lùi lại</span>
             </div>
         </button>
