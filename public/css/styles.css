@@ -90,6 +90,14 @@ body {
     padding: 0px 7px;
 }
 
+.footer{
+    text-shadow: 0px 0px 0px rgba(0, 0, 0, 0.3) !important;
+}
+
+.header{
+    text-shadow: 0px 0px 0px rgba(0, 0, 0, 0.3) !important;
+}
+
 .right-header {
     display: flex;
     flex-wrap: wrap;
@@ -98,6 +106,7 @@ body {
     margin: 0px;
     padding: 0px;
     gap: 10px;
+    text-shadow: 0px 0px 0px rgba(0, 0, 0, 0.3);
 }
 
 .right-header li{
