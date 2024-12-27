@@ -1,10 +1,15 @@
 body {
     background-color: #f8f9fa !important;
     font-size: 15px !important;
+    color: #000 !important;
 }
 
 .plane-preload {
     display: none;
+}
+
+h1{
+    color: #000 !important;
 }
 
 @media (min-width: 769px) {
@@ -69,7 +74,11 @@ body {
     display: flex;
     -webkit-box-align: center;
     align-items: center;
-    background: #f37539;
+    background: linear-gradient(
+    to right,
+    #f0f0f0,
+    #fdf3f2
+    );
     padding: 8px 20px;
     -webkit-box-pack: justify;
     justify-content: space-between;
@@ -86,7 +95,7 @@ body {
 }
 
 .a-gioithieu {
-    color: #fff;
+    color: #000;
     padding: 0px 7px;
 }
 
@@ -505,7 +514,6 @@ body .material-icons-wrapper.md-20 {
 }
 
 #airlinetickets {
-    background: rgb(242, 242, 242);
     padding: 20px 0px;
 }
 
@@ -1134,11 +1142,16 @@ a {
 
 
 .footer {
-    background: #f37539;
+    background: #F0F0F0;
     padding-top: 80px;
     padding-bottom: 40px;
     text-shadow: 0px 5px 5px #999999;
-    background-color: #f37539 !important;
+    background: linear-gradient(
+    to right,
+    #f0f0f0,
+    #fdf3f2
+  );
+    color: #000 !important;
 }
 
 @media only screen and (max-width:768px) {
@@ -1148,7 +1161,7 @@ a {
 }
 
 .footer .single_footer h4 {
-    color: #fff;
+    color: #000;
     margin-top: 0;
     margin-bottom: 25px;
     font-weight: 700;
@@ -1161,12 +1174,12 @@ a {
     display: block;
     height: 2px;
     width: 40px;
-    background: #fff;
+    background: #000;
     margin-top: 20px;
 }
 
 .footer .single_footer p {
-    color: #fff;
+    color: #000;
 }
 
 .footer .single_footer ul {
@@ -1176,7 +1189,7 @@ a {
 }
 
 .footer .single_footer ul li a {
-    color: #fff;
+    color: #000;
     -webkit-transition: all 0.3s ease 0s;
     transition: all 0.3s ease 0s;
     line-height: 36px;
@@ -1185,7 +1198,7 @@ a {
 }
 
 .footer .single_footer ul li a:hover {
-    color: #edfa00;
+    color: red;
 }
 
 .footer .single_footer_address ul li {
@@ -1293,13 +1306,13 @@ a {
     transition: all 0.3s ease 0s;
     margin: 0px 5px;
     font-size: 18px;
-    color: #fff;
+    color: #000;
     border-radius: 30px;
     width: 50px;
     height: 50px;
     line-height: 50px;
     display: block;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid #000;
 }
 
 .wrap-coach-train-toatau {
@@ -1331,7 +1344,7 @@ a {
 .footer .copyright {
     margin-top: 10px;
     padding-top: 20px;
-    color: #fff;
+    color: #000;
     font-size: 15px;
     border-top: 1px solid rgba(255, 255, 255, 0.4);
     text-align: center;
@@ -1350,7 +1363,7 @@ a {
     font-size: 17px;
     cursor: pointer;
     background-color: transparent;
-    color: #fff;
+    color: #000;
     border: none;
     top: 10px;
     left: 10px;
