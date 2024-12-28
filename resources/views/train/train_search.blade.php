@@ -60,7 +60,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:asc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="departure_time:asc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -69,7 +69,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourGo:desc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="departure_time:desc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -78,7 +78,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:asc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="arrival_time:asc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -87,7 +87,7 @@
                             </label>
                             <label class="radio-wrapper">
                                 <span class="radio">
-                                    <input class="radio-input" name="radio-date-time" type="radio" value="hourCome:desc">
+                                    <input class="radio-input" name="radio-date-time" type="radio" value="arrival_time:desc">
                                     <span class="radio-inner"></span>
                                 </span>
                                 <span>
@@ -111,19 +111,19 @@
                                     </div>
                                     <div class="filter-content">
                                         <div class="d-flex filter-time">
-                                            <div class="group-time" data-value="timeGo:6h">
+                                            <div class="group-time departure_time" data-value_min="00:00" data-value_max="06:00">
                                                 <b>Sáng sớm</b>
                                                 <div>00:00 - 06:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeGo:12h">
+                                            <div class="group-time departure_time" data-value_min="06:01" data-value_max="12:00">
                                                 <b>Buổi sáng</b>
                                                 <div>06:01 - 12:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeGo:18h">
+                                            <div class="group-time departure_time" data-value_min="12:01" data-value_max="18:00">
                                                 <b>Buổi chiều</b>
                                                 <div>12:01 - 18:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeGo:23h">
+                                            <div class="group-time departure_time" data-value_min="18:01" data-value_max="23:59">
                                                 <strong>Buổi tối</strong>
                                                 <div>18:01 - 23:59</div>
                                             </div>
@@ -140,48 +140,23 @@
                                     </div>
                                     <div class="filter-content">
                                         <div class="d-flex filter-time">
-                                            <div class="group-time" data-value="timeCome:6h">
+                                            <div class="group-time arrival_time" data-value_min="00:00" data-value_max="06:00">
                                                 <b>Sáng sớm</b>
                                                 <div>00:00 - 06:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeCome:12h">
+                                            <div class="group-time arrival_time" data-value_min="06:01" data-value_max="12:00">
                                                 <b>Buổi sáng</b>
                                                 <div>06:01 - 12:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeCome:18h">
+                                            <div class="group-time arrival_time" data-value_min="12:01" data-value_max="18:00">
                                                 <b>Buổi chiều</b>
                                                 <div>12:01 - 18:00</div>
                                             </div>
-                                            <div class="group-time" data-value="timeCome:23h">
+                                            <div class="group-time arrival_time" data-value_min="18:01" data-value_max="23:59">
                                                 <strong>Buổi tối</strong>
                                                 <div>18:01 - 23:59</div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                            {{-- Giá vé --}}
-                            <div class="filter-group filter-price">
-                                <div class="filter-header-container">
-                                    <p class="filter-label">Giá vé</p>
-                                    <div class="expand-icon"><i aria-hidden="true" class="fa fa-angle-down"></i></div>
-                                </div>
-                                <div class="filter-content">
-                                    <div class="custom-group-info">
-                                        <div class="custom-slider-container">
-                                            <div class="custom-slider">
-                                                <div class="custom-slider-rail"></div>
-                                                <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
-                                                    style="left: 0%;" tabindex="0">
-                                                </div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
-                                                    role="slider" style="left: 100%;" tabindex="0">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="custom-value-info custom-value-left">0 đ</div>
-                                        <div class="custom-value-info custom-value-right">2,000,000 đ</div>
                                     </div>
                                 </div>
                             </div>
@@ -203,31 +178,24 @@
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input class="ant-checkbox-input-b" type="checkbox" value="NGC">
+                                                <input class="ant-checkbox-input-b" type="checkbox" data-value_index="0" data-value="NGC">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Ngồi cứng</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input class="ant-checkbox-input-b" type="checkbox" value="NGM">
+                                                <input class="ant-checkbox-input-b" type="checkbox" data-value_index="1" data-value="NAC">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
                                             <span>Ngồi mềm</span>
                                         </label>
                                         <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
                                             <span class="ant-checkbox-b">
-                                                <input class="ant-checkbox-input-b" type="checkbox" value="NAC">
+                                                <input class="ant-checkbox-input-b" type="checkbox" data-value_index="2" data-value="NAM">
                                                 <span class="ant-checkbox-inner-b"></span>
                                             </span>
-                                            <span>Nằm khoang 4</span>
-                                        </label>
-                                        <label class="checkBoxGroup-b Filter_ACSleeper ant-checkbox-wrapper-b">
-                                            <span class="ant-checkbox-b">
-                                                <input class="ant-checkbox-input-b" type="checkbox" value="NAM">
-                                                <span class="ant-checkbox-inner-b"></span>
-                                            </span>
-                                            <span>Nằm khoang 6</span>
+                                            <span>Nằm mềm</span>
                                         </label>
                                     </div>
                                 </div>
@@ -239,12 +207,12 @@
             </div>
             <div class="right-filter">
                 {{-- Load item is here --}}
-                @foreach ($list_routes_train as $key => $route)
+                {{-- @foreach ($list_routes_train as $key => $route)
                     @include('train._train_item', [
                         'route' => $route,
                         'key' => (string) $key,
                     ])
-                @endforeach
+                @endforeach --}}
             </div>
         </div>
     </div>
@@ -481,13 +449,9 @@
         $("#pills-train-tab").on("click", function(e) {
             let trainTo = localStorage.getItem("train_select_to");
             let trainFrom = localStorage.getItem("train_select_from");
-            let dateTo = localStorage.getItem("train_date_to");
-            let dateFrom = localStorage.getItem("train_date_from");
             let data = {
-                train_from: trainFrom,
-                train_to: trainTo,
-                date_from: dateFrom,
-                date_to: dateTo,
+                from: trainFrom,
+                to: trainTo
             };
             let url = "/route-search/tau-hoa?q=";
             let queryString = $.param(data);
@@ -514,16 +478,18 @@
         //
         $(document).ready(function() {
             // Show/Hide collapse seats template
-            $('.ticket-step-collapse').on('shown.bs.collapse', function() {
+            
+            $(document).on('shown.bs.collapse', '.ticket-step-collapse', function() {
                 let targetId = $(this).attr('id');
                 $(this).find(".wrap-coupon-train").removeClass('active');
                 let button = $('button[data-bs-target="#' + targetId + '"]')[0];
                 button.innerHTML = `<span class="text-chooseeTrip">Đóng</span>`;
+                
                 handleRenderTypeUser($(this).find(".container-list-user-chooose"));
                 resetSelectedSeatStore();
             });
 
-            $('.ticket-step-collapse').on('hidden.bs.collapse', function() {
+            $(document).on('hidden.bs.collapse', '.ticket-step-collapse', function() {
                 let targetId = $(this).attr('id');
                 let button = $('button[data-bs-target="#' + targetId + '"]')[0];
                 $('.right-total-train').text("");
@@ -795,8 +761,7 @@
                 }));
             });
 
-            const csrfToken = '{{ csrf_token() }}'
-                .attr('content');
+            const csrfToken = '{{ csrf_token() }}';
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
@@ -838,7 +803,7 @@
         }
 
         // Choose item location seat
-        $('.container-steps-train').on('click', '.seat-container', function() {
+        $('.right-filter').on('click', '.seat-container', function() {
             let listSeatChoosed = JSON.parse(localStorage.getItem('listSeatChoosed')) || {};
             const bookingCode = $('.wrap-steps-train').data('booking-code');
             let seatItem = $(this);
@@ -1103,9 +1068,9 @@
         }
 
         // onClick in item user type
-        $('.container-list-user-chooose').on('click', '.item-user-choose', function() {
+        $('.right-filter').on('click', '.item-user-choose', function() {
             // Cập nhật trạng thái active
-            $('.item-user-choose').removeClass('active');
+            $('.item-user-choose').removeClass('active');            
             $(this).addClass('active');
             let carriageNumber = $(this).attr('data-carriage-number');
             let trainId = $(this).attr('data-train-id');
