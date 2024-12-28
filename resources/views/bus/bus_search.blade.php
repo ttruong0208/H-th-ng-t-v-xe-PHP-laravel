@@ -532,15 +532,15 @@
         });
 
         $("#pills-train-tab").on("click", function(e) {
-            let trainTo = localStorage.getItem("train_select_to");
-            let trainFrom = localStorage.getItem("train_select_from");
-            let dateTo = localStorage.getItem("train_date_to");
-            let dateFrom = localStorage.getItem("train_date_from");
+            let to = localStorage.getItem("train_select_to");
+            let from = localStorage.getItem("train_select_from");
+            let time = localStorage.getItem("train_date_to");
+            let quantity = JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ?? $("#total-user").text() ?? 1;
             let data = {
-                train_from: trainFrom,
-                train_to: trainTo,
-                date_from: dateFrom,
-                date_to: dateTo,
+                from: from,
+                to: to,
+                time: time,
+                quantity: quantity,
             };
             let url = "/route-search/tau-hoa?q=";
             let queryString = $.param(data);

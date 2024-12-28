@@ -145,7 +145,17 @@ function saveSelections() {
     // set localStorage for date train
     localStorage.setItem("train_date_to", $("#train_date_to").val());
     localStorage.setItem("train_date_from", $("#train_date_from").val());
-    // console.log("update");
+
+    // Cập nhật URL với các giá trị from và to
+    const currentUrl = new URL(window.location.href);
+    const searchParams = currentUrl.searchParams;
+
+    // Cập nhật params cho tàu
+    searchParams.set('from', train_select_from.getSelected());
+    searchParams.set('to', train_select_to.getSelected());
+
+    // Cập nhật URL mới không làm load lại trang
+    window.history.replaceState({}, '', currentUrl);
 }
 
 // Hàm để khôi phục lựa chọn từ Local Storage
@@ -500,30 +510,5 @@ $("#bus_search").click(() => {
 });
 
 $("#train_search").click(() => {
-    var trainTo = $("#train_to_input").val();
-    var trainToPlace = $("#train_to_input option:selected").attr("data-name");
-    var trainFrom = $("#train_from_input").val();
-    var trainFromPlace = $("#train_from_input option:selected").attr("data-name");
-    var dateTo = $("#train_date_to").val();
-    // var dateFrom = $("#train_date_from").val();
-    var quantity = JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ?? $("#total-user").text();
-
-    var data = {
-        train_from: trainFrom,
-        train_to: trainTo,
-        // date_from: "",
-        date_to: dateTo,
-        quantity: quantity,
-    };
-    var url = "/route-search/tau-hoa?q=" + convertToSlug(trainFromPlace) + "-to-" + convertToSlug(trainToPlace);
-    var queryString = $.param(data);
-    url += "&" + queryString;
-    // Check type children
-    const hasOtherThanChild = userPresent.adult.valuePrefix > 0 || userPresent.student.valuePrefix > 0 || userPresent.seniors.valuePrefix > 0 || userPresent.unionMember.valuePrefix > 0;
-
-    if (!hasOtherThanChild && userPresent.child.valuePrefix > 0) {
-        $("#md-warning-child").modal("show");
-        return 0;
-    }
-    window.location.href = url;
+    sortTrain();
 });
