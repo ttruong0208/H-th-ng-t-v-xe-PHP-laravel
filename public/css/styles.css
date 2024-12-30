@@ -528,7 +528,7 @@ body .material-icons-wrapper.md-20 {
 }
 
 .sbay-widget-search {
-    display: flex;
+    /* display: flex; */
     justify-content: center;
     align-items: center;
     margin-top: -4px;
