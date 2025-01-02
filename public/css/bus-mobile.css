@@ -112,13 +112,17 @@
     .ticket-info-l {
         display: flex;
         flex-direction: column;
+        margin-left: 0px;
     }
     .action-p {
         position: relative;
     }
     .action-l {
-        margin-left: -18px;
+        margin-left: 0px;
         padding-bottom: 5px;
+        margin-top: -14px;
+        display: flex;
+        align-items: center;
     }
     .social-proof-l {
         position: relative;
@@ -137,16 +141,16 @@
         max-width: 40vw;
     }
     .ticket-image-l img {
-        width: 60%;
-        height: 60%;
+        width: 58%;
+        height: 58%;
         object-fit: revert;
         border-radius: 50%;
         margin-top: 4px;
     }
     .ticket-image-l {
         position: relative;
-        width: 100px;
-        height: 100px;
+        width: 85px;
+        height: 85px;
     }
     .ticket-confirm-l {
         display: none;
@@ -155,15 +159,23 @@
         display: none;
     }
     .bus-name-l {
-        margin-left: 50px;
-        margin-top: -155px;
+        margin-left: 55px;
+        margin-top: -130px;
     }
     .bus-rating-l {
         display: none;
     }
     .fare-l {
+        font-size: 14px;
+        margin-top: -79px;
+    }
+    .seat-available {
+        text-align: left;
+        width: 100%;
         font-size: 12px;
-        margin-top: -63px;
+        position: relative;
+        left: 0px;
+        bottom: -50px;
     }
     .content-has-cop {
         font-size: 10px;
@@ -183,10 +195,11 @@
         margin-left: -55px;
     }
     .seat-type-l {
-        flex-direction: column;
-        margin-left: 50px;
-        margin-top: -46px;
+        margin-left: 55px;
+        margin-top: -44px;
         font-size: 12px;
+        top: -10px;
+        position: relative;
     }
     .filter-item-mobile {
         display: none;
@@ -204,14 +217,18 @@
         border-bottom: 1px dashed #ccc;
         border-top: 1px dashed #ccc;
     }
-    .custom-content-from,
+    .custom-content-from {
+        display: flex;
+        flex-direction: column;
+        margin-left: 8px;
+        max-width: 16%;
+    }
     .custom-content-to {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        flex-grow: 1;
-        margin: 0 10px;
-        max-width: 13%;
+        align-items: flex-end;
+        margin-right: 8px;
+        max-width: 16%;
     }
     .custom-hour {
         font-size: 24px;
@@ -590,7 +607,9 @@
    
     .custom-place {
         font-size: 10px;
-        white-space: nowrap;
+        white-space: nowrap;          
+        overflow: hidden;            
+        text-overflow: ellipsis;
     }
     .step-bus1 .wrap-steps-content {
         display: flex;

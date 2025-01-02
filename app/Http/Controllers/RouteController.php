@@ -234,6 +234,7 @@ class RouteController extends Controller
     function busCancellationPolicy($tripCode, $seatTemplateMap, Request $request)
     {
         // Lấy token
+        $refundable = $request->query('refundable', 1);
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if ($tripCode === null) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -257,7 +258,7 @@ class RouteController extends Controller
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
-            'dataHTML' => view('bus._bus_policyTab', compact('tripCode', 'cancelPolicy', 'operatorPolicy'))->render(),
+            'dataHTML' => view('bus._bus_policyTab', compact('tripCode', 'cancelPolicy', 'operatorPolicy', 'refundable'))->render(),
         ]);
     }
 

@@ -823,9 +823,9 @@
 
             $('.wrap-filter').on('click', '.nav-link.policy-tab', function() {
                 let tripCode = $(this).data('trip-code');
+                let refundable = $(this).data('refundable');
                 let seatTemplateId = $(this).data('seat-template-id');
-                const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}`;
-                // console.log(url);
+                const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}?refundable=${refundable}`;
                 fetch(url, {
                         method: 'GET',
                     })
@@ -899,6 +899,11 @@
                     }
                 });
             }
+
+            $('.wrap-filter').on('shown.bs.collapse', '.collapse.ticket-detail-collapse', function() {
+                console.log($(this));
+                $('.collapse.ticket-detail-collapse.show').not($(this)).collapse('hide');
+            })
 
             // Sự kiện click cho btn-booking-l.ticket-step
             $('.wrap-filter').on('click', '.btn-booking-l.ticket-step', function() {
