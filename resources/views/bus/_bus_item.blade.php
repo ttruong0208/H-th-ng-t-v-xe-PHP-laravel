@@ -34,7 +34,6 @@
                         </svg>
                         <div class="from-to-content-l">
                             <div class="content-l from-l">
-                                {{-- formatDateTime($dataRoute['schedules'][0]['pickup_date'], 'H:i') --}}
                                 <div class="hour-l">
                                     {{ formatDateTime($dataRoute['schedules'][0]['pickup_date'], 'H:i') }}</div>
                                 <div class="place-l">• {{ $dataRoute['from']['name'] }}</div>
@@ -53,29 +52,26 @@
                         </div>
                     </div>
                     <!--  -->
-                    <!-- ///// địa điểm//// -->
+                    <!-- Show thông tin trên giao diện mobile -->
                     <div class="custom-from-to-content">
                         <div class="custom-content-from">
                             <div class="custom-hour">
-                                18:45 <span class="custom-status-dot custom-green-dot"></span>
+                                {{ formatDateTime($dataRoute['schedules'][0]['pickup_date'], 'H:i') }}<span class="custom-status-dot custom-green-dot ms-1"></span>
                             </div>
-                            <div class="custom-place">VP Đà Nẵng</div>
+                            <div class="custom-place">{{ $dataRoute['from']['name'] }}</div>
                         </div>
                         <div class="custom-timeline">
                             <div class="line"></div>
-                            <div class="custom-duration">12 giờ</div>
+                            <div class="custom-duration">{{ getDuration($dataRoute['duration']) }}</div>
                         </div>
                         <div class="custom-content-to">
-                            <div class="custom-arrival-date">(18/08)</div>
+                            <div class="custom-arrival-date">({{ formatDateTime($dataRoute['schedules'][0]['arrival_time'], 'd-m') }})</div>
                             <div class="custom-hour">
-                                <span class="custom-status-dot custom-red-dot"></span> 06:45
+                                <span class="custom-status-dot custom-red-dot"></span> {{ formatDateTime($dataRoute['schedules'][0]['arrival_time'], 'H:i') }}
                             </div>
-                            <div class="custom-place">VP Tân Bình</div>
+                            <div class="custom-place">{{ $dataRoute['to']['name'] }}</div>
                         </div>
                     </div>
-                    <!--  -->
-
-
                     {{-- <div class="social-proof-l">7 người đặt trong 6 tiếng gần đây</div> --}}
                     <div class="action-p">
                         <div class="seat-available">
@@ -168,7 +164,8 @@
                     <li class="nav-item" role="presentation">
                         <button aria-controls="policy-{{ $key }}" aria-selected="false" class="nav-link policy-tab" data-bs-target="#policy-{{ $key }}"
                             data-bs-toggle="pill" data-seat-template-id="{{ $dataRoute['schedules'][0]['seat_template_id'] }}"
-                            data-trip-code="{{ $dataRoute['schedules'][0]['trip_code'] }}" id="policy-tab-{{ $key }}" role="tab" type="button">
+                            data-trip-code="{{ $dataRoute['schedules'][0]['trip_code'] }}" id="policy-tab-{{ $key }}"  
+                            data-refundable="{{$dataRoute['schedules'][0]['refundable']}}" role="tab" type="button">
                             Chính sách</button>
                     </li>
                     <li class="nav-item" role="presentation">
@@ -256,7 +253,6 @@
                             </div>
                         </div>
                     </div>
-
 
                     <div aria-labelledby="policy" class="tab-pane fade policy-tab" id="policy-{{ $key }}" role="tabpanel" tabindex="4">
                         {{-- Loading tab policy --}}
