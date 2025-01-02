@@ -480,9 +480,68 @@ class BookingController extends Controller
                 // 'data_booking' => $data_booking['data'],
             ]);
 
+            //gửi tin nhắn zalo
+            $arrayNumber = ['0795633204', '0794416855'];
+            foreach ($arrayNumber as $phoneNumber) {
+            $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
+Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
+
+Họ và tên khách hàng: '.$request->customer_name.'
+Số điện thoại liên hệ: '.$request->customer_phone.'
+Email khách hàng: '.$request->customer_email.'
+Tuyến đường: ['.($outbound['seatInfo']['pickup'] ?? $request->transfer).'] → ['.($outbound['seatInfo']['drop_off_info']??  $request->drop_off_transfer_info).']
+Thời gian khởi hành: '.$outbound['selectedPickupPoint']['real_time'].'
+Số tiền: '.formatCurrency($outbound['seatTicket']['totalFare']).'
+Mã vé: '.$order_code.'
+Trạng thái đơn hàng: Chờ xác nhận
+Yêu cầu thực hiện:
+
+Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
+Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
+Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+
+Trân trọng,');
+            }
             return redirect()->route('payment');
         } catch (RequestException $e) {
             return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
+        }
+    }
+
+    public function sendMessageZalo($phoneNumber, $message)
+    {
+        // Dữ liệu cần gửi
+        $data = [
+            "api_key" => "14bab8d47-e92b-459e-86ff-35edadae1ebf",
+            "phone" => $phoneNumber,
+            "message" => $message,
+        ];
+
+        try {
+            // Gửi yêu cầu POST tới API
+            $response = Http::withHeaders([
+                'X-CSRF-TOKEN' => csrf_token(), // Nếu cần CSRF token
+            ])->post('https://auto.sanwp.com/public-api/zalo/ZaloSendMessageToPhone', $data);
+
+            // Xử lý phản hồi
+            if ($response->successful()) {
+                return response()->json([
+                    'success' => true,
+                    'data' => $response->json()
+                ]);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'error' => $response->json()
+                ], $response->status());
+            }
+        } catch (\Exception $e) {
+            // Bắt lỗi nếu xảy ra vấn đề khi gửi request
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
 
