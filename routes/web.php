@@ -14,7 +14,7 @@ use App\Http\Controllers\admin\AuthAdminController;
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
-// use App\Http\Controllers\AdminBookingController;
+use App\Http\Controllers\AIController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
 use Illuminate\Support\Facades\Cache;
@@ -103,7 +103,7 @@ Route::get('/api/search/xe-khach', [RouteController::class, 'busListRouteSearch'
 Route::match(['get', 'post'], '/bookingconfirmation/ve-tau',  [BookingController::class, 'bookingConfirmationTrain'])->name('booking.train');
 Route::post('/train/release-seat',  [BookingController::class, 'unlockSeat']);
 Route::post('/bookingconfirmation/ve-xe-khach',  [BookingController::class, 'index']);
-Route::post('/bookingconfirmation/ve-xe-khach/return-route ',  [BookingController::class,'setDataSeat']);
+Route::post('/bookingconfirmation/ve-xe-khach/return-route ',  [BookingController::class, 'setDataSeat']);
 Route::post('/booking-payment',  [BookingController::class, 'store'])->name('booking.store');
 Route::get('/booking/refund-mechanism/{order_code}',  [BookingController::class, 'getMechanismRefund'])->name('booking.refund.mechanism');
 Route::post('/update-booking', [BookingController::class, 'updateBookingStatus'])->name('booking.update');
@@ -139,3 +139,15 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
+
+// AI Financy
+Route::prefix('ai-financy')->name('ai.financy.')->group(function () {
+    Route::get('/', [AIController::class, 'index'])->name('index');
+    Route::get('/history', [AIController::class, 'getHistory'])->name('history');
+    Route::post('/send-message', [AIController::class, 'sendMessage'])->name('send');
+    Route::get('/list-message/{threadId}', [AIController::class, 'getListMessage'])->name('list');
+    Route::get('/csrf-token', function () {
+        return response()->json(['csrfToken' => csrf_token()]);
+    });
+    Route::get('/create-message', [AIController::class, 'startChat'])->name('start');
+});
