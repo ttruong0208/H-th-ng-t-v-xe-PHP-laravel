@@ -253,12 +253,16 @@
                                             data-time="{{ $point['real_time'] }}">
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
                                                 data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
-                                                id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
+                                                id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio" 
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
                                                 value="{{ $point['point_id'] }}">
-                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
-                                            </div>
-                                            <label class="form-check-label-title" for="rdioCheckPickup-{{ $index }}">{{ $point['name'] }},
-                                                {{ $point['areaDetail']['city_name'] }}</label>
+                                            <label class="form-check-label-title" for="rdioCheckPickup-{{ $index }}">
+                                                <div class="fw-bold">
+                                                    {{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
+                                                </div>
+                                                <div>{{ $point['name'] }}, {{ $point['areaDetail']['city_name'] }}</div>
+                                            </label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
                                                 {{ $point['note'] ?? '' }}
@@ -309,10 +313,15 @@
                                             data-time="{{ $point['real_time'] }}">
                                             <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckTransfer-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
                                                 value="{{ $point['point_id'] }}">
-                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
-                                            </div>
-                                            <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">{{ $point['name'] }}</label>
+                                            <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">
+                                                <div class="fw-bold">
+                                                    {{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
+                                                </div>
+                                                <div>{{ $point['name'] }}</div>
+                                            </label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
                                                 {{ $point['note'] ?? '' }}
@@ -366,11 +375,15 @@
                                             <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
                                                 data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
                                                 value="{{ $point['point_id'] }}">
-                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
-                                            </div>
-                                            <label class="form-check-label-title" for="rdioCheckDropoff-{{ $index }}">{{ $point['name'] }},
-                                                {{ $point['areaDetail']['city_name'] }}</label>
+                                            <label class="form-check-label-title" for="rdioCheckDropoff-{{ $index }}">
+                                                <div class="fw-bold">
+                                                    {{ formatDateTime($point['real_time'], 'H:m • (d/m)') }}
+                                                </div>
+                                                <div>{{ $point['name'] }}, {{ $point['areaDetail']['city_name'] }}</div>
+                                            </label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
                                                 {{ $point['note'] ?? '' }}
@@ -422,11 +435,15 @@
                                             data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
                                             <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}"
                                                 data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}" name="rdioDropoff-{{ $keyId }}"
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
                                                 type="radio" value="{{ $point['point_id'] }}">
-                                            <div class="fw-bold">{{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung
-                                                    chuyển</span>
-                                            </div>
-                                            <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">{{ $point['name'] }}</label>
+                                            <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">
+                                                <div class="fw-bold">
+                                                    {{ formatDateTime($point['real_time'], 'H:m • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
+                                                </div>
+                                                <div>{{ $point['name'] }}</div>
+                                            </label>
                                             <!-- Note -->
                                             <p class="text-form-check-label-t">
                                                 {{ $point['note'] ?? '' }}
