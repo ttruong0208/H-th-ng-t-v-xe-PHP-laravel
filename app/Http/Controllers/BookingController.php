@@ -928,7 +928,7 @@ Trân trọng,');
             }
             // Add list ticket string
             $ticketIds = array_map(function ($response) {
-                return $response['response']['ticket_id'];
+                return $response['response']['ticket_id'] ?? null;
             }, $responsesLock);
 
             $seatInfo['ticketIds'] = implode(',', $ticketIds);

@@ -411,7 +411,7 @@ class RouteController extends Controller
             'filter[rating][max]' => 5, // Lọc theo rating tối đa
             'filter[online_ticket]' => 1, // Lọc chuyến xe hỗ trợ đặt vé online
             'page' => $request->query('page') ?? 1,
-            'pagesize' => $request->query('pagesize') ?? 6,
+            'pagesize' => $request->query('pagesize') ?? 10,
             'sort' => $request->query('sort') ?? "time:asc", // Sort theo giờ (time:asc/time:desc), rating (rating:asc), giá (fare:asc),
         ];
 
