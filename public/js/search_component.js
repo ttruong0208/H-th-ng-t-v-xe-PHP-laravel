@@ -105,7 +105,7 @@ var train_select_to = new SlimSelect({
     },
     events: {
         afterChange: () => {
-            saveSelections();
+            saveSelections("train");
         },
     },
 });
@@ -117,45 +117,46 @@ var train_select_from = new SlimSelect({
     },
     events: {
         afterChange: () => {
-            saveSelections();
+            saveSelections("train");
         },
     },
 });
 
 // Hàm để lưu lựa chọn vào Local Storage
-function saveSelections() {
+function saveSelections(type = "bus") {
     localStorage.setItem("bus_select_from", bus_select_from.getSelected());
     localStorage.setItem("bus_select_to", bus_select_to.getSelected());
     localStorage.setItem("bus_select_from_name", $("#bus_from_input option:selected").attr("data-name"));
     localStorage.setItem("bus_select_to_name", $("#bus_to_input option:selected").attr("data-name"));
 
-    $("#bus_from").attr('value',bus_select_from.getSelected());
-    $("#bus_to").attr('value',bus_select_to.getSelected());
-
-    // train
-    localStorage.setItem("train_select_from", train_select_from.getSelected());
-    localStorage.setItem("train_select_to", train_select_to.getSelected());
-    trainFrom.value = train_select_from.getSelected();
-    trainTo.value = train_select_to.getSelected();
+    $("#bus_from").attr("value", bus_select_from.getSelected());
+    $("#bus_to").attr("value", bus_select_to.getSelected());
 
     // set localStorage for date bus
     localStorage.setItem("bus_date_to", $("#bus_date_to").val());
     localStorage.setItem("bus_date_from", $("#bus_date_from").val());
 
-    // set localStorage for date train
-    localStorage.setItem("train_date_to", $("#train_date_to").val());
-    localStorage.setItem("train_date_from", $("#train_date_from").val());
-
     // Cập nhật URL với các giá trị from và to
     const currentUrl = new URL(window.location.href);
     const searchParams = currentUrl.searchParams;
 
-    // Cập nhật params cho tàu
-    searchParams.set('from', train_select_from.getSelected());
-    searchParams.set('to', train_select_to.getSelected());
+     // Cập nhật params cho tàu
+    if (type == "train") {
+        // train
+        localStorage.setItem("train_select_from", train_select_from.getSelected());
+        localStorage.setItem("train_select_to", train_select_to.getSelected());
+        trainFrom.value = train_select_from.getSelected();
+        trainTo.value = train_select_to.getSelected();
 
+        // set localStorage for date train
+        localStorage.setItem("train_date_to", $("#train_date_to").val());
+        localStorage.setItem("train_date_from", $("#train_date_from").val());
+
+        searchParams.set("from", train_select_from.getSelected());
+        searchParams.set("to", train_select_to.getSelected());
+    }
     // Cập nhật URL mới không làm load lại trang
-    window.history.replaceState({}, '', currentUrl);
+    window.history.replaceState({}, "", currentUrl);
 }
 
 // Hàm để khôi phục lựa chọn từ Local Storage
@@ -441,16 +442,16 @@ $(document).ready(function () {
     });
 
     let clearDateFrom = {
-        content: 'Xoá ngày về',
-        className: 'custom-button-classname',
+        content: "Xoá ngày về",
+        className: "custom-button-classname",
         onClick: (dp) => {
-            $('#bus_date_from').val("");
+            $("#bus_date_from").val("");
             localStorage.removeItem("bus_date_from");
             const url = new URL(window.location.href);
             url.searchParams.delete("date_from");
             window.history.replaceState({}, "", url.toString());
             dp.hide();
-        }
+        },
     };
 
     new AirDatepicker(".data-add-input", {
