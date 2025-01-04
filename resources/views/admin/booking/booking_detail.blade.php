@@ -155,8 +155,8 @@
                                         <td>{{ $cancel['seat_code'] }}</td>
                                         <td>{{ $cancel['cancelled_date'] }}</td>
                                         <td>{{ $cancel['cancelled_user'] }}</td>
-                                        <td>{{ formatCurrency($cancel['cancel_fee'])}}</td> // cuuws
-                                        <td>{{ formatCurrency($cancel['secondary_commission'])}}</td>
+                                        <td>{{ formatCurrency($cancel['cancel_fee'] ?? 0)}}</td>
+                                        <td>{{ formatCurrency($cancel['secondary_commission'] ?? 0)}}</td>
                                         <td>{{ formatCurrency($cancel['fare'])}}</td>
                                     </tr>
                                 @endforeach
