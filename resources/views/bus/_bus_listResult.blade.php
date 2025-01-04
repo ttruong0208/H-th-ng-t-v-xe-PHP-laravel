@@ -57,9 +57,9 @@
     <div class="result-trips-container">
         <p class="trip-Results-br color--darkness">
             @if(!empty(session('dataSeat')))
-            <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
+                <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
             @else
-            <h4 id="total-route">Có 5 chuyến đi</h4>
+                <h4 id="total-route">Có 5 chuyến đi</h4>
             @endif
         </p>
     </div>
@@ -152,6 +152,7 @@
                     $start = max($totalPages - $maxPagesToShow + 1, 1);
                 }
             @endphp
+            
             @if ($start > 1)
                 <li class="page-item">
                     <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1)">1</a>

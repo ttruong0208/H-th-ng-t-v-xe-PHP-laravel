@@ -462,9 +462,8 @@ class RouteController extends Controller
         // Thông tin tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $res_filters = Helpers::getDataApi($token, $urlFilter);
-        // dd($res_routes);
         $list_routes = $res_routes['data'] ?? [];
-
+        // dd($res_routes);
         return response()->json([
             "message" => "success",
             'filters' => [
@@ -474,7 +473,7 @@ class RouteController extends Controller
                 'vehicle_types' => $res_filters['vehicle_types'] ?? [],
                 'template_seats' => $res_filters['template_seats'] ?? [],
             ],
-            'total' => count($list_routes) > 0 ? $res_filters['total'] : count($list_routes),  // Tổng số chuyến đi
+            'total' => $res_routes['total'],  // Tổng số chuyến đi
             'dataHTML' => view('bus._bus_listResult', [
                 "list_routes" => $list_routes,
                 "params" => (object)[
