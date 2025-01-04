@@ -65,16 +65,16 @@
                     </p>
                 </div>
             </div>
-            <div class="surcharge-type-pick fst-italic {{ isset($surchargeTypePickup) && $totalSurPickup && $surchargeTypePickup == 1 ? '' : 'd-none' }}" style="font-size: 13px">
+            <div class="surcharge-type-pick fst-italic {{ isset($surchargeTypePickup) && $totalSurPickup > 0 && $surchargeTypePickup == 1 ? '' : 'd-none' }}" style="font-size: 13px">
                 • Số tiền <b>phụ thu điểm đón của chuyến đi</b> sẽ được Nhà xe phụ thu khi lên xe.
             </div>
-            <div class="surcharge-type-drop fst-italic {{ isset($surchargeTypeDrop) && $totalSurDrop && $surchargeTypeDrop == 1 ? '' : 'd-none' }}" style="font-size: 13px">
+            <div class="surcharge-type-drop fst-italic {{ isset($surchargeTypeDrop) && $totalSurDrop > 0 && $surchargeTypeDrop == 1 ? '' : 'd-none' }}" style="font-size: 13px">
                 • Số tiền <b>phụ thu điểm trả của chuyến đi</b> sẽ được Nhà xe phụ thu khi lên xe.
             </div>
-            <div class="return-surcharge-type-pick fst-italic {{ isset($returnSurchargeTypePickup) && $returnTotalSurPickup && $returnSurchargeTypePickup == 1 ? '' : 'd-none' }}" style="font-size: 13px">
+            <div class="return-surcharge-type-pick fst-italic {{ isset($returnSurchargeTypePickup) && $returnTotalSurPickup > 0 && $returnSurchargeTypePickup == 1 ? '' : 'd-none' }}" style="font-size: 13px">
                 • Số tiền <b>phụ thu điểm đón của chuyến về</b> sẽ được Nhà xe phụ thu khi lên xe.
             </div>
-            <div class="return-surcharge-type-drop fst-italic {{ isset($returnSurchargeTypeDrop) && $returnTotalSurDrop && $returnSurchargeTypeDrop == 1 ? '' : 'd-none' }}" style="font-size: 13px">
+            <div class="return-surcharge-type-drop fst-italic {{ isset($returnSurchargeTypeDrop) && $returnTotalSurDrop > 0 && $returnSurchargeTypeDrop == 1 ? '' : 'd-none' }}" style="font-size: 13px">
                 • Số tiền <b>phụ thu điểm trả của chuyến về</b> sẽ được Nhà xe phụ thu khi lên xe.
             </div>
         </div>
