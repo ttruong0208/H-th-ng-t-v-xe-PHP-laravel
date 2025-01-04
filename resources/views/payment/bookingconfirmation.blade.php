@@ -29,7 +29,6 @@
                             <input name="surcharge_type_pickup" type="hidden" value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
                             <input name="surcharge_drop" type="hidden" value="{{ $seatTicket['totalSurDrop'] ?? 0 }}">
                             <input name="surcharge_type_drop" type="hidden" value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
-
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
                                 <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">

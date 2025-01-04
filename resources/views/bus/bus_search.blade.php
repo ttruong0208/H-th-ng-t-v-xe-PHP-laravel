@@ -903,7 +903,7 @@
             function calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers = []) {
                 let surchargeTotal = 0;
                 // Tính toán surcharge dựa trên các tiers
-                if (surchargeTiers.length > 0) {
+                if (surchargeType != 1 && surchargeTiers.length > 0) {
                     surchargeTiers.forEach((tier) => {
                         const from = parseInt(tier.from) || 0;
                         const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
@@ -1052,8 +1052,10 @@
                                         return;
                                     }
                                     initPickRadio = $(this);
+                                    
                                     let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);
                                     surchargeTotal = surchargeSum;
+                                    console.log('Pickup', surchargeType, surchargeSum, surchargeTotal);
                                     updateUI(proxies[keyId], keyId);
                                 }
                             });
