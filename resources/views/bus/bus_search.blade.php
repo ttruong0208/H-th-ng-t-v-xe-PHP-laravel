@@ -1055,7 +1055,6 @@
                                     
                                     let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);
                                     surchargeTotal = surchargeSum;
-                                    console.log('Pickup', surchargeType, surchargeSum, surchargeTotal);
                                     updateUI(proxies[keyId], keyId);
                                 }
                             });
