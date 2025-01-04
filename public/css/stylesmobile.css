@@ -1205,7 +1205,7 @@
     .sidebar-filter {
         width: 300px;
         height: 100vh;
-        background: #f37539;
+        background: linear-gradient(to right, #f0f0f0, #fdf3f2);
         position: fixed;
         top: 0;
         left: 0;
@@ -1215,6 +1215,7 @@
         z-index: 1000;
         overflow-y: auto; 
     }
+    
     .close-button-filter {
         display: block;
     }
