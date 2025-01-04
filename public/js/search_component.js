@@ -129,8 +129,8 @@ function saveSelections() {
     localStorage.setItem("bus_select_from_name", $("#bus_from_input option:selected").attr("data-name"));
     localStorage.setItem("bus_select_to_name", $("#bus_to_input option:selected").attr("data-name"));
 
-    busFrom.value = bus_select_from.getSelected();
-    busTo.value = bus_select_to.getSelected();
+    $("#bus_from").attr('value',bus_select_from.getSelected());
+    $("#bus_to").attr('value',bus_select_to.getSelected());
 
     // train
     localStorage.setItem("train_select_from", train_select_from.getSelected());

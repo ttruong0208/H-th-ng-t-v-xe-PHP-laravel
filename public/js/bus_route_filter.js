@@ -18,11 +18,11 @@ $(document).ready(function () {
 // Lấy các giá trị cần thiết từ DOM (nếu có)
 function searchBuses(pageNumber, ...params) {
     let urlParams = new URLSearchParams(window.location.search);
-    let busFrom = $("#bus_from").val() || urlParams.get("bus_from");
+    let busFrom = $("#bus_from").attr('value') || urlParams.get("bus_from");
     let busFromPlace = $("#bus_from_input option:selected").attr("data-name");
     let busToPlace = $("#bus_to_input option:selected").attr("data-name");
 
-    let busTo = $("#bus_to").val() || urlParams.get("bus_to");
+    let busTo = $("#bus_to").attr('value') || urlParams.get("bus_to");
     let dateFrom = $("#bus_date_from").val() || urlParams.get("date_from");
     let dateTo = $("#bus_date_to").val() || urlParams.get("date_to");
 
@@ -64,7 +64,7 @@ function searchBuses(pageNumber, ...params) {
         available_seat_min: params[0]?.seatMin ?? seatMin ?? "",
         page: (pageNumber ? pageNumber : urlParams.get("page")) ?? 1,
     };
-
+    
     // Xóa các key không có giá trị
     function toQueryString(obj) {
         return Object.keys(obj)
@@ -98,9 +98,9 @@ function searchBuses(pageNumber, ...params) {
         // Lấy các giá trị mặc định
         const defaults = {
             q: urlParams.get("q") || "",
-            bus_from: urlParams.get("bus_from") || "",
-            bus_to: urlParams.get("bus_to") || "",
-            date_to: urlParams.get("date_to") || "",
+            bus_from: busFrom,
+            bus_to: busTo,
+            date_to: dateTo,
         };
 
         // Tạo lại URL chỉ với các tham số mặc định
