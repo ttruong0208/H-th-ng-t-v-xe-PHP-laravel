@@ -481,7 +481,7 @@ class BookingController extends Controller
             ]);
 
             //gửi tin nhắn zalo
-            $arrayNumber = ['0795633204', '0794416855'];
+            $arrayNumber = ['0794416855'];
             foreach ($arrayNumber as $phoneNumber) {
             $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
 Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
@@ -490,7 +490,7 @@ Họ và tên khách hàng: '.$request->customer_name.'
 Số điện thoại liên hệ: '.$request->customer_phone.'
 Email khách hàng: '.$request->customer_email.'
 Tuyến đường: ['.($outbound['seatInfo']['pickup'] ?? $request->transfer).'] → ['.($outbound['seatInfo']['drop_off_info']??  $request->drop_off_transfer_info).']
-Thời gian khởi hành: '.$outbound['selectedPickupPoint']['real_time'].'
+Thời gian khởi hành: '.($outbound['selectedPickupPoint']['real_time'] ?? '').'
 Số tiền: '.formatCurrency($outbound['seatTicket']['totalFare']).'
 Mã vé: '.$order_code.'
 Trạng thái đơn hàng: Chờ xác nhận
