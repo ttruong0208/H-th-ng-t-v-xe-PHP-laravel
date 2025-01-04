@@ -1320,25 +1320,6 @@
     border-right: 1px solid rgb(192, 192, 192);
 }
 
-.container-group-items-pick-up-point {
-    width: 100%;
-    max-height: 290px;
-    overflow: hidden auto;
-    padding: 10px 78px 10px 16px !important;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    color: rgba(0, 0, 0, 0.65);
-    font-size: 14px;
-    font-variant: tabular-nums;
-    line-height: 1.5;
-    list-style: none;
-    -webkit-font-feature-settings: "tnum";
-    font-feature-settings: "tnum";
-    display: inline-block;
-    line-height: unset;
-}
-
 .area7-radio-wrapper {
     display: flex;
 }
@@ -1913,12 +1894,8 @@ body h6 {
     width: 50%;
 }
 
-.right-step-bus2 {
-    width: 55%;
-}
-
 .right-steps-content {
-    width: 60%;
+    width: 50%;
     display: flex;
     flex-wrap: wrap;
     -webkit-box-pack: center;
@@ -2193,25 +2170,6 @@ body h6 {
 
 .pickup-point {
     border-right: 1px solid rgb(192, 192, 192);
-}
-
-.container-group-items-pick-up-point {
-    width: 100%;
-    max-height: 290px;
-    overflow: hidden auto;
-    padding: 10px 78px 10px 16px !important;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    color: rgba(0, 0, 0, 0.65);
-    font-size: 14px;
-    font-variant: tabular-nums;
-    line-height: 1.5;
-    list-style: none;
-    -webkit-font-feature-settings: "tnum";
-    font-feature-settings: "tnum";
-    display: inline-block;
-    line-height: unset;
 }
 
 .value-container button {

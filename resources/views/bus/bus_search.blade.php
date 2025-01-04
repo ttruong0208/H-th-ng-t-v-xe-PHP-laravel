@@ -1024,12 +1024,34 @@
                             $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
 
                             $(`#item-bus-${keyId} .next-step`).on('click', function() {
-                                if (Object.keys(proxies[keyId]).length > 0) {
+                                let seatCount = Object.keys(proxies[keyId]).length;
+                                if (seatCount > 0) {
                                     $(`.ticket-step-collapse #step1-${keyId}`).removeClass('active');
                                     $(`.ticket-step-collapse #step2-${keyId}`).addClass('active');
                                     $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).show();
                                     $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).show();
                                     $(this).hide();
+                                    // Thong bao neu radio diem don mac dinh co yeu cau sl nguoi
+                                    let initPickRadio = $(`.radio-point[name=rdioPickupPoint-${keyId}]:checked`);
+                                    let selectedPickupMinCustomer = initPickRadio.attr('data-min-custommer');
+                                    if (selectedPickupMinCustomer && seatCount < selectedPickupMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí đón này yêu cầu đặt tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initPickRadio.prop('checked', false);
+                                        return;
+                                    }
+                                    // Thong bao neu radio diem tra mac dinh co yeu cau sl nguoi
+                                    let initDropRadio = $(`.radio-point[name=rdioDropoff-${keyId}]:checked`);
+                                    let selectedDropMinCustomer = initDropRadio.attr('data-min-custommer');
+                                    if (selectedDropMinCustomer && seatCount < selectedDropMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initDropRadio.prop('checked', false);
+                                        return;
+                                    }
+
                                 } else {
                                     $(`#modals-warning-no`).modal('show');
                                 }
