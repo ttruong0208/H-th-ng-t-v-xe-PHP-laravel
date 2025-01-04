@@ -132,8 +132,7 @@ class BookingController extends Controller
         foreach ($tripCode as $index => $code) {
             $urlSeatMap = "{$this->main_url}/v3/trip/seat_map?trip_code={$code}";
             $seatMap = Helpers::getDataApi($token, $urlSeatMap);
-            $companyImg = Helpers::cacheData("company_{$seatMap['company_id']}", $token, "{$this->main_url}/v3/company/{$seatMap['company_id']}/image", [], 3600 * 24);
-
+            if($seatMap) $companyImg = Helpers::cacheData("company_{$seatMap['company_id']}", $token, "{$this->main_url}/v3/company/{$seatMap['company_id']}/image", [], 3600 * 24);
             // Dữ liệu các điểm từ seatMap
             $pickup_points = $seatMap['pickup_points'] ?? [];
             $drop_points = $seatMap['drop_off_points_at_arrive'] ?? [];
@@ -209,7 +208,7 @@ class BookingController extends Controller
             // Lưu dữ liệu theo chuyến đi hoặc chuyến về
             $sessionData[$index === 0 ? 'outbound' : 'return'] = [
                 'seatInfo' => $currentSeatInfo,
-                'company' => $companyImg,
+                'company' => $companyImg ?? [],
                 'seatTicket' => $seatData,
                 'seatMap' => $seatMap,
                 'pickup_points' => $pickup_points,
