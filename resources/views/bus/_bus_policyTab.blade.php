@@ -1,73 +1,60 @@
 <div class="d-flex flex-column m-2">
     <div class="d-flex flex-column policy-content-f">
-        <h6>Chính sách huỷ đơn hàng</h6>
-        <div class="timeline-policy position-relative">
-            @if (count($cancelPolicy['detail']) == 3)
-                <div class="text-center time-sa">
-                    <div class="fw-bold">
-                        {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $cancelPolicy['detail'][1]['to']) }}
-                    </div>
-                    <div>{{ formatDateTime($cancelPolicy['trip_date'], 'd/m/Y') }}</div>
-                </div>
-                <div class="text-center time-ch">
-                    <div class="fw-bold">
-                        {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $cancelPolicy['detail'][0]['to']) }}
-                    </div>
-                    <div>{{ formatDateTime($cancelPolicy['trip_date'], 'd/m/Y') }}</div>
-                </div>
-            @else
-                <div class="text-center time-ch" style="left: calc(50% - 20px);">
-                    <div class="fw-bold">
-                        {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $cancelPolicy['detail'][0]['to']) }}
-                    </div>
-                    <div>{{ formatDateTime($cancelPolicy['trip_date'], 'd/m/Y') }}</div>
-                </div>
-            @endif
-        </div>
-        <div class="w-100 d-flex flex-row position-relative">
-            <div class="check-point">
-                <div class="tag-dot" >Hôm nay</div>
-                <div class="dot"></div>
+        <h6>Chính sách hoàn huỷ vé</h6>
+        @if ($refundable == 1)
+            <div class="timeline-policy position-relative">
+                @php
+                    $isTodayDisplayed = false; // Biến kiểm tra trạng thái
+                    $details = array_reverse($cancelPolicy['detail'] ?? []);
+                    $today = \Carbon\Carbon::now()->format('Y-m-d');
+                @endphp
+                @if (count($details) > 0)
+                    @foreach (array_reverse($cancelPolicy['detail']) as $key => $policy)
+                        @continue($loop->first)
+                        <div class="text-center time-sa" style="left: calc({{ (int) $key * (100 / count($cancelPolicy['detail'])) }}% - 20px)">
+                            <div class="fw-bold">
+                                {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') }}
+                            </div>
+                            <div>{{ formatDateTime($cancelPolicy['trip_date'], 'd/m/Y', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') }}</div>
+                        </div>
+                    @endforeach
+                @endif
             </div>
-            @if (count($cancelPolicy['detail']) == 3)
-                <div class="cancellation-policy-period w-100">
-                    <div class="cancellation-line w-100" style="background:rgb(0, 96, 196)">
+            <div class="w-100 d-flex flex-row position-relative">
+                @if (count($details) > 0)
+                    @foreach ($details as $key => $policy)
+                        @php
+                            $policyDate = formatDateTime($cancelPolicy['trip_date'], 'Y-m-d', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC');
+                            $isToday = !$isTodayDisplayed && $today === $policyDate;
+                        @endphp
+                        <div class="cancellation-policy-period w-100">
+                            <div class="cancellation-line w-100" style="background: {{ $policy['fee'] == 0 ? 'rgb(0, 173, 66)' : ($policy['fee'] == 100 ? 'rgb(241, 0, 0)' : ($policy['fee'] >= 50 ? 'rgb(255, 151, 0)' : 'rgb(255, 199, 0)')) }};">
+                            </div>
+                            <p class="text-center">
+                                {{ $policy['fee'] == 0 ? 'Không mất phí' : 'Phí huỷ ' . (int) $policy['fee'] . '%' }}
+                            </p>
+                        </div>
+                        @if ($isToday)
+                            <div class="check-point" style="left: calc({{ (int) $key * (100 / count($details)) }}% + 45px)">
+                                <div class="tag-dot">Hôm nay</div>
+                                <div class="dot"></div>
+                            </div>
+                            @php
+                                $isTodayDisplayed = true; // Đánh dấu check-point đã được hiển thị
+                            @endphp
+                        @endif
+                    @endforeach
+                    <div class="check-point-end">
+                        <div class="tag-dot">Khởi hành</div>
+                        <div class="dot"></div>
                     </div>
-                    <p class="text-center">
-                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
-                    </p>
-                </div>
-                <div class="cancellation-policy-period w-100">
-                    <div class="cancellation-line w-100" style="background: rgb(255, 199, 0);">
-                    </div>
-                    <p class="text-center">{{ 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][1]['fee'] . '%') }}</p>
-                </div>
-                <div class="cancellation-policy-period w-100">
-                    <div class="cancellation-line w-100" style="background: rgb(241, 0, 0)">
-                    </div>
-                    <p class="text-center">{{ 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][2]['fee'] . '%') }}</p>
-                </div>
-            @else
-                <div class="cancellation-policy-period w-100">
-                    <div class="cancellation-line w-100" style="background: rgb(255, 199, 0);">
-                    </div>
-                    <p class="text-center">
-                        {{ $cancelPolicy['detail'][0]['fee'] == '100' ? 'Không mất phí' : 'Phí huỷ ' . (100 - (int) $cancelPolicy['detail'][0]['fee'] . '%') }}
-                    </p>
-                </div>
-                <div class="cancellation-policy-period w-100">
-                    <div class="cancellation-line w-100" style="background: rgb(241, 0, 0)">
-                    </div>
-                    <p class="text-center">{{ 'Phí huỷ ' . (100 - (int) ($cancelPolicy['detail'][1]['fee'] ?? 0) . '%') }}</p>
-                </div>
-            @endif
-            <div class="check-point-end">
-                <div class="tag-dot">Khởi hành</div>
-                <div class="dot"></div>
+                @endif
             </div>
-        </div>
+        @else
+            <p>Chuyến xe không hỗ trợ hoàn huỷ vé.</p>
+        @endif
     </div>
-    <p><b>Ghi Chú: </b> {{ $cancelPolicy['note'] ?? "Không có." }}</p>
+    <p><b>Ghi Chú: </b> {{ $cancelPolicy['note'] ?? 'Không có.' }}</p>
     <hr />
     <div class="d-flex flex-column policy-content-b">
         <h5 class="mb-2">Chính sách nhà xe</h5>
@@ -80,7 +67,13 @@
                         <h6>{{ $policy['name'] }}</h6>
                         <ul>
                             @foreach ($policy['details'] as $detail)
-                                <li data-id="{{ $detail['id'] }}">{{ $detail['title'] }}</li>
+                                <li data-id="{{ $detail['id'] }}">
+                                    {{ $detail['title'] }}
+                                    @php
+                                        $content = str_replace('<table', '<table class="table table-striped border fs-6"', $detail['content'] ?? '');
+                                    @endphp
+                                    {!! $content !!}
+                                </li>
                             @endforeach
                         </ul>
                     </div>

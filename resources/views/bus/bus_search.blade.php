@@ -8,8 +8,7 @@
     <link href="{{ asset_ver('css/search-styles.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/bus-styles.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/bus-mobile.css') }}" rel="stylesheet">
-    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css"
-        integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/magnific-popup.min.css" integrity="sha512-lvaVbvmbHhG8cmfivxLRhemYlTT60Ly9Cc35USrpi8/m+Lf/f/T8x9kEIQq47cRj1VQIFuxTxxCcvqiQeQSHjQ==" referrerpolicy="no-referrer" rel="stylesheet" />
     <link href="{{ asset_ver('css/loading.css') }}" rel="stylesheet">
 @endsection
 
@@ -74,11 +73,9 @@
                                                 <div class="slider-rail"></div>
                                                 <div class="slider-track" style="left: 0%; width: 100%;"></div>
                                                 <div class="slider-step"></div>
-                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0" class="slider-handle slider-handle-1" role="slider" style="left: 0%;"
-                                                    tabindex="0">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="0" class="slider-handle slider-handle-1" role="slider" style="left: 0%;" tabindex="0">
                                                 </div>
-                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider" style="left: 100%;"
-                                                    tabindex="0">
+                                                <div aria-valuemax="24" aria-valuemin="0" aria-valuenow="24" class="slider-handle slider-handle-2" role="slider" style="left: 100%;" tabindex="0">
                                                 </div>
                                                 <div class="slider-mark"></div>
                                             </div>
@@ -120,11 +117,9 @@
                                             <div class="custom-slider">
                                                 <div class="custom-slider-rail"></div>
                                                 <div class="custom-slider-track custom-slider-track-1" style="left: 0%; width: 100%;"></div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider"
-                                                    style="left: 0%;" tabindex="0">
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="0" class="custom-slider-handle custom-slider-handle-1" role="slider" style="left: 0%;" tabindex="0">
                                                 </div>
-                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2"
-                                                    role="slider" style="left: 100%;" tabindex="0"></div>
+                                                <div aria-valuemax="2000000" aria-valuemin="0" aria-valuenow="2000000" class="custom-slider-handle custom-slider-handle-2" role="slider" style="left: 100%;" tabindex="0"></div>
                                             </div>
                                         </div>
                                         <div class="custom-value-info custom-value-left">0&nbsp;₫</div>
@@ -407,11 +402,9 @@
                                     $data = json_decode(session('info_booking')['dataTo'], true);
                                 @endphp
                                 <div class="d-flex align-items-center">
-                                    <span class="text-infomation fw-bold me-2"
-                                        title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
+                                    <span class="text-infomation fw-bold me-2" title="{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}">{{ $data['seatInfo']['pickup'] ?? $data['seatInfo']['transfer'] }}</span>
                                     <span>→</span>
-                                    <span class="text-infomation fw-bold ms-2"
-                                        title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
+                                    <span class="text-infomation fw-bold ms-2" title="{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}">{{ $data['seatInfo']['drop_off_info'] ?? $data['seatInfo']['drop_off_transfer_info'] }}</span>
                                 </div>
 
                                 <div class="text-muted">
@@ -430,8 +423,7 @@
 @push('page-scripts')
     <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js"
-        integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.2.0/jquery.magnific-popup.min.js" integrity="sha512-fCRpXk4VumjVNtE0j+OyOqzPxF1eZwacU3kN3SsznRPWHgMTSSo7INc8aY03KQDBWztuMo5KjKzCFXI/a5rVYQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
         let proxies = {};
         let listSeatChoosed = {};
@@ -532,15 +524,15 @@
         });
 
         $("#pills-train-tab").on("click", function(e) {
-            let trainTo = localStorage.getItem("train_select_to");
-            let trainFrom = localStorage.getItem("train_select_from");
-            let dateTo = localStorage.getItem("train_date_to");
-            let dateFrom = localStorage.getItem("train_date_from");
+            let to = localStorage.getItem("train_select_to");
+            let from = localStorage.getItem("train_select_from");
+            let time = localStorage.getItem("train_date_to");
+            let quantity = JSON.parse(localStorage.getItem("selectedUser"))?.totalUsers ?? $("#total-user").text() ?? 1;
             let data = {
-                train_from: trainFrom,
-                train_to: trainTo,
-                date_from: dateFrom,
-                date_to: dateTo,
+                from: from,
+                to: to,
+                time: time,
+                quantity: quantity,
             };
             let url = "/route-search/tau-hoa?q=";
             let queryString = $.param(data);
@@ -823,9 +815,9 @@
 
             $('.wrap-filter').on('click', '.nav-link.policy-tab', function() {
                 let tripCode = $(this).data('trip-code');
+                let refundable = $(this).data('refundable');
                 let seatTemplateId = $(this).data('seat-template-id');
-                const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}`;
-                // console.log(url);
+                const url = `/api/info/xe-khach/cancel-policy/${tripCode}/${seatTemplateId}?refundable=${refundable}`;
                 fetch(url, {
                         method: 'GET',
                     })
@@ -861,43 +853,75 @@
                         }
 
                         target[property] = value;
-                        this.updateUI(target, keyId);
+                        updateUI(target, keyId);
                         return true;
                     },
                     deleteProperty(target, property) {
                         delete target[property];
-                        this.updateUI(target, keyId);
+                        updateUI(target, keyId);
                         return true;
                     },
-                    updateUI(target, keyId) {
-                        let seatCodes = Object.keys(target);
-                        let seatCodesString = seatCodes.join(', ');
-
-                        totalFare = seatCodes.reduce((total, seatCode) => {
-                            return total + (target[seatCode].fareSeat || 0);
-                        }, 0);
-                        let formattedTotalFare = new Intl.NumberFormat('vi-VN').format(totalFare) + 'đ';
-                        if (seatCodes.length > 0) {
-                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).hide();
-                            if (unchoosable != 1) {
-                                $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                    .html(`Ghế: <div class="right-total">${seatCodesString}</div>`);
-                            } else {
-                                $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                    .html(`Ghế: <div class="right-total">${seatCodes.length} Khách</div>`);
-                            }
-
-                            $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
-                                .html(`Tổng cộng: <div class="right-total">${formattedTotalFare}</div>`);
-                        } else {
-                            $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
-                            $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
-                                .html(``);
-                            $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
-                                .html(``);
-                        }
-                    }
                 });
+            }
+            let surchargeTotal = 0;
+            let surchargeDTotal = 0;
+
+            function updateUI(target, keyId) {
+                let seatCodes = Object.keys(target);
+                let seatCodesString = seatCodes.join(', ');
+
+                totalFare = seatCodes.reduce((total, seatCode) => {
+                    return total + (target[seatCode].fareSeat || 0);
+                }, 0);
+                let formattedTotalFare = new Intl.NumberFormat('vi-VN').format(totalFare + parseInt(surchargeTotal) + parseInt(surchargeDTotal)) + 'đ';
+                if (seatCodes.length > 0) {
+                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).hide();
+                    if (unchoosable != 1) {
+                        $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                            .html(`Ghế: <div class="right-total">${seatCodesString}</div>`);
+                    } else {
+                        $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                            .html(`Ghế: <div class="right-total">${seatCodes.length} Khách</div>`);
+                    }
+
+                    $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
+                        .html(`Tổng cộng: <div class="right-total">${formattedTotalFare}</div>`);
+                } else {
+                    $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-close`).show();
+                    $(`#ticket-step-collapse-${keyId} .total-amount .code-seat-choosed`)
+                        .html(``);
+                    $(`#ticket-step-collapse-${keyId} .total-amount .fare-total`)
+                        .html(``);
+                }
+            }
+
+            $('.wrap-filter').on('shown.bs.collapse', '.collapse.ticket-detail-collapse', function() {
+                console.log($(this));
+                $('.collapse.ticket-detail-collapse.show').not($(this)).collapse('hide');
+            });
+
+            function calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers = []) {
+                let surchargeTotal = 0;
+                // Tính toán surcharge dựa trên các tiers
+                if (surchargeType != 1 && surchargeTiers.length > 0) {
+                    surchargeTiers.forEach((tier) => {
+                        const from = parseInt(tier.from) || 0;
+                        const to = parseInt(tier.to) || null; // null nghĩa là không giới hạn trên
+                        const surcharge = parseInt(tier.surcharge) || 0;
+                        const unit = tier.unit || 'group';
+
+                        if (seatCount >= from && (to === null || to == "" || seatCount <= to)) {
+                            if (unit === 'ticket') {
+                                // Surcharge theo từng vé
+                                surchargeTotal += surcharge * seatCount;
+                            } else if (unit === 'group') {
+                                // Surcharge cố định cho nhóm
+                                surchargeTotal += surcharge;
+                            }
+                        }
+                    });
+                }
+                return surchargeTotal;
             }
 
             // Sự kiện click cho btn-booking-l.ticket-step
@@ -914,11 +938,8 @@
                 $('.collapse.ticket-step-collapse.show').not(target).collapse('hide');
                 $currentCollapse.off('shown.bs.collapse');
                 $currentCollapse.collapse('toggle');
-
-                if (!proxies[keyId]) {
-                    proxies[keyId] = createProxyForSeatChoosed(keyId);
-                }
-
+                // Tạo proxy cho việc chọn ghế
+                proxies[keyId] = createProxyForSeatChoosed(keyId);
                 let tripCode = $(this).data('trip-code');
                 $currentCollapse.on('shown.bs.collapse', function() {
                     const url = `/api/info/xe-khach/seat-map/${tripCode}/${keyId}?config=${config}&unchoosable=${unchoosable}&companyId=${companyId}`;
@@ -1003,14 +1024,83 @@
                             $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).hide();
 
                             $(`#item-bus-${keyId} .next-step`).on('click', function() {
-                                if (Object.keys(proxies[keyId]).length > 0) {
+                                let seatCount = Object.keys(proxies[keyId]).length;
+                                if (seatCount > 0) {
                                     $(`.ticket-step-collapse #step1-${keyId}`).removeClass('active');
                                     $(`.ticket-step-collapse #step2-${keyId}`).addClass('active');
                                     $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-primary.back-step`).show();
                                     $(`#ticket-step-collapse-${keyId} .total-amount .ant-btn-success.confirm-step`).show();
                                     $(this).hide();
+                                    // Thong bao neu radio diem don mac dinh co yeu cau sl nguoi
+                                    let initPickRadio = $(`.radio-point[name=rdioPickupPoint-${keyId}]:checked`);
+                                    let selectedPickupMinCustomer = initPickRadio.attr('data-min-custommer');
+                                    if (selectedPickupMinCustomer && seatCount < selectedPickupMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí đón này yêu cầu đặt tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initPickRadio.prop('checked', false);
+                                        return;
+                                    }
+                                    // Thong bao neu radio diem tra mac dinh co yeu cau sl nguoi
+                                    let initDropRadio = $(`.radio-point[name=rdioDropoff-${keyId}]:checked`);
+                                    let selectedDropMinCustomer = initDropRadio.attr('data-min-custommer');
+                                    if (selectedDropMinCustomer && seatCount < selectedDropMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initDropRadio.prop('checked', false);
+                                        return;
+                                    }
+
                                 } else {
                                     $(`#modals-warning-no`).modal('show');
+                                }
+                            });
+                            // Radio Check điểm đón
+                            let initPickRadio = $(`.radio-point[name=rdioPickupPoint-${keyId}]:checked`);
+                            $(`.radio-point[name=rdioPickupPoint-${keyId}]`).off('change').on('change', '', function() {
+                                let surchargeSum = 0;
+                                if ($(this).is(':checked')) {
+                                    let surcharge = $(this).data('surcharge');
+                                    let surchargeType = $(this).data('surcharge-type');
+                                    let surchargeTiers = $(this).data('surcharge-tiers') ?? [];
+                                    let seatCount = Object.keys(proxies[keyId]).length;
+                                    let selectedPickupMinCustomer = $(this).attr('data-min-custommer');
+                                    if (selectedPickupMinCustomer && seatCount < selectedPickupMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí đón này yêu cầu đặt tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initPickRadio.prop('checked', true);
+                                        return;
+                                    }
+                                    initPickRadio = $(this);
+                                    
+                                    let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);
+                                    surchargeTotal = surchargeSum;
+                                    updateUI(proxies[keyId], keyId);
+                                }
+                            });
+                             // Radio Check điểm trả
+                            let initDropRadio = $(`.radio-point[name=rdioDropoff-${keyId}]:checked`);
+                            $(`.radio-point[name=rdioDropoff-${keyId}]`).off('change').on('change', '', function() {
+                                let surchargeSum = 0;
+                                if ($(this).is(':checked')) {
+                                    let surcharge = $(this).data('surcharge');
+                                    let surchargeType = $(this).data('surcharge-type');
+                                    let surchargeTiers = $(this).data('surcharge-tiers') ?? [];
+                                    let seatCount = Object.keys(proxies[keyId]).length;
+                                    let selectedDropMinCustomer = $(this).attr('data-min-custommer');
+                                    if (selectedDropMinCustomer && seatCount < selectedDropMinCustomer) {
+                                        $('#modals-warning-points').find('.conent-warning').html(
+                                            `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
+                                        $('#modals-warning-points').modal('show');
+                                        initDropRadio.prop('checked', true);
+                                        return;
+                                    }
+                                    initDropRadio = $(this);
+                                    let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);
+                                    surchargeDTotal = surchargeSum;
+                                    updateUI(proxies[keyId], keyId);
                                 }
                             });
 
@@ -1661,11 +1751,11 @@
             sortItems('.item-dropoff', value); // Gọi hàm sort cho phần tử dropoff
         });
     </script>
-    <script src="{{ asset('js/search_component.js') }}?v=1.0.1"></script>
-    <script src="{{ asset('js/bus_route_filter.js') }}?v=1.0.1"></script>
+    <script src="{{ asset_ver('js/search_component.js') }}"></script>
+    <script src="{{ asset_ver('js/bus_route_filter.js') }}"></script>
     <script>
         $("#bus_search").off('click').click(() => {
-            searchBuses();
+            $('.btn-clear').click();
         })
     </script>
 @endpush

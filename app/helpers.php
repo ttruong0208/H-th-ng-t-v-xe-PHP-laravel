@@ -2,11 +2,13 @@
 
 use Carbon\Carbon;
 
-function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'en',  $timezone = 'Asia/Ho_Chi_Minh')
+
+function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'vi',  $timezone = 'Asia/Ho_Chi_Minh')
 {
     try {
-        $date = Carbon::parse($dateTimeStr)->setTimezone($timezone);
-
+        
+        $date = Carbon::parse($dateTimeStr, $timezone);
+        
         if ($hours != 0) {
             $date->subHours((int)$hours);
         }

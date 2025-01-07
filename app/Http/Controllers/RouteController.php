@@ -234,6 +234,7 @@ class RouteController extends Controller
     function busCancellationPolicy($tripCode, $seatTemplateMap, Request $request)
     {
         // Lấy token
+        $refundable = $request->query('refundable', 1);
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         if ($tripCode === null) {
             return response()->json(['error' => 'Missing required parameters.'], 400);
@@ -257,7 +258,7 @@ class RouteController extends Controller
         return response()->json([
             "message" => "success",
             'tripCode' => $tripCode,
-            'dataHTML' => view('bus._bus_policyTab', compact('tripCode', 'cancelPolicy', 'operatorPolicy'))->render(),
+            'dataHTML' => view('bus._bus_policyTab', compact('tripCode', 'cancelPolicy', 'operatorPolicy', 'refundable'))->render(),
         ]);
     }
 
@@ -410,7 +411,7 @@ class RouteController extends Controller
             'filter[rating][max]' => 5, // Lọc theo rating tối đa
             'filter[online_ticket]' => 1, // Lọc chuyến xe hỗ trợ đặt vé online
             'page' => $request->query('page') ?? 1,
-            'pagesize' => $request->query('pagesize') ?? 6,
+            'pagesize' => $request->query('pagesize') ?? 10,
             'sort' => $request->query('sort') ?? "time:asc", // Sort theo giờ (time:asc/time:desc), rating (rating:asc), giá (fare:asc),
         ];
 
@@ -461,9 +462,8 @@ class RouteController extends Controller
         // Thông tin tuyến đường
         $res_routes = Helpers::getDataApi($token, $urlRoute, true);
         $res_filters = Helpers::getDataApi($token, $urlFilter);
-        // dd($res_routes);
         $list_routes = $res_routes['data'] ?? [];
-
+        // dd($res_routes);
         return response()->json([
             "message" => "success",
             'filters' => [
@@ -473,7 +473,7 @@ class RouteController extends Controller
                 'vehicle_types' => $res_filters['vehicle_types'] ?? [],
                 'template_seats' => $res_filters['template_seats'] ?? [],
             ],
-            'total' => count($list_routes) > 0 ? $res_filters['total'] : count($list_routes),  // Tổng số chuyến đi
+            'total' => $res_routes['total'],  // Tổng số chuyến đi
             'dataHTML' => view('bus._bus_listResult', [
                 "list_routes" => $list_routes,
                 "params" => (object)[
@@ -493,10 +493,9 @@ class RouteController extends Controller
     /* -----------------------  TRAIN FUNC  -------------------------------- */
     public function trainRouteSearch(Request $request)
     {
-        $trainTo = $request->query('train_to', 'HNO');
-        $trainFrom = $request->query('train_from', 'SGO');
-        $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : Carbon::today()->format('Y-m-d');
-        // $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : '';
+        $to = $request->query('to', 'HNO');
+        $from = $request->query('from', 'SGO');
+        $time = $request->query('time') ? formatDate($request->query('time')) : Carbon::today()->format('Y-m-d');
         $quantity = $request->quantity ?? 1;
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
 
@@ -504,7 +503,7 @@ class RouteController extends Controller
             return response()->json(['error' => 'Failed to retrieve token.'], 500);
         }
         $train_area = $this->getAllRoute($token, "train");
-        $urlRoute = $this->route_url . '/v2/agent/train/route?from=' . $trainFrom . '&to=' . $trainTo . '&time=' . $dateTo . '&quantity=' . $quantity;
+        $urlRoute = $this->route_url . '/v2/agent/train/route?from=' . $from . '&to=' . $to . '&time=' . $time . '&quantity=' . $quantity;
         // Apply filters
         $queryParams = [
             'page' => $request->query('page', 1),
@@ -520,9 +519,9 @@ class RouteController extends Controller
         $train_stations_list = collect($train_area->get('train_stations_list'));
         // Lấy thông tin điểm đón và điểm xả
         $params = (object)([
-            'trainFrom' => (object)$train_stations_list->where('station_code', $trainFrom)->first(),
-            'trainTo' => (object)$train_stations_list->where('station_code', $trainTo)->first(),
-            'dateToTrain' => $dateTo,
+            'trainFrom' => (object)$train_stations_list->where('station_code', $from)->first(),
+            'trainTo' => (object)$train_stations_list->where('station_code', $to)->first(),
+            'dateToTrain' => $time,
             // 'dateFromTrain' => $dateFrom,
         ]);
 
@@ -630,17 +629,37 @@ class RouteController extends Controller
     // Hàm sắp xếp các chuyến tàu
     public function trainRouteSort(Request $request)
     {
-        $list_routes_train = $request->list_train;
-        $html_result = '';
-        if ($list_routes_train != null) {
-            // Kiểm tra và xử lý dữ liệu nếu cần thiết
-            foreach ($list_routes_train as $key => $route) {
-                $data = $this->returnViewItemTrain($route, $key, $list_routes_train);
-                $html_result .= $data;
+        $urlRoute = $this->route_url . '/v2/agent/train/route?';
+        // Apply filters
+        $queryParams = [
+            'from'                  => $request->query('from', 'SGO'),
+            'to'                    => $request->query('to', 'HNO'), 
+            'time'                  => $request->query('time') ? formatDate($request->query('time')) : Carbon::today()->format('Y-m-d'),
+            'quantity'              => $request->quantity ?? 1,
+            'page'                  => $request->query('page', 1),
+            'pagesize'              => $request->query('pagesize', 10),
+            'departure_time[min]'   => $request->query('departure_time_min') ?? null,
+            'departure_time[max]'   => $request->query('departure_time_max') ?? null, 
+            'arrival_time[min]'     => $request->query('arrival_time_min') ?? null,
+            'arrival_time[max]'     => $request->query('arrival_time_max') ?? null,
+            'seat_type[0]'          => $request->query('seat_type_0') ?? null,
+            'seat_type[1]'          => $request->query('seat_type_1') ?? null,
+            'seat_type[2]'          => $request->query('seat_type_2') ?? null,
+            'sort'                  => $request->query('sort') ?? null,
+        ];
+
+        foreach ($queryParams as $key => $value) {
+            if ($value !== null) {
+                $urlRoute .= '&' . $key . '=' . $value;
             }
-        } else {
-            $html_result .= '<p class="text-center">Không có sẵn dữ liệu!</p>';
         }
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+
+        if (!$token) {
+            return response()->json(['error' => 'Failed to retrieve token.'], 500);
+        }
+        $list_routes_train = Helpers::getDataApi($token, $urlRoute);
+        $html_result = $this->returnViewItemTrain($list_routes_train);
 
         return response()->json([
             "message" => "info",
@@ -648,12 +667,21 @@ class RouteController extends Controller
         ]);
     }
 
-    public function returnViewItemTrain($route, $key, $list_routes_train)
+    public function returnViewItemTrain($list_routes_train)
     {
-        return view('train._train_item', [
-            'route' => $route,
-            'key' => (string) $key,
-            'list_routes_train' => $list_routes_train,
-        ]);
+        $html_result = '';
+        if ($list_routes_train != null) {
+            // Kiểm tra và xử lý dữ liệu nếu cần thiết
+            foreach ($list_routes_train as $key => $route) {
+                $html_result .= view('train._train_item', [
+                    'route' => $route,
+                    'key' => (string) $key,
+                    'list_routes_train' => $list_routes_train,
+                ])->render();
+            }
+        } else {
+            $html_result .= '<p class="text-center">Không có sẵn dữ liệu!</p>';
+        }
+        return $html_result;
     }
 }

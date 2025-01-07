@@ -29,7 +29,6 @@
                             <input name="surcharge_type_pickup" type="hidden" value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
                             <input name="surcharge_drop" type="hidden" value="{{ $seatTicket['totalSurDrop'] ?? 0 }}">
                             <input name="surcharge_type_drop" type="hidden" value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
-
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
                                 <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">
@@ -68,22 +67,19 @@
 
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đi <span class="text-danger">*</span></label>
-                                <input class="form-control" id="name" name="customer_name" placeholder="Nhập tên người đi" required type="text"
-                                    value="{{ Auth::user()->name ?? null }}">
+                                <input class="form-control" id="name" name="customer_name" placeholder="Nhập tên người đi" required type="text" value="{{ Auth::user()->name ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
-                                <input class="form-control" id="phone" name="customer_phone" placeholder="Nhập số điện thoại" required type="text"
-                                    value="{{ Auth::user()->phone ?? null }}">
+                                <input class="form-control" id="phone" name="customer_phone" placeholder="Nhập số điện thoại" required type="text" value="{{ Auth::user()->phone ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="email">Email để nhận thông tin đặt chỗ <span class="text-danger">*</span></label>
-                                <input class="form-control" id="email" name="customer_email" placeholder="Nhập email để nhận thông tin" required type="email"
-                                    value="{{ Auth::user()->email ?? null }}">
+                                <input class="form-control" id="email" name="customer_email" placeholder="Nhập email để nhận thông tin" required type="email" value="{{ Auth::user()->email ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
@@ -104,8 +100,7 @@
                 <div class="container note d-flex py-4 mx-auto">
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
-                            <button class="btn fw-bold rounded-3 w-100" id="submitButton"
-                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;" type="submit">
+                            <button class="btn fw-bold rounded-3 w-100" id="submitButton" style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;" type="submit">
                                 <span>Thanh toán</span>
                             </button>
                         </div>
@@ -163,8 +158,7 @@
                                             </p>
                                         </div>
                                     "
-                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-trigger="manual" id="detailsButton"
-                                        title="<div class='text-center'>Phạm vi áp dụng</div>">
+                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-trigger="manual" id="detailsButton" title="<div class='text-center'>Phạm vi áp dụng</div>">
                                         Chi tiết
                                     </p>
                                 </div>
@@ -367,15 +361,27 @@
                     });
                 }
                 // Set giá tiền ở giao diện
-                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
                 let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
-                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
-                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                let surchargeDrop = parseInt($('#totalFateAll').data('surcharge-dropoff'));
+                let surchargeDropType = parseInt($('#totalFateAll').data('surcharge-dropoff-type'));
+
+                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (surchargeDropType == 1 ? 0 : surchargeDrop) + totalFareReturn;
+                $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
+
                 if (surchargeTotal > 0) {
+                    // Set giá tiền phụ thu và type phụ thu điểm đón
+                    $('#totalFateAll').attr('data-surcharge-pickup', surchargeTotal);
+                    $('#totalFateAll').attr('data-surcharge-pickup-type', surchargeType);
                     $('#totalSurPickupOutBound').closest('.surcharge').removeClass('d-none');
                     $('#totalSurPickupOutBound').text(formatCurrency(surchargeTotal));
                 } else {
                     $('#totalSurPickupOutBound').closest('.surcharge').addClass('d-none');
+                }
+                if (surchargeType == 1 && surchargeTotal > 0) {
+                    $('.surcharge-type-pick').removeClass('d-none');
+                } else {
+                    $('.surcharge-type-pick').addClass('d-none');
                 }
                 $('#totalFateAll').text(formatCurrency(totalFare));
                 $('#totalFateAllOutbound').text(formatCurrency(totalFare));
@@ -395,7 +401,7 @@
 
                 $('.outbound .time-pickup').text(readTime);
                 $('.outbound .note-pickup').hide();
-                if(parseInt(surcharge) > 0) {
+                if (parseInt(surcharge) > 0) {
                     $('.outbound .surcharge-pickup').removeClass('d-none').addClass('d-block');
                     $('.outbound .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
                 } else {
@@ -447,17 +453,28 @@
                 }
 
                 // Set lại giá cho giao diện
-                const totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
-                const ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
-                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
-                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                let surchargePickup = parseInt($('#totalFateAll').data('surcharge-pickup'));
+                let surchargePickType = parseInt($('#totalFateAll').data('surcharge-pickup-type'));
+
+                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (surchargePickType == 1 ? 0 : surchargePickup) + totalFareReturn;
+                $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
                 console.log(totalFare, surchargeTotal);
 
                 if (surchargeTotal > 0) {
+                    // Set giá tiền phụ thu và type phụ thu điểm trả
+                    $('#totalFateAll').attr('data-surcharge-dropoff', surchargeTotal);
+                    $('#totalFateAll').attr('data-surcharge-dropoff-type', surchargeType);
                     $('#totalSurDropOutBound').closest('.surcharge').removeClass('d-none');
                     $('#totalSurDropOutBound').text(formatCurrency(surchargeTotal));
                 } else {
                     $('#totalSurDropOutBound').closest('.surcharge').addClass('d-none');
+                }
+                if (surchargeType == 1 && surchargeTotal > 0) {
+                    $('.surcharge-type-drop').removeClass('d-none');
+                } else {
+                    $('.surcharge-type-drop').addClass('d-none');
                 }
                 $('#totalFateAll').text(formatCurrency(totalFare));
                 $('#totalFateAllOutbound').text(formatCurrency(totalFare));
@@ -477,7 +494,7 @@
 
                 $('.outbound .time-drop').text(readTime);
                 $('.outbound .note-drop').hide();
-                if(parseInt(surcharge) > 0) {
+                if (parseInt(surcharge) > 0) {
                     $('.outbound .surcharge-drop').removeClass('d-none').addClass('d-block');
                     $('.outbound .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
                 } else {
@@ -589,13 +606,24 @@
                 // Set giá tiền ở giao diện
                 let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
                 let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
-                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
-                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                let returnSurchargeDrop = parseInt($('#totalFateAll').data('return-surcharge-dropoff'));
+                let returnSurchargeDropType = parseInt($('#totalFateAll').data('return-surcharge-dropoff-type'));
+
+                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (returnSurchargeDropType == 1 ? 0 : returnSurchargeDrop) + ticketFareOutBound;
+                $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
+
                 if (surchargeTotal > 0) {
+                    $('#totalFateAll').attr('data-return-surcharge-pickup', surchargeTotal);
+                    $('#totalFateAll').attr('data-return-surcharge-pickup-type', surchargeType);
                     $('#totalSurPickupReturn').closest('.return-surcharge').removeClass('d-none');
                     $('#totalSurPickupReturn').text(formatCurrency(surchargeTotal));
                 } else {
                     $('#totalSurPickupReturn').closest('.return-surcharge').addClass('d-none');
+                }
+                if (surchargeType == 1 && surchargeTotal > 0) {
+                    $('.return-surcharge-type-pick').removeClass('d-none');
+                } else {
+                    $('.return-surcharge-type-pick').addClass('d-none');
                 }
                 $('#totalFateAll').text(formatCurrency(totalFare));
                 $('#totalFateAllReturn').text(formatCurrency(totalFare));
@@ -615,7 +643,7 @@
 
                 $('.return .time-pickup').text(readTime);
                 $('.return .note-pickup').hide();
-                if(parseInt(surcharge) > 0) {
+                if (parseInt(surcharge) > 0) {
                     $('.return .surcharge-pickup').removeClass('d-none').addClass('d-block');
                     $('.return .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
                 } else {
@@ -668,17 +696,27 @@
                 }
 
                 // Set lại giá cho giao diện
-                const totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
-                const ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
-                $('#totalFateAll').attr('data-ticket-fare-outbound', (ticketFareOutBound + surchargeTotal));
-                const totalFare = ticketFareOutBound + surchargeTotal + totalFareReturn;
+                let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
+                let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
+                let returnSurchargePickup = parseInt($('#totalFateAll').data('return-surcharge-pickup'));
+                let returnSurchargePickType = parseInt($('#totalFateAll').data('return-surcharge-pickup-type'));
+
+                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (returnSurchargePickType == 1 ? 0 : returnSurchargePickup) + ticketFareOutBound;
+                $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
                 console.log(totalFare, surchargeTotal);
 
                 if (surchargeTotal > 0) {
+                    $('#totalFateAll').attr('data-return-surcharge-dropoff', surchargeTotal);
+                    $('#totalFateAll').attr('data-return-surcharge-dropoff-type', surchargeType);
                     $('#totalSurPickupReturn').closest('.return-surcharge').removeClass('d-none');
                     $('#totalSurPickupReturn').text(formatCurrency(surchargeTotal));
                 } else {
                     $('#totalSurPickupReturn').closest('.return-surcharge').addClass('d-none');
+                }
+                if (surchargeType == 1 && surchargeTotal > 0) {
+                    $('.return-surcharge-type-drop').removeClass('d-none');
+                } else {
+                    $('.return-surcharge-type-drop').addClass('d-none');
                 }
                 $('#totalFateAll').text(formatCurrency(totalFare));
                 $('#totalFateAllOutbound').text(formatCurrency(totalFare));
@@ -697,7 +735,7 @@
                 }
                 $('.return .time-drop').text(readTime);
                 $('.return .note-drop').hide();
-                if(parseInt(surcharge) > 0) {
+                if (parseInt(surcharge) > 0) {
                     $('.return .surcharge-drop').removeClass('d-none').addClass('d-block');
                     $('.return .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
                 } else {

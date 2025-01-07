@@ -5,9 +5,14 @@
     <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
     <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/home-style.css') }}" rel="stylesheet">
+    <style>
+        .sbay-widget-search {
+            display: flex;
+        }
+    </style>
 @endsection
 @section('content')
-<div class="bg-planewidget">
+    <div class="bg-planewidget">
         <img alt="slide" src="{{ asset('storage/images/banner/' . optional($banner_current)->slide_path) ?? '/images/bg.png' }}">
         <div id="plane_template">
             <div class="container-airlinetickets">

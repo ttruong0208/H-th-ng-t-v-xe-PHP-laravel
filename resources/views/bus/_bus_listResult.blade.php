@@ -57,9 +57,9 @@
     <div class="result-trips-container">
         <p class="trip-Results-br color--darkness">
             @if(!empty(session('dataSeat')))
-            <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
+                <h4>Chọn chuyến về có {{ $total }} chuyến</h4>
             @else
-            <h4 id="total-route">Có 5 chuyến đi</h4>
+                <h4 id="total-route">Có 5 chuyến đi</h4>
             @endif
         </p>
     </div>
@@ -152,6 +152,7 @@
                     $start = max($totalPages - $maxPagesToShow + 1, 1);
                 }
             @endphp
+
             @if ($start > 1)
                 <li class="page-item">
                     <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1)">1</a>
@@ -224,42 +225,6 @@
             }
         });
     }
-
-    function filterDiscountedItems() {
-        const routeItems = document.querySelectorAll('.route-item');
-
-        routeItems.forEach(item => {
-            const hasDiscount = item.getAttribute('data-discount') === 'true';
-            item.style.display = hasDiscount ? 'block' : 'none';
-        });
-    }
-
-    document.querySelectorAll('.dynamic-filter-container[data-filter="discount"]').forEach(container => {
-        container.addEventListener('click', function() {
-
-            filterDiscountedItems();
-
-
-            document.querySelectorAll('.selection-text').forEach(text => {
-                text.style.display = 'none';
-            });
-            const selectionText = this.querySelector('.selection-text');
-            selectionText.style.display = 'inline';
-
-
-            document.querySelectorAll('.dynamic-filter-Coupon').forEach(label => {
-                label.classList.remove('selected');
-            });
-            this.querySelector('.dynamic-filter-Coupon').classList.add('selected');
-        });
-    });
-
-
-    document.querySelectorAll('.dynamic-filter-container[data-filter="no-discount"]').forEach(container => {
-        container.addEventListener('click', function() {
-
-        });
-    });
 
     $('.ant-btn-bus').click(function () {
         const id_button = $(this).attr('data-id');

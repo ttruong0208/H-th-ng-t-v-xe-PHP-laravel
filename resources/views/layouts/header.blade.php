@@ -21,7 +21,7 @@
                     </div>
                     @if (Request::is('/'))
                         <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
-                            <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Vé Tham Quan</a>
+                            <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Vé Tham Quan</a>
                         </div>
                         <div class="Navbar2__ButtonHotline-sa2air-8 a-menu-group-item a-gioithieu-none">
                             <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu ">Du lịch</a>
@@ -48,32 +48,46 @@
                     </div>
                     <!-- Dropdown menu -->
                     <ul class="dropdown-menu dropdown-menu-end"
-                        style="border-radius: 8px; box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px;">
+                        style="border-radius: 8px;">
                         <li class="mb-2">
                             <a class="dropdown-item" href="{{ route('auth.info') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/account-circle.svg"
-                                    width="16" height="16" alt="">
+                                <i class="fa-solid fa-user"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Thông tin tài khoản</span>
                             </a>
                         </li>
                         <li class="mb-2">
                             <a class="dropdown-item" href="{{ route('auth.ticket') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
-                                    height="16" alt="">
+                                <i class="fa-solid fa-ticket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé xe khách của tôi</span>
                             </a>
                         </li>
                         <li class="mb-2">
                             <a class="dropdown-item" href="{{ route('auth.ticket.train') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/ticket.svg" width="16"
-                                    height="16" alt="">
+                                <i class="fa-solid fa-ticket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé tàu của tôi</span>
                             </a>
                         </li>
                         <li class="mb-2">
+                            <a target="_blank" class="dropdown-item" href="https://www.datve.sbayvietnam.com/">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Vé Tham Quan</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="dropdown-item" target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0">
+                                <i class="fa-solid fa-ticket"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Du Lịch</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a class="dropdown-item" target="_blank" href="https://sbay.com.vn/tin-tuc/chinh-sach-hop-tac-dai-ly-doi-tac/chuong-trinh-hop-tac-dai-ly-ve-may-bay-sbay-viet-nam-n4136">
+                                <i class="fa-solid fa-book"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Chính sách hợp tác</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
                             <a class="dropdown-item" href="{{ route('auth.logout') }}">
-                                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/images/Auth/logout.svg" width="16"
-                                    height="16" alt="">
+                                <i class="fa-solid fa-right-from-bracket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đăng xuất</span>
                             </a>
                         </li>
