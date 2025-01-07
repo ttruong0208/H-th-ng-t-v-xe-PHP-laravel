@@ -4,6 +4,9 @@ use App\Http\Controllers\BookingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RouteController;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use App\Http\Controllers\AIController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -21,5 +24,32 @@ Route::get('/images/xe-khach/{companyId}',  [RouteController::class, 'busImageCo
 // Train view api
 Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
 Route::post('/discount/tau-hoa',  [BookingController::class, 'getDiscountSeat']);
+
+// api AI Financy
+Route::prefix('/v1/ai')->name('ai.')->group(function () {
+    Route::get('/csrf-token', function () {
+        return response()->json(['csrfToken' => csrf_token()]);
+    });
+    
+    Route::prefix('/thread')->name('thread.')->group(function () {
+        Route::post('/create', [AIController::class, 'createThread'])->name('create');
+        Route::get('/history', [AIController::class, 'getHistory'])->name('history');
+        Route::get('/new', [AIController::class, 'reNewThread'])->name('renew');
+        Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
+    });
+    
+    Route::prefix('/messages')->name('messages.')->group(function () {
+        Route::get('/{threadId}', [AIController::class, 'getListMessage'])->name('list');
+        Route::post('/send', [AIController::class, 'sendMessage'])->name('send');
+    });
+
+    Route::prefix('/assistant')->name('assistant.')->group(function () {
+        Route::post('/create', [AIController::class, 'createAsssistant'])->name('create');
+        Route::get('/list', [AIController::class, 'getListAssistants'])->name('list');
+        Route::get('/{assistant_id}', [AIController::class, 'getAssistant'])->name('get');
+        Route::put('/{assistant_id}', [AIController::class, 'modifyAssistant'])->name('modify');
+        Route::delete('/{assistant_id}', [AIController::class, 'deleteAssistant'])->name('delete');
+    });
+});
 
 
