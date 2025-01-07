@@ -7,7 +7,7 @@ use App\Models\Threads;
 
 class Messages extends Model
 {
-    protected $table = 'messages_gpt';
+    protected $table = 'gpt_messages';
 
     protected $fillable = [
         'assistant_id',

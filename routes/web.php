@@ -14,12 +14,8 @@ use App\Http\Controllers\admin\AuthAdminController;
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\AIController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Request;
 
 
 # Admin page
@@ -139,15 +135,3 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
-
-// AI Financy
-Route::prefix('ai-financy')->name('ai.financy.')->group(function () {
-    Route::get('/', [AIController::class, 'index'])->name('index');
-    Route::get('/history', [AIController::class, 'getHistory'])->name('history');
-    Route::post('/send-message', [AIController::class, 'sendMessage'])->name('send');
-    Route::get('/list-message/{threadId}', [AIController::class, 'getListMessage'])->name('list');
-    Route::get('/csrf-token', function () {
-        return response()->json(['csrfToken' => csrf_token()]);
-    });
-    Route::get('/create-message', [AIController::class, 'startChat'])->name('start');
-});

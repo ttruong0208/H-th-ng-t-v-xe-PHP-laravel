@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('messages_gpt', function (Blueprint $table) {
+        Schema::create('gpt_messages', function (Blueprint $table) {
             $table->id(); // Tự động tạo khóa chính
             $table->string('message_id')->nullable(); // ID của message
             $table->string('assistant_id')->nullable(); // ID của assistant
@@ -30,6 +30,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('messages_gpt');
+        Schema::dropIfExists('gpt_messages');
     }
 };

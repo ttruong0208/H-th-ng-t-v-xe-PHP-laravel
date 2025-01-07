@@ -4,16 +4,23 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Messages;
+use App\Models\Assistant;
 
 class Threads extends Model
 {
-    protected $table = 'threads_gpt';
+    protected $table = 'gpt_threads';
+    public $timestamps = true;
 
     protected $fillable = [
-        'user_id',
+        'assistant_id',
         'user_agent',
         'thread_id', // ID từ GPT API
     ];
+
+    public function assistant()
+    {
+        return $this->belongsTo(Assistant::class, 'assistant_id', 'assistant_id');
+    }
 
     public function messages()
     {

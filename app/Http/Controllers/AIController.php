@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Assistant;
 use App\Models\Threads;
 use App\Models\Messages;
-use GuzzleHttp\Psr7\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-// use App\Services\OpenAIService;
 use OpenAI\Client;
 use OpenAI;
 
@@ -21,28 +20,115 @@ class AIController extends Controller
         $this->client = OpenAI::client(env('OPENAI_API_KEY'));
     }
 
-    public function startChat(Request $request)
+    public function createAsssistant(Request $request)
     {
-        $userAgent = $request->header('User-Agent');
+        $instructions = $request->input('instructions');
+        $name = $request->input('name');
+        $description = $request->input('description');
 
-        // Xóa session threadId nếu tồn tại
-        if (session()->has('threadId')) {
-            session()->forget('threadId');
+        $temperature = (int)($request->input('temperature')) / 10;
+        $userAgent = $request->header('User-Agent');
+        // Check exits assistant 
+        $assistant = Assistant::where('user_agent', $userAgent)->first();
+        if (!$assistant) {
+            $response = $this->client->assistants()->create([
+                'description' => $description ?? "",
+                'instructions' => $instructions,
+                'temperature' => $temperature ?? 0.2,
+                'name' => $name,
+                'tools' => [
+                    [
+                        'type' => 'code_interpreter',
+                    ],
+                ],
+                'model' => 'gpt-4o-mini',
+            ]);
+            if ($response) {
+                $assistant = Assistant::create([
+                    'assistant_id' => $response['id'],
+                    'user_agent' => $userAgent,
+                ]);
+            } else {
+                return response()->json(['status' => 'error', 'message' => 'Failed to create assistant'], 500);
+            }
         }
 
-        // Tạo thread mới thông qua OpenAI Service
-        $thread = $this->client->threads()->create([]);
+        return response()->json(['assistantId' => $assistant->assistant_id], 201);
+    }
 
-        // Lưu thread mới vào DB
-        $threadModal = Threads::create([
-            'user_agent' => $userAgent,
-            'thread_id' => $thread['id'],
-        ]);
+    public function getListAssistants(Request $request)
+    {
+        $userAgent = $request->header('User-Agent');
+        $assistants = Assistant::where('user_agent', $userAgent)->get();
+        $listAssistant = [];
 
-        // Trả về threadId trong JSON response
-        return response()->json([
-            'threadId' => $threadModal->thread_id ?? $thread['id']
-        ]);
+        foreach ($assistants as $item) {
+            $response = $this->client->assistants()->retrieve($item->assistant_id);
+            if ($response) {
+                $listAssistant[] = $response ?? [];
+            }
+        }
+
+        return response()->json(['assistants' => $listAssistant]);
+    }
+
+    public function getAssistant($assistant_id)
+    {
+        if ($assistant_id) {
+            $response = $this->client->assistants()->retrieve($assistant_id);
+
+            if ($response) {
+                return response()->json([
+                    'status' => 'success',
+                    'assistant' => $response,
+                    'message' => 'Assistant updated successfully'
+                ], 200);
+            } else {
+                return response()->json(['status' => 'error', 'message' => 'Failed to update assistant'], 500);
+            }
+        }
+
+        return response()->json(['status' => 'error', 'message' => 'Assistant not found'], 404);
+    }
+
+    public function modifyAssistant(Request $request, $assistant_id)
+    {
+        $instructions = $request->input('instructions');
+        $name = $request->input('name');
+        $description = $request->input('description');
+
+        $temperature = (int)($request->input('temperature')) / 10;
+        $userAgent = $request->header('User-Agent');
+
+        // Check exits assistant 
+        $assistant = Assistant::where('user_agent', $userAgent)->first();
+        if ($assistant) {
+            $response = $this->client->assistants()->modify($assistant_id, [
+                'description' => $description ?? "",
+                'instructions' => $instructions,
+                'temperature' => $temperature ?? 0.2,
+                'name' => $name,
+            ]);
+            if ($response) {
+                return response()->json(['status' => 'success', 'message' => 'Assistant updated successfully'], 200);
+            } else {
+                return response()->json(['status' => 'error', 'message' => 'Failed to update assistant'], 500);
+            }
+        }
+
+        return response()->json(['status' => 'error', 'message' => 'Assistant not found'], 404);
+    }
+
+    public function deleteAssistant($assistant_id)
+    {
+        $response = $this->client->assistants()->delete($assistant_id);
+        if ($response) {
+            Assistant::where('assistant_id', $assistant_id)->delete();
+            Threads::where('assistant_id', $assistant_id)->delete();
+            return response()->json(['status' => 'success', 'message' => 'Assistant deleted successfully'], 200);
+        } else {
+            return response()->json(['status' => 'error', 'message' => 'Failed to delete assistant'], 500);
+        }
     }
 
     public function getListMessage(Request $request, $threadId = null)
@@ -51,29 +137,24 @@ class AIController extends Controller
 
         // Kiểm tra threadId trước
         if (!$threadId) {
-            // Nếu không có threadId, kiểm tra session
-            if (session()->has('threadId')) {
-                $threadId = session()->get('threadId');
-            } else {
-                // Nếu không có trong session, kiểm tra trong cơ sở dữ liệu
-                $thread = Threads::where('user_agent', $userAgent)->last()->first();
-                $threadId = $thread ? $thread->thread_id : null;
-            }
+            // Nếu không có trong session, kiểm tra trong cơ sở dữ liệu
+            $thread = Threads::where('user_agent', $userAgent)->last()->first();
+            $threadId = $thread ? $thread->thread_id : null;
         }
         // Nếu không tìm thấy threadId, trả về phản hồi rỗng
         if (!$threadId) {
             return response()->json(['status' => 'error', 'message' => 'Thread ID not found'], 404);
         }
-        session()->put('threadId', $threadId);
         // Lấy danh sách tin nhắn và chạy từ OpenAI
         $messages = $this->client->threads()->messages()->list($threadId, [
             'limit' => 10,
+            'order' => 'asc',
         ]);
 
         // Trả về danh sách tin nhắn và lần chạy
         return response()->json([
             'threadId' => $threadId,
-            'messages' => array_reverse($messages['data']),
+            'messages' => ($messages['data']),
         ]);
     }
 
@@ -83,37 +164,46 @@ class AIController extends Controller
         $listThread = Threads::where('user_agent', $userAgent)
             ->with('firstMessage') // Chỉ lấy tin nhắn đầu tiên
             ->get();
-        return response()->json(['threads' => $listThread ?? []]);
+        $response = [];
+        if(count($listThread) > 0) {
+            $response = $this->client->assistants()->retrieve($listThread->first()->assistant_id);
+        }
+        $threadId = $listThread->isNotEmpty() ? $listThread->first()->thread_id : null;
+        return response()->json([
+            'thread_id' => $threadId,
+            'assistant' => $response ?? [],
+            'threads' => $listThread ?? []
+        ]);
     }
 
-    public function index(Request $request)
+    public function createThread(Request $request)
     {
         $userAgent = $request->header('User-Agent');
+        $assistant_id = $request->input('assistantId');
 
-        // Tìm thread theo User-Agent
-        $thread = Threads::where('user_agent', $userAgent)->latest()->first();
+        if (!$assistant_id) {
+            return response()->json(['status' => 'error', 'message' => 'Assistant ID is required'], 400);
+        }
+        // Tạo thread mới thông qua OpenAI Service
+        $response = $this->client->threads()->create([]);
 
-        // Kiểm tra nếu thread đã tồn tại hoặc có trong session
-        if (session()->has('threadId')) {
-            $threadId = session()->get('threadId');
-        } elseif ($thread) {
-            $threadId = $thread->thread_id; // Lấy thread_id từ đối tượng thread
-        } else {
-            // Tạo thread mới thông qua OpenAI Service
-            $thread = $this->client->threads()->create([]);
-            $threadId = $thread['id'];
-
-            // Lưu thread mới vào DB
+        if ($response) {
             Threads::create([
                 'user_agent' => $userAgent,
-                'thread_id' => $threadId,
+                'thread_id' => $response->id,
+                'assistant_id' => $assistant_id,
             ]);
 
-            // Lưu vào session
-            session()->put('threadId', $threadId);
-        }
+            $listThread = Threads::where('user_agent', $userAgent)
+                ->with('firstMessage') // Chỉ lấy tin nhắn đầu tiên
+                ->get();
 
-        return view('ai.financy', compact('threadId'));
+            return response()->json([
+                'thread_id' => $response->id,
+                'threads' => $listThread ?? []
+            ], 200);
+        }
+        return response()->json(['status' => 'error', 'message' => 'Failed to create thread'], 500);
     }
 
 
@@ -121,6 +211,8 @@ class AIController extends Controller
     {
         $userMessage = $request->input('message');
         $threadId = $request->input('threadId');
+        $userAgent = $request->header('User-Agent');
+        $assistantId = $request->input('assistantId') ?? Assistant::where('user_agent', $userAgent)->latest()->first()->assistant_id;
 
         $message = $this->client->threads()->messages()->create($threadId, [
             'role' => 'user',
@@ -142,7 +234,7 @@ class AIController extends Controller
         $run = $this->client->threads()->runs()->create(
             threadId: $threadId,
             parameters: [
-                'assistant_id' => 'asst_VTDTf2x1428ayNnHHzuxcavV',
+                'assistant_id' => $assistantId,
             ],
         );
 
@@ -150,7 +242,7 @@ class AIController extends Controller
 
         if ($runStatus === 'completed') {
             $messages = $this->client->threads()->messages()->list($threadId, [
-                'limit' => 10,
+                'limit' => 1,
             ]);
 
             Messages::create([
