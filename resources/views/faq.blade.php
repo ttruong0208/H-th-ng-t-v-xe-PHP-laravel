@@ -11,15 +11,15 @@
         }
 
         .container-faq .slider-nav .slick-slide{
-           display: flex;
-           align-items: center;
-           justify-content: center;
-           min-height: 160px
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px
         }
 
         /* Thêm khoảng cách ngang giữa các slide */
         .slick-slide {
-            margin: 0 7px; /* Mỗi bên 5px => tổng 10px giữa 2 slide */
+            margin: 0 7px; /* Mỗi bên 7px => tổng 14px giữa 2 slide */
         }
 
         /* Offset margin cho khớp chiều rộng, tránh tràn hai đầu */
@@ -96,38 +96,42 @@
         }
     </style>
 @endsection
+
 @section('content')
     <div class="container-faq">
         <div class="title-faq">
             Bạn Hỏi Chúng Tôi Trả Lời
         </div>
         <p class="slogan-faq">Thương hiệu của bạn mang lại lợi ích gì cho khách hàng?</p>
+
+        <!-- Slider Nav -->
         <div class="slider-nav">
-            <div>
+            <!-- Gán data-type cho mỗi tab để phân biệt -->
+            <div data-type="du-lich">
                 <div>
                     <i class="fa-solid fa-car"></i>
-                    <p>DU LỊCH </p>
+                    <p>DU LỊCH</p>
                 </div>
             </div>
-            <div>
+            <div data-type="khach-san">
                 <div>
                     <i class="fa-solid fa-hotel"></i>
-                    <p>KHÁCH SẠN </p>
-                    </div>
+                    <p>KHÁCH SẠN</p>
+                </div>
             </div>
-            <div>
+            <div data-type="ve-may-bay">
                 <div>
                     <i class="fa-solid fa-plane"></i>
                     <p>VÉ MÁY BAY</p>
                 </div>
             </div>
-            <div>
+            <div data-type="ve-xe">
                 <div>
                     <i class="fa-solid fa-bus"></i>
                     <p>VÉ XE</p>
                 </div>
             </div>
-            <div>
+            <div data-type="ve-tau">
                 <div>
                     <i class="fa-solid fa-ship"></i>
                     <p>VÉ TÀU</p>
@@ -135,327 +139,124 @@
             </div>
         </div>
 
+        <!-- Slider For -->
         <div class="slider-for">
+            <!-- Dưới đây vẫn là 5 slide như cũ, chỉ khác là ta sẽ
+                 'load động' nội dung FAQ trong mỗi slide bằng AJAX -->
             <div>
-                <div class="faq-container">
-                    <!-- Câu hỏi 1 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                          Sed et sapien vel ligula ornare tempor.
-                        </p>
-                      </div>
-                    </div>
-                    <!-- Câu hỏi 2 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 2: Proin semper, nisl in laoreet vestibulum, metus felis bibendum neque, 
-                          quis ullamcorper nisi tellus eu lorem.
-                        </p>
-                      </div>
-                    </div>
-                    <!-- Câu hỏi 3 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 3: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                          Fusce iaculis dictum leo.
-                        </p>
-                      </div>
-                    </div>
-                     <!-- Câu hỏi 4 -->
-                    <div class="faq-item">
-                        <div class="faq-question">
-                          <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                              Sed et sapien vel ligula ornare tempor ?</span>
-                          <span class="toggle-button">+</span>
-                        </div>
-                        <div class="faq-answer">
-                          <p>
-                            Nội dung trả lời số 4: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                            Fusce iaculis dictum leo.
-                          </p>
-                        </div>
-                    </div>
+                <div class="faq-container" id="faq-du-lich">
+                    <!-- Nội dung FAQ cho DU LỊCH sẽ được AJAX đổ vào -->
                 </div>
             </div>
             <div>
-                <div class="faq-container">
-                    <!-- Câu hỏi 1 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                          Sed et sapien vel ligula ornare tempor.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 2 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 2: Proin semper, nisl in laoreet vestibulum, metus felis bibendum neque, 
-                          quis ullamcorper nisi tellus eu lorem.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 3 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 3: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                          Fusce iaculis dictum leo.
-                        </p>
-                      </div>
-                    </div>
+                <div class="faq-container" id="faq-khach-san">
+                    <!-- Nội dung FAQ cho KHÁCH SẠN sẽ được AJAX đổ vào -->
                 </div>
             </div>
             <div>
-                <div class="faq-container">
-                    <!-- Câu hỏi 1 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                          Sed et sapien vel ligula ornare tempor.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 2 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 2: Proin semper, nisl in laoreet vestibulum, metus felis bibendum neque, 
-                          quis ullamcorper nisi tellus eu lorem.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 3 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 3: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                          Fusce iaculis dictum leo.
-                        </p>
-                      </div>
-                    </div>
+                <div class="faq-container" id="faq-ve-may-bay">
+                    <!-- Nội dung FAQ cho VÉ MÁY BAY sẽ được AJAX đổ vào -->
                 </div>
             </div>
             <div>
-                <div class="faq-container">
-                    <!-- Câu hỏi 1 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                          Sed et sapien vel ligula ornare tempor.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 2 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 2: Proin semper, nisl in laoreet vestibulum, metus felis bibendum neque, 
-                          quis ullamcorper nisi tellus eu lorem.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 3 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 3: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                          Fusce iaculis dictum leo.
-                        </p>
-                      </div>
-                    </div>
+                <div class="faq-container" id="faq-ve-xe">
+                    <!-- Nội dung FAQ cho VÉ XE sẽ được AJAX đổ vào -->
                 </div>
             </div>
             <div>
-                <div class="faq-container">
-                    <!-- Câu hỏi 1 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                          Sed et sapien vel ligula ornare tempor.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 2 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 2: Proin semper, nisl in laoreet vestibulum, metus felis bibendum neque, 
-                          quis ullamcorper nisi tellus eu lorem.
-                        </p>
-                      </div>
-                    </div>
-                
-                    <!-- Câu hỏi 3 -->
-                    <div class="faq-item">
-                      <div class="faq-question">
-                        <span class="question-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                            Sed et sapien vel ligula ornare tempor ?</span>
-                        <span class="toggle-button">+</span>
-                      </div>
-                      <div class="faq-answer">
-                        <p>
-                          Nội dung trả lời số 3: Suspendisse potenti. Donec ullamcorper at lorem a convallis. 
-                          Fusce iaculis dictum leo.
-                        </p>
-                      </div>
-                    </div>
+                <div class="faq-container" id="faq-ve-tau">
+                    <!-- Nội dung FAQ cho VÉ TÀU sẽ được AJAX đổ vào -->
                 </div>
             </div>
         </div>
     </div>
 @endsection
+
 @push('page-scripts')
     <script>
         $(document).ready(function() {
-          $('.slider-for').slick({
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-            fade: true,
-            asNavFor: '.slider-nav'
-          });
-      
-          $('.slider-nav').slick({
-            slidesToShow: 4,
-            slidesToScroll: 1,
-            asNavFor: '.slider-for',
-            dots: true,
-            centerMode: false,
-            focusOnSelect: true,
-            responsive: [
-                {
-                    // Khi kích thước màn hình nhỏ hơn 768px
-                    breakpoint: 1000, 
-                    settings: {
-                    slidesToShow: 3, // Hiển thị 2 slider
-                    slidesToScroll: 1
-                    }
-                },
-              {
-                // Khi kích thước màn hình nhỏ hơn 768px
-                breakpoint: 768, 
-                settings: {
-                  slidesToShow: 2, // Hiển thị 2 slider
-                  slidesToScroll: 1
-                }
-              }
-            ]
-          });
-        });
-    </script>
-
-    <script>
-        // Lấy tất cả các phần tử .faq-item
-        const faqItems = document.querySelectorAll('.faq-item');
-
-            faqItems.forEach(item => {
-            // Trong mỗi .faq-item, tìm .faq-question
-            const question = item.querySelector('.faq-question');
-            // Và tìm .toggle-button
-            const toggleBtn = item.querySelector('.toggle-button');
-            // Và phần nội dung câu trả lời .faq-answer
-            const answer = item.querySelector('.faq-answer');
-
-            // Bắt sự kiện click vào vùng câu hỏi
-            question.addEventListener('click', () => {
-                // Kiểm tra trạng thái ẩn/hiện
-                if (answer.style.display === 'block') {
-                // Nếu đang hiển thị, ẩn đi
-                answer.style.display = 'none';
-                toggleBtn.textContent = '+';
-                } else {
-                // Nếu đang ẩn, hiển thị
-                answer.style.display = 'block';
-                toggleBtn.textContent = '–';
-                }
+            // Khởi tạo slick
+            $('.slider-for').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                arrows: false,
+                fade: true,
+                asNavFor: '.slider-nav'
             });
+
+            $('.slider-nav').slick({
+                slidesToShow: 4,
+                slidesToScroll: 1,
+                asNavFor: '.slider-for',
+                dots: true,
+                centerMode: false,
+                focusOnSelect: true,
+                responsive: [
+                    {
+                        breakpoint: 1000,
+                        settings: {
+                            slidesToShow: 3,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+
+            // Bắt sự kiện click trên slider-nav
+            $('.slider-nav .slick-slide').on('click', function() {
+                // Lấy data-type (du-lich, khach-san, ...)
+                let faqType = $(this).data('type');
+                // Xác định ID container
+                let containerID = '#faq-' + faqType;
+
+                // Gọi AJAX để lấy nội dung FAQ tương ứng
+                $.ajax({
+                    url: '/ajax-get-faq',  // Route để xử lý yêu cầu lấy nội dung
+                    type: 'GET',
+                    data: {
+                        type: faqType
+                    },
+                    success: function(response) {
+                        // Server trả về HTML, ta đổ vào container
+                        $(containerID).html(response);
+                        
+                        // Sau khi đã đổ content xong, ta có thể kích hoạt script 
+                        // để xử lý toggle hiển thị ẩn/hiện cho câu hỏi
+                        initFaqToggle(containerID);
+                    },
+                    error: function() {
+                        $(containerID).html('<p>Không thể tải dữ liệu FAQ.</p>');
+                    }
+                });
+            });
+
+            // Hàm init toggle cho FAQ
+            function initFaqToggle(containerSelector) {
+                // Trong container đó, tìm toàn bộ .faq-item
+                let faqItems = document.querySelectorAll(containerSelector + ' .faq-item');
+                faqItems.forEach(item => {
+                    let question = item.querySelector('.faq-question');
+                    let toggleBtn = item.querySelector('.toggle-button');
+                    let answer   = item.querySelector('.faq-answer');
+
+                    question.addEventListener('click', () => {
+                        if (answer.style.display === 'block') {
+                            answer.style.display = 'none';
+                            toggleBtn.textContent = '+';
+                        } else {
+                            answer.style.display = 'block';
+                            toggleBtn.textContent = '–';
+                        }
+                    });
+                });
+            }
         });
     </script>
 @endpush
