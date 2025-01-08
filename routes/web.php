@@ -16,7 +16,7 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
-
+use App\Http\Controllers\AIController;
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -135,3 +135,5 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
+
+Route::get('/ai', [AIController::class, 'index'])->name('ai.index');

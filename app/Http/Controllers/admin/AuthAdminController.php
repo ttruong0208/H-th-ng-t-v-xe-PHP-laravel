@@ -18,22 +18,24 @@ class AuthAdminController extends Controller
     }
 
 
-    public function index(){
+    public function index()
+    {
         return view('admin.auth.login');
     }
 
-    public function doLogin(Request $request){
+    public function doLogin(Request $request)
+    {
         $validated = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
-        ],[
+        ], [
             'email.required' => 'Bạn chưa nhập email',
             'email.email' => 'Email không đúng định dạng',
             'password.required' => 'Bạn chưa nhập mật khẩu'
         ]);
 
         $remember = $request->input('remember', false); //thêm checkbox remember me
-        if($this->authRepository->login($validated, $remember)) {
+        if ($this->authRepository->login($validated, $remember)) {
             toastr()->success('Đăng nhập thành công!');
             return redirect()->route('admin');
         }
@@ -42,12 +44,12 @@ class AuthAdminController extends Controller
         return redirect()->back();
     }
 
-    public function doLogout() {
+    public function doLogout(Request $request)
+    {
 
+        $request->user()->currentAccessToken()->delete();
         $this->authRepository->logout();
-            toastr()->success('Đăng xuất thành công!');
-            return redirect()->route('admin.login.index');
+        toastr()->success('Đăng xuất thành công!');
+        return redirect()->route('admin.login.index');
     }
-
-
 }

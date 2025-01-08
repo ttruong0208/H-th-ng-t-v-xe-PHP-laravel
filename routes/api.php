@@ -26,16 +26,12 @@ Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
 Route::post('/discount/tau-hoa',  [BookingController::class, 'getDiscountSeat']);
 
 // api AI Financy
-Route::prefix('/v1/ai')->name('ai.')->group(function () {
-    Route::get('/csrf-token', function () {
-        return response()->json(['csrfToken' => csrf_token()]);
-    });
-    
+Route::prefix('/v1/ai')->middleware('auth:sanctum')->name('ai.')->group(function () {
     Route::prefix('/thread')->name('thread.')->group(function () {
         Route::post('/create', [AIController::class, 'createThread'])->name('create');
         Route::get('/history', [AIController::class, 'getHistory'])->name('history');
         Route::get('/new', [AIController::class, 'reNewThread'])->name('renew');
-        Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
+        // Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
     });
     
     Route::prefix('/messages')->name('messages.')->group(function () {
