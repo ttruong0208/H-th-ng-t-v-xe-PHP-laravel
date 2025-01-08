@@ -37,7 +37,8 @@ function timeAgo($dateTimeStr)
     return $date->diffForHumans();
 }
 
-function asset_ver($path) {
+function asset_ver($path)
+{
     $file = public_path($path);
     $version = file_exists($file) ? filemtime($file) : time();
     return asset($path) . '?v=' . $version;
@@ -192,7 +193,6 @@ function renderSeat($type = "default", $action = "default", $status = "default",
     return '<div class="' . ($on ? "seat-choose-item " : "") . $seatClass . '">' . $svg . '</div>';
 }
 
-
 function renderRatingBar($rating)
 {
     $widthPercentage = ($rating / 5) * 100;
@@ -207,7 +207,8 @@ function renderRatingBar($rating)
     return $progressBarHtml;
 }
 
-function nameTrainSeat($str, $isAddNum = false) {
+function nameTrainSeat($str, $isAddNum = false)
+{
     $typeParts = explode('-', $str);
     $typeName = '';
     switch ($typeParts[0]) {
