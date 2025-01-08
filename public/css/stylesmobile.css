@@ -25,6 +25,19 @@
 }
 
 @media (max-width: 992px) {
+    .slick-prev {
+        left: -13px !important;
+    }
+    .slick-next{
+        right: 4px !important;
+    }
+    .slick-next::before {
+        font-size: 32px !important;
+    }
+    .slick-next::before{
+        font-size: 32px !important;
+    }
+
     .total-header #btn-hotline {
         display: none;
     }
@@ -63,6 +76,10 @@
 }
 
 @media (max-width: 500px) {
+    
+    .title-faq{
+        font-size: 29px;
+    }
     #main-footer h2 {
         font-size: 16px;
     }
