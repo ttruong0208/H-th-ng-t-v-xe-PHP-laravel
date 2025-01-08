@@ -20,6 +20,10 @@ class AIController extends Controller
         $this->client = OpenAI::client(env('OPENAI_API_KEY'));
     }
 
+    public function index() {
+        return view('ai.index');
+    }
+
     public function createAsssistant(Request $request)
     {
         $instructions = $request->input('instructions');
