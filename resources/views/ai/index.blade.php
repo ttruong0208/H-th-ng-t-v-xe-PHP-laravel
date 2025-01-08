@@ -26,7 +26,7 @@
                 <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Cài đặt</button>
             </li>
             <div class="tag-status-version">
-                <span class="badge text-bg-warning">Dùng thử</span>
+                <span class="badge text-bg-success">Thử nghiệm</span>
             </div>
         </ul>
         <div class="tab-content w-100 p-0 m-0" id="ai-content">
