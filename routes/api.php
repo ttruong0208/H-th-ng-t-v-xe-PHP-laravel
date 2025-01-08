@@ -26,7 +26,7 @@ Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
 Route::post('/discount/tau-hoa',  [BookingController::class, 'getDiscountSeat']);
 
 // api AI Financy
-Route::prefix('/v1/ai')->middleware('auth:sanctum')->name('ai.')->group(function () {
+Route::prefix('/v1/ai')->name('ai.')->group(function () {
     Route::prefix('/thread')->name('thread.')->group(function () {
         Route::post('/create', [AIController::class, 'createThread'])->name('create');
         Route::get('/history', [AIController::class, 'getHistory'])->name('history');
