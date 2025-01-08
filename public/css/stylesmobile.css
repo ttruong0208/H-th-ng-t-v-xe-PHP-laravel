@@ -25,16 +25,19 @@
 }
 
 @media (max-width: 992px) {
+    .bg-faq{
+        padding: 50px 5px !important;
+    }
     .slick-prev {
         left: -13px !important;
     }
     .slick-next{
-        right: 4px !important;
+        right: -4px !important;
     }
     .slick-next::before {
         font-size: 32px !important;
     }
-    .slick-next::before{
+    .slick-prev::before{
         font-size: 32px !important;
     }
 
@@ -78,7 +81,7 @@
 @media (max-width: 500px) {
     
     .title-faq{
-        font-size: 29px;
+        font-size: 32px;
     }
     #main-footer h2 {
         font-size: 16px;

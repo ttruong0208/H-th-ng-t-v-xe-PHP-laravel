@@ -94,81 +94,95 @@
         .faq-answer p{
            margin-bottom: 0px !important;
         }
+        .bg-faq{
+          padding: 100px 5px;
+        }
+        #main-content{
+          background-image: url(https://www.vietnamairlines.com/~/media/Images/VNANew/FareDeal/default-bg.jpg?mw=1300);
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-position: center bottom;
+          background-attachment: fixed;
+          background-color: #041116;
+          min-height: 100% !important;
+        }
     </style>
 @endsection
 
 @section('content')
-    <div class="container-faq">
-        <div class="title-faq">
-            Bạn Hỏi Chúng Tôi Trả Lời
-        </div>
-        <p class="slogan-faq">Thương hiệu của bạn mang lại lợi ích gì cho khách hàng?</p>
+    <div class="bg-faq">
+      <div class="container-faq">
+          <div class="title-faq">
+              Câu Hỏi Thường Gặp
+          </div>
+          <p class="slogan-faq">Thương hiệu của bạn mang lại lợi ích gì cho khách hàng?</p>
 
-        <!-- Slider Nav -->
-        <div class="slider-nav">
-            <!-- Gán data-type cho mỗi tab để phân biệt -->
-            <div data-type="du-lich">
-                <div>
-                    <i class="fa-solid fa-car"></i>
-                    <p>DU LỊCH</p>
-                </div>
-            </div>
-            <div data-type="khach-san">
-                <div>
-                    <i class="fa-solid fa-hotel"></i>
-                    <p>KHÁCH SẠN</p>
-                </div>
-            </div>
-            <div data-type="ve-may-bay">
-                <div>
-                    <i class="fa-solid fa-plane"></i>
-                    <p>VÉ MÁY BAY</p>
-                </div>
-            </div>
-            <div data-type="ve-xe">
-                <div>
-                    <i class="fa-solid fa-bus"></i>
-                    <p>VÉ XE</p>
-                </div>
-            </div>
-            <div data-type="ve-tau">
-                <div>
-                    <i class="fa-solid fa-ship"></i>
-                    <p>VÉ TÀU</p>
-                </div>
-            </div>
-        </div>
+          <!-- Slider Nav -->
+          <div class="slider-nav">
+              <!-- Gán data-type cho mỗi tab để phân biệt -->
+              <div data-type="du-lich">
+                  <div>
+                      <i class="fa-solid fa-car"></i>
+                      <p>DU LỊCH</p>
+                  </div>
+              </div>
+              <div data-type="khach-san">
+                  <div>
+                      <i class="fa-solid fa-hotel"></i>
+                      <p>KHÁCH SẠN</p>
+                  </div>
+              </div>
+              <div data-type="ve-may-bay">
+                  <div>
+                      <i class="fa-solid fa-plane"></i>
+                      <p>VÉ MÁY BAY</p>
+                  </div>
+              </div>
+              <div data-type="ve-xe">
+                  <div>
+                      <i class="fa-solid fa-bus"></i>
+                      <p>VÉ XE</p>
+                  </div>
+              </div>
+              <div data-type="ve-tau">
+                  <div>
+                      <i class="fa-solid fa-ship"></i>
+                      <p>VÉ TÀU</p>
+                  </div>
+              </div>
+          </div>
 
-        <!-- Slider For -->
-        <div class="slider-for">
-            <!-- Dưới đây vẫn là 5 slide như cũ, chỉ khác là ta sẽ
-                 'load động' nội dung FAQ trong mỗi slide bằng AJAX -->
-            <div>
-                <div class="faq-container" id="faq-du-lich">
-                    <!-- Nội dung FAQ cho DU LỊCH sẽ được AJAX đổ vào -->
-                </div>
-            </div>
-            <div>
-                <div class="faq-container" id="faq-khach-san">
-                    <!-- Nội dung FAQ cho KHÁCH SẠN sẽ được AJAX đổ vào -->
-                </div>
-            </div>
-            <div>
-                <div class="faq-container" id="faq-ve-may-bay">
-                    <!-- Nội dung FAQ cho VÉ MÁY BAY sẽ được AJAX đổ vào -->
-                </div>
-            </div>
-            <div>
-                <div class="faq-container" id="faq-ve-xe">
-                    <!-- Nội dung FAQ cho VÉ XE sẽ được AJAX đổ vào -->
-                </div>
-            </div>
-            <div>
-                <div class="faq-container" id="faq-ve-tau">
-                    <!-- Nội dung FAQ cho VÉ TÀU sẽ được AJAX đổ vào -->
-                </div>
-            </div>
-        </div>
+          <!-- Slider For -->
+          <div class="slider-for">
+              <!-- Dưới đây vẫn là 5 slide như cũ, chỉ khác là ta sẽ
+                  'load động' nội dung FAQ trong mỗi slide bằng AJAX -->
+              <div>
+                  <div class="faq-container" id="faq-du-lich">
+                      <!-- Nội dung FAQ cho DU LỊCH sẽ được AJAX đổ vào -->
+                  </div>
+              </div>
+              <div>
+                  <div class="faq-container" id="faq-khach-san">
+                      <!-- Nội dung FAQ cho KHÁCH SẠN sẽ được AJAX đổ vào -->
+                  </div>
+              </div>
+              <div>
+                  <div class="faq-container" id="faq-ve-may-bay">
+                      <!-- Nội dung FAQ cho VÉ MÁY BAY sẽ được AJAX đổ vào -->
+                  </div>
+              </div>
+              <div>
+                  <div class="faq-container" id="faq-ve-xe">
+                      <!-- Nội dung FAQ cho VÉ XE sẽ được AJAX đổ vào -->
+                  </div>
+              </div>
+              <div>
+                  <div class="faq-container" id="faq-ve-tau">
+                      <!-- Nội dung FAQ cho VÉ TÀU sẽ được AJAX đổ vào -->
+                  </div>
+              </div>
+          </div>
+      </div>
     </div>
 @endsection
 
