@@ -252,7 +252,7 @@ class AIController extends Controller
                 'message_id' => $messages['data'][0]['id'],
                 'type' => $messages['data'][0]['content'][0]['type'],
                 'attachments' => json_encode($messages['data'][0]['attachments']),
-                'content' => $messages['data'][0]['content'][0]['text']['value'],
+                'content' => $messages['data'][0]['content'][0]['text']['value'] ?? "",
                 'thread_id' => $threadId,
                 'role' => 'assistant',
             ]);
