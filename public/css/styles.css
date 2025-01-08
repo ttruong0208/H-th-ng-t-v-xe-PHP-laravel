@@ -1822,3 +1822,25 @@ body .material-icons-wrapper.md-20 {
     color: #f37539 !important;
     transition: .5s all !important;
 }
+
+.container-faq{
+    padding: 15px 20px;
+    max-width: 1000px;
+    margin: auto;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+}
+
+.title-faq{
+    text-align: center;
+    font-weight: bold;
+    font-size: 35px;
+    margin-top: 10px;
+    color: #E70329;
+}
+
+.slogan-faq{
+    text-align: center;
+    font-size: 16px;
+}
