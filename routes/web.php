@@ -141,9 +141,6 @@ Route::get('/load-content', function () {
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
 
-<<<<<<< HEAD
 Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
-=======
 // Faq
 Route::get('/hoi-dap', [FaqController::class, 'showFaq']);
->>>>>>> cf5f16650279812b6f2a98e49b940313b2044070
