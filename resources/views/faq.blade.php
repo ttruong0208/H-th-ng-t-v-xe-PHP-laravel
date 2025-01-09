@@ -106,6 +106,32 @@
           background-color: #041116;
           min-height: 100% !important;
         }
+        .div-wrap-faq{
+            border: 1px solid #f37539;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            padding: 15px;
+        }
+        .div-wrap-faq p{
+            margin-bottom: 0px;
+        }
+        .div-wrap-faq a{
+            color: #000;
+            font-weight: 900;
+            font-size: 16px
+        }
+        .card-body{
+            border: 0px !important;
+            padding: 0px;
+            padding-top: 12px;
+        }
+        .card-body p{
+            font-size: 14px
+        }
+        .icon-toggle{
+            font-size: 26px;
+            line-height: 20px;
+        }
     </style>
 @endsection
 
@@ -183,16 +209,30 @@
                         let htmlData = "";
                         response.map(function (val, index) {
                             htmlData += `
-                                <p>
-                                    <a class="" data-bs-toggle="collapse" href="#collapse-${val.id}" role="button" aria-expanded="false" aria-controls="collapse-${val.id}">
-                                        ${val.question}
-                                    </a>
-                                </p>
-                                <div class="collapse" id="collapse-${val.id}">
-                                    <div class="card card-body">${val.answer}</div>
+                                <div class="div-wrap-faq">
+                                    <p>
+                                        <!-- Thêm class .toggle-btn để dễ bắt sự kiện JS -->
+                                        <a class="toggle-btn collapsed" 
+                                        data-bs-toggle="collapse" 
+                                        href="#collapse-${val.id}" 
+                                        role="button" 
+                                        aria-expanded="false" 
+                                        aria-controls="collapse-${val.id}">
+                                            
+                                            ${val.question}
+                                            <!-- Icon nằm trong span, mặc định là dấu cộng -->
+                                            <span class="icon-toggle float-end">+</span>
+                                        </a>
+                                        
+                                        <div class="collapse" id="collapse-${val.id}">
+                                            <div class="card card-body">
+                                                ${val.answer}
+                                            </div>
+                                        </div>
+                                    </p>
                                 </div>
                             `;
-                        })
+                        });
                         containerQuestion.html(htmlData);
                     },
                     error: function() {
@@ -202,6 +242,21 @@
             });
 
             $('.slider-nav .slick-slide:first').trigger('click');
+        });
+
+        // Lắng nghe sự kiện trên document cho tất cả .collapse
+        $(document).on('show.bs.collapse', '.collapse', function () {
+            // this chính là <div class="collapse" id="collapse-...">
+            // Từ đó ta tìm ra thẻ <a> bên trên (toggle-btn)
+            let $toggleBtn = $(`a[href="#${this.id}"]`);
+            $toggleBtn.removeClass('collapsed'); // Bootstrap sẽ tự remove, ta chỉ chắc chắn
+            $toggleBtn.find('.icon-toggle').text('-'); // Đổi dấu cộng thành trừ
+        });
+
+        $(document).on('hide.bs.collapse', '.collapse', function () {
+            let $toggleBtn = $(`a[href="#${this.id}"]`);
+            $toggleBtn.addClass('collapsed'); // Bootstrap sẽ tự add, ta chỉ chắc chắn
+            $toggleBtn.find('.icon-toggle').text('+'); // Đổi dấu trừ thành cộng
         });
     </script>
 @endpush
