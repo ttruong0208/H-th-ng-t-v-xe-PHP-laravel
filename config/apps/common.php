@@ -53,5 +53,9 @@ return [
         'published' => 1,
         'unpublished' => 0,
     ],
+    'type_credit' => [
+        'trial' => 0,
+        'plus' => 1,
+        'pro' => 2,
+    ],
 ];
-

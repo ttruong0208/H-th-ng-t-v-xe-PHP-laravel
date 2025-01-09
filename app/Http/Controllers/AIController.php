@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Assistant;
 use App\Models\Threads;
 use App\Models\Messages;
+use App\Models\UserCredit;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
 use OpenAI\Client;
 use OpenAI;
+use Laravel\Sanctum\PersonalAccessToken;
 
 
 class AIController extends Controller
@@ -20,6 +21,27 @@ class AIController extends Controller
         $this->client = OpenAI::client(env('OPENAI_API_KEY'));
     }
 
+    public function index(Request $request)
+    {
+        // Lấy token từ cookie hoặc header
+        $token = $request->cookie('api_token') ?? $request->bearerToken();
+
+        if ($token) {
+            // Kiểm tra token trong cơ sở dữ liệu
+            $accessToken = PersonalAccessToken::findToken($token);
+
+            if ($accessToken) {
+                $user = $accessToken->tokenable;
+
+                return view('ai.index', [
+                    'token' => $token,
+                    'user' => $user,
+                ]);
+            }
+        }
+        return redirect()->route('home');
+    }
+
     public function createAsssistant(Request $request)
     {
         $instructions = $request->input('instructions');
@@ -28,8 +50,9 @@ class AIController extends Controller
 
         $temperature = (int)($request->input('temperature')) / 10;
         $userAgent = $request->header('User-Agent');
+        $user = $request->user();
         // Check exits assistant 
-        $assistant = Assistant::where('user_agent', $userAgent)->first();
+        $assistant = Assistant::where('user_id', $user->id)->first();
         if (!$assistant) {
             $response = $this->client->assistants()->create([
                 'description' => $description ?? "",
@@ -47,7 +70,10 @@ class AIController extends Controller
                 $assistant = Assistant::create([
                     'assistant_id' => $response['id'],
                     'user_agent' => $userAgent,
+                    'user_id' => $user->id,
                 ]);
+                
+                UserCredit::where('user_id', $user->id)->decrement('credit', 1);
             } else {
                 return response()->json(['status' => 'error', 'message' => 'Failed to create assistant'], 500);
             }
@@ -58,10 +84,10 @@ class AIController extends Controller
 
     public function getListAssistants(Request $request)
     {
-        $userAgent = $request->header('User-Agent');
-        $assistants = Assistant::where('user_agent', $userAgent)->get();
+        $user = $request->user();
+        $assistants = Assistant::where('user_id', $user->id)->get();
         $listAssistant = [];
-
+        $credit = UserCredit::where('user_id', $user->id)->first();
         foreach ($assistants as $item) {
             $response = $this->client->assistants()->retrieve($item->assistant_id);
             if ($response) {
@@ -69,18 +95,23 @@ class AIController extends Controller
             }
         }
 
-        return response()->json(['assistants' => $listAssistant]);
+        return response()->json([
+            'assistants' => $listAssistant,
+            'credit' => $credit ?? 1,
+        ]);
     }
 
-    public function getAssistant($assistant_id)
+    public function getAssistant(Request $request, $assistant_id)
     {
         if ($assistant_id) {
+            $user = $request->user();
             $response = $this->client->assistants()->retrieve($assistant_id);
-
+            $credit = UserCredit::where('user_id', $user->id)->first();
             if ($response) {
                 return response()->json([
                     'status' => 'success',
                     'assistant' => $response,
+                    'credit' => $credit,
                     'message' => 'Assistant updated successfully'
                 ], 200);
             } else {
@@ -99,14 +130,16 @@ class AIController extends Controller
 
         $temperature = (int)($request->input('temperature')) / 10;
         $userAgent = $request->header('User-Agent');
+        $user = $request->user();
 
         // Check exits assistant 
-        $assistant = Assistant::where('user_agent', $userAgent)->first();
+        $assistant = Assistant::where('user_id', $user->id)->first();
         if ($assistant) {
             $response = $this->client->assistants()->modify($assistant_id, [
                 'description' => $description ?? "",
                 'instructions' => $instructions,
                 'temperature' => $temperature ?? 0.2,
+                'user_agent' => $userAgent,
                 'name' => $name,
             ]);
             if ($response) {
@@ -119,13 +152,19 @@ class AIController extends Controller
         return response()->json(['status' => 'error', 'message' => 'Assistant not found'], 404);
     }
 
-    public function deleteAssistant($assistant_id)
+    public function deleteAssistant(Request $request, $assistant_id)
     {
         $response = $this->client->assistants()->delete($assistant_id);
         if ($response) {
+            $user = $request->user();
             Assistant::where('assistant_id', $assistant_id)->delete();
             Threads::where('assistant_id', $assistant_id)->delete();
-            return response()->json(['status' => 'success', 'message' => 'Assistant deleted successfully'], 200);
+            $credit = UserCredit::where('user_id', $user->id)->increment('credit', 1);
+            return response()->json([
+                'status' => 'success',
+                'credit' => $credit ?? 1,
+                'message' => 'Assistant deleted successfully'
+            ], 200);
         } else {
             return response()->json(['status' => 'error', 'message' => 'Failed to delete assistant'], 500);
         }
@@ -133,12 +172,12 @@ class AIController extends Controller
 
     public function getListMessage(Request $request, $threadId = null)
     {
-        $userAgent = $request->header('User-Agent');
+        $user = $request->user();
 
         // Kiểm tra threadId trước
         if (!$threadId) {
             // Nếu không có trong session, kiểm tra trong cơ sở dữ liệu
-            $thread = Threads::where('user_agent', $userAgent)->last()->first();
+            $thread = Threads::where('user_id', $user->id)->last()->first();
             $threadId = $thread ? $thread->thread_id : null;
         }
         // Nếu không tìm thấy threadId, trả về phản hồi rỗng
@@ -160,27 +199,27 @@ class AIController extends Controller
 
     public function getHistory(Request $request)
     {
-        $userAgent = $request->header('User-Agent');
-        $listThread = Threads::where('user_agent', $userAgent)
+        $user = $request->user();
+        $listThread = Threads::where('user_id', $user->id)
             ->with('firstMessage') // Chỉ lấy tin nhắn đầu tiên
             ->get();
         $response = [];
-        if(count($listThread) > 0) {
+        if (count($listThread) > 0) {
             $response = $this->client->assistants()->retrieve($listThread->first()->assistant_id);
         }
         $threadId = $listThread->isNotEmpty() ? $listThread->first()->thread_id : null;
         return response()->json([
             'thread_id' => $threadId,
             'assistant' => $response ?? [],
-            'threads' => $listThread ?? []
+            'threads' => $listThread ?? [],
         ]);
     }
 
     public function createThread(Request $request)
     {
         $userAgent = $request->header('User-Agent');
+        $user = $request->user();
         $assistant_id = $request->input('assistantId');
-
         if (!$assistant_id) {
             return response()->json(['status' => 'error', 'message' => 'Assistant ID is required'], 400);
         }
@@ -188,13 +227,16 @@ class AIController extends Controller
         $response = $this->client->threads()->create([]);
 
         if ($response) {
-            Threads::create([
+            $thread = Threads::create([
+                'user_id' => $user->id,
                 'user_agent' => $userAgent,
                 'thread_id' => $response->id,
                 'assistant_id' => $assistant_id,
             ]);
 
-            $listThread = Threads::where('user_agent', $userAgent)
+            return $thread;
+
+            $listThread = Threads::where('user_id', $user->id)
                 ->with('firstMessage') // Chỉ lấy tin nhắn đầu tiên
                 ->get();
 
@@ -211,8 +253,8 @@ class AIController extends Controller
     {
         $userMessage = $request->input('message');
         $threadId = $request->input('threadId');
-        $userAgent = $request->header('User-Agent');
-        $assistantId = $request->input('assistantId') ?? Assistant::where('user_agent', $userAgent)->latest()->first()->assistant_id;
+        $user = $request->user();
+        $assistantId = $request->input('assistantId') ?? Assistant::where('user_id', $user->id)->latest()->first()->assistant_id;
 
         $message = $this->client->threads()->messages()->create($threadId, [
             'role' => 'user',

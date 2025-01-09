@@ -17,6 +17,10 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
 use App\Http\Controllers\admin\ControllerQas;
+use App\Http\Controllers\AIController;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Request;
 use App\Http\Controllers\FaqController;
 
 # Admin page
@@ -134,7 +138,7 @@ Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallba
 Route::post('/add-phone', [GoogleController::class, 'addPhone'])->name('auth.addPhone');
 
 #Account information
-Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
+Route::middleware('auth.google')->prefix('/tai-khoan')->group(function () {
     Route::get('/thong-tin', [InfoController::class, 'index'])->name('auth.info');
     Route::get('/thanh-vien', [InfoController::class, 'membership'])->name('auth.membership');
     Route::get('/ve-cua-toi', [InfoController::class, 'getBookingInfo'])->name('auth.ticket');
@@ -145,7 +149,6 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/dang-xuat', [InfoController::class, 'logout'])->name('auth.logout');
 });
 
-
 // loading page
 Route::get('/load-content', function () {
     return view('components._loading'); // Trả về file Blade cần include
@@ -153,6 +156,7 @@ Route::get('/load-content', function () {
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
 
+Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 // Faq
 Route::get('/hoi-dap', [FaqController::class, 'showFaq']);
 Route::get('/ajax-get-faq', [FaqController::class, 'showFaqDetail']);
