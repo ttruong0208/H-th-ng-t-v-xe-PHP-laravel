@@ -1,5 +1,5 @@
-// const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
-const defaultURL = "http://localhost:8000";
+const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
+// const defaultURL = "http://localhost:8000";
 
 $(document).ready(function () {
   $(".main-ai-overlay").hide();
