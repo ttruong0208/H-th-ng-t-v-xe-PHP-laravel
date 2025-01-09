@@ -13,6 +13,7 @@ class Threads extends Model
 
     protected $fillable = [
         'assistant_id',
+        'user_id',
         'user_agent',
         'thread_id', // ID từ GPT API
     ];

@@ -48,5 +48,9 @@ return [
         'banner' => 1,
         'slider' => 2,
     ],
+    'type_credit' => [
+        'trial' => 0,
+        'plus' => 1,
+        'pro' => 2,
+    ],
 ];
-

@@ -122,7 +122,7 @@ Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallba
 Route::post('/add-phone', [GoogleController::class, 'addPhone'])->name('auth.addPhone');
 
 #Account information
-Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
+Route::middleware('auth.google')->prefix('/tai-khoan')->group(function () {
     Route::get('/thong-tin', [InfoController::class, 'index'])->name('auth.info');
     Route::get('/thanh-vien', [InfoController::class, 'membership'])->name('auth.membership');
     Route::get('/ve-cua-toi', [InfoController::class, 'getBookingInfo'])->name('auth.ticket');
@@ -132,7 +132,6 @@ Route::middleware(['auth.google'])->prefix('/tai-khoan')->group(function () {
     Route::get('/nhan-xet', [InfoController::class, 'review'])->name('auth.review');
     Route::get('/dang-xuat', [InfoController::class, 'logout'])->name('auth.logout');
 });
-
 
 // loading page
 Route::get('/load-content', function () {

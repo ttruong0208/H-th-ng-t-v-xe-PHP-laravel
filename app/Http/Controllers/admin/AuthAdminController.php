@@ -46,8 +46,6 @@ class AuthAdminController extends Controller
 
     public function doLogout(Request $request)
     {
-
-        // $request->user()->currentAccessToken()->delete();
         $this->authRepository->logout();
         toastr()->success('Đăng xuất thành công!');
         return redirect()->route('admin.login.index');
