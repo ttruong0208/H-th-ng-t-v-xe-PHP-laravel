@@ -18,7 +18,7 @@ class GoogleController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request)
     {
         try {
             // Lấy thông tin người dùng từ Google
@@ -27,7 +27,7 @@ class GoogleController extends Controller
             // Kiểm tra xem người dùng đã tồn tại trong database chưa
             $findUser = User::where('google_id', $user->id)->orWhere('email', $user->email)->first();
             if ($findUser) {
-                // $token = $findUser->createToken('API Token')->plainTextToken;
+                $token = $findUser->createToken('api_token')->plainTextToken;
                 // Cập nhật avatar nếu chưa có
                 if (empty($findUser->avatar)) {
                     $findUser->avatar = $user->avatar;
@@ -39,7 +39,8 @@ class GoogleController extends Controller
 
                 // Nếu đã tồn tại, đăng nhập và chuyển hướng
                 Auth::login($findUser);
-                return redirect()->intended('/');
+                $redirectUrl = $request->session()->pull('redirect_url', '/');
+                return redirect($redirectUrl)->cookie('api_token', $token, 60 * 24); // Lưu token vào cookie // Lưu token vào cookie
             } else {
                 // Nếu chưa tồn tại, tạo người dùng mới
                 $newUser = User::updateOrCreate(
@@ -54,11 +55,17 @@ class GoogleController extends Controller
                         'password' => bcrypt('12345678')
                     ]
                 );
-                // $token = $newUser->createToken('API Token')->plainTextToken;
+                $newUser->credit()->create([
+                    'credit' => 1,
+                    'expire' => now()->addWeeks(),
+                ]);
+
+                $token = $newUser->createToken('api_token')->plainTextToken;
 
                 // Đăng nhập người dùng vừa tạo
                 Auth::login($newUser);
-                return redirect()->intended('/');
+                $redirectUrl = $request->session()->pull('redirect_url', '/');
+                return redirect($redirectUrl)->cookie('api_token', $token, 60 * 24);
             }
         } catch (Exception $e) {
             // Log lỗi chi tiết vào file logs

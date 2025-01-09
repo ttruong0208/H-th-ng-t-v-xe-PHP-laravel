@@ -32,7 +32,7 @@
         <div class="tab-content w-100 p-0 m-0" id="ai-content">
             <div class="tab-pane fade h-100 w-100" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
                 <div class="row justify-content-center chat-container">
-                    <div class="col-4 p-0">
+                    <div class="col-md-4 col-sm-12 p-0">
                         <div class="card shadow h-100 border border-0 rounded-0">
                             <div class="card-header">
                                 <div class="d-flex w-100 justify-content-between align-items-center">
@@ -52,7 +52,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-8 p-0" id="chat-wrap-content">
+                    <div class="col-md-8 col-sm-12 p-0" id="chat-wrap-content">
                         <div class="w-100 h-100 justify-content-center align-items-center d-none" id="not-thread-selected">
                             <div class="alert alert-warning d-flex align-items-center justify-content-center">
                                 <i class="fa-solid fa-exclamation border"></i>
@@ -67,8 +67,8 @@
                                         <h5 class="mb-0 name-assistant">Financy AI</h5>
                                     </div>
                                     <!-- <div class="tool-wrap d-flex gap-1">
-                              
-                            </div> -->
+                                  
+                                </div> -->
                                 </div>
                             </div>
                             <div class="card-body chat-body" id="chatBody">
@@ -163,6 +163,9 @@
 @endsection
 
 @push('page-scripts')
+    <script>
+        const token = @json($token ?? "");
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="{{ asset_ver('js/ai.scripts.js') }}"></script>

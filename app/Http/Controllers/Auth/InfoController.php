@@ -6,16 +6,15 @@ use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
 use GuzzleHttp\Client;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Facades\Socialite;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 
+
 class InfoController extends Controller
 {
     private $main_url;
-    private $route_url;
     private $client_id;
     private $client_secret;
     private $use_profile_url;
@@ -23,17 +22,16 @@ class InfoController extends Controller
     public function __construct()
     {
         $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
-        $this->route_url = env('VXR_ROUTE_URL_TEST');
         $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
     public function index()
     {
-        if(auth()->check()){
+        if (auth()->check()) {
             $user = User::find(Auth::id());
-            return view('account.info',['user' =>$user]);
-        }else{
+            return view('account.info', ['user' => $user]);
+        } else {
             return redirect()->route('/')->withErrors(['error' => 'Vui lòng đăng nhập tài khoản']);
         }
     }
@@ -62,7 +60,7 @@ class InfoController extends Controller
     public function getBookingInfo()
     {
         try {
-            if(auth()->check()){
+            if (auth()->check()) {
                 $results = [];
 
                 $user = User::find(Auth::id());
@@ -71,7 +69,7 @@ class InfoController extends Controller
                     $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
                     $uniqueToken = Str::uuid();
                     $client = new Client();
-                    $response = $client->get( $this->main_url.'/v3/booking?code='. $booking->booking_code, [
+                    $response = $client->get($this->main_url . '/v3/booking?code=' . $booking->booking_code, [
                         'headers' => [
                             'Postman-Token' => (string) $uniqueToken,
                             'cache-control' => 'no-cache',
@@ -81,7 +79,7 @@ class InfoController extends Controller
                     $responseBody = json_decode($response->getBody(), true);
                     // array_push($results, $responseBody['data'][0]); 
                     if (isset($responseBody['data']) && !empty($responseBody['data']) && isset($responseBody['data'][0])) {
-                        array_push($results, $responseBody['data'][0]); 
+                        array_push($results, $responseBody['data'][0]);
                     }
                 }
                 return view('account.ticket', ['arrayData' => $results]);
@@ -96,7 +94,7 @@ class InfoController extends Controller
     public function getBookingTrainInfo()
     {
         try {
-            if(auth()->check()){
+            if (auth()->check()) {
                 $results = [];
 
                 $user = User::find(Auth::id());
@@ -106,7 +104,7 @@ class InfoController extends Controller
                     $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
                     $uniqueToken = Str::uuid();
                     $client = new Client();
-                    $response = $client->get( $this->main_url.'/v3/booking?code='. $booking->booking_code, [
+                    $response = $client->get($this->main_url . '/v3/booking?code=' . $booking->booking_code, [
                         'headers' => [
                             'Postman-Token' => (string) $uniqueToken,
                             'cache-control' => 'no-cache',
@@ -116,7 +114,7 @@ class InfoController extends Controller
                     $responseBody = json_decode($response->getBody(), true);
                     // array_push($results, $responseBody['data'][0]); 
                     if (isset($responseBody['data']) && !empty($responseBody['data']) && isset($responseBody['data'][0])) {
-                        array_push($results, $responseBody['data'][0]); 
+                        array_push($results, $responseBody['data'][0]);
                     }
                 }
                 // dd($results);
@@ -140,8 +138,11 @@ class InfoController extends Controller
     {
         return view('account.review');
     }
-    public function logout()
+    public function logout(Request $request)
     {
+        if($request->user()) {
+            $request->user()->tokens()->delete();
+        }
         Auth::logout();
         return redirect('/');
     }

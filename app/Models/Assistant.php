@@ -12,6 +12,7 @@ class Assistant extends Model
 
     protected $fillable = [
         'assistant_id',
+        'user_id',
         'user_agent',
     ];
 
