@@ -21,7 +21,8 @@ return [
     ],
     'role' => [
         'user' => 1,
-        'admin' => 2
+        'admin' => 2,
+        'ctv_admin' => 3,
     ],
     'person_type' => [
         'Adult'         => 1,
@@ -47,6 +48,10 @@ return [
     'type_image' => [
         'banner' => 1,
         'slider' => 2,
+    ],
+    'status_qas' => [
+        'published' => 1,
+        'unpublished' => 0,
     ],
 ];
 
