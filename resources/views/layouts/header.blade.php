@@ -14,6 +14,9 @@
             </div>
         </div>
         <ul class="right-header">
+            <li class="menu-group-item">
+                <a href="{{ route('faq') }}" class="text-black content-button-nav">Hỏi đáp</a>
+            </li>
             @guest
                 <li class="menu-group-item">
                     <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
