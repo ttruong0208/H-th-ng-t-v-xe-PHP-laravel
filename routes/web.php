@@ -158,5 +158,5 @@ Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'upda
 
 Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 // Faq
-Route::get('/hoi-dap', [FaqController::class, 'showFaq']);
+Route::get('/hoi-dap', [FaqController::class, 'showFaq'])->name('faq');
 Route::get('/ajax-get-faq', [FaqController::class, 'showFaqDetail']);
