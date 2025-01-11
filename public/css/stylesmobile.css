@@ -82,6 +82,9 @@
     .container-faq .slider-nav .slick-slide {
         min-height: 150px !important;
     }
+    .hoi-dap-mobile{
+        display: flex !important;
+    }
 }
 
 @media (max-width: 500px) {
