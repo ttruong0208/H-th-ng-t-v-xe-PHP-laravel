@@ -8,13 +8,14 @@
             border: 1px solid #f37539;
             text-align: center;
             cursor: pointer;
+            border-radius: 4px;
         }
 
         .container-faq .slider-nav .slick-slide{
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 160px
+            min-height: 180px
         }
 
         /* Thêm khoảng cách ngang giữa các slide */
@@ -110,14 +111,14 @@
             border: 1px solid #f37539;
             margin-bottom: 20px;
             border-radius: 4px;
-            padding: 15px;
+            padding: 13px 13px 13px 50px;
         }
         .div-wrap-faq p{
             margin-bottom: 0px;
         }
         .div-wrap-faq a{
             color: #000;
-            font-weight: 900;
+            font-weight: 600;
             font-size: 16px
         }
         .card-body{
@@ -129,8 +130,27 @@
             font-size: 14px
         }
         .icon-toggle{
-            font-size: 26px;
+            font-size: 22px;
             line-height: 20px;
+        }
+
+        .slick-slide img{
+            display: inline !important;
+        }
+
+        .div-wrap-faq{
+            position: relative;
+        }
+
+        .stt-faq{
+            position: absolute;
+            top: 0px;
+            left: 12px;
+            background: #f37539;
+            color: #fff;
+            border-radius: 0px 0px 7px 7px;
+            padding: 3px 5px;
+            
         }
     </style>
 @endsection
@@ -208,20 +228,23 @@
                         // Server trả về HTML, ta đổ vào container
                         let htmlData = "";
                         response.map(function (val, index) {
+                            // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
+                            const stt = String(index + 1).padStart(2, '0'); 
+
                             htmlData += `
                                 <div class="div-wrap-faq">
+                                    <p class="stt-faq">${stt}</p>
                                     <p>
-                                        <!-- Thêm class .toggle-btn để dễ bắt sự kiện JS -->
                                         <a class="toggle-btn collapsed" 
                                         data-bs-toggle="collapse" 
                                         href="#collapse-${val.id}" 
                                         role="button" 
                                         aria-expanded="false" 
                                         aria-controls="collapse-${val.id}">
-                                            
-                                            ${val.question}
-                                            <!-- Icon nằm trong span, mặc định là dấu cộng -->
-                                            <span class="icon-toggle float-end">+</span>
+                                        
+                                        <!-- Hiển thị số thứ tự + tên câu hỏi với định dạng 01, 02, 03, ... -->
+                                         ${val.question}
+                                        <span class="icon-toggle float-end">+</span>
                                         </a>
                                         
                                         <div class="collapse" id="collapse-${val.id}">

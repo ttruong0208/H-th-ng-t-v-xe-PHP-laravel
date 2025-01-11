@@ -10,19 +10,19 @@
                 </a>
             </div>
             <div class="slogan-header">
-                <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1>
+                <h1>SbayTravel kiến tạo sự nghiệp</h1>
             </div>
         </div>
         <ul class="right-header">
-            <li class="menu-group-item">
-                <a href="{{ route('faq') }}" class="text-black content-button-nav">Hỏi đáp</a>
-            </li>
             @guest
                 <li class="menu-group-item">
                     <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
                         <a target="_blank" href="https://sbay.com.vn/gioi-thieu" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Giới Thiệu</a>
                     </div>
                     @if (Request::is('/'))
+                        <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item a-gioithieu-none">
+                            <a target="_blank" href="{{ route('faq') }}" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Hỏi Đáp</a>
+                        </div>
                         <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
                             <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Vé Tham Quan</a>
                         </div>
