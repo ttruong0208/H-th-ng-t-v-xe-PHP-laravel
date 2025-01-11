@@ -112,7 +112,7 @@
     {{-- table QA --}}
     <div class="container mt-5">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <button type="button" class="btn btn-primary gap-2" id="add_btn_qas">Thêm QAS</button>
+            <button type="button" class="btn btn-primary gap-2" id="add_btn_qas_ai">Thêm QAS bằng AI</button>
         </div>
         <div class="panel mt-5 overflow-hidden border-0 p-4">
             <div class="flex" style="justify-content: space-between"><h2 class="text-xl fw-bold">QAS</h2><button class="restart_table" style="transition: transform 0.5s"><img src="{{ asset('/template/admin/assets/images/icons/ic_restart.svg') }}" alt="Icon"></button></div>
@@ -135,8 +135,9 @@
 
         </div>
     </div>
-    {{-- Modal thêm QAS --}}
-    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="addModalQas">
+
+    {{-- Modal thêm QAS bằng AI--}}
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="addModalQasAI">
         <div class="flex items-center justify-center min-h-screen px-4" onclick="closeModalAdd(event)">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
                 <!-- Modal Header -->
@@ -147,7 +148,7 @@
                 </button>
                 <!-- Modal Add -->
                 <div>
-                    <form id="form_add_qas" enctype="multipart/form-data" action="{{ route('admin.qasQuestion.store') }}" method="POST">
+                    <form id="form_add_qas_ai" enctype="multipart/form-data" action="{{ route('admin.qasQuestion.store') }}" method="POST">
                         @csrf
                         <div class="mb-5">
                             <label for="category_id">Danh mục </label>
@@ -156,13 +157,15 @@
                             </select>
                         </div>
                         <div class="mb-5">
-                            <label for="question">Câu hỏi</label>
-                            <input id="question" name="question" type="text" placeholder="Nhập câu hỏi" class="form-input">
+                            <label for="question_ai">Câu hỏi</label>
+                            <div class="flex items-center gap-2">
+                                <input id="question_ai" name="question" type="text" placeholder="Nhập câu hỏi" class="form-input w-4/5">
+                                <button class="btn btn-primary w-1/5" type="button" id="ask_ai">Ask AI</button>
+                            </div>
                         </div>
                         <div class="mb-5">
                             <label for="answer">Trả lời</label>
-                            {{-- <input id="answer" type="text" name="answer" placeholder="Nhập câu trả lời" class="form-input"> --}}
-                            <textarea name="answer" id="editor" rows="10"></textarea>
+                            <textarea name="answer" id="editor_AI" rows="10"></textarea>
                         </div>
                         <!-- Action Buttons -->
                         <div class="mt-8 flex items-center justify-end">
@@ -230,5 +233,7 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
     <script src="https://cdn.ckeditor.com/ckeditor5/38.0.1/classic/ckeditor.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="{{ asset('/template/admin/ajax/qasManagement.js') }}"></script>
 @endsection

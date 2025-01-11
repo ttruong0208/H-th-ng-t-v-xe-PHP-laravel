@@ -10,13 +10,13 @@ class FaqController extends Controller
 {
     public function showFaq()
     {
-        $categories = QasCategory::all();
+        $categories = QasCategory::where('status', config('apps.common.status_qas.published'))->get();
         return view('faq', compact('categories'));
     }
 
     public function showFaqDetail(Request $request)
     {
-        $data = Qas::where('category_id', $request->category_id)->get();
+        $data = Qas::where(['category_id' => $request->category_id, 'status' => config('apps.common.status_qas.published')])->get();
         return response()->json($data);
     }
 }
