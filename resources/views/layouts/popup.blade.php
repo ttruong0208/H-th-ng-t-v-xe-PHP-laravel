@@ -3,7 +3,7 @@
     .popup {
         display: none; 
         position: fixed;       /* Cố định vị trí trên màn hình */
-        z-index: 9999;        /* Nằm trên các phần tử khác */
+        z-index: 99999999;        /* Nằm trên các phần tử khác */
         left: 0; 
         top: 0;
         width: 100%;
@@ -25,7 +25,7 @@
     /* Nút đóng (X) */
     .close {
         position: absolute;
-        top: 6px;
+        top: 25px;
         right: 30px;
         font-size: 28px;
         cursor: pointer;
