@@ -76,6 +76,12 @@
         width: auto !important;
         padding: 10px !important;
     }
+    .container-faq{
+        padding: 15px 20px;
+    }
+    .container-faq .slider-nav .slick-slide {
+        min-height: 150px !important;
+    }
 }
 
 @media (max-width: 500px) {
