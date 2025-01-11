@@ -251,7 +251,7 @@ $(document).on('click', '.edit_btn_qas', function () {
         success: function (res) {
             $('#id_qas').val(res.data.id);
             $('#question_m').val(res.data.question);
-            if (window.editor) {
+            if (window.editor_answer) {
                 window.editor_answer.setData(res.data.answer);
             }
             $('.category_id').val(res.data.category_id);
@@ -311,7 +311,7 @@ $("#ask_ai").click(function () {
                 $("#ask_ai").attr('disabled', false).text("Ask AI");
                 $("#question_ai").val(res.data.question);
 
-                if (window.editor) {
+                if (window.editor_ai) {
                     window.editor_ai.setData(formatGPTData(res.data.answer));
                 }
             } else {
