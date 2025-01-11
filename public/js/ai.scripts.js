@@ -1,5 +1,5 @@
-const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
-// const defaultURL = "http://localhost:8000";
+// const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
+const defaultURL = `${window.location.origin ?? "http://localhost:8000"}`;
 
 $(document).ready(function () {
   $(".main-ai-overlay").hide();
@@ -13,17 +13,18 @@ $(document).ready(function () {
 
   if (localStorage.getItem("activeTab")) {
     const activeTab = localStorage.getItem("activeTab");
-    getThreads();
-    getListMessage();
+    const assistantId = localStorage.getItem("assistantId");
+    getThreads(assistantId ?? "");
     $("#ai-toolbar").find(".nav-link").removeClass("active");
     $("#ai-toolbar").find(`.nav-link[data-bs-target="#${activeTab}-pane"]`).addClass("active");
     $("#ai-content").find(`#profile-tab-pane`).removeClass("active show");
     $(`#${activeTab}-pane`).addClass("active show");
   }
 
-  $("#home-tab").on("shown.bs.tab", function (e) {
-    getThreads();
-  });
+  // $("#home-tab").on("shown.bs.tab", function (e) {
+  //   const assistantId = localStorage.getItem("assistantId");
+  //   getThreads(assistantId ?? "");
+  // });
 
   btnNewMessage.addEventListener("click", (e) => {
     e.preventDefault();
@@ -67,7 +68,7 @@ $(document).ready(function () {
         $(".main-ai-overlay").hide();
         if (data.thread_id) {
           $("#threadId").val(data.thread_id);
-          getThreads();
+          getThreads(assistantId);
         }
       })
       .catch((error) => {
@@ -76,9 +77,16 @@ $(document).ready(function () {
       });
   }
 
-  function getThreads() {
+  async function getThreads(assistantId = "") {
     const $threadsList = $("#threadsList");
-    fetch(`${defaultURL}/api/v1/ai/thread/history`, {
+    $threadsList.html(`
+      <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
+          <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+          </div>
+      </div>
+      `);
+    fetch(`${defaultURL}/api/v1/ai/thread/history?assistant_id=${assistantId}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -131,10 +139,13 @@ $(document).ready(function () {
             $("#threadId").val(threadId);
             getListMessage(threadId);
           });
+        $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-none").addClass("d-flex");
+        return true;
       })
       .catch((error) => {
         console.error("Lỗi khi xử lý stream:", error);
         $threadsList.append("<li>Error loading threads.</li>");
+        return false;
       });
   }
 
@@ -284,26 +295,27 @@ $(document).ready(function () {
     }).then(async (response) => {
       if (!response.ok) throw new Error("Failed to fetch assistants");
       const data = await response.json();
+
+      if (data.credit && data.credit.credit <= 0) {
+        $(".btn-create-assistant").attr("disabled", true);
+        $(".btn-create-assistant").find(".credit").addClass("d-none");
+        $(".btn-create-assistant").text("Hết lượt");
+      } else {
+        $(".btn-create-assistant").removeAttr("disabled");
+        $(".btn-create-assistant").find(".credit").text(data.credit.credit);
+      }
+
       if (data.assistants && data.assistants.length > 0) {
         $("#home-tab").attr("disabled", false);
-        
-        if(data.credit && data.credit.credit <= 0) {
-            $(".btn-create-assistant").attr("disabled", true);
-            $(".btn-create-assistant").find(".credit").addClass("d-none");
-            $(".btn-create-assistant").text("Hết lượt");
-        } else {
-            $(".btn-create-assistant").removeAttr("disabled");
-            $(".btn-create-assistant").find(".credit").text(data.credit.credit);
-        }
-
         const assistantsHtml = data.assistants
           .map((assistant) => {
             return `
-                        <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-id="${assistant.id}">
+                       <div class="mt-2">
+                         <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-id="${assistant.id}">
                         <div class="ms-2 me-auto">
                             <div class="fw-bold"> 
                             ${assistant.name} 
-                            <span class="badge text-bg-primary rounded-pill">${assistant.temperature}</span>
+                            <span class="badge text-bg-primary rounded-pill">${assistant.temperature * 10}</span>
                             </div>
                             <div class="fw-italic">
                             ${assistant.description}
@@ -311,8 +323,8 @@ $(document).ready(function () {
                         </div>
                         <div class="btn-group" role="group">
                             <button class="btn btn-primary btn-use-ai" data-tab-id="home-tab" data-assistant-id="${assistant.id}" ${isActiveAssistant == assistant.id ? "disabled='true'" : ""}>${
-                                isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"
-                                }</button>
+              isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"
+            }</button>
                             <button class="btn btn-warning btn-edit-ai" data-bs-toggle="modal" data-bs-target="#modifyAssistant-${assistant.id}">Sửa</button>
                             <button class="btn btn-danger btn-delete-ai" data-bs-toggle="modal" data-bs-target="#deleteAssistant-${assistant.id}">Xóa</button>
                         </div>
@@ -327,7 +339,7 @@ $(document).ready(function () {
                                 </div>
                                 <div class="mb-3">
                                     <label for="ai-temperature-${assistant.id}" class="form-label">Độ sáng tạo*</label>
-                                    <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature}" required/>
+                                    <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature * 10}" required/>
                                 </div>
                                 <div class="mb-3">
                                     <label for="ai-description-${assistant.id}" class="form-label">Mô tả</label>
@@ -359,6 +371,7 @@ $(document).ready(function () {
                             </div>
                             </div>
                         </div>
+                       </div>
                         `;
           })
           .join("");
@@ -400,8 +413,8 @@ $(document).ready(function () {
           $("#info-assistant .name-assistant").text(data.assistant.name);
           localStorage.setItem("assistantId", data.assistant.id);
           localStorage.setItem("activeTab", tabId);
-          getThreads();
-          getListMessage();
+          loadAssistants();
+          getThreads(assistantId);
           $(this).attr("disabled", false);
           $(`#${tabId}`).tab("show");
         }
