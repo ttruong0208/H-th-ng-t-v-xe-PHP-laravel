@@ -97,6 +97,8 @@ Route::prefix('/admin')->group(function () {
         Route::get('/edit-question/{id}', [ControllerQas::class, 'editQuestion'])->name('admin.qasQuestion.edit');
         Route::post('/update-question', [ControllerQas::class, 'updateQuestion'])->name('admin.qasQuestion.update');
         Route::delete('/delete-question/{id}', [ControllerQas::class, 'deleteQuestion'])->name('admin.qasQuestion.delete');
+
+        Route::post('/send-question-ai', [ControllerQas::class, 'sendQuestionAi'])->name('admin.qasQuestion.sendQuestionAi');
     });
 });
 

@@ -6,9 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Models\Qas;
 use App\Models\QasCategory;
 use Illuminate\Http\Request;
+use OpenAI\Client;
+use OpenAI;
 
 class ControllerQas extends Controller
 {
+    protected Client $client;
+
+    public function __construct()
+    {
+        $this->client = OpenAI::client(env('OPENAI_API_KEY_FAQ'));
+    }
+    
     public function index () {
         return view('admin.qas.index');
     }
@@ -147,5 +156,69 @@ class ControllerQas extends Controller
         } catch (\Throwable $th) {
             return response()->json(['error' => 500, 'message' => 'Xóa câu hỏi thất bại.']);
         }
+    }
+
+    public function sendQuestionAi (Request $request) {
+        try {
+            $request->validate([
+                'question' => 'required',
+            ]);
+            $response = $this->client->threads()->createAndRun(
+                [
+                    'assistant_id' => 'asst_x0Xu0DG8UoPd6WZJlgtd5ruC',
+                    'thread' => [
+                        'messages' =>
+                            [
+                                [
+                                    'role' => 'user',
+                                    'content' => $request->question,
+                                ],
+                            ],
+                    ],
+                ],
+            );
+    
+            // $AIController = new AIController();
+            $waitForRunCompletion = $this->waitForRunCompletion($response->threadId, $response->id);
+           
+            if ($waitForRunCompletion === 'completed') {
+                $messages = $this->client->threads()->messages()->list($response->threadId, [
+                    'limit' => 1,
+                ]);
+                return response()->json(
+                    [
+                        'data' => ["answer" => $messages['data'][0]['content'][0]['text']['value'] ?? '', 'question' => $request->question],
+                        'status' => 200
+                    ]
+                );
+            } else {
+                return response()->json(['data' => 'Có lỗi xảy ra.', 'status' => 500]);
+            }
+        } catch (\Throwable $th) {
+            //throw $th;
+            return response()->json(['data' => 'Có lỗi xảy ra.', 'status' => 500]);
+        }
+    }
+
+    public function waitForRunCompletion($threadId, $runId, $maxAttempts = 30, $sleepSeconds = 1)
+    {
+        $attempts = 0;
+        while ($attempts < $maxAttempts) {
+            $run = $this->client->threads()->runs()->retrieve(
+                threadId: $threadId,
+                runId: $runId,
+            );
+            
+            if ($run['status'] === 'completed') {
+                return 'completed';
+            }
+            if ($run['status'] === 'failed' || $run['status'] === 'cancelled' || $run['status'] === 'expired') {
+                return $run['status'];
+            }
+
+            $attempts++;
+            sleep($sleepSeconds);
+        }
+        return 'timeout';
     }
 }
