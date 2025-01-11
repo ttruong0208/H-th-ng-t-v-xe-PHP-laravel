@@ -95,10 +95,12 @@ function closeModalAdd(event) {
         if (event.target === event.currentTarget) {
             $("#addModal").addClass("hidden");
             $("#addModalQas").addClass("hidden");
+            $("#addModalQasAI").addClass("hidden");
         }
     } else {
         $("#addModal").addClass("hidden");
         $("#addModalQas").addClass("hidden");
+        $("#addModalQasAI").addClass("hidden");
     }
 }
 
@@ -136,7 +138,6 @@ $(document).on("click", '.edit_btn', function () {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
         },
         success: function (res) {
-            console.log(res);
             $('#id_edit').val(res.data.id);
             $("#name_e").val(res.data.name);
             $("#img_review_e").attr('src', `/storage/images/icon_qas/${res.data.icon_url}`);
@@ -147,23 +148,6 @@ $(document).on("click", '.edit_btn', function () {
 
 // -------------- CKEditor ------------
 document.addEventListener('DOMContentLoaded', function () {
-    ClassicEditor
-        .create(document.querySelector('#editor'), {
-            toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
-            removePlugins: ['PasteFromOffice'],
-            typing: {
-                transformations: {
-                    remove: []
-                }
-            }
-        })
-        .then(editor => {
-            window.editor = editor;
-        })
-        .catch(error => {
-            console.error('CKEditor initialization failed:', error);
-        });
-
     // Edit 
     ClassicEditor
     .create(document.querySelector('#editor_answer'), {
@@ -176,7 +160,25 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     })
     .then(editor => {
-        window.editor = editor;
+        window.editor_answer = editor;
+    })
+    .catch(error => {
+        console.error('CKEditor initialization failed:', error);
+    });
+
+    // Add question equal AI
+    ClassicEditor
+    .create(document.querySelector('#editor_AI'), {
+        toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+        removePlugins: ['PasteFromOffice'],
+        typing: {
+            transformations: {
+                remove: []
+            }
+        }
+    })
+    .then(editor => {
+        window.editor_ai = editor;
     })
     .catch(error => {
         console.error('CKEditor initialization failed:', error);
@@ -249,8 +251,8 @@ $(document).on('click', '.edit_btn_qas', function () {
         success: function (res) {
             $('#id_qas').val(res.data.id);
             $('#question_m').val(res.data.question);
-            if (window.editor) {
-                window.editor.setData(res.data.answer);
+            if (window.editor_answer) {
+                window.editor_answer.setData(res.data.answer);
             }
             $('.category_id').val(res.data.category_id);
             $('#status_qas').val(res.data.status);
@@ -279,3 +281,72 @@ $(document).on('click', '.btn_remove_qas', function () {
         },
     });
 });
+
+// Add question equal AI
+$('#add_btn_qas_ai').on('click', function () {
+    $("#addModalQasAI").removeClass("hidden");
+    $("#form_add_qas_ai")[0].reset();
+    getDataCategories();
+})
+
+$("#ask_ai").click(function () {
+    $(this).attr('disabled', true).text("waiting...");
+    var question = $("#question_ai").val();
+    if (question === "") {
+        toastr.error("Vui lòng nhập câu hỏi");
+        $(this).attr('disabled', false).text("Ask AI");
+        return;
+    }
+    $.ajax({
+        url: '/admin/qas/send-question-ai',
+        method: 'POST',
+        data: {
+            question: question
+        },
+        headers: {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+        success: function (res) {
+            if (res.status == 200) {
+                $("#ask_ai").attr('disabled', false).text("Ask AI");
+                $("#question_ai").val(res.data.question);
+
+                if (window.editor_ai) {
+                    window.editor_ai.setData(formatGPTData(res.data.answer));
+                }
+            } else {
+                toastr.error(res.data);
+            }
+        },
+    });
+})
+
+// 
+function formatGPTData(data) {
+    // Chuyển đổi bảng Markdown thành HTML với Bootstrap lớp
+    data = data.replace(/(\|.*\|(?:\n\|[-|]+\|)+\n(?:\|.*\|(?:\n|$))*)/g, (match) => {
+      let htmlTable = marked.parse(match).replace(/<\/?p>/g, ""); // Render bảng và bỏ <p>
+      return htmlTable.replace("<table>", '<table class="table table-bordered">').trim();
+    });
+
+    // Chuyển đổi các mục "- **" thành danh sách in đậm
+    data = data.replace(/-\s+\*\*(.*?):\*\*/g, "<li><strong>$1:</strong></li>");
+
+    // In đậm các nội dung **...**
+    data = data.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+    // Chuyển đổi tiêu đề ### thành thẻ <h3> với style tùy chỉnh
+    data = data.replace(/^###\s+(.+)$/gm, (_, title) => {
+      return `<h3 style="font-size: 1.5rem; font-weight: bold;">${title}</h3>`;
+    });
+
+    // Thêm <br> vào các dòng không phải HTML
+    data = data
+      .split("\n")
+      .map((line) => (line.trim().startsWith("<") ? line : `${line}<br>`))
+      .join("");
+
+    // Xử lý MathJax nếu tồn tại
+    if (typeof MathJax !== "undefined") MathJax.typeset();
+    return data;
+}

@@ -51,9 +51,9 @@ class AIController extends Controller
         $temperature = (int)($request->input('temperature')) / 10;
         $userAgent = $request->header('User-Agent');
         $user = $request->user();
-        // Check exits assistant 
-        $assistant = Assistant::where('user_id', $user->id)->first();
-        if (!$assistant) {
+        // Check exits credit
+        $credit = UserCredit::where('user_id', $user->id)->first()->credit;
+        if ($credit > 0) {
             $response = $this->client->assistants()->create([
                 'description' => $description ?? "",
                 'instructions' => $instructions,
@@ -72,11 +72,13 @@ class AIController extends Controller
                     'user_agent' => $userAgent,
                     'user_id' => $user->id,
                 ]);
-                
+
                 UserCredit::where('user_id', $user->id)->decrement('credit', 1);
             } else {
                 return response()->json(['status' => 'error', 'message' => 'Failed to create assistant'], 500);
             }
+        } else {
+            return response()->json(['status' => 'error', 'message' => 'Credit not enough'], 500);
         }
 
         return response()->json(['assistantId' => $assistant->assistant_id], 201);
@@ -129,7 +131,6 @@ class AIController extends Controller
         $description = $request->input('description');
 
         $temperature = (int)($request->input('temperature')) / 10;
-        $userAgent = $request->header('User-Agent');
         $user = $request->user();
 
         // Check exits assistant 
@@ -139,7 +140,6 @@ class AIController extends Controller
                 'description' => $description ?? "",
                 'instructions' => $instructions,
                 'temperature' => $temperature ?? 0.2,
-                'user_agent' => $userAgent,
                 'name' => $name,
             ]);
             if ($response) {
@@ -194,6 +194,29 @@ class AIController extends Controller
         return response()->json([
             'threadId' => $threadId,
             'messages' => ($messages['data']),
+        ]);
+    }
+
+    public function getThreads(Request $request)
+    {
+        $assistant_id = $request->input('assistant_id');
+        $user = $request->user();
+        $query = Threads::where('user_id', $user->id)
+            ->with('firstMessage');
+
+        if ($assistant_id !== null) {
+            $query->where('assistant_id', $assistant_id);
+        }
+
+        $threads = $query->get();   
+
+        $assistant = !empty($threads) ?
+            $this->client->assistants()->retrieve($assistant_id ?? $threads->first()->assistant_id) :
+            [];
+
+        return response()->json([
+            'assistant' => $assistant,
+            'threads' => $threads
         ]);
     }
 

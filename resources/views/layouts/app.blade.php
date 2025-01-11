@@ -100,6 +100,12 @@
     {{-- user account --}}
     <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
     <script>
+        function logout() {
+            localStorage.removeItem('activeTab');
+            localStorage.removeItem('assistantId');
+            window.location.href = '{{ route('auth.logout') }}';
+        }
+
         function convertToSlug(text) {
             return text
                 ?.toLowerCase()

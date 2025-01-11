@@ -227,6 +227,9 @@
                     success: function(response) {
                         // Server trả về HTML, ta đổ vào container
                         let htmlData = "";
+                        if (response.length === 0) {
+                            htmlData = '<p>Không có câu hỏi nào.</p>';
+                        }
                         response.map(function (val, index) {
                             // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
                             const stt = String(index + 1).padStart(2, '0'); 
