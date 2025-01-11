@@ -8,7 +8,7 @@
         top: 0;
         width: 100%;
         height: 100%;
-        background-color: rgba(0, 0, 0, 0.5); /* Màn che mờ */
+        background-color: rgba(0, 0, 0, 0.4); /* Màn che mờ */
         padding: 20px;
     }
 
@@ -17,21 +17,22 @@
         position: relative;
         margin: 8% auto;
         padding: 20px;
-        box-shadow: 0 0 10px rgba(0,0,0,0.3);
         border-radius: 4px;
         text-align: center;
         max-width: 550px;
-        background: #fff;
     }
 
     /* Nút đóng (X) */
     .close {
-        position: absolute; /* Để đặt tại góc */
-        top: 0px;
-        right: 4px;
-        font-size: 30px;
+        position: absolute;
+        top: 6px;
+        right: 30px;
+        font-size: 28px;
         cursor: pointer;
         opacity: 1 !important;
+        background: #fff;
+        border-radius: 50%;
+        width: 30px;
     }
     #popup img{
         max-width: 500px;
