@@ -15,7 +15,6 @@ $(document).ready(function () {
     const activeTab = localStorage.getItem("activeTab");
     const assistantId = localStorage.getItem("assistantId");
     getThreads(assistantId ?? "");
-    getListMessage();
     $("#ai-toolbar").find(".nav-link").removeClass("active");
     $("#ai-toolbar").find(`.nav-link[data-bs-target="#${activeTab}-pane"]`).addClass("active");
     $("#ai-content").find(`#profile-tab-pane`).removeClass("active show");
@@ -23,7 +22,8 @@ $(document).ready(function () {
   }
 
   // $("#home-tab").on("shown.bs.tab", function (e) {
-  //   getThreads();
+  //   const assistantId = localStorage.getItem("assistantId");
+  //   getThreads(assistantId ?? "");
   // });
 
   btnNewMessage.addEventListener("click", (e) => {
@@ -79,6 +79,13 @@ $(document).ready(function () {
 
   async function getThreads(assistantId = "") {
     const $threadsList = $("#threadsList");
+    $threadsList.html(`
+      <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
+          <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+          </div>
+      </div>
+      `);
     fetch(`${defaultURL}/api/v1/ai/thread/history?assistant_id=${assistantId}`, {
       method: "GET",
       headers: {
@@ -132,6 +139,7 @@ $(document).ready(function () {
             $("#threadId").val(threadId);
             getListMessage(threadId);
           });
+        $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-none").addClass("d-flex");
         return true;
       })
       .catch((error) => {
@@ -406,11 +414,9 @@ $(document).ready(function () {
           localStorage.setItem("assistantId", data.assistant.id);
           localStorage.setItem("activeTab", tabId);
           loadAssistants();
-          const isDone = getThreads(assistantId);
-          if (isDone) {
-            $(this).attr("disabled", false);
-            $(`#${tabId}`).tab("show");
-          }
+          getThreads(assistantId);
+          $(this).attr("disabled", false);
+          $(`#${tabId}`).tab("show");
         }
       })
       .catch((error) => {
