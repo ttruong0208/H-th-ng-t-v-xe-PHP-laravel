@@ -71,6 +71,12 @@
                             </a>
                         </li>
                         <li class="mb-2">
+                            <a class="dropdown-item" href="{{ route('ai.index') }}">
+                                <i class="fa-solid fa-robot"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Trợ lí AI</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
                             <a target="_blank" class="dropdown-item" href="https://www.datve.sbayvietnam.com/">
                                 <i class="fa-solid fa-ticket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé Tham Quan</span>
@@ -89,7 +95,7 @@
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item" href="{{ route('auth.logout') }}">
+                            <a class="dropdown-item" onclick="logout()">
                                 <i class="fa-solid fa-right-from-bracket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đăng xuất</span>
                             </a>
