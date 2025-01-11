@@ -14,6 +14,9 @@
             </div>
         </div>
         <ul class="right-header">
+            <li class="menu-group-item">
+                <a href="{{ route('faq') }}" class="text-black content-button-nav">Hỏi đáp</a>
+            </li>
             @guest
                 <li class="menu-group-item">
                     <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
@@ -38,6 +41,9 @@
                     </div>
                 </li>
             @else
+                <li class="menu-group-item">
+                    <a href="{{ route('ai.index') }}" class="text-black content-button-nav">AI</a>
+                </li>
                 <li class="dropdown ms-2" style="cursor: pointer">
                     <div class="d-flex align-items-center " data-bs-toggle="dropdown" aria-expanded="false" id="show-dangnhap">
                         <div class="profile-icon rounded-circle shadow">
