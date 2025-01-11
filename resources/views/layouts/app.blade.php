@@ -67,6 +67,11 @@
 </head>
 
 <body>
+
+    @if (Request::is('/'))
+        @include('layouts.popup')
+    @endif
+    
     @if (Request::is('/'))
         @include('layouts.chatbot')
     @endif

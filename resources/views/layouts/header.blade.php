@@ -10,7 +10,7 @@
                 </a>
             </div>
             <div class="slogan-header">
-                <h1>Sbay - Travel kiến tạo sự nghiệp</h1>
+                <h1>SbayTravel kiến tạo sự nghiệp</h1>
             </div>
         </div>
         <ul class="right-header">
