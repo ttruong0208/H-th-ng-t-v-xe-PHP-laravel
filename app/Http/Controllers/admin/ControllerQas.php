@@ -171,7 +171,7 @@ class ControllerQas extends Controller
                             [
                                 [
                                     'role' => 'user',
-                                    'content' => $request->question,
+                                    'content' => $request->question . '. Liên quan đến: ' . $request->category,
                                 ],
                             ],
                     ],

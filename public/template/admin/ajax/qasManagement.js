@@ -292,6 +292,7 @@ $('#add_btn_qas_ai').on('click', function () {
 $("#ask_ai").click(function () {
     $(this).attr('disabled', true).text("waiting...");
     var question = $("#question_ai").val();
+    var category = $("#category_id option:selected").text();
     if (question === "") {
         toastr.error("Vui lòng nhập câu hỏi");
         $(this).attr('disabled', false).text("Ask AI");
@@ -301,7 +302,8 @@ $("#ask_ai").click(function () {
         url: '/admin/qas/send-question-ai',
         method: 'POST',
         data: {
-            question: question
+            question: question,
+            category: category
         },
         headers: {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
