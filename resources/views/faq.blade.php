@@ -213,12 +213,18 @@
             // Get type from URL on first load
             let urlType = new URLSearchParams(window.location.search).get('type');
             
-            if (urlType) {
+            // kiểm tra xem có type trong URL không
+            if (!urlType) {
                 // Find and click slide with matching type
-                $(`.slider-nav .slick-slide[data-type="${urlType}"]`).trigger('click');
+                // $(`.slider-nav .slick-slide[data-type="${urlType}"]`).trigger('click');
+                let defaultUrl = $('.slider-nav .slick-slide:first').data('type');
+                let newUrl = window.location.pathname + '?type=' + defaultUrl;
+                window.history.pushState({ path: newUrl }, '', newUrl);
+                getDataFAQ();                
             } else {
                 // Default: click first slide
-                $('.slider-nav .slick-slide:first').trigger('click');
+                // Gọi hàm getDataFAQ() khi trang được load            
+                getDataFAQ();
             }
 
             // Bắt sự kiện click trên slider-nav
@@ -232,8 +238,7 @@
                 // Gọi hàm để lấy dữ liệu FAQ
                 getDataFAQ();
             });
-            // Gọi hàm getDataFAQ() khi trang được load
-            getDataFAQ();
+            
         });
 
         // Hàm lấy dữ liệu FAQ từ server
