@@ -15,7 +15,13 @@ use Laravel\Sanctum\PersonalAccessToken;
 class AIController extends Controller
 {
     protected Client $client;
-
+    public function test()
+    {
+        $idFile = "file-4ewtj72LuyxFqy6JQq8QBV";
+        $response = $this->client->files()->list();
+        // return $this->client->files()->download("file-TkWDEuGnhaAgExkMvC7wGT");
+        dd($response);
+    }
     public function __construct()
     {
         $this->client = OpenAI::client(env('OPENAI_API_KEY'));
@@ -63,6 +69,9 @@ class AIController extends Controller
                     [
                         'type' => 'code_interpreter',
                     ],
+                    [
+                        'type' => 'file_search',
+                    ],
                 ],
                 'model' => 'gpt-4o-mini',
             ]);
@@ -72,7 +81,7 @@ class AIController extends Controller
                     'user_agent' => $userAgent,
                     'user_id' => $user->id,
                 ]);
-                
+
                 UserCredit::where('user_id', $user->id)->decrement('credit', 1);
             } else {
                 return response()->json(['status' => 'error', 'message' => 'Failed to create assistant'], 500);
@@ -253,13 +262,44 @@ class AIController extends Controller
     {
         $userMessage = $request->input('message');
         $threadId = $request->input('threadId');
+        $files = $request->input('files') ?? [];
         $user = $request->user();
         $assistantId = $request->input('assistantId') ?? Assistant::where('user_id', $user->id)->latest()->first()->assistant_id;
+        $contentMessage = [];
+        $attachments = [];
 
-        $message = $this->client->threads()->messages()->create($threadId, [
+        foreach ($files as $file) {
+            if ($file) {
+                $fileType = $file['type'] ?? '';
+                if (strpos($fileType, 'image/') === 0) {
+                    $contentMessage[] = [
+                        'type' => 'image_file',
+                        'image_file' => [
+                            'file_id' => $file['id'],
+                            'detail' => 'low',
+                        ],
+                    ];
+                } else {
+                    $attachments[] = [
+                        "file_id" => $file['id'],
+                        "tools" => [
+                            [
+                                "type" => "file_search"
+                            ]
+                        ]
+                    ];
+                }
+            }
+        }
+
+        $messageData = [
             'role' => 'user',
-            'content' => $userMessage,
-        ]);
+            'content' => $contentMessage,
+            'attachments' => $attachments,
+        ];
+
+        dd($messageData);
+        $message = $this->client->threads()->messages()->create($threadId, $messageData);
 
         Messages::create([
             'assistant_id' => $message->assistantId,
@@ -325,5 +365,66 @@ class AIController extends Controller
             sleep($sleepSeconds);
         }
         return 'timeout';
+    }
+
+    public function uploadFile(Request $request)
+    {
+        $file = $request->file('file');
+        if (!$file) {
+            return response()->json(['status' => 'error', 'message' => 'File not found'], 404);
+        }
+
+        $isImage = strpos($file->getMimeType(), 'image/') === 0;
+        $type = $isImage ? 'vision' : 'assistants';
+
+        try {
+            // Store file temporarily
+            $fileName = $file->getClientOriginalName();
+            $tempPath = storage_path('app/temp/' . $fileName);
+
+            // Ensure temp directory exists
+            if (!file_exists(storage_path('app/temp'))) {
+                mkdir(storage_path('app/temp'), 0777, true);
+            }
+
+            // Move uploaded file to temp location
+            move_uploaded_file($file->getRealPath(), $tempPath);
+
+            // Upload to OpenAI API
+            $response = $this->client->files()->upload([
+                'purpose' => $type,
+                'file' => fopen($tempPath, 'r')
+            ]);
+
+            // Cleanup temp file
+            if (file_exists($tempPath)) {
+                unlink($tempPath);
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $response,
+                'type' => $type
+            ]);
+        } catch (\Exception $e) {
+            // Cleanup on error
+            if (isset($tempPath) && file_exists($tempPath)) {
+                unlink($tempPath);
+            }
+
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function deleteFile(Request $request, $file_id)
+    {
+        if (!$file_id) {
+            return response()->json(['status' => 'error', 'message' => 'File ID is required'], 400);
+        }
+        $response = $this->client->files()->delete($file_id);
+        return response()->json(['status' => 'success', 'data' => $response]);
     }
 }

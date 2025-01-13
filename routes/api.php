@@ -34,8 +34,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put('/{assistant_id}', [AIController::class, 'modifyAssistant'])->name('modify');
             Route::delete('/{assistant_id}', [AIController::class, 'deleteAssistant'])->name('delete');
         });
+
+        Route::prefix('/files')->name('files.')->group(function () {
+            Route::post('/upload', [AIController::class, 'uploadFile'])->name('upload');
+            Route::delete('/{file_id}', [AIController::class, 'deleteFile'])->name('delete');
+        });
     });
 });
+
+Route::get('/test', [AIController::class, 'test']);
 
 
 // Bus view api

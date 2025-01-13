@@ -1,14 +1,171 @@
-const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
-// const defaultURL = "http://localhost:8000";
+// const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
+const defaultURL = "http://localhost:8000";
 
 $(document).ready(function () {
+  const fileIcons = {
+    "application/pdf": "fa-file-pdf",
+    "application/msword": "fa-file-word",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "fa-file-word",
+    "application/vnd.ms-excel": "fa-file-excel",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": "fa-file-excel",
+    "text/csv": "fa-file-csv",
+    "application/csv": "fa-file-csv",
+    "text/x-csv": "fa-file-csv",
+    "application/x-csv": "fa-file-csv",
+    image: "fa-file-image",
+  };
+
+  let selectedFiles = new Map();
+
+  $("#fileInput").change(function (e) {
+    handleFiles(e.target.files);
+    $(this).val(""); // Reset input to allow selecting same file again
+  });
+
+  function handleFiles(files) {
+    $.each(files, function (i, file) {
+      const fileId = Date.now() + "_" + i;
+      selectedFiles.set(fileId, file);
+      previewFile(file, fileId);
+      uploadFile(file, fileId);
+    });
+  }
+
+  function previewFile(file, fileId) {
+    const $preview = $(`
+          <div class="file-preview-item" data-id="${fileId}">
+              <div class="file-icon">
+                  ${file.type.startsWith("image/") ? `<img src="${URL.createObjectURL(file)}" alt="${file.name}">` : `<i class="fa-solid ${fileIcons[file.type] || "fa-file"}"></i>`}
+              </div>
+              <div class="d-flex flex-column ms-1 me-1">
+                <div class="file-name">${file.name}</div>
+                 <div class="file-status">
+                  <div class="progress upload-progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-text" style="width: 0%"></div>
+                  </div>
+                  <i class="fa-solid fa-check text-success d-none"></i>
+                  <i class="fa-solid fa-xmark text-danger d-none"></i>
+              </div>
+              </div>
+              <div class="remove-file">
+                  <i class="fa-solid fa-times"></i>
+              </div>
+          </div>
+      `);
+
+    $(".file-preview-container").removeClass("d-none").append($preview);
+
+    $preview.find(".remove-file").click(async function () {
+      const fileId = $(this).closest(".file-preview-item")?.attr("data-file-id");
+      const id = $(this).closest(".file-preview-item")?.attr("data-id");
+      const success = await deleteFile(fileId, id, $preview);
+      if (!success) {
+        alert("Failed to delete file. Please try again.");
+      }
+    });
+  }
+
+  async function deleteFile(fileId, id, $preview) {
+    try {
+      if (fileId && id) {
+        const response = await fetch(`/api/v1/ai/files/${fileId}`, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`, // Thêm token vào header
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to delete file");
+        }
+      }
+
+      // Remove from storage and UI
+      selectedFiles.delete(id);
+      $preview.remove();
+
+      // Hide container if no files
+      if (selectedFiles.size === 0) {
+        $(".file-preview-container").addClass("d-none");
+      }
+
+      return true;
+    } catch (error) {
+      console.error("Delete file error:", error);
+      return false;
+    }
+  }
+
+  let uploadedFileIds = [];
+  console.log(uploadedFileIds);
+
+  async function uploadFile(file, fileId) {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+      const response = await fetch("/api/v1/ai/files/upload", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${token}`, // Thêm token vào header
+        },
+        onUploadProgress: (event) => {
+          if (event.lengthComputable) {
+            const progress = Math.round((event.loaded * 100) / event.total);
+            updateUploadProgress(fileId, progress);
+          }
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Upload failed");
+      }
+
+      const result = await response.json();
+      uploadedFileIds.push({
+        id: result.data.id,
+        type: file.type
+      }); // Store file ID and type
+      console.log(uploadedFileIds);
+
+      updateUploadStatus(fileId, "success", result.data.id);
+
+      return result.file_id;
+    } catch (error) {
+      console.error("Upload error:", error);
+      updateUploadStatus(fileId, "error");
+      throw error;
+    }
+  }
+
+  function updateUploadProgress(fileId, percent) {
+    const $preview = $(`.file-preview-item[data-id="${fileId}"]`);
+    $preview.find(".progress-text").css("width", `${percent}%`);
+  }
+
+  function updateUploadStatus(fileId, status, id = null) {
+    const $preview = $(`.file-preview-item[data-id="${fileId}"]`);
+    const $progress = $preview.find(".upload-progress");
+    const $success = $preview.find(".fa-check");
+    const $error = $preview.find(".fa-xmark");
+
+    $progress.addClass("d-none");
+
+    if (status === "success") {
+      if (id) $preview.attr("data-file-id", id);
+      $success.removeClass("d-none");
+    } else {
+      $error.removeClass("d-none");
+    }
+  }
+
   $(".main-ai-overlay").hide();
   const $chatForm = $("#chatForm");
   const $messageInput = $("#messageInput");
   const $chatBody = $("#chatBody");
   $chatBody.scrollTop($chatBody.prop("scrollHeight"));
-  const fileInput = document.getElementById("fileInput");
-  const filePreview = document.getElementById("filePreview");
   const btnNewMessage = document.getElementById("btn-new-message");
 
   if (localStorage.getItem("activeTab")) {
@@ -32,22 +189,40 @@ $(document).ready(function () {
   });
 
   // Xử lý gửi tin nhắn
-  $chatForm.on("submit", function (e) {
+  $chatForm.on("submit", async function (e) {
     e.preventDefault();
     const userMessage = $messageInput.val().trim();
-    if (userMessage) {
-      addMessage(userMessage, "sent"); // Thêm tin nhắn người dùng
-      $messageInput.val(""); // Xóa nội dung ô nhập
 
+    if (userMessage || uploadedFileIds.length > 0) {
+      // Add user message with attachments if any
+      const files = Array.from(selectedFiles.values()).map((file) => ({
+        name: file.name,
+        type: file.type,
+        url: URL.createObjectURL(file),
+      }));
+
+      addMessage(userMessage, "sent", files);
+
+      // Clear input and files
+      $messageInput.val("");
+      selectedFiles = new Map();
+      $(".file-preview-container").empty().addClass("d-none");
+
+      // Show AI loading message
       const aiContent = addMessage(
         `<div class="dot-loader">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>`,
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>`,
         "received"
-      ); // Tạo khung tin nhắn AI rỗng
-      sendMessage(userMessage, aiContent);
+      );
+
+      // Send message with file IDs
+      sendMessage(userMessage, aiContent, uploadedFileIds);
+
+      // Reset uploaded file IDs
+      uploadedFileIds = [];
     }
   });
 
@@ -64,7 +239,6 @@ $(document).ready(function () {
       .then(async (response) => {
         if (!response.body) throw new Error("Không nhận được dữ liệu từ server");
         const data = await response.json();
-        $(".main-ai-overlay").hide();
         if (data.thread_id) {
           $("#threadId").val(data.thread_id);
           getThreads();
@@ -127,14 +301,15 @@ $(document).ready(function () {
             $(".main-ai-overlay").show();
             $(".item-thread").closest(".list-group-item").removeClass("active");
             $(this).closest(".list-group-item").addClass("active");
-            const threadId = $(this).attr("href").replace("#", "");
-            $("#threadId").val(threadId);
+            let threadId = $(this).attr("href").replace("#", "");
             getListMessage(threadId);
           });
+        $(".main-ai-overlay").hide();
       })
       .catch((error) => {
         console.error("Lỗi khi xử lý stream:", error);
-        $threadsList.append("<li>Error loading threads.</li>");
+        $threadsList.append("<li>Lỗi khi tải đoạn chat</li>");
+        $(".main-ai-overlay").hide();
       });
   }
 
@@ -147,7 +322,7 @@ $(document).ready(function () {
     // show div chatbox
     $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-flex").addClass("d-none");
     $("#chat-wrap-content").find("#chatbox").removeClass("d-none");
-    $("#messageInput").attr("disabled", true);
+    // $("#messageInput").attr("disabled", true);
 
     fetch(`${defaultURL}/api/v1/ai/messages/${threadId}`, {
       method: "GET",
@@ -160,10 +335,10 @@ $(document).ready(function () {
         if (!response.body) throw new Error("Không nhận được dữ liệu từ server");
         const data = await response.json();
         $(".main-ai-overlay").hide();
-        if (data.messages) {
+        if (data.messages.length > 0) {
           $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-flex").addClass("d-none");
           $("#chat-wrap-content").find("#chatbox").removeClass("d-none");
-          $("#messageInput").attr("disabled", false);
+          $("#messageInput").removeAttr("disabled");
           $chatBody.html(""); // Xóa nội dung cũ
           data.messages.forEach((message) => {
             if (message.role == "user") {
@@ -172,6 +347,9 @@ $(document).ready(function () {
               addMessage(formatGPTData(message.content[0].text.value), "received");
             }
           });
+        } else {
+          $chatBody.html("");
+          addMessage("Chào bạn! Tôi có thể giúp gì cho bạn?", "received");
         }
       })
       .catch((error) => {
@@ -182,19 +360,48 @@ $(document).ready(function () {
 
   getListMessage();
   // Hàm thêm tin nhắn vào khung chat
-  function addMessage(message, type) {
+  function addMessage(message, type, attachments = []) {
+    const renderAttachments = (files) => {
+      return files
+        .map((file) => {
+          if (file.type?.startsWith("image/")) {
+            return `
+                    <div class="message-attachment image-attachment">
+                        <img src="${file.url}" alt="${file.name}" class="img-fluid rounded" style="max-width: 200px"/>
+                    </div>`;
+          }
+          return `
+                <div class="message-attachment file-attachment">
+                    <div class="d-flex align-items-center p-2 border rounded">
+                        <i class="fa-solid ${fileIcons[file.type]} me-2"></i>
+                        <span class="file-name">${file.name}</span>
+                    </div>
+                </div>`;
+        })
+        .join("");
+    };
+
     const $messageDiv = $(`
-            <div class="message-${type} mb-3 ${type === "sent" ? "text-end" : ""}">
-                <div class="alert alert-${type === "sent" ? "primary" : "secondary"} d-inline-block mb-1">
-                    <span class="message-content">${message}</span>
-                </div>
+        <div class="message-${type} mb-3 ${type === "sent" ? "text-end" : ""}">
+            <div class="alert alert-${type === "sent" ? "primary" : "secondary"} d-inline-block mb-1">
+                <div class="message-content">${message}</div>
+                ${
+                  attachments.length
+                    ? `
+                    <div class="message-attachments mt-2">
+                        ${renderAttachments(attachments)}
+                    </div>
+                `
+                    : ""
+                }
             </div>
-        `);
+        </div>
+    `);
 
     $chatBody.append($messageDiv);
-    $chatBody.scrollTop($chatBody.prop("scrollHeight")); // Cuộn xuống cuối khung chat
+    $chatBody.scrollTop($chatBody.prop("scrollHeight"));
     MathJax.typeset();
-    return $messageDiv.find(".message-content"); // Trả về DOM nội dung để cập nhật
+    return $messageDiv.find(".message-content");
   }
 
   function formatGPTData(data) {
@@ -225,10 +432,44 @@ $(document).ready(function () {
     if (typeof MathJax !== "undefined") MathJax.typeset();
     return data;
   }
-
   // Hàm gửi tin nhắn
   function sendMessage(userMessage, aiContent = null) {
     $("#messageInput").attr("disabled", true);
+
+    // Danh sách các tin nhắn hiển thị tạm thời
+    const loadingMessages = [
+      `<div class="d-flex align-items-end gap-1">
+        <span>Đang phân tích yêu cầu</span>
+        <div class="dot-loader">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+      </div>`,
+      `<div class="d-flex align-items-end gap-1">
+        <span>Đang xử lí yêu cầu</span>
+        <div class="dot-loader">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+      </div>`,
+    ];
+
+    let loadingIndex = 0;
+
+    // Tạo phần tử tin nhắn động
+    if (!aiContent) {
+      aiContent = addMessage(loadingMessages[loadingIndex], "received");
+    }
+
+    // Cập nhật tin nhắn tạm thời sau mỗi 1 giây
+    const loadingInterval = setInterval(() => {
+      loadingIndex = (loadingIndex + 1) % loadingMessages.length;
+      aiContent.html(loadingMessages[loadingIndex]);
+    }, 2000);
+
+    // Gửi yêu cầu tới server
     fetch(`${defaultURL}/api/v1/ai/messages/send`, {
       method: "POST",
       headers: {
@@ -238,24 +479,32 @@ $(document).ready(function () {
       body: JSON.stringify({
         message: userMessage,
         threadId: $("#threadId").val(),
+        files: uploadedFileIds,
       }),
     })
       .then(async (response) => {
         if (!response.body) throw new Error("Không nhận được dữ liệu từ server");
+
         const data = await response.json();
         console.log(data);
-        if (data.messages) {
-          $("#messageInput").attr("disabled", false);
-          if (aiContent) {
-            aiContent.closest(".message-received").remove();
-          }
-          addMessage(formatGPTData(data.messages.content[0].text.value), "received");
+
+        // Xóa tin nhắn tạm thời và hiển thị phản hồi thực tế
+        clearInterval(loadingInterval); // Dừng cập nhật tin nhắn tạm thời
+        $("#messageInput").attr("disabled", false);
+
+        if (aiContent) {
+          aiContent.closest(".message-received").remove();
         }
+
+        addMessage(formatGPTData(data.messages.content[0].text.value), "received");
       })
       .catch((error) => {
         console.error("Lỗi khi xử lý stream:", error);
+
+        // Dừng tin nhắn tạm thời và hiển thị lỗi
+        clearInterval(loadingInterval);
         $("#messageInput").attr("disabled", false);
-        addMessage("Đã xảy ra lỗi khi xử lý phản hồi.", "received");
+        aiContent.html("Đã xảy ra lỗi khi xử lý phản hồi.");
       });
   }
 
@@ -286,80 +535,80 @@ $(document).ready(function () {
       const data = await response.json();
       if (data.assistants && data.assistants.length > 0) {
         $("#home-tab").attr("disabled", false);
-        
-        if(data.credit && data.credit.credit <= 0) {
-            $(".btn-create-assistant").attr("disabled", true);
-            $(".btn-create-assistant").find(".credit").addClass("d-none");
-            $(".btn-create-assistant").text("Hết lượt");
+
+        if (data.credit && data.credit.credit <= 0) {
+          $(".btn-create-assistant").attr("disabled", true);
+          $(".btn-create-assistant").find(".credit").addClass("d-none");
+          $(".btn-create-assistant").text("Hết lượt");
         } else {
-            $(".btn-create-assistant").removeAttr("disabled");
-            $(".btn-create-assistant").find(".credit").text(data.credit.credit);
+          $(".btn-create-assistant").removeAttr("disabled");
+          $(".btn-create-assistant").find(".credit").text(data.credit.credit);
         }
 
         const assistantsHtml = data.assistants
           .map((assistant) => {
             return `
-                        <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-id="${assistant.id}">
-                        <div class="ms-2 me-auto">
-                            <div class="fw-bold"> 
-                            ${assistant.name} 
-                            <span class="badge text-bg-primary rounded-pill">${assistant.temperature}</span>
-                            </div>
-                            <div class="fw-italic">
-                            ${assistant.description}
-                            </div>
-                        </div>
-                        <div class="btn-group" role="group">
-                            <button class="btn btn-primary btn-use-ai" data-tab-id="home-tab" data-assistant-id="${assistant.id}" ${isActiveAssistant == assistant.id ? "disabled='true'" : ""}>${
-                                isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"
-                                }</button>
-                            <button class="btn btn-warning btn-edit-ai" data-bs-toggle="modal" data-bs-target="#modifyAssistant-${assistant.id}">Sửa</button>
-                            <button class="btn btn-danger btn-delete-ai" data-bs-toggle="modal" data-bs-target="#deleteAssistant-${assistant.id}">Xóa</button>
-                        </div>
-                        </li>
-                        <div class="modal fade" id="modifyAssistant-${assistant.id}" tabindex="-1">
-                            <div class="modal-dialog modal-lg modal-dialog-scrollable">
-                            <div class="modal-content">
-                                <div class="modal-body">
-                                <div class="mb-3">
-                                    <label for="ai-name-${assistant.id}" class="form-label">Tên AI*</label>
-                                    <input type="text" class="form-control" id="ai-name-${assistant.id}" value="${assistant.name}" required/>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="ai-temperature-${assistant.id}" class="form-label">Độ sáng tạo*</label>
-                                    <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature}" required/>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="ai-description-${assistant.id}" class="form-label">Mô tả</label>
-                                    <textarea class="form-control" id="ai-description-${assistant.id}" rows="2">${assistant.description}</textarea>
-                                </div>
-                                <div class="mb-3">
-                                    <label for="ai-instructions-${assistant.id}" class="form-label">Hướng dẫn*</label>
-                                    <textarea class="form-control" id="ai-instructions-${assistant.id}" rows="4" required>${assistant.instructions}</textarea>
-                                </div>
-                                </div>
-                                <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                <button type="button" class="btn btn-warning edit-assistants" data-id="${assistant.id}">Chỉnh sửa</button>
-                                </div>
-                            </div>
-                            </div>
-                        </div>
+                  <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-id="${assistant.id}">
+                  <div class="ms-2 me-auto">
+                      <div class="fw-bold"> 
+                      ${assistant.name} 
+                      <span class="badge text-bg-primary rounded-pill">${assistant.temperature}</span>
+                      </div>
+                      <div class="fw-italic">
+                      ${assistant.description}
+                      </div>
+                  </div>
+                  <div class="btn-group" role="group">
+                      <button class="btn btn-primary btn-use-ai" data-tab-id="home-tab" data-assistant-id="${assistant.id}" ${isActiveAssistant == assistant.id ? "disabled='true'" : ""}>${
+              isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"
+            }</button>
+                      <button class="btn btn-warning btn-edit-ai" data-bs-toggle="modal" data-bs-target="#modifyAssistant-${assistant.id}">Sửa</button>
+                      <button class="btn btn-danger btn-delete-ai" data-bs-toggle="modal" data-bs-target="#deleteAssistant-${assistant.id}">Xóa</button>
+                  </div>
+                  </li>
+                  <div class="modal fade" id="modifyAssistant-${assistant.id}" tabindex="-1">
+                      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                      <div class="modal-content">
+                          <div class="modal-body">
+                          <div class="mb-3">
+                              <label for="ai-name-${assistant.id}" class="form-label">Tên AI*</label>
+                              <input type="text" class="form-control" id="ai-name-${assistant.id}" value="${assistant.name}" required/>
+                          </div>
+                          <div class="mb-3">
+                              <label for="ai-temperature-${assistant.id}" class="form-label">Độ sáng tạo*</label>
+                              <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature}" required/>
+                          </div>
+                          <div class="mb-3">
+                              <label for="ai-description-${assistant.id}" class="form-label">Mô tả</label>
+                              <textarea class="form-control" id="ai-description-${assistant.id}" rows="2">${assistant.description}</textarea>
+                          </div>
+                          <div class="mb-3">
+                              <label for="ai-instructions-${assistant.id}" class="form-label">Hướng dẫn*</label>
+                              <textarea class="form-control" id="ai-instructions-${assistant.id}" rows="4" required>${assistant.instructions}</textarea>
+                          </div>
+                          </div>
+                          <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                          <button type="button" class="btn btn-warning edit-assistants" data-id="${assistant.id}">Chỉnh sửa</button>
+                          </div>
+                      </div>
+                      </div>
+                  </div>
 
-                        <div class="modal fade" id="deleteAssistant-${assistant.id}" tabindex="-1">
-                            <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-body">
-                                <p>Bạn có chắc chắn muốn xoá AI này không?</p>
-                                <p class="text-danger">Lưu ý: Thao tác này không thể hoàn tác.</p>
-                                <div class="d-flex w-100 justify-content-end gap-1">
-                                    <button type="button" class="btn btn-danger delete-assistants" data-id=${assistant.id}>Xoá</button>
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                </div>
-                            </div>
-                            </div>
-                        </div>
-                        `;
+                  <div class="modal fade" id="deleteAssistant-${assistant.id}" tabindex="-1">
+                      <div class="modal-dialog modal-dialog-centered">
+                      <div class="modal-content">
+                          <div class="modal-body">
+                          <p>Bạn có chắc chắn muốn xoá AI này không?</p>
+                          <p class="text-danger">Lưu ý: Thao tác này không thể hoàn tác.</p>
+                          <div class="d-flex w-100 justify-content-end gap-1">
+                              <button type="button" class="btn btn-danger delete-assistants" data-id=${assistant.id}>Xoá</button>
+                              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                          </div>
+                      </div>
+                      </div>
+                  </div>
+                  `;
           })
           .join("");
 
@@ -484,14 +733,29 @@ $(document).ready(function () {
   });
 
   $("#profile-tab-pane .create-assistants").on("click", function (e) {
-    $(this).attr("disabled", true);
-    $(".main-ai-overlay").show();
     e.preventDefault();
+    const $this = $(this);
+    $this.attr("disabled", true);
+    $(".main-ai-overlay").show();
+
+    const name = $("#new-ai-name").val().trim();
+    const temperature = $("#new-ai-temperature").val().trim();
+    const description = $("#new-ai-description").val().trim();
+    const instructions = $("#new-ai-instructions").val().trim();
+
+    // Validation
+    if (!name || !temperature || !instructions) {
+      alert("Vui lòng nhập đầy đủ thông tin trước khi tạo.");
+      $this.attr("disabled", false);
+      $(".main-ai-overlay").hide();
+      return;
+    }
+
     const requestData = {
-      name: $("#new-ai-name").val().trim(),
-      temperature: $("#new-ai-temperature").val().trim(),
-      description: $("#new-ai-description").val().trim(),
-      instructions: $("#new-ai-instructions").val().trim(),
+      name: name,
+      temperature: temperature,
+      description: description,
+      instructions: instructions,
     };
 
     fetch(`${defaultURL}/api/v1/ai/assistant/create`, {
@@ -506,11 +770,15 @@ $(document).ready(function () {
         if (!response.ok) throw new Error("Failed to create assistant");
         await response.json();
         $(".main-ai-overlay").hide();
-        $(this).attr("disabled", false);
+        $this.attr("disabled", false);
         loadAssistants();
         $(".modal-backdrop").remove();
         $(`#createAssistant`).modal("hide");
       })
-      .catch((error) => console.error("Error creating assistant:", error));
+      .catch((error) => {
+        console.error("Error creating assistant:", error);
+        $this.attr("disabled", false);
+        $(".main-ai-overlay").hide();
+      });
   });
 });
