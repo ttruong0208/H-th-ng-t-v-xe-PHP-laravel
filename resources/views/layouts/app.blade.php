@@ -67,6 +67,11 @@
 </head>
 
 <body>
+
+    @if (Request::is('/'))
+        @include('layouts.popup')
+    @endif
+    
     @if (Request::is('/'))
         @include('layouts.chatbot')
     @endif
@@ -95,6 +100,12 @@
     {{-- user account --}}
     <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
     <script>
+        function logout() {
+            localStorage.removeItem('activeTab');
+            localStorage.removeItem('assistantId');
+            window.location.href = '{{ route('auth.logout') }}';
+        }
+
         function convertToSlug(text) {
             return text
                 ?.toLowerCase()
@@ -343,6 +354,7 @@
                 $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
             }
         });
+        
         $(document).ready(function() {
             var api = $(".sss").peShiner({
                 api: true,

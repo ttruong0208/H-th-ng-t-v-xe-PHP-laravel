@@ -217,6 +217,11 @@
   color: #0003ca;
 }
 
+.img-preview {
+  min-width: 200px;
+  height: 300px;
+}
+
 .file-icon .fa-file-excel {
   color: #05a000;
 }
@@ -224,6 +229,7 @@
 .file-preview-item .file-name {
   flex: 1;
   min-width: 0; /* Required for text-overflow to work */
+  width: 250px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

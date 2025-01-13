@@ -16,8 +16,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // api AI Financy
     Route::prefix('/v1/ai')->name('ai.')->group(function () {
         Route::prefix('/thread')->name('thread.')->group(function () {
+            Route::get('/history', [AIController::class, 'getThreads'])->name('list');
             Route::post('/create', [AIController::class, 'createThread'])->name('create');
-            Route::get('/history', [AIController::class, 'getHistory'])->name('history');
+            // Route::get('/history', [AIController::class, 'getHistory'])->name('history');
             Route::get('/new', [AIController::class, 'reNewThread'])->name('renew');
             // Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
         });
@@ -38,11 +39,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::prefix('/files')->name('files.')->group(function () {
             Route::post('/upload', [AIController::class, 'uploadFile'])->name('upload');
             Route::delete('/{file_id}', [AIController::class, 'deleteFile'])->name('delete');
+            // Route::get('/{fileId}/download', [AIController::class, 'downloadFile']);
         });
     });
 });
 
 Route::get('/test', [AIController::class, 'test']);
+Route::get('/v1/ai/files/{fileId}/download', [AIController::class, 'downloadFile']);
 
 
 // Bus view api

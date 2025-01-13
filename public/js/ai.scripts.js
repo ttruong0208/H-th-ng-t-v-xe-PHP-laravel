@@ -1,5 +1,5 @@
 // const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
-const defaultURL = "http://localhost:8000";
+const defaultURL = `${window.location.origin ?? "http://localhost:8000"}`;
 
 $(document).ready(function () {
   const fileIcons = {
@@ -100,49 +100,67 @@ $(document).ready(function () {
   let uploadedFileIds = [];
   console.log(uploadedFileIds);
 
+  function trackUploadProgress(xhr, fileId) {
+    xhr.upload.addEventListener("progress", (evt) => {
+      if (evt.lengthComputable) {
+        const percent = Math.round((evt.loaded / evt.total) * 100);
+        updateProgressUI(fileId, percent);
+      }
+    });
+  }
+
+  function updateProgressUI(fileId, percent) {
+    $(`.file-preview-item[data-id="${fileId}"]`).find(".progress-bar").css("width", `${percent}%`).text(`${percent}%`);
+  }
+
+  function handleUploadResponse(xhr, file, fileId) {
+    const result = JSON.parse(xhr.responseText);
+    if (result?.data?.id) {
+      uploadedFileIds.push({ id: result.data.id, type: file.type });
+      updateUploadStatus(fileId, "success", result.data.id);
+      return result;
+    }
+    throw new Error("Invalid response format");
+  }
+
   async function uploadFile(file, fileId) {
+    if (!file || !fileId) throw new Error("Missing required parameters");
+
     const formData = new FormData();
     formData.append("file", file);
 
     try {
-      const response = await fetch("/api/v1/ai/files/upload", {
-        method: "POST",
-        body: formData,
-        headers: {
-          Authorization: `Bearer ${token}`, // Thêm token vào header
-        },
-        onUploadProgress: (event) => {
-          if (event.lengthComputable) {
-            const progress = Math.round((event.loaded * 100) / event.total);
-            updateUploadProgress(fileId, progress);
+      $("#messageInput").attr("disabled", true);
+
+      return await new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+
+        trackUploadProgress(xhr, fileId);
+
+        xhr.onload = () => {
+          try {
+            if (xhr.status === 200) {
+              resolve(handleUploadResponse(xhr, file, fileId));
+            } else {
+              throw new Error("Upload failed");
+            }
+          } catch (error) {
+            reject(error);
           }
-        },
+        };
+
+        xhr.onerror = () => reject(new Error("Network error"));
+
+        xhr.open("POST", "/api/v1/ai/files/upload");
+        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+        xhr.send(formData);
       });
-
-      if (!response.ok) {
-        throw new Error("Upload failed");
-      }
-
-      const result = await response.json();
-      uploadedFileIds.push({
-        id: result.data.id,
-        type: file.type
-      }); // Store file ID and type
-      console.log(uploadedFileIds);
-
-      updateUploadStatus(fileId, "success", result.data.id);
-
-      return result.file_id;
     } catch (error) {
-      console.error("Upload error:", error);
       updateUploadStatus(fileId, "error");
       throw error;
+    } finally {
+      $("#messageInput").removeAttr("disabled");
     }
-  }
-
-  function updateUploadProgress(fileId, percent) {
-    const $preview = $(`.file-preview-item[data-id="${fileId}"]`);
-    $preview.find(".progress-text").css("width", `${percent}%`);
   }
 
   function updateUploadStatus(fileId, status, id = null) {
@@ -161,6 +179,56 @@ $(document).ready(function () {
     }
   }
 
+  async function handleFileDownload(fileId, targetElement) {
+    try {
+      // Gửi yêu cầu tải file từ server
+      const response = await fetch(`/api/v1/ai/files/${fileId}/download`, { method: "GET" });
+      if (!response.ok) {
+        throw new Error("Failed to download file");
+      }
+
+      // Xác định loại file từ response header
+      const contentType = response.headers.get("Content-Type");
+      if (contentType === "application/json") {
+        // Xử lý JSON cho file với purpose "assistants"
+        const fileInfo = await response.json();
+        $(targetElement).html(`
+          <div>
+            <strong>Tên file:</strong> ${fileInfo.filename}<br>
+            <strong>Kích thước:</strong> ${(fileInfo.size / 1024).toFixed(2)} KB<br>
+          </div>
+        `);
+      } else {
+        const blob = await response.blob();
+        const fileName = `file_${fileId}`; // Tên file tạm thời
+
+        if (contentType.startsWith("image/")) {
+          // Trường hợp là ảnh
+          const imageUrl = URL.createObjectURL(blob);
+
+          // Hiển thị hình ảnh trong phần tử mục tiêu
+          console.log(imageUrl);
+
+          $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
+        } else {
+          // Trường hợp là file khác
+          const url = URL.createObjectURL(blob);
+
+          // Tạo liên kết tải file
+          $(targetElement).html(`
+          <div>
+            Tên file: ${fileName}
+            <a href="${url}" download="${fileName}" class="download-link">Tải xuống</a>
+          </div>
+        `);
+        }
+      }
+    } catch (error) {
+      console.error("Error handling file:", error);
+      $(targetElement).html(`<p class="error">Có lỗi xảy ra khi tải file!</p>`);
+    }
+  }
+
   $(".main-ai-overlay").hide();
   const $chatForm = $("#chatForm");
   const $messageInput = $("#messageInput");
@@ -170,17 +238,18 @@ $(document).ready(function () {
 
   if (localStorage.getItem("activeTab")) {
     const activeTab = localStorage.getItem("activeTab");
-    getThreads();
-    getListMessage();
+    const assistantId = localStorage.getItem("assistantId");
+    getThreads(assistantId ?? "");
     $("#ai-toolbar").find(".nav-link").removeClass("active");
     $("#ai-toolbar").find(`.nav-link[data-bs-target="#${activeTab}-pane"]`).addClass("active");
     $("#ai-content").find(`#profile-tab-pane`).removeClass("active show");
     $(`#${activeTab}-pane`).addClass("active show");
   }
 
-  $("#home-tab").on("shown.bs.tab", function (e) {
-    getThreads();
-  });
+  // $("#home-tab").on("shown.bs.tab", function (e) {
+  //   const assistantId = localStorage.getItem("assistantId");
+  //   getThreads(assistantId ?? "");
+  // });
 
   btnNewMessage.addEventListener("click", (e) => {
     e.preventDefault();
@@ -241,7 +310,7 @@ $(document).ready(function () {
         const data = await response.json();
         if (data.thread_id) {
           $("#threadId").val(data.thread_id);
-          getThreads();
+          getThreads(assistantId);
         }
       })
       .catch((error) => {
@@ -250,9 +319,16 @@ $(document).ready(function () {
       });
   }
 
-  function getThreads() {
+  async function getThreads(assistantId = "") {
     const $threadsList = $("#threadsList");
-    fetch(`${defaultURL}/api/v1/ai/thread/history`, {
+    $threadsList.html(`
+      <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
+          <div class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
+          </div>
+      </div>
+      `);
+    fetch(`${defaultURL}/api/v1/ai/thread/history?assistant_id=${assistantId}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -265,29 +341,43 @@ $(document).ready(function () {
         if (data.threads && data.threads.length > 0) {
           $("#info-assistant .name-assistant").text(data.assistant.name);
           $("#threadId").val(data.thread_id);
-          // Duyệt qua danh sách threads và thêm vào ul
           $threadsList.empty();
           data.threads.forEach(function (thread, index) {
+            let contentMess = "";
+            if (thread.first_message != null) {
+              let contents = JSON.parse(thread.first_message.content);
+              contents.map((val) => {
+                if (val.type == "text") {
+                  contentMess += val.text.value;
+                } else if (val.type == "image_file") {
+                  contentMess += "Hình ảnh";
+                }
+              });
+            } else {
+              contentMess = "Chào bạn! Tôi có thể giúp gì cho bạn?";
+            }
+
             const $li = $("<li class='list-group-item d-flex justify-content-between align-items-start'>");
             const $a = $("<a>")
               .addClass(`dropdown-item item-thread ${thread.thread_id == data.thread_id ? "active" : ""}`)
               .attr("href", `#${thread.thread_id}`).html(`
-                            <div data-thread-id='${thread.thread_id}'>
-                            <strong> Đoạn chat mới ${index + 1}</strong>
-                            <div style="
-                                height: 30px;
-                                width: 90%;
-                                font-size: 0.85rem;
-                                white-space: nowrap; 
-                                overflow: hidden; 
-                                text-overflow: ellipsis;
-                            ">
-                                ${thread.first_message?.content ?? "Chưa có nội dung"}
-                            </div>
-                            </div>
-                        `);
+                  <div data-thread-id='${thread.thread_id}'>
+                    <strong> Đoạn chat mới ${index + 1}</strong>
+                    <div style="
+                        height: 30px;
+                        width: 90%;
+                        font-size: 0.85rem;
+                        white-space: nowrap; 
+                        overflow: hidden; 
+                        text-overflow: ellipsis;
+                    ">
+                        ${contentMess ?? "Chào bạn! Tôi có thể giúp gì cho bạn?"}
+                    </div>
+                  </div>
+              `);
             $li.append($a);
             $threadsList.append($li);
+            $(".main-ai-overlay").hide();
           });
         } else {
           // Nếu không có threads, hiển thị thông báo
@@ -302,14 +392,16 @@ $(document).ready(function () {
             $(".item-thread").closest(".list-group-item").removeClass("active");
             $(this).closest(".list-group-item").addClass("active");
             let threadId = $(this).attr("href").replace("#", "");
+            $("#threadId").val(threadId);
             getListMessage(threadId);
           });
-        $(".main-ai-overlay").hide();
+        $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-none").addClass("d-flex");
+        return true;
       })
       .catch((error) => {
         console.error("Lỗi khi xử lý stream:", error);
-        $threadsList.append("<li>Lỗi khi tải đoạn chat</li>");
-        $(".main-ai-overlay").hide();
+        $threadsList.append("<li>Error loading threads.</li>");
+        return false;
       });
   }
 
@@ -340,16 +432,100 @@ $(document).ready(function () {
           $("#chat-wrap-content").find("#chatbox").removeClass("d-none");
           $("#messageInput").removeAttr("disabled");
           $chatBody.html(""); // Xóa nội dung cũ
+          console.log(data.messages);
+          // Thêm nội dung, có hình ảnh
           data.messages.forEach((message) => {
             if (message.role == "user") {
-              addMessage(formatGPTData(message.content[0].text.value), "sent");
+              message.content.forEach(async (content) => {
+                if (content.type == "text") {
+                  addMessage(formatGPTData(content.text.value), "sent");
+                } else if (content.type == "image_file") {
+                  // Thêm liên kết tải ảnh
+                  addMessage(
+                    `
+                    <div>
+                      <div class="d-flex w-100 h-100" id="preview-${content.image_file.file_id}">
+                        <div class="img-preview d-flex justify-content-center align-items-center">
+                            <div class="spinner-border" role="status">
+                              <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                      </div>
+                      <a href="#" class="download-img" data-file-id="${content.image_file.file_id}">Tải về</a>
+                    </div>
+                    `,
+                    "sent"
+                  );
+                  await handleFileDownload(content.image_file.file_id, "#preview-" + content.image_file.file_id);
+                }
+              });
             } else {
-              addMessage(formatGPTData(message.content[0].text.value), "received");
+              message.content.forEach(async (content) => {
+                if (content.type == "text") {
+                  addMessage(formatGPTData(content.text.value), "received");
+                } else if (content.type == "image_file") {
+                  // Thêm liên kết tải ảnh
+                  addMessage(
+                    `
+                    <div>
+                      <div class="d-flex w-100 h-100" id="preview-ai-received-${content.image_file.file_id}">
+                        <div class="img-preview d-flex justify-content-center align-items-center">
+                            <div class="spinner-border" role="status">
+                              <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                      </div>
+                      <a href="#" class="download-img" data-file-id="${content.image_file.file_id}">Tải về</a>
+                    </div>
+                    `,
+                    "received"
+                  );
+                  await handleFileDownload(content.image_file.file_id, "#preview-ai-received-" + content.image_file.file_id);
+                }
+              });
+            }
+
+            // Nếu có file đính kèm (attachments)
+            if (message.attachments.length > 0) {
+              if (message.role == "user") {
+                message.attachments.forEach(async (attachment) => {
+                  addMessage(
+                    `
+                    <div class="d-flex w-100 h-100" id="file-sent-${attachment.file_id}">
+                      <div class="dot-loader">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                    `,
+                    "sent"
+                  );
+                  // Thêm liên kết tải ảnh
+                  await handleFileDownload(attachment.file_id, "#file-sent-" + attachment.file_id);
+                });
+              } else {
+                message.attachments.forEach(async (attachment) => {
+                  console.log(attachment);
+
+                  addMessage(
+                    `
+                    <div class="d-flex w-100 h-100" id="file-ai-received-${attachment.file_id}">
+                      <div class="dot-loader">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                    `,
+                    "received"
+                  );
+                  // Thêm liên kết tải ảnh
+                  await handleFileDownload(attachment.file_id, "#file-ai-received-" + attachment.file_id);
+                });
+              }
             }
           });
-        } else {
-          $chatBody.html("");
-          addMessage("Chào bạn! Tôi có thể giúp gì cho bạn?", "received");
         }
       })
       .catch((error) => {
@@ -405,30 +581,36 @@ $(document).ready(function () {
   }
 
   function formatGPTData(data) {
-    // Chuyển đổi bảng Markdown thành HTML với Bootstrap lớp
+    // Render Markdown [Download
+    data = data.replace(/\[Download.*?\]\(sandbox:\/.*?\)/g, "");
+
+    // Convert Markdown tables to HTML with Bootstrap classes
     data = data.replace(/(\|.*\|(?:\n\|[-|]+\|)+\n(?:\|.*\|(?:\n|$))*)/g, (match) => {
-      let htmlTable = marked.parse(match).replace(/<\/?p>/g, ""); // Render bảng và bỏ <p>
+      let htmlTable = marked.parse(match).replace(/<\/?p>/g, "");
       return htmlTable.replace("<table>", '<table class="table table-bordered">').trim();
     });
 
-    // Chuyển đổi các mục "- **" thành danh sách in đậm
+    // Convert "- **" items to bold list
     data = data.replace(/-\s+\*\*(.*?):\*\*/g, "<li><strong>$1:</strong></li>");
 
-    // In đậm các nội dung **...**
+    // Bold **...** content
     data = data.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 
-    // Chuyển đổi tiêu đề ### thành thẻ <h3> với style tùy chỉnh
+    // Convert ### titles to <h3>
     data = data.replace(/^###\s+(.+)$/gm, (_, title) => {
       return `<h3 style="font-size: 1.5rem; font-weight: bold;">${title}</h3>`;
     });
 
-    // Thêm <br> vào các dòng không phải HTML
+    // Add <br> to non-HTML lines
     data = data
       .split("\n")
       .map((line) => (line.trim().startsWith("<") ? line : `${line}<br>`))
       .join("");
 
-    // Xử lý MathJax nếu tồn tại
+    // Remove multiple consecutive <br> tags
+    data = data.replace(/(<br>){2,}/g, "<br>");
+
+    // Process MathJax
     if (typeof MathJax !== "undefined") MathJax.typeset();
     return data;
   }
@@ -496,7 +678,51 @@ $(document).ready(function () {
           aiContent.closest(".message-received").remove();
         }
 
-        addMessage(formatGPTData(data.messages.content[0].text.value), "received");
+        if (data.messages) {
+          data.messages.content.forEach(async (val) => {
+            if (val.type == "text") {
+              addMessage(formatGPTData(val.text.value), "received");
+            } else if (val.type == "image_file") {
+              addMessage(
+                `
+                <div>
+                  <div class="d-flex w-100 h-100" id="preview-ai-received-${val.image_file.file_id}">
+                    <div class="img-preview d-flex justify-val-center align-items-center">
+                        <div class="spinner-border" role="status">
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                  </div>
+                  <a href="#" class="download-img" data-file-id="${val.image_file.file_id}">Tải về</a>
+                </div>
+                `,
+                "received"
+              );
+              await handleFileDownload(val.image_file.file_id, "#preview-ai-received-" + val.image_file.file_id);
+            }
+          });
+
+          if (data.messages.attachments.length > 0) {
+            data.messages.attachments.forEach(async (attachment) => {
+              addMessage(
+                `
+                <div class="d-flex w-100 h-100" id="file-ai-received-${attachment.file_id}">
+                  <div class="dot-loader">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                `,
+                "received"
+              );
+              // Thêm liên kết tải ảnh
+              await handleFileDownload(attachment.file_id, "#file-ai-received-" + attachment.file_id);
+            });
+          }
+        }
+
+        $("#messageInput").focus();
       })
       .catch((error) => {
         console.error("Lỗi khi xử lý stream:", error);
@@ -510,12 +736,12 @@ $(document).ready(function () {
 
   function loadAssistants() {
     $("#list-assistants").html(`
-            <div class="d-flex w-100 h-100 align-items-center justify-content-center">
-                <div class="spinner-border" role="status">
-                <span class="visually-hidden">Loading...</span>
-                </div>
+        <div class="d-flex w-100 h-100 align-items-center justify-content-center">
+            <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
             </div>
-        `);
+        </div>
+    `);
     let isActiveAssistant = "";
 
     if (localStorage.getItem("assistantId")) {
@@ -533,82 +759,81 @@ $(document).ready(function () {
     }).then(async (response) => {
       if (!response.ok) throw new Error("Failed to fetch assistants");
       const data = await response.json();
+
+      if (data.credit && data.credit.credit <= 0) {
+        $(".btn-create-assistant").attr("disabled", true);
+        $(".btn-create-assistant").find(".credit").addClass("d-none");
+        $(".btn-create-assistant").text("Hết lượt");
+      } else {
+        $(".btn-create-assistant").removeAttr("disabled");
+        $(".btn-create-assistant").find(".credit").text(data.credit.credit);
+      }
+
       if (data.assistants && data.assistants.length > 0) {
         $("#home-tab").attr("disabled", false);
-
-        if (data.credit && data.credit.credit <= 0) {
-          $(".btn-create-assistant").attr("disabled", true);
-          $(".btn-create-assistant").find(".credit").addClass("d-none");
-          $(".btn-create-assistant").text("Hết lượt");
-        } else {
-          $(".btn-create-assistant").removeAttr("disabled");
-          $(".btn-create-assistant").find(".credit").text(data.credit.credit);
-        }
-
         const assistantsHtml = data.assistants
           .map((assistant) => {
-            return `
-                  <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" data-id="${assistant.id}">
-                  <div class="ms-2 me-auto">
-                      <div class="fw-bold"> 
-                      ${assistant.name} 
-                      <span class="badge text-bg-primary rounded-pill">${assistant.temperature}</span>
-                      </div>
-                      <div class="fw-italic">
-                      ${assistant.description}
-                      </div>
-                  </div>
-                  <div class="btn-group" role="group">
-                      <button class="btn btn-primary btn-use-ai" data-tab-id="home-tab" data-assistant-id="${assistant.id}" ${isActiveAssistant == assistant.id ? "disabled='true'" : ""}>${
-              isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"
-            }</button>
-                      <button class="btn btn-warning btn-edit-ai" data-bs-toggle="modal" data-bs-target="#modifyAssistant-${assistant.id}">Sửa</button>
-                      <button class="btn btn-danger btn-delete-ai" data-bs-toggle="modal" data-bs-target="#deleteAssistant-${assistant.id}">Xóa</button>
-                  </div>
-                  </li>
-                  <div class="modal fade" id="modifyAssistant-${assistant.id}" tabindex="-1">
-                      <div class="modal-dialog modal-lg modal-dialog-scrollable">
-                      <div class="modal-content">
-                          <div class="modal-body">
-                          <div class="mb-3">
-                              <label for="ai-name-${assistant.id}" class="form-label">Tên AI*</label>
-                              <input type="text" class="form-control" id="ai-name-${assistant.id}" value="${assistant.name}" required/>
+            return `<div class="mt-1">
+                    <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-start shadow-sm bg-body-tertiary rounded " data-id="${assistant.id}">
+                      <div class="ms-2 me-auto">
+                          <div class="fw-bold"> 
+                          ${assistant.name} 
+                          <span class="badge text-bg-primary rounded-pill">${assistant.temperature * 10}</span>
                           </div>
-                          <div class="mb-3">
-                              <label for="ai-temperature-${assistant.id}" class="form-label">Độ sáng tạo*</label>
-                              <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature}" required/>
-                          </div>
-                          <div class="mb-3">
-                              <label for="ai-description-${assistant.id}" class="form-label">Mô tả</label>
-                              <textarea class="form-control" id="ai-description-${assistant.id}" rows="2">${assistant.description}</textarea>
-                          </div>
-                          <div class="mb-3">
-                              <label for="ai-instructions-${assistant.id}" class="form-label">Hướng dẫn*</label>
-                              <textarea class="form-control" id="ai-instructions-${assistant.id}" rows="4" required>${assistant.instructions}</textarea>
-                          </div>
-                          </div>
-                          <div class="modal-footer">
-                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                          <button type="button" class="btn btn-warning edit-assistants" data-id="${assistant.id}">Chỉnh sửa</button>
+                          <div class="fw-italic">
+                          ${assistant.description}
                           </div>
                       </div>
+                      <div class="btn-group" role="group">
+                          <button class="btn btn-primary btn-use-ai" data-tab-id="home-tab" data-assistant-id="${assistant.id}" ${isActiveAssistant == assistant.id ? "disabled='true'" : ""}>
+                            ${isActiveAssistant && isActiveAssistant == assistant.id ? "Đang kích hoạt" : "Sử dụng"}
+                          </button>
+                          <button class="btn btn-warning btn-edit-ai" data-bs-toggle="modal" data-bs-target="#modifyAssistant-${assistant.id}">Sửa</button>
+                          <button class="btn btn-danger btn-delete-ai" data-bs-toggle="modal" data-bs-target="#deleteAssistant-${assistant.id}">Xóa</button>
                       </div>
-                  </div>
-
-                  <div class="modal fade" id="deleteAssistant-${assistant.id}" tabindex="-1">
-                      <div class="modal-dialog modal-dialog-centered">
-                      <div class="modal-content">
-                          <div class="modal-body">
-                          <p>Bạn có chắc chắn muốn xoá AI này không?</p>
-                          <p class="text-danger">Lưu ý: Thao tác này không thể hoàn tác.</p>
-                          <div class="d-flex w-100 justify-content-end gap-1">
-                              <button type="button" class="btn btn-danger delete-assistants" data-id=${assistant.id}>Xoá</button>
-                              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                          </div>
-                      </div>
-                      </div>
-                  </div>
-                  `;
+                    </li>
+                    <div class="modal fade" id="modifyAssistant-${assistant.id}" tabindex="-1">
+                        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="ai-name-${assistant.id}" class="form-label">Tên AI*</label>
+                                <input type="text" class="form-control" id="ai-name-${assistant.id}" value="${assistant.name}" required/>
+                            </div>
+                            <div class="mb-3">
+                                <label for="ai-temperature-${assistant.id}" class="form-label">Độ sáng tạo*</label>
+                                <input type="number" max="9" min="1" step="1" class="form-control" id="ai-temperature-${assistant.id}" value="${assistant.temperature * 10}" required/>
+                            </div>
+                            <div class="mb-3">
+                                <label for="ai-description-${assistant.id}" class="form-label">Mô tả</label>
+                                <textarea class="form-control" id="ai-description-${assistant.id}" rows="2">${assistant.description}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="ai-instructions-${assistant.id}" class="form-label">Hướng dẫn*</label>
+                                <textarea class="form-control" id="ai-instructions-${assistant.id}" rows="4" required>${assistant.instructions}</textarea>
+                            </div>
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-warning edit-assistants" data-id="${assistant.id}">Chỉnh sửa</button>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="modal fade" id="deleteAssistant-${assistant.id}" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                            <p>Bạn có chắc chắn muốn xoá AI này không?</p>
+                            <p class="text-danger">Lưu ý: Thao tác này không thể hoàn tác.</p>
+                            <div class="d-flex w-100 justify-content-end gap-1">
+                                <button type="button" class="btn btn-danger delete-assistants" data-id=${assistant.id}>Xoá</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>`;
           })
           .join("");
 
@@ -649,8 +874,8 @@ $(document).ready(function () {
           $("#info-assistant .name-assistant").text(data.assistant.name);
           localStorage.setItem("assistantId", data.assistant.id);
           localStorage.setItem("activeTab", tabId);
-          getThreads();
-          getListMessage();
+          loadAssistants();
+          getThreads(assistantId);
           $(this).attr("disabled", false);
           $(`#${tabId}`).tab("show");
         }
@@ -772,6 +997,12 @@ $(document).ready(function () {
         $(".main-ai-overlay").hide();
         $this.attr("disabled", false);
         loadAssistants();
+
+        $("#new-ai-name").val("");
+        $("#new-ai-temperature").val("");
+        $("#new-ai-description").val("");
+        $("#new-ai-instructions").val("");
+
         $(".modal-backdrop").remove();
         $(`#createAssistant`).modal("hide");
       })

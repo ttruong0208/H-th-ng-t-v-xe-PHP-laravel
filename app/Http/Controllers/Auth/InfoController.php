@@ -144,6 +144,6 @@ class InfoController extends Controller
             $request->user()->tokens()->delete();
         }
         Auth::logout();
-        return redirect('/');
+        return redirect('/')->withCookie(cookie('api_token', '', -1));
     }
 }

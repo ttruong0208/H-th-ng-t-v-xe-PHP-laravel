@@ -67,8 +67,8 @@
                                         <h5 class="mb-0 name-assistant">Financy AI</h5>
                                     </div>
                                     <!-- <div class="tool-wrap d-flex gap-1">
-                                          
-                                        </div> -->
+                                              
+                                            </div> -->
                                 </div>
                             </div>
                             <div class="card-body chat-body" id="chatBody">
@@ -80,7 +80,7 @@
                             </div>
                             <div class="card-footer bg-white chat-input">
                                 <form id="chatForm" class="d-flex flex-column">
-                                    <div class="file-preview-container mb-2 d-none"></div>
+                                    <div class="file-preview-container d-none"></div>
                                     <div class="progress d-none mb-2">
                                         <div class="progress-bar" role="progressbar"></div>
                                     </div>
@@ -90,7 +90,7 @@
                                         <label class="btn btn-outline-secondary" for="fileInput">
                                             <i class="fa-solid fa-paperclip"></i>
                                         </label>
-                                        <input type="file" id="fileInput" class="d-none" accept="image/*" multiple />
+                                        <input type="file" id="fileInput" name="file" class="d-none" accept=".c,.cpp,.cs,.css,.doc,.docx,.go,.html,.java,.js,.json,.md,.pdf,.php,.pptx,.py,.rb,.sh,.tex,.ts,.txt,.jpg,.jpeg,.png,.gif,.bmp,.svg,.webp" multiple>
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fa-solid fa-paper-plane"></i>
                                         </button>

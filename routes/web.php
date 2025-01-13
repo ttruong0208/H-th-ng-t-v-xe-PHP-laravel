@@ -16,12 +16,12 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
+use App\Http\Controllers\admin\ControllerQas;
 use App\Http\Controllers\AIController;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Http\Controllers\FaqController;
-
 
 # Admin page
 Route::prefix('/admin')->group(function () {
@@ -82,6 +82,24 @@ Route::prefix('/admin')->group(function () {
         Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');
     });
     Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
+
+    // Qas 
+    Route::prefix('/qas')->group(function () {
+        Route::get('/', [ControllerQas::class, 'index'])->name('admin.qas.index');
+        Route::get('/fetch-data-category', [ControllerQas::class, 'fetchDataCategory'])->name('admin.qasCategory.fetchDataCategory');
+        Route::get('/edit-category/{id}', [ControllerQas::class, 'editCategory'])->name('admin.qasCategory.edit');
+        Route::post('/update-category', [ControllerQas::class, 'updateCategory'])->name('admin.qasCategory.update');
+        Route::delete('/delete-category/{id}', [ControllerQas::class, 'deleteCategory'])->name('admin.qasCategory.delete');
+        Route::post('/category/store', [ControllerQas::class, 'storeCategory'])->name('admin.qasCategory.store');
+
+        Route::get('/fetch-data-question', [ControllerQas::class, 'indexQuestion'])->name('admin.qasQuestion.index');
+        Route::post('/store-question', [ControllerQas::class, 'storeQuestion'])->name('admin.qasQuestion.store');
+        Route::get('/edit-question/{id}', [ControllerQas::class, 'editQuestion'])->name('admin.qasQuestion.edit');
+        Route::post('/update-question', [ControllerQas::class, 'updateQuestion'])->name('admin.qasQuestion.update');
+        Route::delete('/delete-question/{id}', [ControllerQas::class, 'deleteQuestion'])->name('admin.qasQuestion.delete');
+
+        Route::post('/send-question-ai', [ControllerQas::class, 'sendQuestionAi'])->name('admin.qasQuestion.sendQuestionAi');
+    });
 });
 
 Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
@@ -142,4 +160,5 @@ Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'upda
 
 Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 // Faq
-Route::get('/hoi-dap', [FaqController::class, 'showFaq']);
+Route::get('/hoi-dap', [FaqController::class, 'showFaq'])->name('faq');
+Route::get('/ajax-get-faq', [FaqController::class, 'showFaqDetail']);

@@ -10,7 +10,7 @@
                 </a>
             </div>
             <div class="slogan-header">
-                <h1>SBAY-TRAVEL KIẾN TẠO SỰ NGHIỆP</h1>
+                <h1>SbayTravel kiến tạo sự nghiệp</h1>
             </div>
         </div>
         <ul class="right-header">
@@ -20,6 +20,9 @@
                         <a target="_blank" href="https://sbay.com.vn/gioi-thieu" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Giới Thiệu</a>
                     </div>
                     @if (Request::is('/'))
+                        <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item a-gioithieu-none">
+                            <a target="_blank" href="{{ route('faq') }}" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Hỏi Đáp</a>
+                        </div>
                         <div class="Navbar2__ButtonHotline-sa2air-8  a-menu-group-item">
                             <a target="_blank" href="https://www.datve.sbayvietnam.com/" class="base__Headline03-sc-1tvbuqk-15 content-button-nav a-gioithieu">Vé Tham Quan</a>
                         </div>
@@ -68,6 +71,12 @@
                             </a>
                         </li>
                         <li class="mb-2">
+                            <a class="dropdown-item" href="{{ route('ai.index') }}">
+                                <i class="fa-solid fa-robot"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Trợ lí AI</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
                             <a target="_blank" class="dropdown-item" href="https://www.datve.sbayvietnam.com/">
                                 <i class="fa-solid fa-ticket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Vé Tham Quan</span>
@@ -86,7 +95,7 @@
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a class="dropdown-item" href="{{ route('auth.logout') }}">
+                            <a class="dropdown-item" onclick="logout()">
                                 <i class="fa-solid fa-right-from-bracket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đăng xuất</span>
                             </a>

@@ -10,22 +10,95 @@ use Illuminate\Http\Request;
 use OpenAI\Client;
 use OpenAI;
 use Laravel\Sanctum\PersonalAccessToken;
-
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
 class AIController extends Controller
 {
     protected Client $client;
-    public function test()
-    {
-        $idFile = "file-4ewtj72LuyxFqy6JQq8QBV";
-        $response = $this->client->files()->list();
-        // return $this->client->files()->download("file-TkWDEuGnhaAgExkMvC7wGT");
-        dd($response);
-    }
     public function __construct()
     {
         $this->client = OpenAI::client(env('OPENAI_API_KEY'));
     }
+
+    public function test()
+    {
+        $idThread = "thread_935F71Trm2h6ktUzrCDO1vzu";
+        // $response = $this->client->threads()->messages()->list("thread_935F71Trm2h6ktUzrCDO1vzu", [
+        //     'order' => 'asc',
+        // ]);
+        // dd($response);
+        // $response = $this->client->files()->list();
+        // return $this->client->files()->download("file-5mxAqLW13K4c6P37FmnAth");
+        $response = $this->client->files()->retrieve('file-WByLyQ7gXyGNhhC6QbTYSB');
+        dd($response);
+    }
+
+    public function downloadFile($fileId)
+    {
+        try {
+            // 1. Lấy thông tin file từ API GPT
+            $fileInfo = $this->client->files()->retrieve($fileId);
+
+            // Kiểm tra trạng thái file
+            if ($fileInfo->status !== 'processed') {
+                return response()->json([
+                    'error' => 'File is not ready for download. Status: ' . $fileInfo->status,
+                ], 400);
+            }
+
+            // 2. Tải nội dung file từ API GPT
+            // Nếu purpose là "assistants", trả về JSON file info
+            if ($fileInfo->purpose === 'assistants') {
+                return response()->json([
+                    'id' => $fileInfo->id,
+                    'filename' => $fileInfo->filename,
+                    'purpose' => $fileInfo->purpose,
+                    'status' => $fileInfo->status,
+                    'created_at' => $fileInfo->createdAt,
+                    'size' => $fileInfo->bytes,
+                ], 200);
+            }
+
+            $fileContent = $this->client->files()->download($fileId);
+
+            // 3. Xác định loại file và Content-Type
+            $filePath = $fileInfo->filename ?? 'downloaded_file';
+            $fileName = basename($filePath);
+            $extension = pathinfo($fileName, PATHINFO_EXTENSION);
+
+            $contentType = match ($extension) {
+                'jpeg', 'jpg' => 'image/jpeg',
+                'png'          => 'image/png',
+                'docx'         => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                'xlsx'         => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'txt'          => 'text/plain',
+                default        => 'application/octet-stream', // Định dạng mặc định cho file không xác định
+            };
+
+            // 4. Trả về hình ảnh nếu là ảnh (hiển thị trực tiếp)
+            if (in_array($extension, ['jpeg', 'jpg', 'png'])) {
+                return response($fileContent, 200, [
+                    'Content-Type' => $contentType,
+                    'Content-Disposition' => 'inline', // Hiển thị ảnh trực tiếp trên trình duyệt
+                ]);
+            }
+
+            // 5. Trả file khác (Word, Excel, TXT, ...) để tải xuống
+            return response()->streamDownload(function () use ($fileContent) {
+                echo $fileContent; // Gửi nội dung file về client
+            }, $fileName, [
+                'Content-Type' => $contentType,
+                'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            ]);
+        } catch (\Exception $e) {
+            // Xử lý lỗi
+            return response()->json([
+                'error' => 'Error downloading file: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
 
     public function index(Request $request)
     {
@@ -57,9 +130,9 @@ class AIController extends Controller
         $temperature = (int)($request->input('temperature')) / 10;
         $userAgent = $request->header('User-Agent');
         $user = $request->user();
-        // Check exits assistant 
-        $assistant = Assistant::where('user_id', $user->id)->first();
-        if (!$assistant) {
+        // Check exits credit
+        $credit = UserCredit::where('user_id', $user->id)->first()->credit;
+        if ($credit > 0) {
             $response = $this->client->assistants()->create([
                 'description' => $description ?? "",
                 'instructions' => $instructions,
@@ -86,6 +159,8 @@ class AIController extends Controller
             } else {
                 return response()->json(['status' => 'error', 'message' => 'Failed to create assistant'], 500);
             }
+        } else {
+            return response()->json(['status' => 'error', 'message' => 'Credit not enough'], 500);
         }
 
         return response()->json(['assistantId' => $assistant->assistant_id], 201);
@@ -138,7 +213,6 @@ class AIController extends Controller
         $description = $request->input('description');
 
         $temperature = (int)($request->input('temperature')) / 10;
-        $userAgent = $request->header('User-Agent');
         $user = $request->user();
 
         // Check exits assistant 
@@ -148,7 +222,6 @@ class AIController extends Controller
                 'description' => $description ?? "",
                 'instructions' => $instructions,
                 'temperature' => $temperature ?? 0.2,
-                'user_agent' => $userAgent,
                 'name' => $name,
             ]);
             if ($response) {
@@ -196,13 +269,35 @@ class AIController extends Controller
         // Lấy danh sách tin nhắn và chạy từ OpenAI
         $messages = $this->client->threads()->messages()->list($threadId, [
             'limit' => 10,
-            'order' => 'asc',
         ]);
 
         // Trả về danh sách tin nhắn và lần chạy
         return response()->json([
             'threadId' => $threadId,
-            'messages' => ($messages['data']),
+            'messages' => array_reverse($messages['data']),
+        ]);
+    }
+
+    public function getThreads(Request $request)
+    {
+        $assistant_id = $request->input('assistant_id');
+        $user = $request->user();
+        $query = Threads::where('user_id', $user->id)
+            ->with('firstMessage');
+
+        if ($assistant_id !== null) {
+            $query->where('assistant_id', $assistant_id);
+        }
+
+        $threads = $query->get();
+
+        $assistant = !empty($threads) ?
+            $this->client->assistants()->retrieve($assistant_id ?? $threads->first()->assistant_id) :
+            [];
+
+        return response()->json([
+            'assistant' => $assistant,
+            'threads' => $threads
         ]);
     }
 
@@ -268,6 +363,13 @@ class AIController extends Controller
         $contentMessage = [];
         $attachments = [];
 
+        $contentMessage = [
+            [
+                'type' => 'text',
+                'text' => $userMessage,
+            ],
+        ];
+
         foreach ($files as $file) {
             if ($file) {
                 $fileType = $file['type'] ?? '';
@@ -298,7 +400,7 @@ class AIController extends Controller
             'attachments' => $attachments,
         ];
 
-        dd($messageData);
+        // dd($messageData);
         $message = $this->client->threads()->messages()->create($threadId, $messageData);
 
         Messages::create([
@@ -308,7 +410,7 @@ class AIController extends Controller
             'message_id' => $message->id,
             'type' => $message->content[0]->type,
             'attachments' => json_encode($message->attachments),
-            'content' => $userMessage,
+            'content' => json_encode($messageData),
             'thread_id' => $threadId,
             'role' => 'user',
         ]);
@@ -334,7 +436,7 @@ class AIController extends Controller
                 'message_id' => $messages['data'][0]['id'],
                 'type' => $messages['data'][0]['content'][0]['type'],
                 'attachments' => json_encode($messages['data'][0]['attachments']),
-                'content' => $messages['data'][0]['content'][0]['text']['value'] ?? "",
+                'content' => json_encode($messages['data'][0]['content'] ?? []),
                 'thread_id' => $threadId,
                 'role' => 'assistant',
             ]);

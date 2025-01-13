@@ -8,13 +8,14 @@
             border: 1px solid #f37539;
             text-align: center;
             cursor: pointer;
+            border-radius: 4px;
         }
 
         .container-faq .slider-nav .slick-slide{
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 160px
+            min-height: 180px
         }
 
         /* Thêm khoảng cách ngang giữa các slide */
@@ -106,6 +107,51 @@
           background-color: #041116;
           min-height: 100% !important;
         }
+        .div-wrap-faq{
+            border: 1px solid #f37539;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            padding: 13px 13px 13px 50px;
+        }
+        .div-wrap-faq p{
+            margin-bottom: 0px;
+        }
+        .div-wrap-faq a{
+            color: #000;
+            font-weight: 600;
+            font-size: 16px
+        }
+        .card-body{
+            border: 0px !important;
+            padding: 0px;
+            padding-top: 12px;
+        }
+        .card-body p{
+            font-size: 14px
+        }
+        .icon-toggle{
+            font-size: 22px;
+            line-height: 20px;
+        }
+
+        .slick-slide img{
+            display: inline !important;
+        }
+
+        .div-wrap-faq{
+            position: relative;
+        }
+
+        .stt-faq{
+            position: absolute;
+            top: 0px;
+            left: 12px;
+            background: #f37539;
+            color: #fff;
+            border-radius: 0px 0px 7px 7px;
+            padding: 3px 5px;
+            
+        }
     </style>
 @endsection
 
@@ -119,68 +165,19 @@
 
           <!-- Slider Nav -->
           <div class="slider-nav">
-              <!-- Gán data-type cho mỗi tab để phân biệt -->
-              <div data-type="du-lich">
+            @forEach($categories as $category)
+              <div data-type="{{ $category->id }}">
                   <div>
-                      <i class="fa-solid fa-car"></i>
-                      <p>DU LỊCH</p>
+                      <img src="{{ asset('storage/images/icon_qas/' . $category->icon_url) }}" alt="" width="50px">
+                      <p>{{ $category->name }}</p>
                   </div>
               </div>
-              <div data-type="khach-san">
-                  <div>
-                      <i class="fa-solid fa-hotel"></i>
-                      <p>KHÁCH SẠN</p>
-                  </div>
-              </div>
-              <div data-type="ve-may-bay">
-                  <div>
-                      <i class="fa-solid fa-plane"></i>
-                      <p>VÉ MÁY BAY</p>
-                  </div>
-              </div>
-              <div data-type="ve-xe">
-                  <div>
-                      <i class="fa-solid fa-bus"></i>
-                      <p>VÉ XE</p>
-                  </div>
-              </div>
-              <div data-type="ve-tau">
-                  <div>
-                      <i class="fa-solid fa-ship"></i>
-                      <p>VÉ TÀU</p>
-                  </div>
-              </div>
+            @endforeach
           </div>
 
           <!-- Slider For -->
           <div class="slider-for">
-              <!-- Dưới đây vẫn là 5 slide như cũ, chỉ khác là ta sẽ
-                  'load động' nội dung FAQ trong mỗi slide bằng AJAX -->
-              <div>
-                  <div class="faq-container" id="faq-du-lich">
-                      <!-- Nội dung FAQ cho DU LỊCH sẽ được AJAX đổ vào -->
-                  </div>
-              </div>
-              <div>
-                  <div class="faq-container" id="faq-khach-san">
-                      <!-- Nội dung FAQ cho KHÁCH SẠN sẽ được AJAX đổ vào -->
-                  </div>
-              </div>
-              <div>
-                  <div class="faq-container" id="faq-ve-may-bay">
-                      <!-- Nội dung FAQ cho VÉ MÁY BAY sẽ được AJAX đổ vào -->
-                  </div>
-              </div>
-              <div>
-                  <div class="faq-container" id="faq-ve-xe">
-                      <!-- Nội dung FAQ cho VÉ XE sẽ được AJAX đổ vào -->
-                  </div>
-              </div>
-              <div>
-                  <div class="faq-container" id="faq-ve-tau">
-                      <!-- Nội dung FAQ cho VÉ TÀU sẽ được AJAX đổ vào -->
-                  </div>
-              </div>
+
           </div>
       </div>
     </div>
@@ -189,19 +186,9 @@
 @push('page-scripts')
     <script>
         $(document).ready(function() {
-            // Khởi tạo slick
-            $('.slider-for').slick({
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                arrows: false,
-                fade: true,
-                asNavFor: '.slider-nav'
-            });
-
             $('.slider-nav').slick({
                 slidesToShow: 4,
                 slidesToScroll: 1,
-                asNavFor: '.slider-for',
                 dots: true,
                 centerMode: false,
                 focusOnSelect: true,
@@ -224,53 +211,78 @@
             });
 
             // Bắt sự kiện click trên slider-nav
-            $('.slider-nav .slick-slide').on('click', function() {
+            $(document).on('click', '.slider-nav .slick-slide', function() {
                 // Lấy data-type (du-lich, khach-san, ...)
                 let faqType = $(this).data('type');
                 // Xác định ID container
-                let containerID = '#faq-' + faqType;
+                let containerQuestion = $(".slider-for");
 
                 // Gọi AJAX để lấy nội dung FAQ tương ứng
                 $.ajax({
                     url: '/ajax-get-faq',  // Route để xử lý yêu cầu lấy nội dung
                     type: 'GET',
                     data: {
-                        type: faqType
+                        category_id: faqType
                     },
                     success: function(response) {
                         // Server trả về HTML, ta đổ vào container
-                        $(containerID).html(response);
-                        
-                        // Sau khi đã đổ content xong, ta có thể kích hoạt script 
-                        // để xử lý toggle hiển thị ẩn/hiện cho câu hỏi
-                        initFaqToggle(containerID);
+                        let htmlData = "";
+                        if (response.length === 0) {
+                            htmlData = '<p>Không có câu hỏi nào.</p>';
+                        }
+                        response.map(function (val, index) {
+                            // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
+                            const stt = String(index + 1).padStart(2, '0'); 
+
+                            htmlData += `
+                                <div class="div-wrap-faq">
+                                    <p class="stt-faq">${stt}</p>
+                                    <p>
+                                        <a class="toggle-btn collapsed" 
+                                        data-bs-toggle="collapse" 
+                                        href="#collapse-${val.id}" 
+                                        role="button" 
+                                        aria-expanded="false" 
+                                        aria-controls="collapse-${val.id}">
+                                        
+                                        <!-- Hiển thị số thứ tự + tên câu hỏi với định dạng 01, 02, 03, ... -->
+                                         ${val.question}
+                                        <span class="icon-toggle float-end">+</span>
+                                        </a>
+                                        
+                                        <div class="collapse" id="collapse-${val.id}">
+                                            <div class="card card-body">
+                                                ${val.answer}
+                                            </div>
+                                        </div>
+                                    </p>
+                                </div>
+                            `;
+                        });
+                        containerQuestion.html(htmlData);
                     },
                     error: function() {
-                        $(containerID).html('<p>Không thể tải dữ liệu FAQ.</p>');
+                        containerQuestion.html('<p>Không thể tải dữ liệu FAQ.</p>');
                     }
                 });
             });
 
-            // Hàm init toggle cho FAQ
-            function initFaqToggle(containerSelector) {
-                // Trong container đó, tìm toàn bộ .faq-item
-                let faqItems = document.querySelectorAll(containerSelector + ' .faq-item');
-                faqItems.forEach(item => {
-                    let question = item.querySelector('.faq-question');
-                    let toggleBtn = item.querySelector('.toggle-button');
-                    let answer   = item.querySelector('.faq-answer');
+            $('.slider-nav .slick-slide:first').trigger('click');
+        });
 
-                    question.addEventListener('click', () => {
-                        if (answer.style.display === 'block') {
-                            answer.style.display = 'none';
-                            toggleBtn.textContent = '+';
-                        } else {
-                            answer.style.display = 'block';
-                            toggleBtn.textContent = '–';
-                        }
-                    });
-                });
-            }
+        // Lắng nghe sự kiện trên document cho tất cả .collapse
+        $(document).on('show.bs.collapse', '.collapse', function () {
+            // this chính là <div class="collapse" id="collapse-...">
+            // Từ đó ta tìm ra thẻ <a> bên trên (toggle-btn)
+            let $toggleBtn = $(`a[href="#${this.id}"]`);
+            $toggleBtn.removeClass('collapsed'); // Bootstrap sẽ tự remove, ta chỉ chắc chắn
+            $toggleBtn.find('.icon-toggle').text('-'); // Đổi dấu cộng thành trừ
+        });
+
+        $(document).on('hide.bs.collapse', '.collapse', function () {
+            let $toggleBtn = $(`a[href="#${this.id}"]`);
+            $toggleBtn.addClass('collapsed'); // Bootstrap sẽ tự add, ta chỉ chắc chắn
+            $toggleBtn.find('.icon-toggle').text('+'); // Đổi dấu trừ thành cộng
         });
     </script>
 @endpush
