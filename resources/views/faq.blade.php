@@ -216,8 +216,7 @@
             // kiểm tra xem có type trong URL không
             if (!urlType) {
                 // Find and click slide with matching type
-                // $(`.slider-nav .slick-slide[data-type="${urlType}"]`).trigger('click');
-                let defaultUrl = $('.slider-nav .slick-slide:first').data('type');
+                let defaultUrl = $('.slider-nav .slick-slide.slick-active').data('type');
                 let newUrl = window.location.pathname + '?type=' + defaultUrl;
                 window.history.pushState({ path: newUrl }, '', newUrl);
                 getDataFAQ();                
