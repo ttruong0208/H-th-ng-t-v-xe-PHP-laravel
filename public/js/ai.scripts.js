@@ -189,7 +189,7 @@ $(document).ready(function () {
       // Check if the file is already cached
       const cachedResponse = await cache.match(`/api/v1/ai/files/${fileId}/download`);
       if (cachedResponse) {
-        const cachedTime = parseInt(cachedResponse.headers.get("x-cached-time") || "0");
+        const cachedTime = new Date(cachedResponse.headers.get("Date")).getTime() || 0;
         const now = Date.now();
 
         if (now - cachedTime < CACHE_DURATION) {
@@ -307,10 +307,10 @@ $(document).ready(function () {
             if (data.messages && data.messages.length > 0) {
               // Update last message ID for next pagination
               lastMessageId = data.messages[data.messages.length - 1].id;
-              $(this).attr("data-message-id", data.messages[data.messages.length - 1].id);
-
+              $(this).attr("data-message-id", lastMessageId);
+              limitMessage = data.messages.length;
               // Add messages in reverse order
-              data.messages.reverse().forEach((message) => {
+              data.messages.forEach((message) => {
                 // Nếu có file đính kèm (attachments)
                 if (message.attachments.length > 0) {
                   if (message.role == "user") {
@@ -416,6 +416,8 @@ $(document).ready(function () {
               // Maintain scroll position
               const newHeight = $(this).prop("scrollHeight");
               $(this).scrollTop(newHeight - currentHeight);
+            } else {
+              limitMessage = 0
             }
           })
           .catch((error) => {
@@ -448,7 +450,10 @@ $(document).ready(function () {
         url: URL.createObjectURL(file),
       }));
 
-      addMessage(userMessage, "sent", files);
+      addMessage(userMessage, "sent");
+      if (files.length > 0) {
+        addMessage("", "sent", files);
+      }
 
       // Clear input and files
       $messageInput.val("");
@@ -656,9 +661,9 @@ $(document).ready(function () {
           $chatBody.html(""); // Xóa nội dung cũ
           console.log(data.messages);
           // Thêm nội dung, có hình ảnh
-          const firstMessage = data.messages[0];
+          const firstMessage = data.messages[data.messages.length - 1];
           $("#chatBody").attr("data-message-id", firstMessage.id);
-          data.messages.forEach((message) => {
+          data.messages.reverse().forEach((message) => {
             if (message.role == "user") {
               message.content.forEach(async (content) => {
                 if (content.type == "text") {

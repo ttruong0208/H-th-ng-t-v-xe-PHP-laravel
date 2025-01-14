@@ -279,11 +279,13 @@ class AIController extends Controller
         }
         // Lấy danh sách tin nhắn và chạy từ OpenAI
         $messages = $this->client->threads()->messages()->list($threadId, $filters);
-
+        // $messageAll = $this->client->threads()->messages()->list($threadId, [
+        //     'limit' => 100,
+        // ]);
         // Trả về danh sách tin nhắn và lần chạy
         return response()->json([
             'threadId' => $threadId,
-            'messages' => array_reverse($messages['data']),
+            'messages' => ($messages['data']),
         ]);
     }
 
