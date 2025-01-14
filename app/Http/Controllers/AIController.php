@@ -361,6 +361,16 @@ class AIController extends Controller
         return response()->json(['status' => 'error', 'message' => 'Failed to create thread'], 500);
     }
 
+    public function deleteThread(Request $request, $thread_id) {
+        $user = $request->user();
+        $response = $this->client->threads()->delete($thread_id);
+        if ($response) {
+            Threads::where('thread_id', $thread_id)->where('user_id', $user->id)->delete();
+            return response()->json(['status' => 'success', 'message' => 'Thread deleted successfully'], 200);
+        } else {
+            return response()->json(['status' => 'error', 'message' => 'Failed to delete thread'], 500);
+        }
+    }
 
     public function sendMessage(Request $request)
     {

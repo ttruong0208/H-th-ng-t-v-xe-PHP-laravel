@@ -178,54 +178,74 @@ $(document).ready(function () {
     }
   }
 
+  let activeDownloadControllers = []; // Array to track ongoing download AbortControllers
+
   async function handleFileDownload(fileId, targetElement) {
     try {
-      // Gửi yêu cầu tải file từ server
-      const response = await fetch(`/api/v1/ai/files/${fileId}/download`, { method: "GET" });
+      const cacheName = "filechat-cache"; // Define a cache name
+      const cache = await caches.open(cacheName); // Open or create cache
+
+      // Check if the file is already cached
+      const cachedResponse = await cache.match(`/api/v1/ai/files/${fileId}/download`);
+      if (cachedResponse) {
+        // If cached, use the cached response
+        const blob = await cachedResponse.blob();
+        const contentType = cachedResponse.headers.get("Content-Type");
+        if (contentType.startsWith("image/")) {
+          const imageUrl = URL.createObjectURL(blob);
+          $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
+        } else {
+          const fileName = cachedResponse.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
+          const url = URL.createObjectURL(blob);
+          $(targetElement).html(`
+                  <div>
+                    ${fileName}
+                    <a href="${url}" download="${fileName}" class="download-link"><i class="fa-solid fa-download"></i></a>
+                  </div>
+                `);
+        }
+        return; // Exit function after serving from cache
+      }
+
+      // If not cached, fetch from server
+      const downloadController = new AbortController();
+      activeDownloadControllers.push(downloadController); // Track the controller
+      const signal = downloadController.signal;
+
+      const response = await fetch(`/api/v1/ai/files/${fileId}/download`, {
+        method: "GET",
+        signal,
+      });
       if (!response.ok) {
         throw new Error("Failed to download file");
       }
 
-      // Xác định loại file từ response header
+      // Cache the response for future use
+      await cache.put(`/api/v1/ai/files/${fileId}/download`, response.clone());
+
+      // Handle the file response
+      const blob = await response.blob();
       const contentType = response.headers.get("Content-Type");
-      if (contentType === "application/json") {
-        // Xử lý JSON cho file với purpose "assistants"
-        const fileInfo = await response.json();
-        $(targetElement).html(`
-          <div>
-            <strong></strong> ${fileInfo.filename}<br>
-            <strong></strong> ${(fileInfo.size / 1024).toFixed(2)} KB<br>
-          </div>
-        `);
+      if (contentType.startsWith("image/")) {
+        const imageUrl = URL.createObjectURL(blob);
+        $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
       } else {
-        const contentDisposition = response.headers.get("Content-Disposition");
-        // Extract filename from Content-Disposition header
-        const fileName = contentDisposition ? contentDisposition.split(';')[1]?.split('=')[1] : `file_${fileId}`;
-        const blob = await response.blob();
-        if (contentType.startsWith("image/")) {
-          // Trường hợp là ảnh
-          const imageUrl = URL.createObjectURL(blob);
-
-          // Hiển thị hình ảnh trong phần tử mục tiêu
-          console.log(imageUrl);
-
-          $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
-        } else {
-          // Trường hợp là file khác
-          const url = URL.createObjectURL(blob);
-
-          // Tạo liên kết tải file
-          $(targetElement).html(`
-          <div>
-            ${fileName}
-            <a href="${url}" download="${fileName}" class="download-link"><i class="fa-solid fa-download"></i></a>
-          </div>
-        `);
-        }
+        const fileName = response.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
+        const url = URL.createObjectURL(blob);
+        $(targetElement).html(`
+              <div>
+                ${fileName}
+                <a href="${url}" download="${fileName}" class="download-link"><i class="fa-solid fa-download"></i></a>
+              </div>
+            `);
       }
     } catch (error) {
-      console.error("Error handling file:", error);
-      $(targetElement).html(`<p class="error">File bị lỗi!</p>`);
+      if (error.name === "AbortError") {
+        console.warn("Download request was aborted.");
+      } else {
+        console.error("Error handling file:", error);
+        $(targetElement).html(`<p class="error">File bị lỗi!</p>`);
+      }
     }
   }
 
@@ -250,40 +270,41 @@ $(document).ready(function () {
   let lastMessageId = null;
 
   $("#chatBody").on("scroll", function () {
-    lastMessageId = $(this).attr("data-message-id");
-    let threadId = $("#threadId").val();
-    if ($(this).scrollTop() === 0 && !isLoading) {
-      isLoading = true;
+    if ($(this).children().length > 1) {
+      lastMessageId = $(this).attr("data-message-id");
+      let threadId = $("#threadId").val();
+      if ($(this).scrollTop() === 0 && !isLoading) {
+        isLoading = true;
 
-      // Add loading indicator
-      const $loader = $('<div class="text-center mb-2 loading-messages">Đang tải...</div>');
-      $(this).prepend($loader);
+        // Add loading indicator
+        const $loader = $('<div class="text-center mb-2 loading-messages">Đang tải...</div>');
+        $(this).prepend($loader);
 
-      // Calculate current scroll height
-      const currentHeight = $(this).prop("scrollHeight");
+        // Calculate current scroll height
+        const currentHeight = $(this).prop("scrollHeight");
 
-      fetch(`/api/v1/ai/messages/${threadId}?after=${lastMessageId}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          $loader.remove();
+        fetch(`/api/v1/ai/messages/${threadId}?after=${lastMessageId}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            $loader.remove();
 
-          if (data.messages && data.messages.length > 0) {
-            // Update last message ID for next pagination
-            lastMessageId = data.messages[data.messages.length - 1].id;
-            $(this).attr("data-message-id", data.messages[data.messages.length - 1].id);
+            if (data.messages && data.messages.length > 0) {
+              // Update last message ID for next pagination
+              lastMessageId = data.messages[data.messages.length - 1].id;
+              $(this).attr("data-message-id", data.messages[data.messages.length - 1].id);
 
-            // Add messages in reverse order
-            data.messages.reverse().forEach((message) => {
-              // Nếu có file đính kèm (attachments)
-              if (message.attachments.length > 0) {
-                if (message.role == "user") {
-                  message.attachments.forEach(async (attachment) => {
-                    addMessage(
-                      `
+              // Add messages in reverse order
+              data.messages.reverse().forEach((message) => {
+                // Nếu có file đính kèm (attachments)
+                if (message.attachments.length > 0) {
+                  if (message.role == "user") {
+                    message.attachments.forEach(async (attachment) => {
+                      addMessage(
+                        `
                       <div class="d-flex w-100 h-100" id="file-sent-${attachment.file_id}">
                         <div class="dot-loader">
                           <span></span>
@@ -292,18 +313,18 @@ $(document).ready(function () {
                         </div>
                       </div>
                       `,
-                      "sent",
-                      [],
-                      message,
-                      "prepend"
-                    );
-                    // Thêm liên kết tải ảnh
-                    await handleFileDownload(attachment.file_id, "#file-sent-" + attachment.file_id);
-                  });
-                } else {
-                  message.attachments.forEach(async (attachment) => {
-                    addMessage(
-                      `
+                        "sent",
+                        [],
+                        message,
+                        "prepend"
+                      );
+                      // Thêm liên kết tải ảnh
+                      await handleFileDownload(attachment.file_id, "#file-sent-" + attachment.file_id);
+                    });
+                  } else {
+                    message.attachments.forEach(async (attachment) => {
+                      addMessage(
+                        `
                       <div class="d-flex w-100 h-100" id="file-ai-received-${attachment.file_id}">
                         <div class="dot-loader">
                           <span></span>
@@ -312,25 +333,25 @@ $(document).ready(function () {
                         </div>
                       </div>
                       `,
-                      "received",
-                      [],
-                      message,
-                      "prepend"
-                    );
-                    // Thêm liên kết tải ảnh
-                    await handleFileDownload(attachment.file_id, "#file-ai-received-" + attachment.file_id);
-                  });
+                        "received",
+                        [],
+                        message,
+                        "prepend"
+                      );
+                      // Thêm liên kết tải ảnh
+                      await handleFileDownload(attachment.file_id, "#file-ai-received-" + attachment.file_id);
+                    });
+                  }
                 }
-              }
 
-              if (message.role == "user") {
-                message.content.forEach(async (content) => {
-                  if (content.type == "text") {
-                    addMessage(formatGPTData(content.text.value), "sent", [], message, "prepend");
-                  } else if (content.type == "image_file") {
-                    // Thêm liên kết tải ảnh
-                    addMessage(
-                      `
+                if (message.role == "user") {
+                  message.content.forEach(async (content) => {
+                    if (content.type == "text") {
+                      addMessage(formatGPTData(content.text.value), "sent", [], message, "prepend");
+                    } else if (content.type == "image_file") {
+                      // Thêm liên kết tải ảnh
+                      addMessage(
+                        `
                       <div>
                         <div class="d-flex w-100 h-100" id="preview-${content.image_file.file_id}">
                           <div class="img-preview d-flex justify-content-center align-items-center">
@@ -342,22 +363,22 @@ $(document).ready(function () {
                         <a href="#" class="download-img" data-file-id="${content.image_file.file_id}"><i class="fa-solid fa-download"></i></a>
                       </div>
                       `,
-                      "sent",
-                      [],
-                      message,
-                      "prepend"
-                    );
-                    await handleFileDownload(content.image_file.file_id, "#preview-" + content.image_file.file_id);
-                  }
-                });
-              } else {
-                message.content.reverse().forEach(async (content) => {
-                  if (content.type == "text") {
-                    addMessage(formatGPTData(content.text.value), "received", [], message, "prepend");
-                  } else if (content.type == "image_file") {
-                    // Thêm liên kết tải ảnh
-                    addMessage(
-                      `
+                        "sent",
+                        [],
+                        message,
+                        "prepend"
+                      );
+                      await handleFileDownload(content.image_file.file_id, "#preview-" + content.image_file.file_id);
+                    }
+                  });
+                } else {
+                  message.content.reverse().forEach(async (content) => {
+                    if (content.type == "text") {
+                      addMessage(formatGPTData(content.text.value), "received", [], message, "prepend");
+                    } else if (content.type == "image_file") {
+                      // Thêm liên kết tải ảnh
+                      addMessage(
+                        `
                       <div>
                         <div class="d-flex w-100 h-100" id="preview-ai-received-${content.image_file.file_id}">
                           <div class="img-preview d-flex justify-content-center align-items-center">
@@ -369,29 +390,30 @@ $(document).ready(function () {
                         <a href="#" class="download-img" data-file-id="${content.image_file.file_id}">Tải về</a>
                       </div>
                       `,
-                      "received",
-                      [],
-                      message,
-                      "prepend"
-                    );
-                    await handleFileDownload(content.image_file.file_id, "#preview-ai-received-" + content.image_file.file_id);
-                  }
-                });
-              }
-            });
+                        "received",
+                        [],
+                        message,
+                        "prepend"
+                      );
+                      await handleFileDownload(content.image_file.file_id, "#preview-ai-received-" + content.image_file.file_id);
+                    }
+                  });
+                }
+              });
 
-            // Maintain scroll position
-            const newHeight = $(this).prop("scrollHeight");
-            $(this).scrollTop(newHeight - currentHeight);
-          }
-        })
-        .catch((error) => {
-          console.error("Error loading messages:", error);
-          $loader.remove();
-        })
-        .finally(() => {
-          isLoading = false;
-        });
+              // Maintain scroll position
+              const newHeight = $(this).prop("scrollHeight");
+              $(this).scrollTop(newHeight - currentHeight);
+            }
+          })
+          .catch((error) => {
+            console.error("Error loading messages:", error);
+            $loader.remove();
+          })
+          .finally(() => {
+            isLoading = false;
+          });
+      }
     }
   });
 
@@ -438,6 +460,29 @@ $(document).ready(function () {
       uploadedFileIds = [];
     }
   });
+
+  function deleteThread(threadId = $("#threadId").val()) {
+    let assistantId = $("#home-tab").attr("data-assistant-id");
+    $(".main-ai-overlay").show();
+    fetch(`${defaultURL}/api/v1/ai/thread/${threadId}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`, // Thêm token vào header
+      },
+    })
+      .then(async (response) => {
+        if (!response.body) throw new Error("Không nhận được dữ liệu từ server");
+        const data = await response.json();
+        if (data) {
+          $(".main-ai-overlay").hide();
+          getThreads(assistantId);
+        }
+      })
+      .catch((error) => {
+        console.error("Lỗi khi xoá thread:", error);
+      });
+  }
 
   function createThread(assistantId = $("#home-tab").attr("data-assistant-id")) {
     $(".main-ai-overlay").show();
@@ -505,21 +550,28 @@ $(document).ready(function () {
             const $a = $("<a>")
               .addClass(`dropdown-item item-thread ${thread.thread_id == data.thread_id ? "active" : ""}`)
               .attr("href", `#${thread.thread_id}`).html(`
-                  <div data-thread-id='${thread.thread_id}'>
-                    <strong> Đoạn chat mới ${index + 1}</strong>
-                    <div style="
-                        height: 30px;
-                        width: 90%;
-                        font-size: 0.85rem;
-                        white-space: nowrap; 
-                        overflow: hidden; 
-                        text-overflow: ellipsis;
-                    ">
-                        ${contentMess ?? "Chào bạn! Tôi có thể giúp gì cho bạn?"}
-                    </div>
-                  </div>
+                <div data-thread-id='${thread.thread_id}'>
+                <strong> Đoạn chat mới ${index + 1}</strong>
+                <div style="
+                  height: 30px;
+                  width: 90%;
+                  font-size: 0.85rem;
+                  white-space: nowrap; 
+                  overflow: hidden; 
+                  text-overflow: ellipsis;
+                ">
+                  ${contentMess ?? "Chào bạn! Tôi có thể giúp gì cho bạn?"}
+                </div>
+                </div>
               `);
-            $li.append($a);
+            const $deleteBtn = $("<button>")
+              .addClass("btn btn-outline-danger btn-sm btn-delete-thread")
+              .html(`<i class="fa-solid fa-xmark"></i>`)
+              .attr("title", "Xoá đoạn chat")
+              .click(function () {
+                deleteThread(thread.thread_id);
+              });
+            $li.append($a).append($deleteBtn);
             $threadsList.append($li);
             $(".main-ai-overlay").hide();
           });
@@ -528,17 +580,6 @@ $(document).ready(function () {
           $threadsList.empty();
           $threadsList.append("<li>Chưa có nội dung. Tạo mới ngay</li>");
         }
-        $(".item-thread")
-          .off("click")
-          .on("click", function (e) {
-            e.preventDefault();
-            $(".main-ai-overlay").show();
-            $(".item-thread").closest(".list-group-item").removeClass("active");
-            $(this).closest(".list-group-item").addClass("active");
-            let threadId = $(this).attr("href").replace("#", "");
-            $("#threadId").val(threadId);
-            getListMessage(threadId);
-          });
         $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-none").addClass("d-flex");
         return true;
       })
@@ -548,6 +589,25 @@ $(document).ready(function () {
         return false;
       });
   }
+  // Add event listener for thread selection
+  $(".main-ai").on("click", ".item-thread", function (e) {
+    e.preventDefault();
+
+    // Abort all ongoing download fetch requests
+    activeDownloadControllers.forEach((controller) => controller.abort());
+    activeDownloadControllers = []; // Reset the controllers array
+
+    $(".main-ai-overlay").show();
+    $(".item-thread").closest(".list-group-item").removeClass("active");
+    $(this).closest(".list-group-item").addClass("active");
+
+    // Get thread ID
+    let threadId = $(this).attr("href").replace("#", "");
+    $("#threadId").val(threadId);
+
+    // Fetch thread messages
+    getListMessage(threadId);
+  });
 
   function getListMessage(threadId = $("#threadId").val()) {
     if (!threadId) {
@@ -558,6 +618,13 @@ $(document).ready(function () {
     // show div chatbox
     $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-flex").addClass("d-none");
     $("#chat-wrap-content").find("#chatbox").removeClass("d-none");
+    $("#chat-wrap-content").find("#chatBody").attr("data-message-id", "");
+    $("#chat-wrap-content").find("#chatBody").html(`
+      <div class="d-flex h-100 w-100 justify-content-center align-items-center">
+        <div class="spinner-border text-danger" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>`);
     // $("#messageInput").attr("disabled", true);
 
     fetch(`${defaultURL}/api/v1/ai/messages/${threadId}`, {
@@ -572,8 +639,6 @@ $(document).ready(function () {
         const data = await response.json();
         $(".main-ai-overlay").hide();
         if (data.messages.length > 0) {
-          $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-flex").addClass("d-none");
-          $("#chat-wrap-content").find("#chatbox").removeClass("d-none");
           $("#messageInput").removeAttr("disabled");
           $chatBody.html(""); // Xóa nội dung cũ
           console.log(data.messages);
@@ -672,6 +737,10 @@ $(document).ready(function () {
               }
             }
           });
+        } else {
+          $("#messageInput").removeAttr("disabled");
+          $chatBody.html(""); // Xóa nội dung cũ
+          addMessage("Chào bạn! Tôi có thể giúp gì cho bạn?", "received");
         }
       })
       .catch((error) => {

@@ -4,8 +4,6 @@ use App\Http\Controllers\BookingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RouteController;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\AIController;
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -20,7 +18,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/create', [AIController::class, 'createThread'])->name('create');
             // Route::get('/history', [AIController::class, 'getHistory'])->name('history');
             Route::get('/new', [AIController::class, 'reNewThread'])->name('renew');
-            // Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
+            Route::delete('/{thread_id}', [AIController::class, 'deleteThread'])->name('delete');
         });
 
         Route::prefix('/messages')->name('messages.')->group(function () {
@@ -44,9 +42,8 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 });
 
-Route::get('/test', [AIController::class, 'test']);
+// Route::get('/test', [AIController::class, 'test']);
 Route::get('/v1/ai/files/{fileId}/download', [AIController::class, 'downloadFile']);
-
 
 // Bus view api
 Route::post('/utilities',  [RouteController::class, 'busUtilitiesSearch'])->name('route.utilities');
