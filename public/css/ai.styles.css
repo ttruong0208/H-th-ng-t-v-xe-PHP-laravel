@@ -91,15 +91,19 @@
   border-radius: 4px;
 }
 
-.main-ai .btn-delete-thread {
-  position: absolute;
-  top: 0;
-  right: 0;
+.main-ai .li-thread:hover .btn-delete-thread {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 25px;
-  height: 23px;  
+  height: 23px;
+}
+
+.main-ai .btn-delete-thread {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: none;
 }
 
 .file-message {

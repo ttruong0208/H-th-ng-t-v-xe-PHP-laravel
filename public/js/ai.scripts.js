@@ -214,6 +214,9 @@ $(document).ready(function () {
 
       const response = await fetch(`/api/v1/ai/files/${fileId}/download`, {
         method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
         signal,
       });
       if (!response.ok) {
@@ -546,7 +549,7 @@ $(document).ready(function () {
               contentMess = "Chào bạn! Tôi có thể giúp gì cho bạn?";
             }
 
-            const $li = $("<li class='list-group-item d-flex justify-content-between align-items-start'>");
+            const $li = $("<li class='list-group-item d-flex justify-content-between align-items-start li-thread'>");
             const $a = $("<a>")
               .addClass(`dropdown-item item-thread ${thread.thread_id == data.thread_id ? "active" : ""}`)
               .attr("href", `#${thread.thread_id}`).html(`

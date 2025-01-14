@@ -37,13 +37,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::prefix('/files')->name('files.')->group(function () {
             Route::post('/upload', [AIController::class, 'uploadFile'])->name('upload');
             Route::delete('/{file_id}', [AIController::class, 'deleteFile'])->name('delete');
-            // Route::get('/{fileId}/download', [AIController::class, 'downloadFile']);
+            Route::get('/{fileId}/download', [AIController::class, 'downloadFile']);
         });
     });
 });
-
 // Route::get('/test', [AIController::class, 'test']);
-Route::get('/v1/ai/files/{fileId}/download', [AIController::class, 'downloadFile']);
+
 
 // Bus view api
 Route::post('/utilities',  [RouteController::class, 'busUtilitiesSearch'])->name('route.utilities');
