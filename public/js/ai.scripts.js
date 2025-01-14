@@ -179,6 +179,7 @@ $(document).ready(function () {
   }
 
   let activeDownloadControllers = []; // Array to track ongoing download AbortControllers
+  const CACHE_DURATION = 8 * 60 * 60 * 1000;
 
   async function handleFileDownload(fileId, targetElement) {
     try {
@@ -188,23 +189,31 @@ $(document).ready(function () {
       // Check if the file is already cached
       const cachedResponse = await cache.match(`/api/v1/ai/files/${fileId}/download`);
       if (cachedResponse) {
-        // If cached, use the cached response
-        const blob = await cachedResponse.blob();
-        const contentType = cachedResponse.headers.get("Content-Type");
-        if (contentType.startsWith("image/")) {
-          const imageUrl = URL.createObjectURL(blob);
-          $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
-        } else {
-          const fileName = cachedResponse.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
-          const url = URL.createObjectURL(blob);
-          $(targetElement).html(`
+        const cachedTime = parseInt(cachedResponse.headers.get("x-cached-time") || "0");
+        const now = Date.now();
+
+        if (now - cachedTime < CACHE_DURATION) {
+          // If cached, use the cached response
+          const blob = await cachedResponse.blob();
+          const contentType = cachedResponse.headers.get("Content-Type");
+          if (contentType.startsWith("image/")) {
+            const imageUrl = URL.createObjectURL(blob);
+            $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
+          } else {
+            const fileName = cachedResponse.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
+            const url = URL.createObjectURL(blob);
+            $(targetElement).html(`
                   <div>
                     ${fileName}
                     <a href="${url}" download="${fileName}" class="download-link"><i class="fa-solid fa-download"></i></a>
                   </div>
                 `);
+          }
+          return; // Exit function after serving from cache
+        } else {
+          // Delete expired cache
+          await cache.delete(`/api/v1/ai/files/${fileId}/download`);
         }
-        return; // Exit function after serving from cache
       }
 
       // If not cached, fetch from server
@@ -271,9 +280,9 @@ $(document).ready(function () {
 
   let isLoading = false;
   let lastMessageId = null;
-
+  let limitMessage = 0;
   $("#chatBody").on("scroll", function () {
-    if ($(this).children().length > 1) {
+    if ($(this).children().length > 1 && limitMessage >= 10) {
       lastMessageId = $(this).attr("data-message-id");
       let threadId = $("#threadId").val();
       if ($(this).scrollTop() === 0 && !isLoading) {
@@ -430,7 +439,7 @@ $(document).ready(function () {
   $chatForm.on("submit", async function (e) {
     e.preventDefault();
     const userMessage = $messageInput.val().trim();
-    if(userMessage === "") return $messageInput.focus();
+    if (userMessage === "") return $messageInput.focus();
     if (userMessage || uploadedFileIds.length > 0) {
       // Add user message with attachments if any
       const files = Array.from(selectedFiles.values()).map((file) => ({
@@ -642,6 +651,7 @@ $(document).ready(function () {
         const data = await response.json();
         $(".main-ai-overlay").hide();
         if (data.messages.length > 0) {
+          limitMessage = data.messages.length;
           $("#messageInput").removeAttr("disabled");
           $chatBody.html(""); // Xóa nội dung cũ
           console.log(data.messages);
