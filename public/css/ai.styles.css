@@ -258,9 +258,17 @@
   color: #0003ca;
 }
 
+.main-ai .message-content img {
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: contain;
+  width: auto;
+  height: auto;
+}
+
 .img-preview {
   min-width: 200px;
-  height: 300px;
+  height: 200px;
 }
 
 .file-icon .fa-file-excel {

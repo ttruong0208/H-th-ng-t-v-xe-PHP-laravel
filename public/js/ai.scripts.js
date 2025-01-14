@@ -198,7 +198,7 @@ $(document).ready(function () {
           const contentType = cachedResponse.headers.get("Content-Type");
           if (contentType.startsWith("image/")) {
             const imageUrl = URL.createObjectURL(blob);
-            $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
+            $(targetElement).html(`<img src="${imageUrl}" alt="Image">`);
           } else {
             const fileName = cachedResponse.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
             const url = URL.createObjectURL(blob);
@@ -240,7 +240,7 @@ $(document).ready(function () {
       const contentType = response.headers.get("Content-Type");
       if (contentType.startsWith("image/")) {
         const imageUrl = URL.createObjectURL(blob);
-        $(targetElement).html(`<img src="${imageUrl}" alt="Image" style="max-width: 300px;">`);
+        $(targetElement).html(`<img src="${imageUrl}" alt="Image">`);
       } else {
         const fileName = response.headers.get("Content-Disposition")?.split(";")[1]?.split("=")[1] || `file_${fileId}`;
         const url = URL.createObjectURL(blob);
