@@ -123,7 +123,11 @@
         .div-wrap-faq a{
             color: #000;
             font-weight: 600;
-            font-size: 16px
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            line-height: 22px;
         }
         .card-body{
             border: 0px !important;
