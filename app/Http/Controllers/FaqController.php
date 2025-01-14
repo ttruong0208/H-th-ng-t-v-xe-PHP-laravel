@@ -16,7 +16,11 @@ class FaqController extends Controller
 
     public function showFaqDetail(Request $request)
     {
-        $data = Qas::where(['category_id' => $request->category_id, 'status' => config('apps.common.status_qas.published')])->get();
-        return response()->json($data);
+        // convert slug to string
+        $slug = str_replace('-', ' ', $request->slug);
+        $category = QasCategory::where(['name' => $slug, 'status' => config('apps.common.status_qas.published')])->first();
+        // lấy qas từ category bằng một nhiều relationship
+        $qas = $category->qas()->where('status', config('apps.common.status_qas.published'))->get();
+        return response()->json($qas);
     }
 }
