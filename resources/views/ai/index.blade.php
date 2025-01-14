@@ -26,7 +26,7 @@
                 <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Cài đặt</button>
             </li>
             <div class="tag-status-version">
-                <span class="badge text-bg-success">Thử nghiệm</span>
+                <span class="badge {{ $credit->status == 0 ? 'text-bg-warning' : 'text-bg-danger' }} " id="version-">{{ $credit->status == 0 ? 'Trial' : 'Plus' }}</span>
             </div>
         </ul>
         <div class="tab-content w-100 p-0 m-0" id="ai-content">
@@ -41,7 +41,7 @@
                                 </div>
                             </div>
                             <div class="card-body p-0">
-                                <ol class="list-group m-0 list-group-numbered p-1" id="threadsList">
+                                <ol class="list-group m-0 p-1" id="threadsList">
                                     <!-- Load list threads here -->
                                     <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
                                         <div class="spinner-border" role="status">
@@ -67,8 +67,8 @@
                                         <h5 class="mb-0 name-assistant">Financy AI</h5>
                                     </div>
                                     <!-- <div class="tool-wrap d-flex gap-1">
-                                              
-                                            </div> -->
+                                                      
+                                                    </div> -->
                                 </div>
                             </div>
                             <div class="card-body chat-body" id="chatBody">

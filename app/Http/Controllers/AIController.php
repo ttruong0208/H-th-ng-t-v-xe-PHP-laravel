@@ -111,10 +111,10 @@ class AIController extends Controller
 
             if ($accessToken) {
                 $user = $accessToken->tokenable;
-
                 return view('ai.index', [
                     'token' => $token,
                     'user' => $user,
+                    'credit' => $user->credit()->first() ?? [],
                 ]);
             }
         }
@@ -255,7 +255,8 @@ class AIController extends Controller
     public function getListMessage(Request $request, $threadId = null)
     {
         $user = $request->user();
-
+        $before = $request->input('before');
+        $after = $request->input('after');
         // Kiểm tra threadId trước
         if (!$threadId) {
             // Nếu không có trong session, kiểm tra trong cơ sở dữ liệu
@@ -266,10 +267,18 @@ class AIController extends Controller
         if (!$threadId) {
             return response()->json(['status' => 'error', 'message' => 'Thread ID not found'], 404);
         }
-        // Lấy danh sách tin nhắn và chạy từ OpenAI
-        $messages = $this->client->threads()->messages()->list($threadId, [
+
+        $filters = [
             'limit' => 10,
-        ]);
+        ];
+        if ($before) {
+            $filters['before'] = $before;
+        }
+        if ($after) {
+            $filters['after'] = $after;
+        }
+        // Lấy danh sách tin nhắn và chạy từ OpenAI
+        $messages = $this->client->threads()->messages()->list($threadId, $filters);
 
         // Trả về danh sách tin nhắn và lần chạy
         return response()->json([

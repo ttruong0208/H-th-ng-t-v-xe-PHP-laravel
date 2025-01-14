@@ -1,4 +1,3 @@
-// const defaultURL = "https://sbaygroup.com"; //http://localhost:8000
 const defaultURL = `${window.location.origin ?? "http://localhost:8000"}`;
 
 $(document).ready(function () {
@@ -37,7 +36,7 @@ $(document).ready(function () {
               <div class="file-icon">
                   ${file.type.startsWith("image/") ? `<img src="${URL.createObjectURL(file)}" alt="${file.name}">` : `<i class="fa-solid ${fileIcons[file.type] || "fa-file"}"></i>`}
               </div>
-              <div class="d-flex flex-column ms-1 me-1">
+              <div class="d-flex flex-column ms-1 me-1 file-preview-content">
                 <div class="file-name">${file.name}</div>
                  <div class="file-status">
                   <div class="progress upload-progress" role="progressbar" aria-label="Basic example" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
@@ -194,14 +193,15 @@ $(document).ready(function () {
         const fileInfo = await response.json();
         $(targetElement).html(`
           <div>
-            <strong>Tên file:</strong> ${fileInfo.filename}<br>
-            <strong>Kích thước:</strong> ${(fileInfo.size / 1024).toFixed(2)} KB<br>
+            <strong></strong> ${fileInfo.filename}<br>
+            <strong></strong> ${(fileInfo.size / 1024).toFixed(2)} KB<br>
           </div>
         `);
       } else {
+        const contentDisposition = response.headers.get("Content-Disposition");
+        // Extract filename from Content-Disposition header
+        const fileName = contentDisposition ? contentDisposition.split(';')[1]?.split('=')[1] : `file_${fileId}`;
         const blob = await response.blob();
-        const fileName = `file_${fileId}`; // Tên file tạm thời
-
         if (contentType.startsWith("image/")) {
           // Trường hợp là ảnh
           const imageUrl = URL.createObjectURL(blob);
@@ -217,15 +217,15 @@ $(document).ready(function () {
           // Tạo liên kết tải file
           $(targetElement).html(`
           <div>
-            Tên file: ${fileName}
-            <a href="${url}" download="${fileName}" class="download-link">Tải xuống</a>
+            ${fileName}
+            <a href="${url}" download="${fileName}" class="download-link"><i class="fa-solid fa-download"></i></a>
           </div>
         `);
         }
       }
     } catch (error) {
       console.error("Error handling file:", error);
-      $(targetElement).html(`<p class="error">Có lỗi xảy ra khi tải file!</p>`);
+      $(targetElement).html(`<p class="error">File bị lỗi!</p>`);
     }
   }
 
@@ -246,10 +246,154 @@ $(document).ready(function () {
     $(`#${activeTab}-pane`).addClass("active show");
   }
 
-  // $("#home-tab").on("shown.bs.tab", function (e) {
-  //   const assistantId = localStorage.getItem("assistantId");
-  //   getThreads(assistantId ?? "");
-  // });
+  let isLoading = false;
+  let lastMessageId = null;
+
+  $("#chatBody").on("scroll", function () {
+    lastMessageId = $(this).attr("data-message-id");
+    let threadId = $("#threadId").val();
+    if ($(this).scrollTop() === 0 && !isLoading) {
+      isLoading = true;
+
+      // Add loading indicator
+      const $loader = $('<div class="text-center mb-2 loading-messages">Đang tải...</div>');
+      $(this).prepend($loader);
+
+      // Calculate current scroll height
+      const currentHeight = $(this).prop("scrollHeight");
+
+      fetch(`/api/v1/ai/messages/${threadId}?after=${lastMessageId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          $loader.remove();
+
+          if (data.messages && data.messages.length > 0) {
+            // Update last message ID for next pagination
+            lastMessageId = data.messages[data.messages.length - 1].id;
+            $(this).attr("data-message-id", data.messages[data.messages.length - 1].id);
+
+            // Add messages in reverse order
+            data.messages.reverse().forEach((message) => {
+              // Nếu có file đính kèm (attachments)
+              if (message.attachments.length > 0) {
+                if (message.role == "user") {
+                  message.attachments.forEach(async (attachment) => {
+                    addMessage(
+                      `
+                      <div class="d-flex w-100 h-100" id="file-sent-${attachment.file_id}">
+                        <div class="dot-loader">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                      `,
+                      "sent",
+                      [],
+                      message,
+                      "prepend"
+                    );
+                    // Thêm liên kết tải ảnh
+                    await handleFileDownload(attachment.file_id, "#file-sent-" + attachment.file_id);
+                  });
+                } else {
+                  message.attachments.forEach(async (attachment) => {
+                    addMessage(
+                      `
+                      <div class="d-flex w-100 h-100" id="file-ai-received-${attachment.file_id}">
+                        <div class="dot-loader">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                      </div>
+                      `,
+                      "received",
+                      [],
+                      message,
+                      "prepend"
+                    );
+                    // Thêm liên kết tải ảnh
+                    await handleFileDownload(attachment.file_id, "#file-ai-received-" + attachment.file_id);
+                  });
+                }
+              }
+
+              if (message.role == "user") {
+                message.content.forEach(async (content) => {
+                  if (content.type == "text") {
+                    addMessage(formatGPTData(content.text.value), "sent", [], message, "prepend");
+                  } else if (content.type == "image_file") {
+                    // Thêm liên kết tải ảnh
+                    addMessage(
+                      `
+                      <div>
+                        <div class="d-flex w-100 h-100" id="preview-${content.image_file.file_id}">
+                          <div class="img-preview d-flex justify-content-center align-items-center">
+                              <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                          </div>
+                        </div>
+                        <a href="#" class="download-img" data-file-id="${content.image_file.file_id}"><i class="fa-solid fa-download"></i></a>
+                      </div>
+                      `,
+                      "sent",
+                      [],
+                      message,
+                      "prepend"
+                    );
+                    await handleFileDownload(content.image_file.file_id, "#preview-" + content.image_file.file_id);
+                  }
+                });
+              } else {
+                message.content.reverse().forEach(async (content) => {
+                  if (content.type == "text") {
+                    addMessage(formatGPTData(content.text.value), "received", [], message, "prepend");
+                  } else if (content.type == "image_file") {
+                    // Thêm liên kết tải ảnh
+                    addMessage(
+                      `
+                      <div>
+                        <div class="d-flex w-100 h-100" id="preview-ai-received-${content.image_file.file_id}">
+                          <div class="img-preview d-flex justify-content-center align-items-center">
+                              <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                              </div>
+                          </div>
+                        </div>
+                        <a href="#" class="download-img" data-file-id="${content.image_file.file_id}">Tải về</a>
+                      </div>
+                      `,
+                      "received",
+                      [],
+                      message,
+                      "prepend"
+                    );
+                    await handleFileDownload(content.image_file.file_id, "#preview-ai-received-" + content.image_file.file_id);
+                  }
+                });
+              }
+            });
+
+            // Maintain scroll position
+            const newHeight = $(this).prop("scrollHeight");
+            $(this).scrollTop(newHeight - currentHeight);
+          }
+        })
+        .catch((error) => {
+          console.error("Error loading messages:", error);
+          $loader.remove();
+        })
+        .finally(() => {
+          isLoading = false;
+        });
+    }
+  });
 
   btnNewMessage.addEventListener("click", (e) => {
     e.preventDefault();
@@ -434,11 +578,13 @@ $(document).ready(function () {
           $chatBody.html(""); // Xóa nội dung cũ
           console.log(data.messages);
           // Thêm nội dung, có hình ảnh
+          const firstMessage = data.messages[0];
+          $("#chatBody").attr("data-message-id", firstMessage.id);
           data.messages.forEach((message) => {
             if (message.role == "user") {
               message.content.forEach(async (content) => {
                 if (content.type == "text") {
-                  addMessage(formatGPTData(content.text.value), "sent");
+                  addMessage(formatGPTData(content.text.value), "sent", [], message);
                 } else if (content.type == "image_file") {
                   // Thêm liên kết tải ảnh
                   addMessage(
@@ -462,7 +608,7 @@ $(document).ready(function () {
             } else {
               message.content.forEach(async (content) => {
                 if (content.type == "text") {
-                  addMessage(formatGPTData(content.text.value), "received");
+                  addMessage(formatGPTData(content.text.value), "received", [], message);
                 } else if (content.type == "image_file") {
                   // Thêm liên kết tải ảnh
                   addMessage(
@@ -536,7 +682,7 @@ $(document).ready(function () {
 
   getListMessage();
   // Hàm thêm tin nhắn vào khung chat
-  function addMessage(message, type, attachments = []) {
+  function addMessage(message, type, attachments = [], data = [], render = "append") {
     const renderAttachments = (files) => {
       return files
         .map((file) => {
@@ -558,7 +704,7 @@ $(document).ready(function () {
     };
 
     const $messageDiv = $(`
-        <div class="message-${type} mb-3 ${type === "sent" ? "text-end" : ""}">
+        <div class="message-${type} mb-3 ${type === "sent" ? "text-end" : ""}" data-id="${data?.id}">
             <div class="alert alert-${type === "sent" ? "primary" : "secondary"} d-inline-block mb-1">
                 <div class="message-content">${message}</div>
                 ${
@@ -574,8 +720,12 @@ $(document).ready(function () {
         </div>
     `);
 
-    $chatBody.append($messageDiv);
-    $chatBody.scrollTop($chatBody.prop("scrollHeight"));
+    if (render === "append") {
+      $chatBody.append($messageDiv);
+      $chatBody.scrollTop($chatBody.prop("scrollHeight"));
+    } else {
+      $chatBody.prepend($messageDiv);
+    }
     MathJax.typeset();
     return $messageDiv.find(".message-content");
   }
@@ -681,7 +831,7 @@ $(document).ready(function () {
         if (data.messages) {
           data.messages.content.forEach(async (val) => {
             if (val.type == "text") {
-              addMessage(formatGPTData(val.text.value), "received");
+              addMessage(formatGPTData(val.text.value), "received", [], data.messages);
             } else if (val.type == "image_file") {
               addMessage(
                 `

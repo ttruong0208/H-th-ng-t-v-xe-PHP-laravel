@@ -172,7 +172,8 @@
   left: 0;
   right: 0;
   background: white;
-  border-radius: 8px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
   padding: 10px;
   display: flex;
@@ -183,12 +184,33 @@
   max-height: 94px;
   padding-right: 8px;
   overflow-x: auto;
-  margin-bottom: 8px;
+
+  /* Custom scrollbar styles */
+  scrollbar-width: thin;
+  scrollbar-color: #d1d1d1 transparent;
+}
+
+.file-preview-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.file-preview-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.file-preview-container::-webkit-scrollbar-thumb {
+  background-color: #d1d1d1;
+  border-radius: 20px;
+}
+
+.file-preview-container::-webkit-scrollbar-thumb:hover {
+  background-color: #a8a8a8;
 }
 
 .file-preview-item {
   position: relative;
-  min-width: 250px;
+  width: 250px;
   height: 54px;
   display: flex;
   flex-direction: row;
@@ -196,6 +218,10 @@
   border-radius: 4px;
   padding: 5px;
   background: #fff;
+}
+
+.file-preview-content {
+  width: 250px;
 }
 
 .file-preview-item .file-icon {
@@ -281,4 +307,24 @@
   height: 10px;
   display: flex;
   align-items: center;
+}
+
+.loading-messages {
+  padding: 10px;
+  color: #666;
+  font-style: italic;
+}
+
+.download-link,
+.download-img {
+  cursor: pointer;
+  color: #333;
+}
+
+.main-ai .nav-tabs .nav-link.active {
+  font-weight: 600 !important;
+  border-radius: 16px;
+  border: none !important;
+  background-color: #ff6c02 !important;
+  color: white !important;
 }
