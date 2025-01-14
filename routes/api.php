@@ -4,8 +4,6 @@ use App\Http\Controllers\BookingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RouteController;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\AIController;
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -20,7 +18,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/create', [AIController::class, 'createThread'])->name('create');
             // Route::get('/history', [AIController::class, 'getHistory'])->name('history');
             Route::get('/new', [AIController::class, 'reNewThread'])->name('renew');
-            // Route::delete('/{thread_id}', [AIController::class, 'getHistory'])->name('delete');
+            Route::delete('/{thread_id}', [AIController::class, 'deleteThread'])->name('delete');
         });
 
         Route::prefix('/messages')->name('messages.')->group(function () {
@@ -35,8 +33,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put('/{assistant_id}', [AIController::class, 'modifyAssistant'])->name('modify');
             Route::delete('/{assistant_id}', [AIController::class, 'deleteAssistant'])->name('delete');
         });
+
+        Route::prefix('/files')->name('files.')->group(function () {
+            Route::post('/upload', [AIController::class, 'uploadFile'])->name('upload');
+            Route::delete('/{file_id}', [AIController::class, 'deleteFile'])->name('delete');
+            Route::get('/{fileId}/download', [AIController::class, 'downloadFile']);
+        });
     });
 });
+// Route::get('/test', [AIController::class, 'test']);
 
 
 // Bus view api

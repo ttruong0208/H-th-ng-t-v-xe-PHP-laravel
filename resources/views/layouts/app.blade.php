@@ -354,6 +354,7 @@
                 $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
             }
         });
+        
         $(document).ready(function() {
             var api = $(".sss").peShiner({
                 api: true,
