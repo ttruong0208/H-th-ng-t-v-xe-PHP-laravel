@@ -9,6 +9,7 @@ class QasCategory extends Model
     protected $table = 'qas_category';
 
     protected $fillable = [
+        'id',
         'name',
         'icon_url',
         'status',
@@ -16,6 +17,6 @@ class QasCategory extends Model
     
     public function qas()
     {
-        return $this->hasMany(Qas::class);
+        return $this->hasMany(Qas::class, 'category_id');
     }
 }

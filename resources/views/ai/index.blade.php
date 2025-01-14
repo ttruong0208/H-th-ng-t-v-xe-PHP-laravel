@@ -26,7 +26,7 @@
                 <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane" type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">Cài đặt</button>
             </li>
             <div class="tag-status-version">
-                <span class="badge text-bg-success">Thử nghiệm</span>
+                <span class="badge {{ $credit->status == 0 ? 'text-bg-warning' : 'text-bg-danger' }} " id="version-">{{ $credit->status == 0 ? 'Trial' : 'Plus' }}</span>
             </div>
         </ul>
         <div class="tab-content w-100 p-0 m-0" id="ai-content">
@@ -41,7 +41,7 @@
                                 </div>
                             </div>
                             <div class="card-body p-0">
-                                <ol class="list-group m-0 list-group-numbered p-1" id="threadsList">
+                                <ol class="list-group m-0 p-1" id="threadsList">
                                     <!-- Load list threads here -->
                                     <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
                                         <div class="spinner-border" role="status">
@@ -67,8 +67,8 @@
                                         <h5 class="mb-0 name-assistant">Financy AI</h5>
                                     </div>
                                     <!-- <div class="tool-wrap d-flex gap-1">
-                                  
-                                </div> -->
+                                                      
+                                                    </div> -->
                                 </div>
                             </div>
                             <div class="card-body chat-body" id="chatBody">
@@ -80,21 +80,19 @@
                             </div>
                             <div class="card-footer bg-white chat-input">
                                 <form id="chatForm" class="d-flex flex-column">
-                                    <div id="filePreview" class="mb-2"></div>
-                                    <!-- Nơi hiển thị tên file -->
+                                    <div class="file-preview-container d-none"></div>
+                                    <div class="progress d-none mb-2">
+                                        <div class="progress-bar" role="progressbar"></div>
+                                    </div>
                                     <input type="hidden" id="threadId" value="" />
                                     <div class="input-group">
-                                        <input type="text" class="form-control" id="messageInput" placeholder="Nhập câu hỏi..." aria-label="Nhập câu hỏi" />
+                                        <input type="text" class="form-control" id="messageInput" placeholder="Nhập câu hỏi..." />
                                         <label class="btn btn-outline-secondary" for="fileInput">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-paperclip" viewBox="0 0 16 16">
-                                                <path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0V3z" />
-                                            </svg>
+                                            <i class="fa-solid fa-paperclip"></i>
                                         </label>
-                                        <input type="file" disabled id="fileInput" class="d-none" accept="image/*,.pdf,.doc,.docx" />
-                                        <button type="submit" class="btn btn-primary d-flex align-items-center">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-send" viewBox="0 0 16 16">
-                                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z" />
-                                            </svg>
+                                        <input type="file" id="fileInput" name="file" class="d-none" accept=".c,.cpp,.cs,.css,.doc,.docx,.go,.html,.java,.js,.json,.md,.pdf,.php,.pptx,.py,.rb,.sh,.tex,.ts,.txt,.jpg,.jpeg,.png,.gif,.bmp,.svg,.webp" multiple>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa-solid fa-paper-plane"></i>
                                         </button>
                                     </div>
                                 </form>
@@ -134,7 +132,7 @@
                         <div class="modal-content">
                             <div class="modal-body">
                                 <div class="mb-3">
-                                    <label for="ai-name" class="form-label">Tên AI&</label>
+                                    <label for="ai-name" class="form-label">Tên AI*</label>
                                     <input type="text" class="form-control" id="new-ai-name" placeholder="Nhập tên AI" required />
                                 </div>
                                 <div class="mb-3">
@@ -164,7 +162,7 @@
 
 @push('page-scripts')
     <script>
-        const token = @json($token ?? "");
+        const token = @json($token ?? '');
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>

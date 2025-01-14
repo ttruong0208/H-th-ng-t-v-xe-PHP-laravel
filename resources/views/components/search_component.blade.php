@@ -21,7 +21,7 @@
         </div>
     </div>
     @if(Route::currentRouteName() != 'home')
-        <div class="tab-pane fade {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel"
+        <div class="tab-pane fade p-3 {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel"
             aria-labelledby="pills-bus-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
                 <div class="left-ant-row-flex">
@@ -106,7 +106,7 @@
                 </div>
             </div>
         </div>
-        <div class="tab-pane fade {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel"
+        <div class="tab-pane fade p-3 {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel"
             aria-labelledby="pills-train-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
                 <div class="left-ant-row-flex">
