@@ -95,6 +95,12 @@
                             </a>
                         </li>
                         <li class="mb-2">
+                            <a class="dropdown-item" target="_blank" href="{{ route('faq') }}">
+                                <i class="fa-solid fa-circle-question"></i>
+                                <span class="ms-2 fw-medium" style="font-size: 14px;">Hỏi đáp</span>
+                            </a>
+                        </li>
+                        <li class="mb-2">
                             <a class="dropdown-item" onclick="logout()">
                                 <i class="fa-solid fa-right-from-bracket"></i>
                                 <span class="ms-2 fw-medium" style="font-size: 14px;">Đăng xuất</span>

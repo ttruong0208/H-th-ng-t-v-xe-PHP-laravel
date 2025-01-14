@@ -21,6 +21,6 @@ class Qas extends Model
 
     public function category()
     {
-        return $this->belongsTo(QasCategory::class);
+        return $this->belongsTo(QasCategory::class, 'category_id');
     }
 }

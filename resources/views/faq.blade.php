@@ -166,7 +166,7 @@
           <!-- Slider Nav -->
           <div class="slider-nav">
             @forEach($categories as $category)
-              <div data-type="{{ $category->id }}">
+              <div data-c="{{ slugify($category->name) }}">
                   <div>
                       <img src="{{ asset('storage/images/icon_qas/' . $category->icon_url) }}" alt="" width="50px">
                       <p>{{ $category->name }}</p>
@@ -211,13 +211,13 @@
             });
 
             // Get type from URL on first load
-            let urlType = new URLSearchParams(window.location.search).get('type');
+            let urlType = new URLSearchParams(window.location.search).get('c');
             
             // kiểm tra xem có type trong URL không
             if (!urlType) {
                 // Find and click slide with matching type
-                let defaultUrl = $('.slider-nav .slick-slide.slick-active').data('type');
-                let newUrl = window.location.pathname + '?type=' + defaultUrl;
+                let defaultUrl = $('.slider-nav .slick-slide.slick-active').data('c');
+                let newUrl = window.location.pathname + '?c=' + defaultUrl;
                 window.history.pushState({ path: newUrl }, '', newUrl);
                 getDataFAQ();                
             } else {
@@ -229,9 +229,9 @@
             // Bắt sự kiện click trên slider-nav
             $(document).on('click', '.slider-nav .slick-slide', function() {
                 // Lấy type từ data-type của slide
-                let faqType = $(this).data('type');
+                let faqType = $(this).data('c');
                 // Thêm type vào URL
-                let newUrl = window.location.pathname + '?type=' + faqType;
+                let newUrl = window.location.pathname + '?c=' + faqType;
                 // Thay đổi URL trên trình duyệt
                 window.history.pushState({ path: newUrl }, '', newUrl);
                 // Gọi hàm để lấy dữ liệu FAQ
@@ -242,8 +242,8 @@
 
         // Hàm lấy dữ liệu FAQ từ server
         function getDataFAQ () {
-            // Lấy type từ URL
-            let faqType = new URLSearchParams(window.location.search).get('type');
+            // Lấy cat từ URL
+            let slug = new URLSearchParams(window.location.search).get('c');
             // Xác định ID container
             let containerQuestion = $(".slider-for");
 
@@ -252,7 +252,7 @@
                 url: '/ajax-get-faq',  // Route để xử lý yêu cầu lấy nội dung
                 type: 'GET',
                 data: {
-                    category_id: faqType
+                    slug: slug
                 },
                 success: function(response) {
                     // Server trả về HTML, ta đổ vào container
@@ -273,7 +273,9 @@
                                     href="#collapse-${val.id}" 
                                     role="button" 
                                     aria-expanded="false" 
-                                    aria-controls="collapse-${val.id}">
+                                    aria-controls="collapse-${val.id}"
+                                    data-slug="${ convertToSlug(val.question) }"
+                                    >
                                     
                                     <!-- Hiển thị số thứ tự + tên câu hỏi với định dạng 01, 02, 03, ... -->
                                     ${val.question}
@@ -294,7 +296,93 @@
                 error: function() {
                     containerQuestion.html('<p>Không thể tải dữ liệu FAQ.</p>');
                 }
+            })
+            .done(function() {
+                // Khi AJAX hoàn tất, chuyển đến câu hỏi được chọn
+                const url = new URL(window.location.href);
+                const paramA = url.searchParams.get('a'); // Lấy giá trị của tham số 'a'
+
+                if (paramA) {
+                    // Tìm tất cả các thẻ <a> có data-slug trùng với giá trị 'a'
+                    const $matchingLink = $(`a[data-slug="${paramA}"]`);
+
+                    // Nếu tìm thấy, thêm class 'show' và x
+                    if ($matchingLink.length) {
+                        const targetId = $matchingLink.attr('href'); // Lấy href để tìm <div class="collapse">
+                        $matchingLink.removeClass('collapsed'); // Xóa class 'collapsed' nếu có
+                        $(targetId).addClass('show'); // Mở collapse
+                        // Đổi dấu + thành -
+                        $matchingLink.find('.icon-toggle').text('-');
+                        
+                        // Cuộn tới câu hỏi được chọn
+                        $('html, body').animate({
+                            scrollTop: $matchingLink.offset().top - 100
+                        }, 500);
+                    }
+                }
             });
+        }
+
+        // Hàm chuyển chuỗi thành slug
+        function convertToSlug(string) {
+            // Bảng thay thế ký tự có dấu tiếng Việt
+            const map = {
+                'à': 'a', 'á': 'a', 'ạ': 'a', 'ả': 'a', 'ã': 'a',
+                'â': 'a', 'ầ': 'a', 'ấ': 'a', 'ậ': 'a', 'ẩ': 'a', 'ẫ': 'a',
+                'ă': 'a', 'ằ': 'a', 'ắ': 'a', 'ặ': 'a', 'ẳ': 'a', 'ẵ': 'a',
+                'è': 'e', 'é': 'e', 'ẹ': 'e', 'ẻ': 'e', 'ẽ': 'e',
+                'ê': 'e', 'ề': 'e', 'ế': 'e', 'ệ': 'e', 'ể': 'e', 'ễ': 'e',
+                'ì': 'i', 'í': 'i', 'ị': 'i', 'ỉ': 'i', 'ĩ': 'i',
+                'ò': 'o', 'ó': 'o', 'ọ': 'o', 'ỏ': 'o', 'õ': 'o',
+                'ô': 'o', 'ồ': 'o', 'ố': 'o', 'ộ': 'o', 'ổ': 'o', 'ỗ': 'o',
+                'ơ': 'o', 'ờ': 'o', 'ớ': 'o', 'ợ': 'o', 'ở': 'o', 'ỡ': 'o',
+                'ù': 'u', 'ú': 'u', 'ụ': 'u', 'ủ': 'u', 'ũ': 'u',
+                'ư': 'u', 'ừ': 'u', 'ứ': 'u', 'ự': 'u', 'ử': 'u', 'ữ': 'u',
+                'ỳ': 'y', 'ý': 'y', 'ỵ': 'y', 'ỷ': 'y', 'ỹ': 'y',
+                'đ': 'd',
+                'À': 'A', 'Á': 'A', 'Ạ': 'A', 'Ả': 'A', 'Ã': 'A',
+                'Â': 'A', 'Ầ': 'A', 'Ấ': 'A', 'Ậ': 'A', 'Ẩ': 'A', 'Ẫ': 'A',
+                'Ă': 'A', 'Ằ': 'A', 'Ắ': 'A', 'Ặ': 'A', 'Ẳ': 'A', 'Ẵ': 'A',
+                'È': 'E', 'É': 'E', 'Ẹ': 'E', 'Ẻ': 'E', 'Ẽ': 'E',
+                'Ê': 'E', 'Ề': 'E', 'Ế': 'E', 'Ệ': 'E', 'Ể': 'E', 'Ễ': 'E',
+                'Ì': 'I', 'Í': 'I', 'Ị': 'I', 'Ỉ': 'I', 'Ĩ': 'I',
+                'Ò': 'O', 'Ó': 'O', 'Ọ': 'O', 'Ỏ': 'O', 'Õ': 'O',
+                'Ô': 'O', 'Ồ': 'O', 'Ố': 'O', 'Ộ': 'O', 'Ổ': 'O', 'Ỗ': 'O',
+                'Ơ': 'O', 'Ờ': 'O', 'Ớ': 'O', 'Ợ': 'O', 'Ở': 'O', 'Ỡ': 'O',
+                'Ù': 'U', 'Ú': 'U', 'Ụ': 'U', 'Ủ': 'U', 'Ũ': 'U',
+                'Ư': 'U', 'Ừ': 'U', 'Ứ': 'U', 'Ự': 'U', 'Ử': 'U', 'Ữ': 'U',
+                'Ỳ': 'Y', 'Ý': 'Y', 'Ỵ': 'Y', 'Ỷ': 'Y', 'Ỹ': 'Y',
+                'Đ': 'D'
+            };
+
+            // Thay thế ký tự có dấu thành không dấu
+            slug = string.replace(/[^\u0000-\u007E]/g, function (char) {
+                return map[char] || char;
+            });
+
+            // Chuyển sang chữ thường
+            slug = slug.toLowerCase();
+
+            // Thay thế các ký tự đặc biệt và khoảng trắng
+            slug = slug.replace(/[^a-z0-9\s-]/g, ''); // Chỉ giữ chữ, số, khoảng trắng và dấu gạch ngang
+            slug = slug.replace(/\s+/g, '-'); // Thay khoảng trắng bằng dấu gạch ngang
+            slug = slug.replace(/-+/g, '-'); // Xóa dấu gạch ngang thừa
+
+            // Xóa dấu gạch ngang ở đầu hoặc cuối chuỗi
+            slug = slug.replace(/^-+|-+$/g, '');
+
+            return slug;
+        }
+
+        function updateParam(key, value) {
+            // Lấy URL hiện tại
+            const url = new URL(window.location.href);
+
+            // Cập nhật hoặc thêm tham số
+            url.searchParams.set(key, value);
+
+            // Cập nhật URL trên thanh địa chỉ mà không tải lại trang
+            window.history.replaceState({}, '', url);
         }
         
         // Lắng nghe sự kiện trên document cho tất cả .collapse
@@ -304,6 +392,9 @@
             let $toggleBtn = $(`a[href="#${this.id}"]`);
             $toggleBtn.removeClass('collapsed'); // Bootstrap sẽ tự remove, ta chỉ chắc chắn
             $toggleBtn.find('.icon-toggle').text('-'); // Đổi dấu cộng thành trừ
+
+            let slug = $toggleBtn.data('slug');
+            updateParam('a', slug);
         });
 
         $(document).on('hide.bs.collapse', '.collapse', function () {
