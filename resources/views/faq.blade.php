@@ -28,12 +28,16 @@
             margin: 0 -7px;
         }
         .slick-prev::before{
-            color: #f37539 !important;
+            color: #000 !important;
             font-size: 37px;
+            position: relative;
+            z-index: 9999;
         }
         .slick-next::before{
-            color: #f37539 !important;
+            color: #000 !important;
             font-size: 37px;
+            position: relative;
+            z-index: 9999;
         }
 
         .slider-nav i{
@@ -151,6 +155,10 @@
             border-radius: 0px 0px 7px 7px;
             padding: 3px 5px;
             
+        }
+        .slick-slide.slick-current{
+            background: #f37539;
+            color: #fff
         }
     </style>
 @endsection
