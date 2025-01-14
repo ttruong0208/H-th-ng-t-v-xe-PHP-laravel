@@ -325,30 +325,36 @@ $("#ask_ai").click(function () {
 
 // 
 function formatGPTData(data) {
-    // Chuyển đổi bảng Markdown thành HTML với Bootstrap lớp
+    // Render Markdown [Download
+    data = data.replace(/\[Download.*?\]\(sandbox:\/.*?\)/g, "");
+
+    // Convert Markdown tables to HTML with Bootstrap classes
     data = data.replace(/(\|.*\|(?:\n\|[-|]+\|)+\n(?:\|.*\|(?:\n|$))*)/g, (match) => {
-      let htmlTable = marked.parse(match).replace(/<\/?p>/g, ""); // Render bảng và bỏ <p>
+      let htmlTable = marked.parse(match).replace(/<\/?p>/g, "");
       return htmlTable.replace("<table>", '<table class="table table-bordered">').trim();
     });
 
-    // Chuyển đổi các mục "- **" thành danh sách in đậm
+    // Convert "- **" items to bold list
     data = data.replace(/-\s+\*\*(.*?):\*\*/g, "<li><strong>$1:</strong></li>");
 
-    // In đậm các nội dung **...**
+    // Bold **...** content
     data = data.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 
-    // Chuyển đổi tiêu đề ### thành thẻ <h3> với style tùy chỉnh
+    // Convert ### titles to <h3>
     data = data.replace(/^###\s+(.+)$/gm, (_, title) => {
       return `<h3 style="font-size: 1.5rem; font-weight: bold;">${title}</h3>`;
     });
 
-    // Thêm <br> vào các dòng không phải HTML
+    // Add <br> to non-HTML lines
     data = data
       .split("\n")
       .map((line) => (line.trim().startsWith("<") ? line : `${line}<br>`))
       .join("");
 
-    // Xử lý MathJax nếu tồn tại
+    // Remove multiple consecutive <br> tags
+    data = data.replace(/(<br>){2,}/g, "<br>");
+
+    // Process MathJax
     if (typeof MathJax !== "undefined") MathJax.typeset();
     return data;
-}
+  }
