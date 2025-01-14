@@ -210,66 +210,93 @@
                 ]
             });
 
+            // Get type from URL on first load
+            let urlType = new URLSearchParams(window.location.search).get('type');
+            
+            // kiểm tra xem có type trong URL không
+            if (!urlType) {
+                // Find and click slide with matching type
+                let defaultUrl = $('.slider-nav .slick-slide.slick-active').data('type');
+                let newUrl = window.location.pathname + '?type=' + defaultUrl;
+                window.history.pushState({ path: newUrl }, '', newUrl);
+                getDataFAQ();                
+            } else {
+                // Default: click first slide
+                // Gọi hàm getDataFAQ() khi trang được load            
+                getDataFAQ();
+            }
+
             // Bắt sự kiện click trên slider-nav
             $(document).on('click', '.slider-nav .slick-slide', function() {
-                // Lấy data-type (du-lich, khach-san, ...)
+                // Lấy type từ data-type của slide
                 let faqType = $(this).data('type');
-                // Xác định ID container
-                let containerQuestion = $(".slider-for");
-
-                // Gọi AJAX để lấy nội dung FAQ tương ứng
-                $.ajax({
-                    url: '/ajax-get-faq',  // Route để xử lý yêu cầu lấy nội dung
-                    type: 'GET',
-                    data: {
-                        category_id: faqType
-                    },
-                    success: function(response) {
-                        // Server trả về HTML, ta đổ vào container
-                        let htmlData = "";
-                        if (response.length === 0) {
-                            htmlData = '<p>Không có câu hỏi nào.</p>';
-                        }
-                        response.map(function (val, index) {
-                            // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
-                            const stt = String(index + 1).padStart(2, '0'); 
-
-                            htmlData += `
-                                <div class="div-wrap-faq">
-                                    <p class="stt-faq">${stt}</p>
-                                    <p>
-                                        <a class="toggle-btn collapsed" 
-                                        data-bs-toggle="collapse" 
-                                        href="#collapse-${val.id}" 
-                                        role="button" 
-                                        aria-expanded="false" 
-                                        aria-controls="collapse-${val.id}">
-                                        
-                                        <!-- Hiển thị số thứ tự + tên câu hỏi với định dạng 01, 02, 03, ... -->
-                                         ${val.question}
-                                        <span class="icon-toggle float-end">+</span>
-                                        </a>
-                                        
-                                        <div class="collapse" id="collapse-${val.id}">
-                                            <div class="card card-body">
-                                                ${val.answer}
-                                            </div>
-                                        </div>
-                                    </p>
-                                </div>
-                            `;
-                        });
-                        containerQuestion.html(htmlData);
-                    },
-                    error: function() {
-                        containerQuestion.html('<p>Không thể tải dữ liệu FAQ.</p>');
-                    }
-                });
+                // Thêm type vào URL
+                let newUrl = window.location.pathname + '?type=' + faqType;
+                // Thay đổi URL trên trình duyệt
+                window.history.pushState({ path: newUrl }, '', newUrl);
+                // Gọi hàm để lấy dữ liệu FAQ
+                getDataFAQ();
             });
-
-            $('.slider-nav .slick-slide:first').trigger('click');
+            
         });
 
+        // Hàm lấy dữ liệu FAQ từ server
+        function getDataFAQ () {
+            // Lấy type từ URL
+            let faqType = new URLSearchParams(window.location.search).get('type');
+            // Xác định ID container
+            let containerQuestion = $(".slider-for");
+
+            // Gọi AJAX để lấy nội dung FAQ tương ứng
+            $.ajax({
+                url: '/ajax-get-faq',  // Route để xử lý yêu cầu lấy nội dung
+                type: 'GET',
+                data: {
+                    category_id: faqType
+                },
+                success: function(response) {
+                    // Server trả về HTML, ta đổ vào container
+                    let htmlData = "";
+                    if (response.length === 0) {
+                        htmlData = '<p>Không có câu hỏi nào.</p>';
+                    }
+                    response.map(function (val, index) {
+                        // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
+                        const stt = String(index + 1).padStart(2, '0'); 
+
+                        htmlData += `
+                            <div class="div-wrap-faq">
+                                <p class="stt-faq">${stt}</p>
+                                <p>
+                                    <a class="toggle-btn collapsed" 
+                                    data-bs-toggle="collapse" 
+                                    href="#collapse-${val.id}" 
+                                    role="button" 
+                                    aria-expanded="false" 
+                                    aria-controls="collapse-${val.id}">
+                                    
+                                    <!-- Hiển thị số thứ tự + tên câu hỏi với định dạng 01, 02, 03, ... -->
+                                    ${val.question}
+                                    <span class="icon-toggle float-end">+</span>
+                                    </a>
+                                    
+                                    <div class="collapse" id="collapse-${val.id}">
+                                        <div class="card card-body">
+                                            ${val.answer}
+                                        </div>
+                                    </div>
+                                </p>
+                            </div>
+                        `;
+                    });
+                    containerQuestion.html(htmlData);
+                },
+                error: function() {
+                    containerQuestion.html('<p>Không thể tải dữ liệu FAQ.</p>');
+                }
+            });
+        }
+        
         // Lắng nghe sự kiện trên document cho tất cả .collapse
         $(document).on('show.bs.collapse', '.collapse', function () {
             // this chính là <div class="collapse" id="collapse-...">
