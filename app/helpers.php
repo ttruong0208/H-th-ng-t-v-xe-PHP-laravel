@@ -1,7 +1,7 @@
 <?php
 
 use Carbon\Carbon;
-
+use Illuminate\Support\Str;
 
 function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'vi',  $timezone = 'Asia/Ho_Chi_Minh')
 {
@@ -266,4 +266,9 @@ function getTypePassengerStr($type, &$custommerType = [])
     }
 
     return '';
+}
+
+function slugify($string) {
+    $string = Str::slug($string, "-");
+    return $string;
 }
