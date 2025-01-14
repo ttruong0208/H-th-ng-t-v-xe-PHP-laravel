@@ -430,7 +430,7 @@ $(document).ready(function () {
   $chatForm.on("submit", async function (e) {
     e.preventDefault();
     const userMessage = $messageInput.val().trim();
-
+    if(userMessage === "") return $messageInput.focus();
     if (userMessage || uploadedFileIds.length > 0) {
       // Add user message with attachments if any
       const files = Array.from(selectedFiles.values()).map((file) => ({
