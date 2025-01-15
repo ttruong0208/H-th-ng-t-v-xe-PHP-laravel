@@ -162,3 +162,4 @@ Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 // Faq
 Route::get('/hoi-dap', [FaqController::class, 'showFaq'])->name('faq');
 Route::get('/ajax-get-faq', [FaqController::class, 'showFaqDetail']);
+Route::get('/search-faq', [FaqController::class, 'search'])->name('faq.search');

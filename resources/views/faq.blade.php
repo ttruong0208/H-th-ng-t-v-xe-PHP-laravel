@@ -170,6 +170,10 @@
 @section('content')
     <div class="bg-faq">
       <div class="container-faq">
+        <div class="d-flex justify-content-center align-items-center">
+            <input type="text" name="search_input" id="search_input" class="form-control me-2" placeholder="Tìm kiếm câu hỏi">
+            <button class="btn btn-warning text-nowrap" id="btn_search_question">Tìm kiếm</button>
+        </div>
           <div class="title-faq">
               Câu Hỏi Thường Gặp
           </div>
@@ -413,6 +417,58 @@
             let $toggleBtn = $(`a[href="#${this.id}"]`);
             $toggleBtn.addClass('collapsed'); // Bootstrap sẽ tự add, ta chỉ chắc chắn
             $toggleBtn.find('.icon-toggle').text('+'); // Đổi dấu trừ thành cộng
+        });
+
+        $(document).ready(function() {            
+            $('#btn_search_question').on('click', function() {
+                let query = $('#search_input').val();
+                if (query === '') {
+                    toastr.warning('Vui lòng nhập từ khóa tìm kiếm');
+                    return;                    
+                }
+                $.ajax({
+                    url: '/search-faq',
+                    method: 'GET',
+                    data: { query: query },
+                    success: function(response) {
+                        let html = '';
+                        if(response.length > 0) {
+                            response.map(function (val, index) {
+                                // Chuyển số (index + 1) thành chuỗi, sau đó padStart(2, '0') để bổ sung '0' nếu chưa đủ 2 ký tự
+                                const stt = String(index + 1).padStart(2, '0'); 
+
+                                html += `
+                                    <div class="div-wrap-faq">
+                                        <p class="stt-faq">${stt}</p>
+                                        <p>
+                                            <a class="toggle-btn collapsed" 
+                                                data-bs-toggle="collapse" 
+                                                href="#collapse-${val.id}" 
+                                                role="button" 
+                                                aria-expanded="false" 
+                                                aria-controls="collapse-${val.id}"
+                                                data-slug="${ convertToSlug(val.question) }"
+                                            >
+                                                ${val.question}
+                                                <span class="icon-toggle float-end">+</span>
+                                            </a>
+                                            
+                                            <div class="collapse" id="collapse-${val.id}">
+                                                <div class="card card-body">
+                                                    ${val.answer}
+                                                </div>
+                                            </div>
+                                        </p>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            html = '<div class="no-results">Không tìm thấy kết quả</div>';
+                        }
+                        $('.slider-for').html(html);
+                    }
+                });
+            });
         });
     </script>
 @endpush

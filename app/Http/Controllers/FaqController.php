@@ -23,4 +23,11 @@ class FaqController extends Controller
         $qas = $category->qas()->where('status', config('apps.common.status_qas.published'))->get();
         return response()->json($qas);
     }
+
+    public function search(Request $request)
+    {
+        $query = $request->get('query');
+        $faqs = Qas::where('question', 'LIKE', "%{$query}%")->get();
+        return response()->json($faqs);
+    }
 }
