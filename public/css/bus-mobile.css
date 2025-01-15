@@ -171,11 +171,9 @@
     }
     .seat-available {
         text-align: left;
-        width: 100%;
         font-size: 12px;
         position: relative;
         left: 0px;
-        bottom: -50px;
     }
     .content-has-cop {
         font-size: 10px;
