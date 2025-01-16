@@ -23,7 +23,7 @@ function searchBuses(pageNumber, ...params) {
     let busToPlace = $("#bus_to_input option:selected").attr("data-name");
 
     let busTo = $("#bus_to").attr('value') || urlParams.get("bus_to");
-    let dateFrom = $("#bus_date_from").val() || urlParams.get("date_from");
+    let dateFrom = $("#bus_date_from").val() || urlParams.get("date_from") || "";
     let dateTo = $("#bus_date_to").val() || urlParams.get("date_to");
 
     let selectedPP = urlParams.get("pp_district") ? urlParams.get("pp_district").split(",") : [];
@@ -101,6 +101,7 @@ function searchBuses(pageNumber, ...params) {
             bus_from: busFrom,
             bus_to: busTo,
             date_to: dateTo,
+            date_from: dateFrom,
         };
 
         // Tạo lại URL chỉ với các tham số mặc định

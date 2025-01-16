@@ -253,7 +253,8 @@ class BookingController extends Controller
 
         $data_booking = $request->all();
         $outbound = session('outbound') ?? [];
-        $return = session('outbound') ?? [];
+        $return = session('return') ?? [];
+
         // chuyến đi
         if (!isset($outbound) && isset($data_booking['transfer'])) {
             $outbound['selectedTranferPoint']['address'] = $data_booking['transfer'];

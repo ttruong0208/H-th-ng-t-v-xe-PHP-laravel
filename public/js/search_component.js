@@ -493,7 +493,7 @@ $("#bus_search").click(() => {
     var busFrom = $("#bus_from").val();
     var busFromPlace = $("#bus_from_input option:selected").attr("data-name");
     var dateTo = $("#bus_date_to").val();
-    var dateFrom = $("#bus_date_from").val();
+    var dateFrom = $("#bus_date_from").val() || "";
 
     var data = {
         bus_from: busFrom,

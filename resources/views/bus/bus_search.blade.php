@@ -436,6 +436,9 @@
             $.ajax({
                 url: '/bookingconfirmation/ve-xe-khach/return-route',
                 type: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                },
                 data: {
                     isRemove: true,
                 },
@@ -1245,6 +1248,9 @@
                                     $.ajax({
                                         url: '/bookingconfirmation/ve-xe-khach/return-route',
                                         type: 'POST',
+                                        headers: {
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                        },
                                         data: {
                                             dataSeat: JSON.stringify(dataSeat),
                                             backUrl: window.location.href,
