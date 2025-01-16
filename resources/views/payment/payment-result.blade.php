@@ -228,12 +228,17 @@
                     <div class="offcanvas-footer p-3">
                         <div class="d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-center mb-2 fare">
-                                <span class="refund-label">Phí Huỷ</span>
-                                <span class="refund-cancel-fee">0đ</span>
+                                <span class="refund-label">Tổng tiền vé</span>
+                                <span class="refund-amount">0đ</span>
                             </div>
                             <div class="d-flex justify-content-between align-items-center mb-2 fare">
+                                <span class="refund-label">Phí Huỷ <small class="refund-percent">0</small>%</span>
+                                <span class="refund-cancel-fee">0đ</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center mb-2 fare">
                                 <span class="refund-label">Số tiền hoàn</span>
-                                <span class="refund-amount">0đ</span>
+                                <span class="refund-fee">0đ</span>
                             </div>
                         </div>
                         <button class="btn btn-primary w-100 mt-2 btn-refund-check" data-bs-target="#reasonOffcanvas" data-bs-toggle="offcanvas">Tiếp tục</button>
@@ -417,6 +422,8 @@
                         $('#cancelOrderOffcanvas .refund-note').html(response.policy.note ?? "");
                         $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(parseInt(response.policy?.cancel_fee) ?? 0));
                         $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(parseInt(response.policy?.total_refund_fare) ?? 0));
+                        $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(parseInt(response.policy?.refund) ?? 0));
+                        $('#cancelOrderOffcanvas .refund-percent').html(parseInt(response.policy?.percent) ?? 0);
                         $('#cancelOrderOffcanvas .refund-route').html(response.policy.route ?? "");
                         $('#cancelOrderOffcanvas .refund-time').html(response.trip_date ?? "");
 
