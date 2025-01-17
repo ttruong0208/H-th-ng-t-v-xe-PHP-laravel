@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use OpenAI\Client;
 use OpenAI;
 
-class ControllerQas extends Controller
+class AdminFqaController extends Controller
 {
     protected Client $client;
 
@@ -17,17 +17,20 @@ class ControllerQas extends Controller
     {
         $this->client = OpenAI::client(env('OPENAI_API_KEY_FAQ'));
     }
-    
-    public function index () {
+
+    public function index()
+    {
         return view('admin.qas.index');
     }
 
-    public function fetchDataCategory () {
+    public function fetchDataCategory()
+    {
         $categories = QasCategory::all();
         return response()->json(['data' => $categories]);
     }
 
-    public function storeCategory (Request $request) {
+    public function storeCategory(Request $request)
+    {
         try {
             $request->validate([
                 'icon_url' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
@@ -48,12 +51,14 @@ class ControllerQas extends Controller
         }
     }
 
-    public function editCategory ($id) {
+    public function editCategory($id)
+    {
         $category = QasCategory::find($id);
         return response()->json(['data' => $category]);
     }
 
-    public function updateCategory (Request $request) {
+    public function updateCategory(Request $request)
+    {
         try {
             $request->validate([
                 'name' => 'required',
@@ -76,21 +81,22 @@ class ControllerQas extends Controller
         }
     }
 
-    public function deleteCategory ($id) {
-       try {
+    public function deleteCategory($id)
+    {
+        try {
             $category = QasCategory::find($id);
             $category->delete();
             return response()->json(['success' => 200, 'message' => 'Xóa danh mục thành công.']);
-       } catch (\Throwable $th) {
+        } catch (\Throwable $th) {
             return response()->json(['error' => 500, 'message' => 'Xóa danh mục thất bại.']);
-       }
+        }
     }
 
-    public function indexQuestion () {
+    public function indexQuestion()
+    {
         $categories = Qas::all();
         $arr_data = [];
-        foreach ($categories as $category)
-        {
+        foreach ($categories as $category) {
             $data = [
                 'id' => $category->id,
                 'question' => $category->question,
@@ -104,7 +110,42 @@ class ControllerQas extends Controller
         return response()->json(['data' => $arr_data]);
     }
 
-    public function storeQuestion (Request $request) {
+    public function importQuestion(Request $request)
+    {
+        try {
+            $request->validate([
+                'category_id' => 'required',
+                'qa_data' => 'required'
+            ]);
+
+            $qaData = json_decode($request->qa_data, true);
+            if (!is_array($qaData)) {
+                throw new \Exception('Invalid QA data format');
+            }
+
+            $insertedCount = 0;
+            foreach ($qaData as $qa) {
+                if (empty($qa['question']) || empty($qa['answer'])) {
+                    continue;
+                }
+
+                Qas::create([
+                    'category_id' => $request->category_id,
+                    'question' => $qa['question'],
+                    'answer' => $qa['answer'],
+                    'status' => config('apps.common.status_qas.published'),
+                ]);
+                $insertedCount++;
+            }
+
+            return redirect()->back()->with('success', "Đã thêm thành công {$insertedCount} câu hỏi.");
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('error', 'Import thất bại: ' . $th->getMessage());
+        }
+    }
+
+    public function storeQuestion(Request $request)
+    {
         try {
             $request->validate([
                 'category_id' => 'required',
@@ -123,12 +164,14 @@ class ControllerQas extends Controller
         }
     }
 
-    public function editQuestion ($id) {
+    public function editQuestion($id)
+    {
         $question = Qas::find($id);
         return response()->json(['data' => $question]);
     }
 
-    public function updateQuestion (Request $request) {
+    public function updateQuestion(Request $request)
+    {
         try {
             $request->validate([
                 'id' => 'required',
@@ -148,7 +191,8 @@ class ControllerQas extends Controller
         }
     }
 
-    public function deleteQuestion ($id) {
+    public function deleteQuestion($id)
+    {
         try {
             $question = Qas::find($id);
             $question->delete();
@@ -158,7 +202,8 @@ class ControllerQas extends Controller
         }
     }
 
-    public function sendQuestionAi (Request $request) {
+    public function sendQuestionAi(Request $request)
+    {
         try {
             $request->validate([
                 'question' => 'required',
@@ -168,19 +213,19 @@ class ControllerQas extends Controller
                     'assistant_id' => 'asst_x0Xu0DG8UoPd6WZJlgtd5ruC',
                     'thread' => [
                         'messages' =>
+                        [
                             [
-                                [
-                                    'role' => 'user',
-                                    'content' => $request->question . '. Liên quan đến: ' . $request->category,
-                                ],
+                                'role' => 'user',
+                                'content' => $request->question . '. Liên quan đến: ' . $request->category,
                             ],
+                        ],
                     ],
                 ],
             );
-    
+
             // $AIController = new AIController();
             $waitForRunCompletion = $this->waitForRunCompletion($response->threadId, $response->id);
-           
+
             if ($waitForRunCompletion === 'completed') {
                 $messages = $this->client->threads()->messages()->list($response->threadId, [
                     'limit' => 1,
@@ -208,7 +253,7 @@ class ControllerQas extends Controller
                 threadId: $threadId,
                 runId: $runId,
             );
-            
+
             if ($run['status'] === 'completed') {
                 return 'completed';
             }
