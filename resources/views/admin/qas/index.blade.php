@@ -113,8 +113,13 @@
         <div class="flex flex-wrap items-center gap-4">
             <button type="button" class="btn btn-primary gap-2" id="add_btn_qas_ai">Thêm FQA bằng AI</button>
             <button type="button" class="btn btn-success gap-2" id="add_btn_qas_file">Nhập FQA bằng File</button>
+            <a href="{{ asset('/template/admin/assets/sample_questions.xlsx') }}" 
+                class="btn btn-outline-success inline-flex items-center gap-2">
+                <i class="fas fa-download"></i>
+                Tải file câu hỏi mẫu
+            </a>
         </div>
-        <div class="panel mt-5 overflow-hidden border-0 p-4">
+       <div class="panel mt-5 overflow-hidden border-0 p-4">
             <div class="flex" style="justify-content: space-between">
                 <h2 class="text-xl fw-bold">Danh sách câu hỏi & trả lời</h2><button class="restart_table" style="transition: transform 0.5s"><img src="{{ asset('/template/admin/assets/images/icons/ic_restart.svg') }}" alt="Icon"></button>
             </div>
