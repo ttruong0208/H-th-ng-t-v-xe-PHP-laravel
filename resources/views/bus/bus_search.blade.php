@@ -1073,17 +1073,24 @@
                                         $('#modals-warning-points').find('.conent-warning').html(
                                             `Vị trí đón này yêu cầu đặt tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
                                         $('#modals-warning-points').modal('show');
-                                        initPickRadio.prop('checked', true);
-                                        return;
+                                        let firstRadio = $(`.radio-point[name=rdioPickupPoint-${keyId}]`).first();
+
+                                        // Kiểm tra nếu initDropRadio và firstRadio giống nhau, và không có thay đổi
+                                        if (initPickRadio.is(firstRadio)) {
+                                            initPickRadio.prop('checked', false);
+                                            return;
+                                        } else {
+                                            initPickRadio.prop('checked', true);
+                                            return;
+                                        }
                                     }
                                     initPickRadio = $(this);
-                                    
                                     let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);
                                     surchargeTotal = surchargeSum;
                                     updateUI(proxies[keyId], keyId);
                                 }
                             });
-                             // Radio Check điểm trả
+                            // Radio Check điểm trả
                             let initDropRadio = $(`.radio-point[name=rdioDropoff-${keyId}]:checked`);
                             $(`.radio-point[name=rdioDropoff-${keyId}]`).off('change').on('change', '', function() {
                                 let surchargeSum = 0;
@@ -1097,8 +1104,17 @@
                                         $('#modals-warning-points').find('.conent-warning').html(
                                             `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
                                         $('#modals-warning-points').modal('show');
-                                        initDropRadio.prop('checked', true);
-                                        return;
+                                        let firstRadio = $(`.radio-point[name=rdioDropoff-${keyId}]`).first();
+                                        // Kiểm tra nếu initDropRadio và firstRadio giống nhau, và không có thay đổi
+                                        if (initDropRadio.is(firstRadio)) {
+                                            console.log(firstRadio);
+
+                                            initDropRadio.prop('checked', false);
+                                            return;
+                                        } else {
+                                            initDropRadio.prop('checked', true);
+                                            return;
+                                        }
                                     }
                                     initDropRadio = $(this);
                                     let surchargeSum = calculateSurcharge(surchargeType, surcharge, seatCount, surchargeTiers);

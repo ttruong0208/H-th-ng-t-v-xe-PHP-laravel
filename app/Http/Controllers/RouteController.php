@@ -246,13 +246,11 @@ class RouteController extends Controller
             ], 500);
         }
 
-        $cancelCacheKey = "cancellation-policy-bus-" . $tripCode;
         $operatorCacheKey = "bus_operator_policy-bus-" . $tripCode . "-" . $seatTemplateMap;
-
         $urlCancel = $this->main_url . "/v3/cancellation/policy?trip_code=" . $tripCode;
         $urlPolicy = $this->main_url . "/v3/company_policy/config_detail?seat_template_id=" . $seatTemplateMap . "&trip_code=" . $tripCode;
 
-        $cancelPolicy = Helpers::cacheData($cancelCacheKey, $token, $urlCancel, [], 259200, false, true); // Cache 3 Ngày
+        $cancelPolicy = Helpers::getDataApi($token, $urlCancel, false);
         $operatorPolicy = Helpers::cacheData($operatorCacheKey, $token, $urlPolicy, [], 259200, false, true); // Cache 3 Ngày
 
         return response()->json([
@@ -445,7 +443,7 @@ class RouteController extends Controller
             $queryParams["filter[seat_type][$key]"] = $seat_name;
         }
         // Lọc loại xe
-        $queryParams["filter[limousine]"] = $request->query('limousine') ?? null;// Lọc theo loại xe;
+        $queryParams["filter[limousine]"] = $request->query('limousine') ?? null; // Lọc theo loại xe;
         // Thêm các tham số vào URL
         foreach ($queryParams as $key => $value) {
             if ($value !== null) {
@@ -633,13 +631,13 @@ class RouteController extends Controller
         // Apply filters
         $queryParams = [
             'from'                  => $request->query('from', 'SGO'),
-            'to'                    => $request->query('to', 'HNO'), 
+            'to'                    => $request->query('to', 'HNO'),
             'time'                  => $request->query('time') ? formatDate($request->query('time')) : Carbon::today()->format('Y-m-d'),
             'quantity'              => $request->quantity ?? 1,
             'page'                  => $request->query('page', 1),
             'pagesize'              => $request->query('pagesize', 10),
             'departure_time[min]'   => $request->query('departure_time_min') ?? null,
-            'departure_time[max]'   => $request->query('departure_time_max') ?? null, 
+            'departure_time[max]'   => $request->query('departure_time_max') ?? null,
             'arrival_time[min]'     => $request->query('arrival_time_min') ?? null,
             'arrival_time[max]'     => $request->query('arrival_time_max') ?? null,
             'seat_type[0]'          => $request->query('seat_type_0') ?? null,

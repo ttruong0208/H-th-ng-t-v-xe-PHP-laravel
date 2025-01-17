@@ -484,8 +484,8 @@
                 $('input[name="surcharge_type_drop"]').val(surchargeType);
 
                 if ($('input[name="drop_off_info"]').length > 0) {
-                    $('input[name="drop_off_info"]').val(selectedValue);
-                    $('input[name="drop_off_point_id"]').val(name);
+                    $('input[name="drop_off_info"]').val(name);
+                    $('input[name="drop_off_point_id"]').val(selectedValue);
                 } else {
                     var addressParts = address.split(',');
                     $('input[name="drop_off_transfer_info"]').val(addressParts[0]);
@@ -726,8 +726,8 @@
                 $('input[name="return_surcharge_type_drop"]').val(surchargeType);
 
                 if ($('input[name="return_drop_off_info"]').length > 0) {
-                    $('input[name="return_drop_off_info"]').val(selectedValue);
-                    $('input[name="return_drop_off_point_id"]').val(name);
+                    $('input[name="return_drop_off_info"]').val(name);
+                    $('input[name="return_drop_off_point_id"]').val(selectedValue);
                 } else {
                     var addressParts = address.split(',');
                     $('input[name="return_drop_off_transfer_info"]').val(addressParts[0]);
