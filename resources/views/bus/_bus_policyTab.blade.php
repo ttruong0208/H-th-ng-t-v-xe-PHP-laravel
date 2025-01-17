@@ -10,8 +10,8 @@
                 @endphp
                 @if (count($details) > 0)
                     @foreach (array_reverse($cancelPolicy['detail']) as $key => $policy)
-                        @continue($loop->first)
-                        <div class="text-center time-sa" style="left: calc({{ (int) $key * (100 / count($cancelPolicy['detail'])) }}% - 20px)">
+                        @continue($loop->last)
+                        <div class="text-center time-sa" style="left: calc({{ (int) ($key + 1) * (100 / count($cancelPolicy['detail'])) }}% - 20px)">
                             <div class="fw-bold">
                                 {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') }}
                             </div>
