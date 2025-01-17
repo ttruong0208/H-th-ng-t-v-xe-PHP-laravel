@@ -26,7 +26,12 @@
     <script src="{{ asset('/template/admin/assets/js/tippy-bundle.umd.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/sweetalert.min.js') }}"></script>
      <!-- Toastr CSS -->
-     <link rel="stylesheet" href="{{ asset('/vendor/flasher/toastr.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('/vendor/flasher/toastr.min.css') }}">
+    <style>
+        .fl-wrapper {
+            z-index: 8888 !important;
+        }
+    </style>
     @yield('styles')
 </head>
 

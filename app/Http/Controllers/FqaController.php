@@ -6,7 +6,7 @@ use App\Models\Qas;
 use App\Models\QasCategory;
 use Illuminate\Http\Request;
 
-class FaqController extends Controller
+class FqaController extends Controller
 {
     public function showFaq()
     {

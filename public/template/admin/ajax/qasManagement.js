@@ -285,9 +285,27 @@ $(document).on('click', '.btn_remove_qas', function () {
 // Add question equal AI
 $('#add_btn_qas_ai').on('click', function () {
     $("#addModalQasAI").removeClass("hidden");
-    $("#form_add_qas_ai")[0].reset();
+    $("#form_add_qas_ai")[0].reset();               
     getDataCategories();
 })
+
+// Add question equal File
+$('#add_btn_qas_file').on('click', function () {
+    $("#addModalQasFile").removeClass("hidden");
+    $("#form_add_qas_file")[0].reset();
+    getDataCategories();
+})
+
+
+function closeModalAddMany(event) {
+    if (event) {
+        if (event.target === event.currentTarget) {
+            $("#addModalQasFile").addClass("hidden");
+        }
+    } else {
+        $("#addModalQasFile").addClass("hidden");
+    }
+}
 
 $("#ask_ai").click(function () {
     $(this).attr('disabled', true).text("waiting...");
@@ -323,6 +341,168 @@ $("#ask_ai").click(function () {
     });
 })
 
+
+$('#file_fqa_input').on('change', function() {
+    const fileInput = $(this)[0]; // Lấy thẻ input file
+    if (!fileInput.files.length) {
+        alert('Vui lòng chọn file Excel.');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const reader = new FileReader();
+
+    // Đọc file
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+
+        // Lấy sheet đầu tiên
+        const sheetName = workbook.SheetNames[0];
+        const sheet = workbook.Sheets[sheetName];
+
+        // Chuyển đổi dữ liệu sheet thành JSON
+        const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1 }); // Header: 1 = lấy dữ liệu theo hàng
+
+        processExcelData(jsonData);
+    };
+
+    reader.readAsArrayBuffer(file);
+});
+
+let editors = [];
+
+function processExcelData(data) {
+    $('#file-preview').empty();
+    let html = "";
+    const result = [];
+    const [header, ...rows] = data;
+
+    rows.forEach((row, index) => {
+        const question = row[0]?.toString().replace(/"/g, '&quot;') ?? "";
+        const answer = row[1]?.toString().replace(/</g, '&lt;').replace(/>/g, '&gt;') ?? "";
+        
+        html += `<div class="mb-5 p-2 qa-item shadow-[4px_6px_10px_-3px_#bfc9d4] rounded border border-[#e0e6ed]" data-index="${index}">
+            <div class="flex items-center gap-2">
+                <input type="text" value="${question}" class="form-input w-4/5 qa-question" data-index="${index}">
+                <button class="btn btn-primary w-1/5 ask_ai" type="button">Trả lời bằng AI</button>
+                <button class="btn btn-danger delete-qa" type="button" onclick="deleteQA(${index})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            <div class="mt-2">
+                <div id="editor_${index}">${answer}</div>
+            </div>
+        </div>`;
+                
+        result.push({ question, answer });
+    });
+
+    $('#file-preview').html(html);
+    updateQAData(result);
+
+    // Initialize editors and bind change events
+    rows.forEach((_, index) => {
+        ClassicEditor
+            .create(document.querySelector(`#editor_${index}`), {
+                toolbar: ['heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote'],
+                removePlugins: ['PasteFromOffice']
+            })
+            .then(editor => {
+                editors[index] = editor;
+                editor.model.document.on('change:data', () => {
+                    updateAnswer(index, editor.getData());
+                });
+            });
+    });
+
+    // Bind question input change events
+    $(document).on('input', '.qa-question', function() {
+        const index = $(this).data('index');
+        updateQuestion(index, $(this).val());
+    });
+}
+
+function updateQuestion(index, newQuestion) {
+    const data = JSON.parse($('#qa_data').val() || '[]');
+    data[index].question = newQuestion;
+    updateQAData(data);
+}
+
+function updateAnswer(index, newAnswer) {
+    const data = JSON.parse($('#qa_data').val() || '[]');
+    data[index].answer = newAnswer;
+    updateQAData(data);
+}
+
+function updateQAData(data) {
+    $('#qa_data').val(JSON.stringify(data));
+}
+
+function deleteQA(index) {
+    if (editors[index]) {
+        editors[index].destroy();
+        editors.splice(index, 1);
+    }
+    $(`.qa-item[data-index="${index}"]`).remove();
+    
+    const data = JSON.parse($('#qa_data').val() || '[]');   
+    data.splice(index, 1);
+    updateQAData(data);
+    
+    // Reindex remaining items
+    $('.qa-item').each((idx, element) => {
+        $(element).attr('data-index', idx); 
+        $(element).find('.qa-question').attr('data-index', idx);
+        $(element).find('.delete-qa').attr('onclick', `deleteQA(${idx})`);
+    });
+}
+
+
+$(document).on('click', '.ask_ai', function() {
+    const $button = $(this);
+    const $qaItem = $button.closest('.qa-item');
+    const index = $qaItem.data('index');
+    const question = $qaItem.find('.qa-question').val();
+    const category = $("#category_ids option:selected").text();
+    const submitFile = $('#import-file-submit');
+
+    submitFile.attr('disabled', true).text("Đang trả lời...");
+    $button.attr('disabled', true).text("Đang trả lời ...");
+
+    if (!question) {
+        toastr.error("Vui lòng nhập câu hỏi");
+        $button.attr('disabled', false).text("Trả lời bằng AI");
+        submitFile.attr('disabled', false).text("Thêm");
+
+        return;
+    }
+
+    $.ajax({
+        url: '/admin/qas/send-question-ai',
+        method: 'POST',
+        data: { question, category },
+        headers: {
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+        success: function(res) {
+            if (res.status == 200) {
+                $button.attr('disabled', false).text("Trả lời bằng AI");
+                submitFile.attr('disabled', false).text("Thêm");
+                if (editors[index]) {
+                    editors[index].setData(formatGPTData(res.data.answer));
+                    updateAnswer(index, formatGPTData(res.data.answer));
+                }
+            } else {
+                toastr.error(res.data);
+            }
+        },
+        error: function() {
+            $button.attr('disabled', false).text("Trả lời bằng AI");
+            toastr.error("Có lỗi xảy ra");
+        }
+    });
+});
 // 
 function formatGPTData(data) {
     // Render Markdown [Download
