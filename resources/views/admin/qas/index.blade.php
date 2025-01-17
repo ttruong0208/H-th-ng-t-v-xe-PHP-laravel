@@ -277,5 +277,5 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@latest/dist/xlsx.full.min.js"></script>
-    <script src="{{ asset('/template/admin/ajax/qasManagement.js') }}"></script>
+    <script src="{{ asset_ver('/template/admin/ajax/qasManagement.js') }}"></script>
 @endsection
