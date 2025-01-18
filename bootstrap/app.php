@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\CheckAuthGoogle;
+use App\Http\Middleware\CheckLoginAdminMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         //
         $middleware->alias([
             'auth.google' => CheckAuthGoogle::class,
+            'auth.login' => CheckLoginAdminMiddleware::class,
+            'auth.admin' => AuthMiddleware::class,
+
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

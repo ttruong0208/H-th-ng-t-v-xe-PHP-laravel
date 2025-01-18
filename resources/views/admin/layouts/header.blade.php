@@ -172,7 +172,7 @@
                             </a>
                         </li> 
                         <li class="border-t border-white-light dark:border-white-light/10">
-                            <a href="{{ route('admin.doLogout') }}" class="!py-3 text-danger">
+                            <a href="{{ route('admin.auth.logout') }}" class="!py-3 text-danger">
                                 <svg class="h-4.5 w-4.5 rotate-90 ltr:mr-2 rtl:ml-2" width="18"
                                     height="18" viewbox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
