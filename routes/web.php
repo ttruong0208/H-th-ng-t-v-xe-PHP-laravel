@@ -24,14 +24,15 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\FqaController;
 
 # Admin page
-Route::prefix('/admin')->group(function () {
+Route::post('/admin/auth/login', [AuthAdminController::class, 'doLogin'])->name('admin.auth.login');
+Route::get('/admin/login', [AuthAdminController::class, 'index'])->name('admin.login.index');
+
+Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     Route::get('/', function () {
         return view('admin/dashboard');
-    })->name('admin')->middleware(AuthMiddleware::class);
+    })->name('admin');
     #login admin
-    Route::get('/login', [AuthAdminController::class, 'index'])->name('admin.login.index')->middleware(CheckLoginAdminMiddleware::class);
-    Route::post('/doLogin', [AuthAdminController::class, 'doLogin'])->name('admin.doLogin');
-    Route::get('/doLogout', [AuthAdminController::class, 'doLogout'])->name('admin.doLogout');
+    Route::get('/auth/logout', [AuthAdminController::class, 'doLogout'])->name('admin.auth.logout');
 
     Route::prefix('/user')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('admin.user');
@@ -158,7 +159,7 @@ Route::get('/load-content', function () {
 });
 //update profile
 Route::post('/tai-khoan/thong-tin/update_profile', [InfoController::class, 'update_profile'])->name('update_profile');
-
+// AI
 Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 // Faq
 Route::get('/hoi-dap', [FqaController::class, 'showFaq'])->name('faq');

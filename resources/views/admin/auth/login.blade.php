@@ -25,7 +25,7 @@
                         <img src="https://sbaygroup.com/images/logosbaytravel.png" alt="logo">
                     </div>
                     <h6 class="mb-4 text-muted">Đăng nhập vào tài khoản của bạn</h6>
-                    <form action="{{ route('admin.doLogin') }}" method="post">
+                    <form action="{{ route('admin.auth.login') }}" method="post">
                         @csrf
                         <div class="mb-3 text-start">
                             <label for="email" class="form-label">Địa chỉ Email</label>
@@ -53,7 +53,7 @@
                         <button type="submit" class="btn btn-primary shadow-2 mb-4">Đăng nhập</button>
                     </form>
                     <p class="mb-2 text-muted">Quên mật khẩu? <a href="#">Khôi phục</a></p>
-                    <p class="mb-0 text-muted">Bạn chưa có tài khoản? <a href="signup.html">....</a></p>
+                    <p class="mb-0 text-muted">Bạn chưa có tài khoản? <a href="signup.html"> thì thôi!</a></p>
                 </div>
             </div>
         </div>
