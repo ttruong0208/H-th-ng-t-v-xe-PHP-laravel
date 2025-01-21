@@ -43,7 +43,7 @@
 <div class="popup" id="popup">
     <div class="popup-content">
         <span class="close" id="closeBtn">&times;</span>
-        <a target="_blank" href="https://zalo.me/g/jbhslx614">
+        <a target="_blank" href="https://zalo.me/s/210528071199626557/">
             <img src="{{ asset('images/popup2.jpg') }}" alt="popup">
         </a>
     </div>
