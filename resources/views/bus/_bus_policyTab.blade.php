@@ -45,7 +45,7 @@
 
                         {{-- Show today marker if exact match --}}
                         @if ($isToday)
-                            <div class="check-point" style="left: calc({{ (int) $key * (100 / count($details)) }}% + 45px)">
+                            <div class="check-point" style="left: calc({{ (int) ($key + 1) * (100 / count($details)) }}% + 45px)">
                                 <div class="tag-dot">Hôm nay</div>
                                 <div class="dot"></div>
                             </div>
