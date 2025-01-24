@@ -16,8 +16,8 @@
                 @if (count($details) > 0)
                     {{-- Timeline dates --}}
                     @foreach ($details as $key => $policy)
-                        @continue($loop->first)
-                        <div class="text-center time-sa" style="left: calc({{ (int) $key * (100 / count($details)) }}% - 20px)">
+                        @continue($loop->last)
+                        <div class="text-center time-sa" style="left: calc({{ (int) ($key + 1) * (100 / count($details)) }}% - 20px)">
                             <div class="fw-bold">
                                 {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') }}
                             </div>
