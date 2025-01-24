@@ -4,14 +4,20 @@
         @if ($refundable == 1)
             <div class="timeline-policy position-relative">
                 @php
-                    $isTodayDisplayed = false; // Biến kiểm tra trạng thái
+                    $isTodayDisplayed = false;
                     $details = array_reverse($cancelPolicy['detail'] ?? []);
                     $today = \Carbon\Carbon::now()->format('Y-m-d');
+
+                    // Get first and last policy dates
+                    $firstPolicyDate = !empty($details) ? formatDateTime($cancelPolicy['trip_date'], 'Y-m-d', (int) $details[0]['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') : null;
+                    $lastPolicyDate = !empty($details) ? formatDateTime($cancelPolicy['trip_date'], 'Y-m-d', (int) end($details)['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') : null;
                 @endphp
+
                 @if (count($details) > 0)
-                    @foreach (array_reverse($cancelPolicy['detail']) as $key => $policy)
-                        @continue($loop->last)
-                        <div class="text-center time-sa" style="left: calc({{ (int) ($key + 1) * (100 / count($cancelPolicy['detail'])) }}% - 20px)">
+                    {{-- Timeline dates --}}
+                    @foreach ($details as $key => $policy)
+                        @continue($loop->first)
+                        <div class="text-center time-sa" style="left: calc({{ (int) $key * (100 / count($details)) }}% - 20px)">
                             <div class="fw-bold">
                                 {{ formatDateTime($cancelPolicy['trip_date'], 'H:i', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC') }}
                             </div>
@@ -20,8 +26,10 @@
                     @endforeach
                 @endif
             </div>
+
             <div class="w-100 d-flex flex-row position-relative">
                 @if (count($details) > 0)
+                    {{-- Policy periods --}}
                     @foreach ($details as $key => $policy)
                         @php
                             $policyDate = formatDateTime($cancelPolicy['trip_date'], 'Y-m-d', (int) $policy['number_of_hour_from'] ?? 0, 0, 'vi', 'UTC');
@@ -34,16 +42,32 @@
                                 {{ $policy['fee'] == 0 ? 'Không mất phí' : 'Phí huỷ ' . (int) $policy['fee'] . '%' }}
                             </p>
                         </div>
+
+                        {{-- Show today marker if exact match --}}
                         @if ($isToday)
                             <div class="check-point" style="left: calc({{ (int) $key * (100 / count($details)) }}% + 45px)">
                                 <div class="tag-dot">Hôm nay</div>
                                 <div class="dot"></div>
                             </div>
-                            @php
-                                $isTodayDisplayed = true; // Đánh dấu check-point đã được hiển thị
-                            @endphp
+                            @php $isTodayDisplayed = true; @endphp
                         @endif
                     @endforeach
+
+                    {{-- Show today marker at start/end if no exact match --}}
+                    @if (!$isTodayDisplayed)
+                        @if ($today < $firstPolicyDate)
+                            <div class="check-point" style="left: calc(5% + 45px)">
+                                <div class="tag-dot">Hôm nay</div>
+                                <div class="dot"></div>
+                            </div>
+                        @elseif ($today > $lastPolicyDate)
+                            <div class="check-point" style="left: calc(95% + 45px)">
+                                <div class="tag-dot">Hôm nay</div>
+                                <div class="dot"></div>
+                            </div>
+                        @endif
+                    @endif
+
                     <div class="check-point-end">
                         <div class="tag-dot">Khởi hành</div>
                         <div class="dot"></div>
