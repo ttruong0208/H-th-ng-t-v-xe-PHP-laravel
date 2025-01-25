@@ -365,14 +365,14 @@
             <div class="d-flex flex-column address-points pickup-points">
                 @foreach ($pickup_points as $key => $point)
                     <label
-                        class="d-flex align-items-start mb-0 point-item {{ isset($selectedPickupPoint['point_id']) && $selectedPickupPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                        class="d-flex align-items-start mb-0 point-item {{ isset($selectedPickupPoint['id']) && $selectedPickupPoint['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedPickupPoint['point_id']) && $selectedPickupPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                        <input {{ isset($selectedPickupPoint['id']) && $selectedPickupPoint['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdPickupPoint-{{ $key }}"
-                            name="rdPickupPoint" type="radio" value="{{ $point['point_id'] }}" />
+                            name="rdPickupPoint" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -409,14 +409,14 @@
                 @endforeach
                 {{-- {{ dd($transfer_points)}} --}}
                 @foreach ($transfer_points as $key => $point)
-                    <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferPoint['point_id']) && $selectedTranferPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                    <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferPoint['id']) && $selectedTranferPoint['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedTranferPoint['point_id']) && $selectedTranferPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                        <input {{ isset($selectedTranferPoint['id']) && $selectedTranferPoint['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranfPoint-{{ $key }}"
-                            name="rdPickupPoint" type="radio" value="{{ $point['point_id'] }}" />
+                            name="rdPickupPoint" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -551,9 +551,9 @@
             <div class="d-flex flex-column address-points dropoff-points">
                 @foreach ($drop_points as $key => $point)
                     <label
-                        class="d-flex align-items-start mb-0 point-item {{ isset($selectedDropPoint['point_id']) && $selectedDropPoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                        class="d-flex align-items-start mb-0 point-item {{ isset($selectedDropPoint['id']) && $selectedDropPoint['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedDropPoint['point_id']) && $selectedDropPoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                        <input {{ isset($selectedDropPoint['id']) && $selectedDropPoint['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers='{{ $point['surcharge_tiers'] }}' @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
@@ -595,14 +595,14 @@
                 @endforeach
                 {{-- {{ dd($transfer_points_at_arrive) }} --}}
                 @foreach ($transfer_points_at_arrive as $key => $point)
-                    <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferArrivePoint['point_id']) && $selectedTranferArrivePoint['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                    <div class="d-flex align-items-start mb-0 point-item {{ isset($selectedTranferArrivePoint['id']) && $selectedTranferArrivePoint['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
-                        <input {{ isset($selectedTranferArrivePoint['point_id']) && $selectedTranferArrivePoint['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                        <input {{ isset($selectedTranferArrivePoint['id']) && $selectedTranferArrivePoint['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranferArrivePoint-{{ $key }}"
-                            name="rdDropPoint" type="radio" value="{{ $point['point_id'] }}" />
+                            name="rdDropPoint" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -1075,15 +1075,15 @@
             <div class="d-flex flex-column address-points pickup-points">
                 @foreach (session('return')['pickup_points'] as $key => $point)
                     <label
-                        class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedPickupPoint']['point_id']) && session('return')['selectedPickupPoint']['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                        class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedPickupPoint']['id']) && session('return')['selectedPickupPoint']['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
                         <input
-                            {{ isset(session('return')['selectedPickupPoint']['point_id']) && session('return')['selectedPickupPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            {{ isset(session('return')['selectedPickupPoint']['id']) && session('return')['selectedPickupPoint']['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdPickupPointReturn-{{ $key }}"
-                            name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
+                            name="rdPickupPointReturn" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -1120,15 +1120,15 @@
                 @endforeach
                 {{-- {{ dd($transfer_points)}} --}}
                 @foreach (session('return')['transfer_points'] as $key => $point)
-                    <div class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedTranferPoint']['point_id']) && session('return')['selectedTranferPoint']['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                    <div class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedTranferPoint']['id']) && session('return')['selectedTranferPoint']['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
                         <input
-                            {{ isset(session('return')['selectedTranferPoint']['point_id']) && session('return')['selectedTranferPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            {{ isset(session('return')['selectedTranferPoint']['id']) && session('return')['selectedTranferPoint']['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" id="rdTranfPointReturn-{{ $key }}"
-                            name="rdPickupPointReturn" type="radio" value="{{ $point['point_id'] }}" />
+                            name="rdPickupPointReturn" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">
@@ -1263,10 +1263,10 @@
             <div class="d-flex flex-column address-points dropoff-points">
                 @foreach (session('return')['drop_points'] as $key => $point)
                     <label
-                        class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedDropPoint']['point_id']) && session('return')['selectedDropPoint']['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                        class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedDropPoint']['id']) && session('return')['selectedDropPoint']['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
                         <input
-                            {{ isset(session('return')['selectedDropPoint']['point_id']) && session('return')['selectedDropPoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            {{ isset(session('return')['selectedDropPoint']['id']) && session('return')['selectedDropPoint']['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
@@ -1308,15 +1308,15 @@
                 @endforeach
                 {{-- {{ dd($transfer_points_at_arrive) }} --}}
                 @foreach (session('return')['transfer_points_at_arrive'] as $key => $point)
-                    <div class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedTranferArrivePoint']['point_id']) && session('return')['selectedTranferArrivePoint']['point_id'] == $point['point_id'] ? 'active' : '' }}"
+                    <div class="d-flex align-items-start mb-0 point-item {{ isset(session('return')['selectedTranferArrivePoint']['id']) && session('return')['selectedTranferArrivePoint']['id'] == $point['id'] ? 'active' : '' }}"
                         data-id="{{ $key }}">
                         <input
-                            {{ isset(session('return')['selectedTranferArrivePoint']['point_id']) && session('return')['selectedTranferArrivePoint']['point_id'] == $point['point_id'] ? 'checked' : '' }}
+                            {{ isset(session('return')['selectedTranferArrivePoint']['id']) && session('return')['selectedTranferArrivePoint']['id'] == $point['id'] ? 'checked' : '' }}
                             @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif class="form-check-input"
                             data-address="{{ $point['areaDetail']['address'] ?? $point['name'] }}, {{ $point['areaDetail']['city_name'] ?? '' }}, {{ $point['areaDetail']['state_name'] ?? '' }}"
                             data-name="{{ $point['name'] }}" data-real-time="{{ formatDateTime($point['real_time'], 'H:i (d/m)') }}"
                             data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                            id="rdTranferArrivePointReturn-{{ $key }}" name="rdDropPointReturn" type="radio" value="{{ $point['point_id'] }}" />
+                            id="rdTranferArrivePointReturn-{{ $key }}" name="rdDropPointReturn" type="radio" value="{{ $point['id'] }}" />
                         <div style="flex: 1 1 0%; padding: 0px; margin-left: 12px;">
                             <div class="d-flex flex-column " style="padding: 0px 20px 16px 32px; border-bottom: 0.5px solid rgb(224, 224, 224); margin-left: -32px;">
                                 <div class="d-flex flex-row" style="flex: 1 1 0%;">

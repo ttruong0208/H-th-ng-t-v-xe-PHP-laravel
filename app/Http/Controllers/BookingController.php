@@ -98,7 +98,7 @@ class BookingController extends Controller
     function getSelectedPointById(&$points, $id, $name = "")
     {
         foreach ($points as &$point) {
-            if ($id != null && $point['point_id'] == $id) {
+            if ($id != null && $point['id'] == $id) {
                 if (!empty($name)) {
                     $point['address'] = $name;
                     $point['areaDetail']['address'] = $name;
