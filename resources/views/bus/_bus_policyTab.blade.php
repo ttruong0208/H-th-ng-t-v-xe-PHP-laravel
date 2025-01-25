@@ -45,7 +45,7 @@
 
                         {{-- Show today marker if exact match --}}
                         @if ($isToday)
-                            <div class="check-point" style="left: calc({{ (int) ($key + 1) * (100 / count($details)) }}% + 45px)">
+                            <div class="check-point" style="left: calc({{ $loop->last ? (int) (75) : (int) ($key + 1) * (100 / count($details)) }}% + 45px)">
                                 <div class="tag-dot">Hôm nay</div>
                                 <div class="dot"></div>
                             </div>
@@ -56,12 +56,12 @@
                     {{-- Show today marker at start/end if no exact match --}}
                     @if (!$isTodayDisplayed)
                         @if ($today < $firstPolicyDate)
-                            <div class="check-point" style="left: calc(5% + 45px)">
+                            <div class="check-point" style="left: calc(5% + 15px)">
                                 <div class="tag-dot">Hôm nay</div>
                                 <div class="dot"></div>
                             </div>
                         @elseif ($today > $lastPolicyDate)
-                            <div class="check-point" style="left: calc(95% + 45px)">
+                            <div class="check-point" style="left: calc(75% + 15px)">
                                 <div class="tag-dot">Hôm nay</div>
                                 <div class="dot"></div>
                             </div>
@@ -75,7 +75,7 @@
                 @endif
             </div>
         @else
-            <p>Chuyến xe không hỗ trợ hoàn huỷ vé.</p>
+            <p>Chuyến xe không hỗ trợ hoàn huỷ vé</p>
         @endif
     </div>
     <p><b>Ghi Chú: </b> {{ $cancelPolicy['note'] ?? 'Không có.' }}</p>
