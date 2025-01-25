@@ -256,7 +256,7 @@
                                                 id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio" 
                                                 @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
                                                 data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['point_id'] }}">
+                                                value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckPickup-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }}
@@ -315,7 +315,7 @@
                                                 id="rdioCheckTransfer-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
                                                 @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
                                                 data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['point_id'] }}">
+                                                value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -377,7 +377,7 @@
                                                 id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
                                                 @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
                                                 data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['point_id'] }}">
+                                                value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckDropoff-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }}
@@ -437,7 +437,7 @@
                                                 data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}" name="rdioDropoff-{{ $keyId }}"
                                                 @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
                                                 data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                type="radio" value="{{ $point['point_id'] }}">
+                                                type="radio" value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
