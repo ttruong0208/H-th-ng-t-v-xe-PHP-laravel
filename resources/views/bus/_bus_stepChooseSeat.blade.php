@@ -276,7 +276,12 @@
                                                 <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
                                                     onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] ?? 0 }}', '{{ $point['areaDetail']['longitude'] ?? 0 }}')">
                                                     Bản đồ</a>
-                                            </div>
+                                            </div> 
+                                            @if ($point['unfixed_point'] == 1)
+                                                <p class="text-form-check-label-t">Vui lòng nhập địa chỉ cụ thể muốn được đón</p>
+                                                <textarea class="ant-input transfer-address p-1" id="rdioPickupPointAddress-{{ $keyId }}" name="pickupNonFixed" placeholder="Nhập địa chỉ của điểm đón" required
+                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                            @endif
                                             <!-- Modal Structure -->
                                             <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
                                                 <div class="modal-dialog modal-lg">
@@ -398,6 +403,11 @@
                                                     onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">
                                                     Bản đồ</a>
                                             </div>
+                                            @if ($point['unfixed_point'] == 1)
+                                                <p class="text-form-check-label-t">Vui lòng nhập địa chỉ cụ thể muốn được trả</p>
+                                                <textarea class="ant-input transfer-address p-1" id="rdioDropoffPointAddress-{{ $keyId }}" name="dropoffNonFixed" placeholder="Nhập địa chỉ của điểm trả" required
+                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                            @endif
                                             <!-- Modal Structure -->
                                             <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}"
                                                 tabindex="-1">

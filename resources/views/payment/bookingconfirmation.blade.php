@@ -328,11 +328,22 @@
                 const parentDiv = pickupInput.closest('.point-item');
                 const transferArriveAddressTextArea = parentDiv.find(`#transferAddress-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressPoint-${parentDiv.data('id')}`).offcanvas('show');
-                    return 0;
+                    $(`#changeAddressPoint-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeRight').offcanvas('show');
+                    });
+                    return false;
                 }
+
+                const pickupAddressTextArea = parentDiv.find(`#transferAddressP-${parentDiv.data('id')}`);
+                if (pickupAddressTextArea.length > 0 && pickupAddressTextArea.val() == "") {
+                    $(`#changeAddressPPoint-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeRight').offcanvas('show');
+                    });
+                    return false;
+                }
+
                 const selectedValue = pickupInput.val();
-                const name = pickupInput.data('name');
+                const name = pickupInput.attr('data-name');
                 const readTime = pickupInput.data('real-time');
                 const address = pickupInput.attr('data-address');
                 const seatCount = $('#seat-count-outbound').data('seat-count');
@@ -390,12 +401,12 @@
                 $('input[name="surcharge_pickup"]').val(surchargeTotal);
                 $('input[name="surcharge_type_pickup"]').val(surchargeType);
 
+                var addressParts = address.split(',');
                 if ($('input[name="pickup_id"]').length > 0) {
-                    $('input[name="pickup"]').val(name);
+                    $('input[name="pickup"]').val(addressParts[0] + ", " + name);
                     $('input[name="pickup_id"]').val(selectedValue);
                 } else {
-                    var addressParts = address.split(',');
-                    $('input[name="transfer"]').val(addressParts[0]);
+                    $('input[name="transfer"]').val(addressParts[0] + ", " + name);
                     $('input[name="transfer_id"]').val(selectedValue);
                 }
 
@@ -418,9 +429,20 @@
                 const parentDiv = dropInput.closest('.point-item');
                 const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddress-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressArrivePoint-${parentDiv.data('id')}`).offcanvas('show');
-                    return 0;
+                    $(`#changeAddressArrivePoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeLeft').offcanvas('show');
+                    });
+                    return false;
                 }
+
+                const dropoffAddressTextArea = parentDiv.find(`#transferArriveAddressD-${parentDiv.data('id')}`);
+                if (dropoffAddressTextArea.length > 0 && dropoffAddressTextArea.val() == "") {
+                    $(`#changeAddressArriveDPoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeLeft').offcanvas('show');
+                    });
+                    return false;
+                }
+               
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
@@ -483,12 +505,12 @@
                 $('input[name="surcharge_drop"]').val(surchargeTotal);
                 $('input[name="surcharge_type_drop"]').val(surchargeType);
 
+                var addressParts = address.split(',');
                 if ($('input[name="drop_off_info"]').length > 0) {
-                    $('input[name="drop_off_info"]').val(name);
+                    $('input[name="drop_off_info"]').val(addressParts[0] + ", " + name);
                     $('input[name="drop_off_point_id"]').val(selectedValue);
                 } else {
-                    var addressParts = address.split(',');
-                    $('input[name="drop_off_transfer_info"]').val(addressParts[0]);
+                    $('input[name="drop_off_transfer_info"]').val(addressParts[0] + ", " + name);
                     $('input[name="arrive_transfer_id"]').val(selectedValue);
                 }
 
@@ -535,7 +557,7 @@
                 var address = addressInput.val().trim();
 
                 if (address === "") {
-                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ.");
                     return;
                 }
 
@@ -559,7 +581,7 @@
                 var address = addressInput.val().trim();
                 addressInput.siblings('.text-danger').text("");
                 if (address === "") {
-                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ.");
                     return;
                 }
             });
@@ -571,9 +593,20 @@
                 const parentDiv = pickupInput.closest('.point-item');
                 const transferArriveAddressTextArea = parentDiv.find(`#transferAddressReturn-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressPointReturn-${parentDiv.data('id')}`).offcanvas('show');
+                    $(`#changeAddressPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeRightReturn').offcanvas('show');
+                    });
                     return 0;
                 }
+
+                const pickupAddressTextArea = parentDiv.find(`#transferAddressPReturn-${parentDiv.data('id')}`);
+                if (pickupAddressTextArea.length > 0 && pickupAddressTextArea.val() == "") {
+                    $(`#changeAddressPPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeRightReturn').offcanvas('show');
+                    });
+                    return 0;
+                }
+
                 const selectedValue = pickupInput.val();
                 const name = pickupInput.data('name');
                 const readTime = pickupInput.data('real-time');
@@ -661,9 +694,20 @@
                 const parentDiv = dropInput.closest('.point-item');
                 const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddressReturn-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressArrivePointReturn-${parentDiv.data('id')}`).offcanvas('show');
+                    $(`#changeAddressArrivePointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeLeftReturn').offcanvas('show');
+                    });
                     return 0;
                 }
+
+                const dropoffAddressTextArea = parentDiv.find(`#transferArriveAddressDReturn-${parentDiv.data('id')}`);
+                if (dropoffAddressTextArea.length > 0 && dropoffAddressTextArea.val() == "") {
+                    $(`#changeAddressArriveDPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
+                        $('#changeLeftReturn').offcanvas('show');
+                    });
+                    return 0;
+                }
+                
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
@@ -778,7 +822,7 @@
                 var address = addressInput.val().trim();
 
                 if (address === "") {
-                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ.");
                     return;
                 }
 
@@ -802,7 +846,7 @@
                 var address = addressInput.val().trim();
                 addressInput.siblings('.text-danger').text("");
                 if (address === "") {
-                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ trung chuyển.");
+                    addressInput.siblings('.text-danger').text("Vui lòng nhập địa chỉ.");
                     return;
                 }
             });

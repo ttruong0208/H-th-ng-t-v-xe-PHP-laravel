@@ -7,7 +7,7 @@
 @section('content')
     <div class="container my-5 custom-container">
         <div class="mb-4">
-            <a class="text-decoration-none" href="{{route('route.search.bus')}}">
+            <a class="text-decoration-none" href="{{ route('route.search.bus') }}">
                 <div class="chevron_left">
                     <img alt="" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg">
                     <p>Về Trang chủ</p>
@@ -28,8 +28,7 @@
                             @if (!isset($infoBooking[0]['type']))
                                 <p class="mb-0 position-relative">Vé tàu <b>chưa hỗ trợ huỷ vé trực tuyến.</b> Quý khách vui lòng huỷ vé tại ga tàu.</p>
                             @else
-                                <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/"
-                                        target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                                <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
                             @endif
                         </div>
                     </div>
@@ -56,8 +55,7 @@
                             </div>
                             <img alt="" class="confetti-background" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
                             <h4 class="font-weight-bold">Đặt chỗ thành công</h4>
-                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/"
-                                    target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
                         </div>
                     </div>
                 @endif
@@ -103,6 +101,8 @@
                             <span>Trạng thái</span>
                             @if ($infoBooking[0]['status'] == config('apps.common.status_booking.paid'))
                                 <span class="text-primary fw-bold">Đã thanh toán</span>
+                            @elseif ($infoBooking[0]['status'] == config('apps.common.status_booking.cancel'))
+                                <span class="text-danger fw-bold">Đã huỷ</span>
                             @else
                                 <span class="text-danger fw-bold">Chưa thanh toán</span>
                             @endif
@@ -114,7 +114,7 @@
                         <div class="d-flex justify-content-between align-items-center custom-pay">
                             <span>Tổng tiền</span>
                             <span class="toggle-details" id="toggle-details">
-                                {{ formatCurrency((int)$infoBooking[0]['price'] + (int)($infoBooking[1]['price'] ?? 0)) }}
+                                {{ formatCurrency((int) $infoBooking[0]['price'] + (int) ($infoBooking[1]['price'] ?? 0)) }}
                                 <img alt="Toggle Icon" class="arrow-icon" id="arrow-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_more.svg">
                             </span>
                         </div>
@@ -124,20 +124,20 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <p class="mb-1">Giá vé: </p>
                                 <span class="toggle-details" id="toggle-details">
-                                    {{ formatCurrency((int)$infoBooking[0]['price'] + (int)($infoBooking[1]['price'] ?? 0)) }}
+                                    {{ formatCurrency((int) $infoBooking[0]['price'] + (int) ($infoBooking[1]['price'] ?? 0)) }}
                                 </span>
                             </div>
-                            @if(isset($infoBooking[0]['type']) && ($infoBooking[0]['surcharge_pickup'] != 0 || $infoBooking[0]['surcharge_dropoff'] != 0))
+                            @if (isset($infoBooking[0]['type']) && ($infoBooking[0]['surcharge_pickup'] != 0 || $infoBooking[0]['surcharge_dropoff'] != 0))
                                 <div class="d-flex justify-content-between align-items-center">
                                     <p class="mb-1">Phụ thu điểm đón: </p>
                                     <span class="toggle-details" id="toggle-details">
-                                        {{ formatCurrency((int)($infoBooking[0]['surcharge_pickup'] ?? 0)) }}
+                                        {{ formatCurrency((int) ($infoBooking[0]['surcharge_pickup'] ?? 0)) }}
                                     </span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <p class="mb-1">Phụ thu điểm trả: </p>
                                     <span class="toggle-details" id="toggle-details">
-                                        {{ formatCurrency((int)($infoBooking[0]['surcharge_dropoff'] ?? 0)) }}
+                                        {{ formatCurrency((int) ($infoBooking[0]['surcharge_dropoff'] ?? 0)) }}
                                     </span>
                                 </div>
                             @endif
@@ -147,7 +147,7 @@
 
                 <div class="card mb-4">
                     <div class="card-body">
-                        <h5 class="card-title">{{$infoBooking[0]['status'] !== config('apps.common.status_booking.cancel') ? 'Quản lý đơn hàng' : 'Hỗ trợ' }}</h5>
+                        <h5 class="card-title">{{ $infoBooking[0]['status'] !== config('apps.common.status_booking.cancel') ? 'Quản lý đơn hàng' : 'Hỗ trợ' }}</h5>
                         <ul class="list-group">
                             <li class="list-group-item d-flex justify-content-between align-items-center custom-help">
                                 <button class="btn d-flex align-items-center w-100 text-start p-0 custom-button" data-bs-target="#supportOffcanvas" data-bs-toggle="offcanvas">
@@ -204,7 +204,7 @@
                         <h5 class="offcanvas-title ms-3" id="cancelOrderOffcanvasLabel">Chọn vé cần hủy</h5>
                     </div>
                     <div class="offcanvas-body">
-                        <div class="form-check d-flex align-items-start justify-content-between border-bottom py-2 mb-2 refund-ticket">
+                        <div class="form-check d-flex flex-column align-items-start justify-content-between border-bottom py-2 mb-2 refund-ticket">
                             <div class="d-flex align-items-start">
                                 <input checked class="form-check-input mt-1 me-2" id="ticket1" type="checkbox">
                                 <div>
@@ -241,7 +241,7 @@
                                 <span class="refund-fee">0đ</span>
                             </div>
                         </div>
-                        <button class="btn btn-primary w-100 mt-2 btn-refund-check" data-bs-target="#reasonOffcanvas" data-bs-toggle="offcanvas">Tiếp tục</button>
+                        <button class="btn btn-primary w-100 mt-2 btn-refund-check" data-bs-target="#reasonOffcanvas" data-bs-toggle="offcanvas" disabled>Tiếp tục</button>
                     </div>
                 </div>
 
@@ -255,7 +255,7 @@
                     <div class="offcanvas-body">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item">
-                                <input class="form-check-input me-2" id="reason1" name="reason" type="radio">
+                                <input class="form-check-input me-2" id="reason1" name="reason" type="radio" checked>
                                 <label class="form-check-label" for="reason1">Tôi bận nên không đi nữa</label>
                             </li>
                             <li class="list-group-item">
@@ -306,7 +306,7 @@
                             <div class="modal-footer border-0 justify-content-center">
                                 <button class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" type="button">Quay
                                     lại</button>
-                                <button class="btn btn-danger" type="button" onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">Hủy đơn hàng</button>
+                                <button class="btn btn-danger" type="button" onclick="handleCancelTicket('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">Hủy đơn hàng</button>
                             </div>
                         </div>
                     </div>
@@ -395,6 +395,8 @@
 
 @push('page-scripts')
     <script>
+        let selectedTicket = [];
+
         function formatCurrency(number) {
             if (typeof number !== 'number' || isNaN(number)) {
                 return '0đ'; // Giá trị mặc định nếu number không hợp lệ
@@ -404,6 +406,67 @@
                 maximumFractionDigits: 0
             }) + 'đ';
         }
+
+        function handleCancelTicket(order_code, status) {
+            const tickets = $('.ticket-checkbox:checked');
+            let completedRequests = 0;
+            let responses = [];
+
+            if (tickets.length === 0) {
+                return;
+            }
+
+            tickets.each(function() {
+                const selectedTicket = $(this).data('ticket-code');
+
+                $.ajax({
+                    url: '/booking/refund-mechanism/' + order_code,
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    data: {
+                        ticket_code: selectedTicket          
+                    },
+                    success: function(response) {
+                        completedRequests++;
+                        if (response) {
+                            responses.push(response);
+                        }
+
+                        // Check if all requests are complete
+                        if (completedRequests === tickets.length) {
+                            handleComplete();
+                        }
+                    },
+                    error: function(error) {
+                        completedRequests++;
+                        console.error(error);
+                        alert('Đã xảy ra lỗi khi lấy thông tin chính sách hoàn tiền.');
+
+                        // Still check completion even on error
+                        if (completedRequests === tickets.length) {
+                            handleComplete();
+                        }
+                    }
+                });
+            });
+
+            handleChangeStatusBookingBus(order_code, status);
+            function handleComplete() {
+                if (responses.length > 0) {
+                    $('#cancelOrderOffcanvas').offcanvas('hide');
+                    $('#confirmCancelModal').modal('hide');
+                    $('#cancelSuccessModal').modal('show');
+                    $('#reasonOffcanvas').offcanvas('hide');
+
+                    // Use setTimeout to ensure modals have time to hide
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 500);
+                }
+            }
+        }
         // // call api refund
         function showModalCancel(order_code) {
             $.ajax({
@@ -411,57 +474,127 @@
                 method: 'GET',
                 success: function(response) {
                     if (response) {
-                        // Hiển thị thông tin chính sách hoàn trả vào modal
-                        if (!response.policy.cancelable) {
-                            $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
-                            $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
-                            $('#mechanismModal').modal('show');
-                            return;
-                        }
-
-                        $('#cancelOrderOffcanvas .refund-note').html(response.policy.note ?? "");
-                        $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(parseInt(response.policy?.cancel_fee) ?? 0));
-                        $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(parseInt(response.policy?.total_refund_fare) ?? 0));
-                        $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(parseInt(response.policy?.refund) ?? 0));
-                        $('#cancelOrderOffcanvas .refund-percent').html(parseInt(response.policy?.percent) ?? 0);
-                        $('#cancelOrderOffcanvas .refund-route').html(response.policy.route ?? "");
-                        $('#cancelOrderOffcanvas .refund-time').html(response.trip_date ?? "");
-
                         if (response.info && response.info.length > 0) {
                             // Xóa nội dung cũ nếu có
                             $('#cancelOrderOffcanvas .refund-ticket').empty();
-                            // Duyệt qua từng phần tử trong response.info và tạo nội dung HTML
+                            // Duyệt qua từng phần tử trong responsep[i].info và tạo nội dung HTML
                             for (let i = 0; i < response.info.length; i++) {
                                 const info = response.info[i];
                                 if (info.pickup_info && info.drop_off_info) {
                                     const refundRoute = `
-                                                        <div class="d-flex align-items-start">
-                                                            <input checked class="form-check-input mt-1 me-2" id="ticket1" type="checkbox">
-                                                            <div>
-                                                                <label class="form-check-label fw-bold" for="ticket1">
-                                                                    ${info.pickup_info} → ${info.drop_off_info}
-                                                                </label>
-                                                                <div class="text-muted small text-decoration-none">${response.trip_date || '20:00 • T7, 24/08/2024'}</div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="text-end custom-text">
-                                                            <span class="text-muted">Giá tiền</span> <span class="text-danger fw-bold">${formatCurrency(parseInt(info.price))}</span>
-                                                        </div>
-                                                    `;
-                                    // Append nội dung vào container
+                                        <div class="d-flex justify-content-between">
+                                            <div class="d-flex align-items-start">
+                                                <input class="form-check-input mt-1 me-2 ticket-checkbox" 
+                                                       id="ticket-${i}" 
+                                                       type="checkbox"
+                                                       data-ticket-code="${info.ticket_code}"
+                                                       data-price="${info.price}"
+                                                       data-policy='${JSON.stringify(response.policy[i])}'>
+                                                <div>
+                                                    <label class="form-check-label fw-bold" for="ticket-${i}">
+                                                        ${info.pickup_info} → ${info.drop_off_info}
+                                                    </label>
+                                                    <div class="text-muted small text-decoration-none">
+                                                        ${response.trip_date || '20:00 • T7, 24/08/2024'}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="text-end custom-text">
+                                                <span class="text-muted">Giá tiền</span> 
+                                                <span class="text-danger fw-bold">${formatCurrency(parseInt(info.price))}</span>
+                                            </div>
+                                        </div>
+                                    `;
                                     $('#cancelOrderOffcanvas .refund-ticket').append(refundRoute);
-                                } else {
-                                    console.warn(`Thông tin thiếu cho item ${i}.`);
                                 }
                             }
+
+                            // Handle checkbox changes
+                            $('.ticket-checkbox').on('change', function() {
+                                let totalPrice = 0;
+                                let totalCancelFee = 0;
+                                let totalRefund = 0;
+
+                                $('.ticket-checkbox:checked').each(function() {
+                                    const price = parseInt($(this).data('price'));
+                                    const policy = $(this).data('policy');
+
+                                    totalPrice += price;
+
+                                    if (policy) {
+                                        totalCancelFee += parseInt(policy.cancel_fee) || 0;
+                                        totalRefund += parseInt(policy.refund) || 0;
+
+                                        // Update policy note and percent if available
+                                        if (policy.note) {
+                                            $('#cancelOrderOffcanvas .refund-note').html(policy.note);
+                                        }
+                                        if (policy.percent) {
+                                            $('#cancelOrderOffcanvas .refund-percent').html(policy.percent);
+                                        }
+                                    }
+                                });
+
+                                // Update the display
+                                $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(totalPrice));
+                                $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(totalCancelFee));
+                                $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(totalRefund));
+
+                                // Disable/enable continue button based on selection
+                                // Check cancellation policy first
+                                let hasUncancelableTicket = false;
+                                $('.ticket-checkbox:checked').each(function() {
+                                    const policy = $(this).data('policy');
+                                    if (policy && !policy.cancelable) {
+                                        hasUncancelableTicket = true;
+                                        return false; // break loop
+                                    }
+                                });
+
+                                if (hasUncancelableTicket) {
+                                    $('.ticket-checkbox:checked').prop('checked', false);
+                                    $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
+                                    $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true); 
+                                    $('#mechanismModal').modal('show');
+                                } else if ($('.ticket-checkbox:checked').length > 0) {
+                                    $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled', false);
+                                    $('#cancelOrderOffcanvas .btn-refund-check').text('Tiếp tục');
+                                } else {
+                                    $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled', true);
+                                    $('#cancelOrderOffcanvas .btn-refund-check').text('Tiếp tục');
+                                }
+                            });
                         } else {
-                            console.warn('Không có thông tin refund trong response.info.');
+                            console.warn('Không có thông tin refund trong response info.');
                         }
+                        // // Hiển thị thông tin chính sách hoàn trả vào modal
+                        // if (!responsep[0].policy.cancelable) {
+                        //     $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
+                        //     $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
+                        //     $('#mechanismModal').modal('show');
+                        //     return;
+                        // }
+
+                        // if (!responsep[1].policy.cancelable) {
+                        //     $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
+                        //     $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
+                        //     $('#mechanismModal').modal('show');
+                        //     return;
+                        // }
+
+                        // $('#cancelOrderOffcanvas .refund-note').html(responsep[0].policy.note ?? "");
+                        // $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(parseInt(responsep[i].policy?.cancel_fee) ?? 0));
+                        // $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(parseInt(responsep[i].policy?.total_refund_fare) ?? 0));
+                        // $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(parseInt(responsep[i].policy?.refund) ?? 0));
+                        // $('#cancelOrderOffcanvas .refund-percent').html(parseInt(responsep[i].policy?.percent) ?? 0);
+                        // $('#cancelOrderOffcanvas .refund-route').html(responsep[i].policy.route ?? "");
+                        // $('#cancelOrderOffcanvas .refund-time').html(responsep[i].trip_date ?? "");
                         $('#cancelOrderOffcanvas').offcanvas('show');
                     } else {
                         $('#mechanismModal .note').html('Không thể lấy thông tin chính sách hoàn tiền.');
                         $('#mechanismModal').modal('show');
                     }
+
                 },
                 error: function(error) {
                     console.error(error);

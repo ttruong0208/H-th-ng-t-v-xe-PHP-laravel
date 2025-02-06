@@ -401,9 +401,46 @@
                                                 {{ $point['areaDetail']['state_name'] ?? '' }}
                                             </p>
                                         </div>
+                                        @if ($point['unfixed_point'] == 1)
+                                            <p class="fw-bold mb-0 btn-change-address" href="#changeAddressPPoint-{{ $key }}">
+                                                Chỉnh sửa
+                                            </p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
+                            @if ($point['unfixed_point'] == 1)
+                                <!-- Thay đổi vị trí điểm đón -->
+                                <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPPoint-{{ $key }}"
+                                    style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                    <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                        <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ điểm đón</h5>
+                                    </div>
+                                    <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                        <div class="p-3">
+                                            <div class="mb-3">
+                                                <textarea class="ant-input transfer-address w-100" id="transferAddressP-{{ $key }}" maxlength="255" minlength="10" name="pickupNonFixed"
+                                                    placeholder="Nhập địa chỉ điểm đón" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                                <div class="text-danger mt-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                        <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                            data-bs-dismiss="offcanvas"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Đóng</span>
+                                        </button>
+                                        <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                            data-key="{{ $key }}" data-target="rdPickupPoint-{{ $key }}"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Cập nhập</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </label>
                 @endforeach
@@ -587,9 +624,46 @@
                                                 {{ $point['areaDetail']['state_name'] ?? '' }}
                                             </p>
                                         </div>
+                                        @if ($point['unfixed_point'] == 1)
+                                            <p class="fw-bold mb-0 btn-change-address" href="#changeAddressArriveDPoint-{{ $key }}">
+                                                Chỉnh sửa
+                                            </p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
+                            @if ($point['unfixed_point'] == 1)
+                                <!-- Thay đổi vị trí điểm trả -->
+                                <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressArriveDPoint-{{ $key }}"
+                                    style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                    <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                        <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ điểm trả</h5>
+                                    </div>
+                                    <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                        <div class="p-3">
+                                            <div class="mb-3">
+                                                <textarea class="ant-input transfer-address w-100" id="transferArriveAddressD-{{ $key }}" maxlength="255" minlength="10" name="dropoffNonFixed"
+                                                    placeholder="Nhập địa chỉ điểm trả" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                                <div class="text-danger mt-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                        <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                            data-bs-dismiss="offcanvas"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Đóng</span>
+                                        </button>
+                                        <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                            data-key="{{ $key }}" data-target="rdDropPoint-{{ $key }}"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Cập nhập</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </label>
                 @endforeach
@@ -1112,9 +1186,46 @@
                                                 {{ $point['areaDetail']['state_name'] ?? '' }}
                                             </p>
                                         </div>
+                                        @if ($point['unfixed_point'] == 1)
+                                            <p class="fw-bold mb-0 btn-change-address" href="#changeAddressPPointReturn-{{ $key }}">
+                                                Chỉnh sửa
+                                            </p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
+                            @if ($point['unfixed_point'] == 1)
+                                <!-- Thay đổi vị trí điểm đón -->
+                                <div aria-labelledby="offcanvasBottomLabel" class="offcanvas offcanvas-bottom" id="changeAddressPPointReturn-{{ $key }}"
+                                    style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                    <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                        <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ điểm đón</h5>
+                                    </div>
+                                    <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                        <div class="p-3">
+                                            <div class="mb-3">
+                                                <textarea class="ant-input transfer-address w-100" id="transferAddressPReturn-{{ $key }}" maxlength="255" minlength="10" name="pickupFixedReturn"
+                                                    placeholder="Nhập địa chỉ điểm đón" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                                <div class="text-danger mt-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                        <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                            data-bs-dismiss="offcanvas"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Đóng</span>
+                                        </button>
+                                        <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                            data-key="{{ $key }}" data-target="rdPickupPointReturn-{{ $key }}"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Cập nhập</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </label>
                 @endforeach
@@ -1300,9 +1411,46 @@
                                                 {{ $point['areaDetail']['state_name'] ?? '' }}
                                             </p>
                                         </div>
+                                        @if ($point['unfixed_point'] == 1)
+                                            <p class="fw-bold mb-0 btn-change-address" href="#changeAddressArriveDPointReturn-{{ $key }}">
+                                                Chỉnh sửa
+                                            </p>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
+                            @if ($point['unfixed_point'] == 1)
+                                <!-- Thay đổi vị trí điểm trả -->
+                                <div aria-labelledby="offcanvasBottomLabelReturn" class="offcanvas offcanvas-bottom" id="changeAddressArriveDPointReturn-{{ $key }}"
+                                    style="border-radius: 16px 16px 0 0;height: 280px; width: 560px; right: 0; left: auto;" tabindex="-1">
+                                    <div class="offcanvas-header d-flex w-100 justify-content-center">
+                                        <h5 class="offcanvas-title mb-0">Thay đổi địa chỉ điểm trả</h5>
+                                    </div>
+                                    <div class="d-flex flex-column h-100 overflow-auto" style="z-index: 2000; scrollbar-width: none;">
+                                        <div class="p-3">
+                                            <div class="mb-3">
+                                                <textarea class="ant-input transfer-address w-100" id="transferArriveAddressDReturn-{{ $key }}" maxlength="255" minlength="10" name="transferArriveNonFixed"
+                                                    placeholder="Nhập địa chỉ điểm trả" required style="border: 1px solid rgb(192, 192, 192); height: 80px;"></textarea>
+                                                <div class="text-danger mt-2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-3 p-3 border-top border-secondary bottom-0 bg-white" style="border-color: #e0e0e0">
+                                        <button aria-label="Close" class="btn text-dark fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2"
+                                            data-bs-dismiss="offcanvas"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; background: white; border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Đóng</span>
+                                        </button>
+                                        <button aria-label="Close" class="btn fw-bold d-flex align-items-center justify-content-center w-100 gap-1 pb-2 submit-change-address"
+                                            data-key="{{ $key }}" data-target="rdDropPointReturn-{{ $key }}"
+                                            style="height: 48px; line-height: 24px; padding: 12px 0; border-radius: 8px; color: white; background: rgb(13, 46, 89); border-color: rgb(13, 46, 89);"
+                                            type="button">
+                                            <span>Cập nhập</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </label>
                 @endforeach

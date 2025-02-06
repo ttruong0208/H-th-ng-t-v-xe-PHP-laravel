@@ -132,7 +132,7 @@ class BookingController extends Controller
         foreach ($tripCode as $index => $code) {
             $urlSeatMap = "{$this->main_url}/v3/trip/seat_map?trip_code={$code}";
             $seatMap = Helpers::getDataApi($token, $urlSeatMap);
-            if($seatMap) $companyImg = Helpers::cacheData("company_{$seatMap['company_id']}", $token, "{$this->main_url}/v3/company/{$seatMap['company_id']}/image", [], 3600 * 24);
+            if ($seatMap) $companyImg = Helpers::cacheData("company_{$seatMap['company_id']}", $token, "{$this->main_url}/v3/company/{$seatMap['company_id']}/image", [], 3600 * 24);
             // Dữ liệu các điểm từ seatMap
             $pickup_points = $seatMap['pickup_points'] ?? [];
             $drop_points = $seatMap['drop_off_points_at_arrive'] ?? [];
@@ -145,9 +145,9 @@ class BookingController extends Controller
                 ? json_decode($request->input('seatData'), true) // Lấy từ input - 1 way
                 : $dataSeat['seatData']; // Lấy từ session - 2 way
             // Xử lý điểm được chọn
-            $selectedPickupPoint = $this->getSelectedPointById($pickup_points, $currentSeatInfo['pickup_id'] ?? null);
+            $selectedPickupPoint = $this->getSelectedPointById($pickup_points, $currentSeatInfo['pickup_id'] ?? null, $currentSeatInfo['pickup'] ?? null);
             $selectedTranferPoint = $this->getSelectedPointById($transfer_points, $currentSeatInfo['transfer_id'] ?? null, $currentSeatInfo['transfer'] ?? null);
-            $selectedDropPoint = $this->getSelectedPointById($drop_points, $currentSeatInfo['drop_off_point_id'] ?? null);
+            $selectedDropPoint = $this->getSelectedPointById($drop_points, $currentSeatInfo['drop_off_point_id'] ?? null, $currentSeatInfo['drop_off_info'] ?? null);
             $selectedTranferArrivePoint = $this->getSelectedPointById($transfer_arrive_points, $currentSeatInfo['arrive_transfer_id'] ?? null, $currentSeatInfo['drop_off_transfer_info'] ?? null);
 
             // Tinh fare nếu có surchare điểm đón
@@ -260,24 +260,42 @@ class BookingController extends Controller
             $outbound['selectedTranferPoint']['address'] = $data_booking['transfer'];
             $outbound['selectedTranferPoint']['areaDetail']['address'] = $data_booking['transfer'];
             $outbound['seatInfo']['transfer'] = $data_booking['transfer'];
+        } else {
+            $outbound['selectedPickupPoint']['address'] = $data_booking['pickup'];
+            $outbound['selectedPickupPoint']['areaDetail']['address'] = $data_booking['pickup'];
+            $outbound['seatInfo']['pickup'] = $data_booking['pickup'];
         }
 
         if (!isset($data_booking['drop_off_info']) && isset($data_booking['drop_off_transfer_info'])) {
             $outbound['selectedTranferArrivePoint']['address'] = $data_booking['drop_off_transfer_info'];
             $outbound['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['drop_off_transfer_info'];
             $outbound['seatInfo']['drop_off_transfer_info'] = $data_booking['drop_off_transfer_info'];
+        } else {
+            $outbound['selectedDropoffPoint']['address'] = $data_booking['drop_off_info'];
+            $outbound['selectedDropoffPoint']['areaDetail']['address'] = $data_booking['drop_off_info'];
+            $outbound['seatInfo']['drop_off_info'] = $data_booking['drop_off_info'];
         }
         // chuuyến về
-        if (!isset($data_booking['return_pickup']) && isset($data_booking['return_transfer'])) {
-            $return['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
-            $return['selectedTranferPoint']['areaDetail']['address'] = $data_booking['return_transfer'];
-            $return['seatInfo']['transfer'] = $data_booking['return_transfer'];
-        }
+        if (!isset($return)) {
+            if (!isset($data_booking['return_pickup']) && isset($data_booking['return_transfer'])) {
+                $return['selectedTranferPoint']['address'] = $data_booking['return_transfer'];
+                $return['selectedTranferPoint']['areaDetail']['address'] = $data_booking['return_transfer'];
+                $return['seatInfo']['transfer'] = $data_booking['return_transfer'];
+            } else {
+                $return['selectedPickupPoint']['address'] = $data_booking['return_pickup'];
+                $return['selectedPickupPoint']['areaDetail']['address'] = $data_booking['return_pickup'];
+                $return['seatInfo']['pickup'] = $data_booking['return_pickup'];
+            }
 
-        if (!isset($data_booking['return_drop_off_info']) && isset($data_booking['return_drop_off_transfer_info'])) {
-            $return['selectedTranferArrivePoint']['address'] = $data_booking['return_drop_off_transfer_info'];
-            $return['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
-            $return['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
+            if (!isset($data_booking['return_drop_off_info']) && isset($data_booking['return_drop_off_transfer_info'])) {
+                $return['selectedTranferArrivePoint']['address'] = $data_booking['return_drop_off_transfer_info'];
+                $return['selectedTranferArrivePoint']['areaDetail']['address'] = $data_booking['return_drop_off_transfer_info'];
+                $return['seatInfo']['drop_off_transfer_info'] = $data_booking['return_drop_off_transfer_info'];
+            } else {
+                $return['selectedDropoffPoint']['address'] = $data_booking['return_drop_off_info'];
+                $return['selectedDropoffPoint']['areaDetail']['address'] = $data_booking['return_drop_off_info'];
+                $return['seatInfo']['drop_off_info'] = $data_booking['return_drop_off_info'];
+            }
         }
 
         $data_booking['dataTo'] = json_encode($outbound);
@@ -483,16 +501,16 @@ class BookingController extends Controller
             //gửi tin nhắn zalo
             $arrayNumber = ['0794416855'];
             foreach ($arrayNumber as $phoneNumber) {
-            $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
+                $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
 Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-Họ và tên khách hàng: '.$request->customer_name.'
-Số điện thoại liên hệ: '.$request->customer_phone.'
-Email khách hàng: '.$request->customer_email.'
-Tuyến đường: ['.($outbound['seatInfo']['pickup'] ?? $request->transfer).'] → ['.($outbound['seatInfo']['drop_off_info']??  $request->drop_off_transfer_info).']
-Thời gian khởi hành: '.($outbound['selectedPickupPoint']['real_time'] ?? '').'
-Số tiền: '.formatCurrency($outbound['seatTicket']['totalFare']).'
-Mã vé: '.$order_code.'
+Họ và tên khách hàng: ' . $request->customer_name . '
+Số điện thoại liên hệ: ' . $request->customer_phone . '
+Email khách hàng: ' . $request->customer_email . '
+Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
+Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
+Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
+Mã vé: ' . $order_code . '
 Trạng thái đơn hàng: Chờ xác nhận
 Yêu cầu thực hiện:
 
@@ -548,7 +566,7 @@ Trân trọng,');
     public function getMechanismRefund($order_code)
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-        $bookings = Booking::where('order_code', $order_code)->get();
+        $bookings = Booking::where('order_code', $order_code)->where('status', 4)->get();
 
         if (count($bookings) == 0) {
             return response()->json([
@@ -564,15 +582,19 @@ Trân trọng,');
 
         try {
             $client = new Client();
-            $response = $client->get($this->main_url . '/v3/booking/refund?code=' . $bookings[0]->booking_code, [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $token,
-                ],
-            ]);
+            $responses = [];
+            foreach ($bookings as $booking) {
+                $response = $client->get($this->main_url . '/v3/booking/refund?code=' . $booking->booking_code, [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' . $token,
+                    ],
+                ]);
+                $responseData = json_decode($response->getBody()->getContents(), true);
+                $responses[] = $responseData['data'];
+            }
 
-            $data = json_decode($response->getBody()->getContents(), true);
             return response()->json([
-                'policy' => $data['data'] ?? 'Không có chính sách hoàn tiền nào được tìm thấy.',
+                'policy' => $responses ?? 'Không có chính sách hoàn tiền nào được tìm thấy.',
                 'info' => $bookings,
             ]);
         } catch (\Exception $e) {
@@ -583,6 +605,67 @@ Trân trọng,');
         }
     }
 
+    public function postMechanismRefund($order_code, Request $request)
+    {
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $ticket_code = $request->ticket_code;
+
+        // Get total count of status 4 bookings before any changes
+        $totalBookings = Booking::where('order_code', $order_code)->where('status', 4)->count();
+
+        $booking = Booking::where('order_code', $order_code)
+            ->where('ticket_code', $ticket_code)
+            ->first();
+
+        if (!$booking) {
+            return response()->json([
+                'error' => 'No booking found',
+            ], 404);
+        }
+
+        if ($token == null) {
+            return response()->json([
+                'error' => 'Failed to retrieve token',
+            ], 500);
+        }
+
+        try {
+            $client = new Client();
+            $response = $client->post($this->main_url . '/v3/booking/refund', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . $token,
+                    'Content-Type' => 'application/x-www-form-urlencoded'
+                ],
+                'form_params' => [
+                    'code' => $ticket_code
+                ]
+            ]);
+
+            $responseData = json_decode($response->getBody()->getContents(), true);
+
+            if (isset($responseData['data'])) {
+                return response()->json([
+                    'success' => true,
+                    'count' => (int) $totalBookings > 0 ? (int) $totalBookings - 1 : 0, // Subtract processed + current
+                    'data' => [
+                        'booking_code' => $booking->ticket_code,
+                        'cancel_fee' => $responseData['data']['cancel_fee'],
+                        'refund_amount' => $responseData['data']['refund'],
+                        'transaction_id' => $responseData['data']['vxr_transaction_id']
+                    ]
+                ]);
+            }
+
+            return response()->json([
+                'error' => 'Invalid response data'
+            ], 400);
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'Failed to process refund request',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
 
     public function paymentBooking($bookingCode)
     {
