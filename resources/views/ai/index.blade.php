@@ -32,11 +32,11 @@
         <div class="tab-content w-100 p-0 m-0" id="ai-content">
             <div class="tab-pane fade h-100 w-100" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
                 <div class="row justify-content-center chat-container">
-                    <div class="col-md-4 col-sm-12 p-0">
+                    <div class="col-md-4 col-sm-12 p-0 div-left-ai">
                         <div class="card shadow h-100 border border-0 rounded-0">
                             <div class="card-header">
                                 <div class="d-flex w-100 justify-content-between align-items-center">
-                                    <h5 class="mb-0">Lịch sử</h5>
+                                    <h5 class="mb-0 ">Lịch sử</h5>
                                     <button type="button" class="btn btn-outline-primary" id="btn-new-message" title="Thêm mới"><i class="fa-solid fa-plus"></i></button>
                                 </div>
                             </div>

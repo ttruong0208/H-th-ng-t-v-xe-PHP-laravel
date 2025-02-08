@@ -2,15 +2,21 @@
   border-radius: 4px !important;
 }
 
+#main-content{
+  height: 100% !important;
+}
+
+.div-left-ai{
+  min-height: 600px;
+}
+
 .main-ai {
   margin: 0;
   padding: 16px;
   width: 100%;
-  height: 100vh;
 }
 
 .main-ai #ai-content {
-  height: calc(100% - 105px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -101,8 +107,8 @@
 
 .main-ai .btn-delete-thread {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 2px;
+  right: 2px;
   display: none;
 }
 
