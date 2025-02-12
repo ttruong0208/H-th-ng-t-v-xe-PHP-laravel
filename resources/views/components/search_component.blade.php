@@ -8,11 +8,11 @@
             data-bs-target="#pills-bus" type="button" role="tab" aria-controls="pills-bus" aria-selected="{{ $key == 1 ? 'true' : 'false' }}"><i
                 class="fa-solid fa-bus-simple"></i> <span>Xe khách</span></button>
     </li>
-    <li class="nav-item" role="presentation">
+    {{-- <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 3 ? 'active' : '' }}" id="pills-train-tab" data-bs-toggle="pill"
             data-bs-target="#pills-train" type="button" role="tab" aria-controls="pills-train" aria-selected="{{ $key == 3 ? 'true' : 'false' }}"><i
                 class="fa fa-train" aria-hidden="true"></i> <span>Tàu hỏa</span></button>
-    </li>
+    </li> --}}
 </ul>
 <div class="tab-content" id="pills-tabContent">
     <div class="tab-pane fade {{ $key == 2 ? 'show active' : '' }}" id="pills-plane" role="tabpanel" aria-labelledby="pills-plane-tab" tabindex="0">

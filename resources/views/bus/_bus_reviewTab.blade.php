@@ -76,9 +76,9 @@
                             @if (count($review['images']) > 0)
                                 @foreach ($review['images'] as $img)
                                     @php
-                                        $headers = get_headers($img['large'], 1);
+                                        $headers = is_array($img) && isset($img['large']) ? get_headers($img['large'], 1) : [];
                                     @endphp
-                                    @if (strpos($headers[0], '200') !== false)
+                                    @if (!empty($headers) && strpos($headers[0], '200') !== false)
                                         <a href="{{ $img['large'] }}" data-lightbox="gallery"
                                             data-title="Hình ảnh từ review">
                                             <img class="thumb-img-review" src="{{ $img['thumb'] }}"
