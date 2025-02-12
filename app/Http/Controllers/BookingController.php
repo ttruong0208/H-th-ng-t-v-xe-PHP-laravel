@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Helpers\helpers;
+use App\Mail\CancelMail;
 use App\Mail\ExampleMail;
 use App\Mail\ExampleMailTrain;
 use App\Models\Booking;
@@ -29,9 +30,9 @@ class BookingController extends Controller
 
     public function __construct()
     {
-        $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
-        $this->route_url = env('VXR_ROUTE_URL_TEST');
-        $this->gom_url = env('VXR_GOM_URL_TEST');
+        $this->main_url = env('VXR_MAIN_URL_PRO');
+        $this->route_url = env('VXR_ROUTE_URL_PRO');
+        $this->gom_url = env('VXR_GOM_URL_PRO');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
@@ -500,28 +501,28 @@ class BookingController extends Controller
             ]);
 
             //gửi tin nhắn zalo
-            $arrayNumber = ['0794416855'];
-            foreach ($arrayNumber as $phoneNumber) {
-                $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
-Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
+//             $arrayNumber = ['0795633204'];
+//             foreach ($arrayNumber as $phoneNumber) {
+//                 $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
+// Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-Họ và tên khách hàng: ' . $request->customer_name . '
-Số điện thoại liên hệ: ' . $request->customer_phone . '
-Email khách hàng: ' . $request->customer_email . '
-Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
-Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
-Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
-Mã vé: ' . $order_code . '
-Trạng thái đơn hàng: Chờ xác nhận
-Yêu cầu thực hiện:
+// Họ và tên khách hàng: ' . $request->customer_name . '
+// Số điện thoại liên hệ: ' . $request->customer_phone . '
+// Email khách hàng: ' . $request->customer_email . '
+// Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
+// Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
+// Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
+// Mã vé: ' . $order_code . '
+// Trạng thái đơn hàng: Chờ xác nhận
+// Yêu cầu thực hiện:
 
-Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
-Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
-Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
-Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+// Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
+// Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+// Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
+// Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
 
-Trân trọng,');
-            }
+// Trân trọng,');
+//             }
             return redirect()->route('payment');
         } catch (RequestException $e) {
             return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
@@ -610,10 +611,6 @@ Trân trọng,');
     {
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         $ticket_code = $request->ticket_code;
-
-        // Get total count of status 4 bookings before any changes
-        $totalBookings = Booking::where('order_code', $order_code)->where('status', 4)->count();
-
         $booking = Booking::where('order_code', $order_code)
             ->where('ticket_code', $ticket_code)
             ->first();
@@ -645,16 +642,40 @@ Trân trọng,');
             $responseData = json_decode($response->getBody()->getContents(), true);
 
             if (isset($responseData['data'])) {
-                return response()->json([
+                $booking->update(['status' => config('apps.common.status_booking.cancel')]);
+                Mail::to($booking->customer_email)->send(new CancelMail($booking));
+                
+                $totalBookings = Booking::where('order_code', $order_code)
+                                       ->where('status', 4)
+                                       ->count();
+                
+                $responseData = $responseData['data'];
+                $result = [
                     'success' => true,
-                    'count' => (int) $totalBookings > 0 ? (int) $totalBookings - 1 : 0, // Subtract processed + current
+                    'count' => max(0, $totalBookings),
                     'data' => [
                         'booking_code' => $booking->ticket_code,
-                        'cancel_fee' => $responseData['data']['cancel_fee'],
-                        'refund_amount' => $responseData['data']['refund'],
-                        'transaction_id' => $responseData['data']['vxr_transaction_id']
+                        'cancel_fee' => $responseData['cancel_fee'],
+                        'refund_amount' => $responseData['refund'], 
+                        'transaction_id' => $responseData['vxr_transaction_id']
                     ]
-                ]);
+                ];
+
+                if ($totalBookings == 1) {
+                    $booking = Booking::where('order_code', $order_code)
+                                     ->where('status', 4)
+                                     ->first();
+                                     
+                    $refundResponse = $client->get("{$this->main_url}/v3/booking/refund", [
+                        'query' => ['code' => $booking->booking_code],
+                        'headers' => ['Authorization' => "Bearer {$token}"]
+                    ]);
+
+                    $refundData = json_decode($refundResponse->getBody(), true);
+                    $result['count'] = $refundData['data']['cancelable'] ?? false ? 1 : 0;
+                }
+
+                return response()->json($result);
             }
 
             return response()->json([

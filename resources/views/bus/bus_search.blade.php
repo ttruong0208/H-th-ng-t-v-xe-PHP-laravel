@@ -1067,8 +1067,8 @@
                                     let surcharge = $(this).data('surcharge');
                                     let surchargeType = $(this).data('surcharge-type');
                                     let surchargeTiers = $(this).data('surcharge-tiers') ?? [];
-                                    let seatCount = Object.keys(proxies[keyId]).length;
-                                    let selectedPickupMinCustomer = $(this).attr('data-min-custommer');
+                                    let seatCount = parseInt(Object.keys(proxies[keyId]).length);
+                                    let selectedPickupMinCustomer = parseInt($(this).attr('data-min-custommer'));
                                     if (selectedPickupMinCustomer && seatCount < selectedPickupMinCustomer) {
                                         $('#modals-warning-points').find('.conent-warning').html(
                                             `Vị trí đón này yêu cầu đặt tối thiểu ${selectedPickupMinCustomer} ghế. Vui lòng chọn thêm ghế`)
@@ -1077,7 +1077,7 @@
 
                                         // Kiểm tra nếu initDropRadio và firstRadio giống nhau, và không có thay đổi
                                         if (initPickRadio.is(firstRadio)) {
-                                            initPickRadio.prop('checked', false);
+                                            firstRadio.prop('checked', true);
                                             return;
                                         } else {
                                             initPickRadio.prop('checked', true);
@@ -1098,8 +1098,10 @@
                                     let surcharge = $(this).data('surcharge');
                                     let surchargeType = $(this).data('surcharge-type');
                                     let surchargeTiers = $(this).data('surcharge-tiers') ?? [];
-                                    let seatCount = Object.keys(proxies[keyId]).length;
-                                    let selectedDropMinCustomer = $(this).attr('data-min-custommer');
+                                    let seatCount = parseInt(Object.keys(proxies[keyId]).length);
+                                    let selectedDropMinCustomer = parseInt($(this).attr('data-min-custommer'));
+                                    console.log(seatCount, selectedDropMinCustomer);
+                                    
                                     if (selectedDropMinCustomer && seatCount < selectedDropMinCustomer) {
                                         $('#modals-warning-points').find('.conent-warning').html(
                                             `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)
@@ -1108,8 +1110,7 @@
                                         // Kiểm tra nếu initDropRadio và firstRadio giống nhau, và không có thay đổi
                                         if (initDropRadio.is(firstRadio)) {
                                             console.log(firstRadio);
-
-                                            initDropRadio.prop('checked', false);
+                                            firstRadio.prop('checked', true);
                                             return;
                                         } else {
                                             initDropRadio.prop('checked', true);

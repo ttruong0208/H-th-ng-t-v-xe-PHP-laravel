@@ -22,9 +22,9 @@ class RouteController extends Controller
 
     public function __construct()
     {
-        $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
-        $this->route_url = env('VXR_ROUTE_URL_TEST');
-        $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
+        $this->main_url = env('VXR_MAIN_URL_PRO');
+        $this->route_url = env('VXR_ROUTE_URL_PRO');
+        $this->use_profile_url = env('VXR_USER_PROFILE_URL_PRO');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
@@ -117,7 +117,6 @@ class RouteController extends Controller
         $dateTo = $request->query('date_to') ? formatDate($request->query('date_to')) : Carbon::today()->format('Y-m-d');
         $dateFrom = $request->query('date_from') ? formatDate($request->query('date_from')) : "";
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-
         if (!$token) {
             return response()->json([
                 'error' => 'Failed to retrieve token',

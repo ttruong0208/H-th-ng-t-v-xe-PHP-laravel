@@ -33,12 +33,12 @@ class AdminBookingController extends Controller
     private $gom_url;
     public function __construct()
     {
-        $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
-        $this->route_url = env('VXR_ROUTE_URL_TEST');
-        $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
+        $this->main_url = env('VXR_MAIN_URL_PRO');
+        $this->route_url = env('VXR_ROUTE_URL_PRO');
+        $this->use_profile_url = env('VXR_USER_PROFILE_URL_PRO');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
-        $this->gom_url = env('VXR_GOM_URL_TEST');
+        $this->gom_url = env('VXR_GOM_URL_PRO');
     }
     //
     public function index($param)

@@ -314,6 +314,7 @@
             // Sự kiện click cho nút thanh toán
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
+                    $(this).attr('disabled', true);
                     $(this).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...')
                     $('#bookingForm').submit();
                 } else {

@@ -28,7 +28,17 @@
                             @if (!isset($infoBooking[0]['type']))
                                 <p class="mb-0 position-relative">Vé tàu <b>chưa hỗ trợ huỷ vé trực tuyến.</b> Quý khách vui lòng huỷ vé tại ga tàu.</p>
                             @else
-                                <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                                @php
+                                    $countPaid = count(
+                                        array_filter($infoBooking->toArray(), function ($booking) {
+                                            return $booking['status'] == config('apps.common.status_booking.paid');
+                                        }),
+                                    );
+                                @endphp
+                                @if ($countPaid > 0)
+                                    <p class="mb-0 position-relative">Số vé còn lại vì chưa hỗ trợ huỷ: {{ $countPaid }}</p>
+                                @endif
+                                <p class="mb-0 position-relative">Thông tin chuyến đi đã huỷ được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
                             @endif
                         </div>
                     </div>
@@ -426,7 +436,7 @@
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     data: {
-                        ticket_code: selectedTicket          
+                        ticket_code: selectedTicket
                     },
                     success: function(response) {
                         completedRequests++;
@@ -452,9 +462,13 @@
                 });
             });
 
-            handleChangeStatusBookingBus(order_code, status);
+            // handleChangeStatusBookingBus(order_code, status);
             function handleComplete() {
                 if (responses.length > 0) {
+                    if (responses[responses.length - 1].count == 0) {
+                        handleChangeStatusBookingBus(order_code, status);
+                    }
+
                     $('#cancelOrderOffcanvas').offcanvas('hide');
                     $('#confirmCancelModal').modal('hide');
                     $('#cancelSuccessModal').modal('show');
@@ -464,6 +478,7 @@
                     setTimeout(() => {
                         window.location.reload();
                     }, 500);
+
                 }
             }
         }
@@ -554,7 +569,7 @@
                                 if (hasUncancelableTicket) {
                                     $('.ticket-checkbox:checked').prop('checked', false);
                                     $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
-                                    $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true); 
+                                    $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
                                     $('#mechanismModal').modal('show');
                                 } else if ($('.ticket-checkbox:checked').length > 0) {
                                     $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled', false);
@@ -567,28 +582,7 @@
                         } else {
                             console.warn('Không có thông tin refund trong response info.');
                         }
-                        // // Hiển thị thông tin chính sách hoàn trả vào modal
-                        // if (!responsep[0].policy.cancelable) {
-                        //     $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
-                        //     $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
-                        //     $('#mechanismModal').modal('show');
-                        //     return;
-                        // }
 
-                        // if (!responsep[1].policy.cancelable) {
-                        //     $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
-                        //     $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
-                        //     $('#mechanismModal').modal('show');
-                        //     return;
-                        // }
-
-                        // $('#cancelOrderOffcanvas .refund-note').html(responsep[0].policy.note ?? "");
-                        // $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(parseInt(responsep[i].policy?.cancel_fee) ?? 0));
-                        // $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(parseInt(responsep[i].policy?.total_refund_fare) ?? 0));
-                        // $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(parseInt(responsep[i].policy?.refund) ?? 0));
-                        // $('#cancelOrderOffcanvas .refund-percent').html(parseInt(responsep[i].policy?.percent) ?? 0);
-                        // $('#cancelOrderOffcanvas .refund-route').html(responsep[i].policy.route ?? "");
-                        // $('#cancelOrderOffcanvas .refund-time').html(responsep[i].trip_date ?? "");
                         $('#cancelOrderOffcanvas').offcanvas('show');
                     } else {
                         $('#mechanismModal .note').html('Không thể lấy thông tin chính sách hoàn tiền.');

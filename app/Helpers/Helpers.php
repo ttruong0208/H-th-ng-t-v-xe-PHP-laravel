@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class Helpers
 {
@@ -25,7 +26,7 @@ class Helpers
             }
             return $res->json() ?? []; // Trả về mảng rỗng nếu có lỗi
         } catch (\Exception $e) {
-            \Log::error("API call failed: " . $e->getMessage());
+            Log::error("API call failed: " . $e->getMessage());
         }
     }
 
