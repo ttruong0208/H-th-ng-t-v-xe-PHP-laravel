@@ -41,13 +41,27 @@
                     </div>
                 </li>
             @else
+            <div class="color-menu-pc-n">
+                <a target="_blank" href="https://sbay.com.vn/tin-tuc/chinh-sach-hop-tac-dai-ly-doi-tac/chuong-trinh-hop-tac-dai-ly-ve-may-bay-sbay-viet-nam-n4136">Chính sách hợp tác</a>
+            </div>
+            <div class="color-menu-pc-n">
+                <a target="_blank" href="https://sbay.com.vn/?gidzl=QtTz0W-9MLLkQdiC3fHHLMjWTG8MoLu9ScSk0KIS2mbrC2nJ5yiC221aBG0Na0vQV6Gg1p9JpHDk2efMN0">Du lịch</a>
+            </div>
+            <div class="color-menu-pc-n">
+                <a target="_blank" href="https://www.datve.sbayvietnam.com/">Vé Tham Quan</a>
+            </div>
+            <div class="color-menu-pc-n color-menu-mobi-n">
+                <a target="_blank" href="{{ route('ai.index') }}">Trợ Lý AI</a>
+            </div>
                 <li class="dropdown ms-2" style="cursor: pointer">
+                    
                     <div class="d-flex align-items-center " data-bs-toggle="dropdown" aria-expanded="false" id="show-dangnhap">
+                       
                         <div class="profile-icon rounded-circle shadow">
                             <img src="{{ Auth::user()->avatar ?? 'https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/user_profile.svg' }}"
                                  width="32" height="32" alt="User Avatar">
                         </div>
-                        <i class="material-icons-outlined dropdown-icon">arrow_drop_down</i>
+                        <i class="material-icons-outlined dropdown-icon icon-dropdown-menu">arrow_drop_down</i>
                     </div>
                     <!-- Dropdown menu -->
                     <ul class="dropdown-menu dropdown-menu-end"
