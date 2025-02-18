@@ -417,7 +417,7 @@ $(document).ready(function () {
               const newHeight = $(this).prop("scrollHeight");
               $(this).scrollTop(newHeight - currentHeight);
             } else {
-              limitMessage = 0
+              limitMessage = 0;
             }
           })
           .catch((error) => {
@@ -524,6 +524,22 @@ $(document).ready(function () {
         addMessage("Đã xảy ra lỗi khi xử lý phản hồi.", "received");
       });
   }
+  // Scroll chat container into view
+  $(".div-left-ai").animate(
+    {
+      scrollTop: $(".input-group").offset().top + $(".div-left-ai").scrollTop()
+    },
+    {
+      duration: 500,
+      complete: function() {
+        // Ensure input area is visible in viewport
+        $(".input-group")[0].scrollIntoView({
+          behavior: "smooth",
+          block: "end"
+        });
+      }
+    }
+  );
 
   async function getThreads(assistantId = "") {
     const $threadsList = $("#threadsList");
@@ -546,7 +562,7 @@ $(document).ready(function () {
         const data = await response.json();
         if (data.threads && data.threads.length > 0) {
           $("#info-assistant .name-assistant").text(data.assistant.name);
-          $("#threadId").val(data.thread_id);
+          $("#threadId").val(data.threads[data.threads.length - 1].thread_id);
           $threadsList.empty();
           data.threads.forEach(function (thread, index) {
             let contentMess = "";
@@ -568,8 +584,9 @@ $(document).ready(function () {
               .addClass(`dropdown-item item-thread ${thread.thread_id == data.thread_id ? "active" : ""}`)
               .attr("href", `#${thread.thread_id}`).html(`
                 <div data-thread-id='${thread.thread_id}'>
-                <strong> Đoạn chat mới ${index + 1}</strong>
-                <div style="
+                <strong class="title-mb-thread"> Chat ${index + 1} </strong>
+                <strong class="title-thread"> Đoạn chat mới ${index + 1}</strong>
+                <div class="des-thread" style="
                   height: 30px;
                   width: 90%;
                   font-size: 0.85rem;
@@ -598,6 +615,10 @@ $(document).ready(function () {
           $threadsList.append("<li>Chưa có nội dung. Tạo mới ngay</li>");
         }
         $("#chat-wrap-content").find("#not-thread-selected").removeClass("d-none").addClass("d-flex");
+        const $firstThread = $(".item-thread").last();
+        if ($firstThread.length) {
+          $firstThread.trigger("click");
+        }``
         return true;
       })
       .catch((error) => {
@@ -606,6 +627,7 @@ $(document).ready(function () {
         return false;
       });
   }
+
   // Add event listener for thread selection
   $(".main-ai").on("click", ".item-thread", function (e) {
     e.preventDefault();
@@ -767,7 +789,6 @@ $(document).ready(function () {
       });
   }
 
-  getListMessage();
   // Hàm thêm tin nhắn vào khung chat
   function addMessage(message, type, attachments = [], data = [], render = "append") {
     const renderAttachments = (files) => {

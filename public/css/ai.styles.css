@@ -275,11 +275,18 @@
 }
 
 .main-ai .message-content img {
-  max-width: 300px;
-  max-height: 300px;
-  object-fit: contain;
-  width: auto;
+  max-width: 100%;
   height: auto;
+  width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .main-ai .message-content img {
+    max-width: 300px;
+    max-height: 300px;
+  }
 }
 
 .img-preview {
@@ -365,4 +372,49 @@
   border: none !important;
   background-color: #ff6c02 !important;
   color: white !important;
+}
+
+#threadsList .title-mb-thread {
+  display: none;
+}
+
+#threadsList .des-thread {
+  display: flex;
+}
+
+#threadsList .title-thread {
+  display: flex;
+}
+
+@media (max-width: 768px) {
+  #threadsList {
+    display: flex;
+    flex-direction: row;
+    overflow: auto;
+  }
+  #threadsList .li-thread {
+    width: 90px;
+  }
+
+  #threadsList .title-mb-thread {
+    display: flex;
+    padding: 4px;
+  }
+
+  #threadsList .item-thread {
+    width: 90px;
+  }
+
+  #threadsList .des-thread {
+    display: none;
+  }
+
+  #threadsList .title-thread {
+    display: none;
+  }
+
+  .main-ai .li-thread:hover .btn-delete-thread {
+    width: 17px;
+    height: 17px;
+  }
 }
