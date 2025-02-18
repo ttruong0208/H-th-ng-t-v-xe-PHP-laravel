@@ -41,7 +41,7 @@
                                 </div>
                             </div>
                             <div class="card-body p-0">
-                                <ol class="list-group m-0 p-1" id="threadsList">
+                                <ol class="list-group m-0" id="threadsList">
                                     <!-- Load list threads here -->
                                     <div class="d-flex w-100 h-100 align-items-center justify-content-center mt-2">
                                         <div class="spinner-border" role="status">
