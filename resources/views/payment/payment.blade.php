@@ -180,7 +180,11 @@
                     </button>
                     <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
                         onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
-                        <i class="bi bi-shield-check"></i> Đã thanh toán
+                        <i class="bi bi-shield-check"></i> Chưa thanh toán
+                    </button>
+                    <button class="btn mt-2 custom-payment-button bg-primary ms-3 text-white" id="btn_payment_paid"
+                    onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.paid') }})">
+                    <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
                 </div>
                 <p class="text-center mt-2 mb-0 w-100 order-1 order-md-0">

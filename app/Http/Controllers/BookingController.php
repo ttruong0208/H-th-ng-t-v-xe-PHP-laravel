@@ -501,28 +501,28 @@ class BookingController extends Controller
             ]);
 
             //gửi tin nhắn zalo
-//             $arrayNumber = ['0795633204'];
-//             foreach ($arrayNumber as $phoneNumber) {
-//                 $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
-// Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
+            //             $arrayNumber = ['0795633204'];
+            //             foreach ($arrayNumber as $phoneNumber) {
+            //                 $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
+            // Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-// Họ và tên khách hàng: ' . $request->customer_name . '
-// Số điện thoại liên hệ: ' . $request->customer_phone . '
-// Email khách hàng: ' . $request->customer_email . '
-// Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
-// Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
-// Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
-// Mã vé: ' . $order_code . '
-// Trạng thái đơn hàng: Chờ xác nhận
-// Yêu cầu thực hiện:
+            // Họ và tên khách hàng: ' . $request->customer_name . '
+            // Số điện thoại liên hệ: ' . $request->customer_phone . '
+            // Email khách hàng: ' . $request->customer_email . '
+            // Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
+            // Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
+            // Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
+            // Mã vé: ' . $order_code . '
+            // Trạng thái đơn hàng: Chờ xác nhận
+            // Yêu cầu thực hiện:
 
-// Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
-// Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
-// Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
-// Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+            // Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
+            // Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+            // Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
+            // Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
 
-// Trân trọng,');
-//             }
+            // Trân trọng,');
+            //             }
             return redirect()->route('payment');
         } catch (RequestException $e) {
             return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
@@ -644,11 +644,11 @@ class BookingController extends Controller
             if (isset($responseData['data'])) {
                 $booking->update(['status' => config('apps.common.status_booking.cancel')]);
                 Mail::to($booking->customer_email)->send(new CancelMail($booking));
-                
+
                 $totalBookings = Booking::where('order_code', $order_code)
-                                       ->where('status', 4)
-                                       ->count();
-                
+                    ->where('status', 4)
+                    ->count();
+
                 $responseData = $responseData['data'];
                 $result = [
                     'success' => true,
@@ -656,16 +656,16 @@ class BookingController extends Controller
                     'data' => [
                         'booking_code' => $booking->ticket_code,
                         'cancel_fee' => $responseData['cancel_fee'],
-                        'refund_amount' => $responseData['refund'], 
+                        'refund_amount' => $responseData['refund'],
                         'transaction_id' => $responseData['vxr_transaction_id']
                     ]
                 ];
 
                 if ($totalBookings == 1) {
                     $booking = Booking::where('order_code', $order_code)
-                                     ->where('status', 4)
-                                     ->first();
-                                     
+                        ->where('status', 4)
+                        ->first();
+
                     $refundResponse = $client->get("{$this->main_url}/v3/booking/refund", [
                         'query' => ['code' => $booking->booking_code],
                         'headers' => ['Authorization' => "Bearer {$token}"]
@@ -904,6 +904,40 @@ class BookingController extends Controller
             } else {
                 return $this->jsonResponse(400, 'Không tìm thấy Booking trong api');
             }
+        } 
+        // Xử lý trạng thái đã thanh toán
+        else if ($response->successful() && $status == $statusConfig['paid']) {
+            $this->paymentBooking($orderCode);
+            $booking = Booking::where('order_code', $orderCode)->update([
+                'status' => $statusConfig['paid']
+            ]);
+            $bookings = Booking::where('order_code', $orderCode)->get();
+            if ($bookings->isEmpty()) {
+                return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
+            }
+            foreach ($bookings as $kye => $booking) {
+                $data = $this->getInfoBookings($booking->booking_code);
+                $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
+                $mailData = [
+                    'booking_id'     => $data[0]['booking_id'],
+                    'description'    => $data[0]['description'],
+                    'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
+                        ? $data[0]['from']
+                        : $data[0]['drop_off_transfer_info'],
+                    'to'             => $data[0]['to'],
+                    'seats'          => $data[0]['seats'],
+                    'fare'           =>  $fare,
+                    'amount_booking' => $data[0]['amount_booking'],
+                    'pickup_time'    => $data[0]['pickup_time'],
+                    'status'         => $data[0]['status'],
+                    'status_type'    => ($kye == 0) ? 'ĐI' : 'VỀ',
+                    'email'          => $data[0]['customer']['email'],
+                    'name'           => $data[0]['customer']['name'],
+                    'phone'          => $data[0]['customer']['phone'],
+                ];
+                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
+            }
+            return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $orderCode);
         } else {
             return $this->jsonResponse(400, 'Api error');
         }

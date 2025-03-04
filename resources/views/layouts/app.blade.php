@@ -176,7 +176,17 @@
                 if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
                     clearInterval(intervalBookingBus);
                 }
+            } else if (status == '{{ config('apps.common.status_booking.paid')}}') {
+                $('#btn_payment_paid').attr('disabled', true).html(`
+                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
+                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                </svg>
+                `);
+                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
+                    clearInterval(intervalBookingBus);
+                }
             }
+
 
             fetch('{{ route('booking.update') }}', {
                     method: 'POST',
