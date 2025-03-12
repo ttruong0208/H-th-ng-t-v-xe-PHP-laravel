@@ -113,7 +113,6 @@ class BookingController extends Controller
     public function index(Request $request)
     {
         $seatInfo = $request->all();
-        // dd($seatInfo);
         $tripCode = [];
         if (!empty(session('dataSeat'))) {
             $dataSeat = session('dataSeat');
@@ -243,9 +242,6 @@ class BookingController extends Controller
             'selectedDropPoint' => session('outbound')['selectedDropPoint'],
             'selectedTranferArrivePoint' => session('outbound')['selectedTranferArrivePoint'],
             'seatTemplateMap' => session('outbound')['seatTemplateMap'],
-            // 'dataTo' => json_encode(session('outbound')),
-            // 'dataFrom' => json_encode(session('return')),
-
         ]);
     }
 
@@ -255,7 +251,6 @@ class BookingController extends Controller
         $data_booking = $request->all();
         $outbound = session('outbound') ?? [];
         $return = session('return') ?? [];
-        // dd($data_booking, $outbound, $return);
 
         // chuyến đi
         if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
@@ -405,7 +400,6 @@ class BookingController extends Controller
                 'body' => json_encode($apiData),
             ]);
             $responseBody = json_decode($response->getBody(), true);
-            // dd($responseBody);
             if (!empty(session('dataSeat'))) {
                 $data = [
                     [
@@ -674,7 +668,6 @@ class BookingController extends Controller
                     $refundData = json_decode($refundResponse->getBody(), true);
                     $result['count'] = $refundData['data']['cancelable'] ?? false ? 1 : 0;
                 }
-
                 return response()->json($result);
             }
 
@@ -756,7 +749,7 @@ class BookingController extends Controller
         // Gọi api giao dịch
         $response = Http::get('https://sbaygroup.net/global-apis/bun-vcb.php', [
             'key' => env('PAYMENT_VCB_KEY', 'tin_sbay_key_vcb'),
-            'gidzl' => env('PAYMENT_VCB_GIDZL')
+            'gidzl' => env('PAYMENT_VCB_GIDZL', 'CG1I0wNkjcOm65G2elctPp0LN0I-zBOqV1fSLk_wksCfHmrIkgRlCdiR3rQz--HWAH802ZAWsDDJe-gnQ0')
         ]);
 
         $status = $request->status;
@@ -792,7 +785,6 @@ class BookingController extends Controller
                     'name'          => $data[0]['customer']['name'],
                     'phone'         => $data[0]['customer']['phone'],
                 ];
-                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
 
@@ -808,7 +800,6 @@ class BookingController extends Controller
             $booking = Booking::where('order_code', $orderCode)->update([
                 'status' => $statusConfig['pending']
             ]);
-
             $bookings = Booking::where('order_code', $orderCode)->get();
             if ($bookings->isEmpty()) {
                 return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
@@ -833,26 +824,25 @@ class BookingController extends Controller
                     'name'           => $data[0]['customer']['name'],
                     'phone'          => $data[0]['customer']['phone'],
                 ];
-                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $orderCode);
         }
-        // Xử lý trạng thái giữ chỗ
-        else if ($response->successful() && $status == $statusConfig['reserve']) {
-            $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_memo, $check_type, $check_date) {
-                return ($item['memo'] == $check_memo && $item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
+        // Xử lý trạng thái đã thanh toán
+        else if ($response->successful() && $status == $statusConfig['paid']) {
+            $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_type, $check_date) {
+                return ($item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
             });
-
             if ($result != null) {
-                $amount = intval(str_replace([',', '+'], '', $result['money']));
+                $amount = (str_replace([',', '+'], '', $result['money']));
+
                 $records = DB::table('booking')
                     ->where('order_code', $orderCode)
-                    ->selectRaw('SUM(price) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
+                    ->selectRaw('SUM(CAST(price AS UNSIGNED)) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
                     ->groupBy('order_code')
-                    ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
+                    ->havingRaw('(total_price <= ? AND count_ids > 1) OR (count_ids = 1 AND total_price >= ?)', [$amount, $amount])
                     ->get();
+
                 // Nếu tìm thấy các bản ghi thỏa mãn
                 if ($records->isNotEmpty()) {
                     foreach ($records as $record) {
@@ -890,7 +880,6 @@ class BookingController extends Controller
                                     'name'           => $data[0]['customer']['name'],
                                     'phone'          => $data[0]['customer']['phone'],
                                 ];
-                                //  dd($data ,$mailData);
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }
                         }
@@ -904,40 +893,6 @@ class BookingController extends Controller
             } else {
                 return $this->jsonResponse(400, 'Không tìm thấy Booking trong api');
             }
-        } 
-        // Xử lý trạng thái đã thanh toán
-        else if ($response->successful() && $status == $statusConfig['paid']) {
-            $this->paymentBooking($orderCode);
-            $booking = Booking::where('order_code', $orderCode)->update([
-                'status' => $statusConfig['paid']
-            ]);
-            $bookings = Booking::where('order_code', $orderCode)->get();
-            if ($bookings->isEmpty()) {
-                return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
-            }
-            foreach ($bookings as $kye => $booking) {
-                $data = $this->getInfoBookings($booking->booking_code);
-                $fare = array_map(fn($seat) => $seat['fare'], $data[0]['ticket']['detail_info']);
-                $mailData = [
-                    'booking_id'     => $data[0]['booking_id'],
-                    'description'    => $data[0]['description'],
-                    'from'           => (!empty($data[0]['drop_off_info']) && $data[0]['drop_off_info'] !== "")
-                        ? $data[0]['from']
-                        : $data[0]['drop_off_transfer_info'],
-                    'to'             => $data[0]['to'],
-                    'seats'          => $data[0]['seats'],
-                    'fare'           =>  $fare,
-                    'amount_booking' => $data[0]['amount_booking'],
-                    'pickup_time'    => $data[0]['pickup_time'],
-                    'status'         => $data[0]['status'],
-                    'status_type'    => ($kye == 0) ? 'ĐI' : 'VỀ',
-                    'email'          => $data[0]['customer']['email'],
-                    'name'           => $data[0]['customer']['name'],
-                    'phone'          => $data[0]['customer']['phone'],
-                ];
-                Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
-            }
-            return $this->updateSessionAndRespond($statusConfig['paid'], 'Success', '/payment-result/' . $orderCode);
         } else {
             return $this->jsonResponse(400, 'Api error');
         }
@@ -977,7 +932,6 @@ class BookingController extends Controller
     /* ------------------ TRAIN BOOKING FUNCTIONS ---------------- */
     public function getInfoBookingsTrain($booking_code)
     {
-        // dd($booking_code);
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         $client = new Client();
         $response = $client->request(

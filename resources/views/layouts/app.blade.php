@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Sbaygroup | @yield('title', 'Trang chủ')</title>
     <link href="{{ asset('images/1.png') }}" rel="shortcut icon" type="image/x-icon">
     <!-- Meta tag cho SEO -->
@@ -34,7 +35,8 @@
     <link href="{{ asset_ver('css/lightbox.min.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
-    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        rel="stylesheet" />
     {{-- <link content="{{ csrf_token() }}" name="csrf-token"> --}}
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
@@ -51,27 +53,26 @@
     {{-- slim select --}}
     <script src="https://unpkg.com/slim-select@latest/dist/slimselect.min.js"></script>
     <link href="https://unpkg.com/slim-select@latest/dist/slimselect.css" rel="stylesheet">
-        @if (Request::is('/'))
-            <style>
-                #plane_template {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                }
-            </style>
-        @endif
+    @if (Request::is('/'))
+        <style>
+            #plane_template {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+    @endif
     </link>
     @yield('styles')
 </head>
 
 <body>
-
     @if (Request::is('/'))
         @include('layouts.popup')
     @endif
-    
+
     @if (Request::is('/'))
         @include('layouts.chatbot')
     @endif
@@ -86,7 +87,8 @@
     @if (!Request::is('/'))
         <div id="modal_loading">
             <svg class="spinner" height="65px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
-                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
+                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round"
+                    stroke-width="6"></circle>
             </svg>
         </div>
     @endif
@@ -94,8 +96,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="https://vinasoftware.com.vn/assets/js/jquery.pixelentity.shiner.min.js?v=YDIzBkdPtz"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+    </script>
     <script src="{{ asset('js/lightbox.min.js') }}"></script>
     {{-- user account --}}
     <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
@@ -124,7 +127,8 @@
         // Func btn cancel
         function cancelProcess(el, type) {
             var originalButtonText = $(el).html();
-            $(el).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...');
+            $(el).html(
+                '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...');
             if (type == 'booking') {
                 releaseSeat(el);
             } else if (type == 'payment') {
@@ -137,7 +141,7 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
                     },
                     body: JSON.stringify({
                         status: status,
@@ -158,7 +162,7 @@
         }
 
         function handleChangeStatusBookingBus(order_code, status) {
-            if (status == '{{ config('apps.common.status_booking.pending') }}') {
+            if (status == '{{ config('apps.common.status_booking.paid') }}') {
                 $('#btn_payment_pending').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
@@ -176,23 +180,13 @@
                 if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
                     clearInterval(intervalBookingBus);
                 }
-            } else if (status == '{{ config('apps.common.status_booking.paid')}}') {
-                $('#btn_payment_paid').attr('disabled', true).html(`
-                    <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
-                    <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
-                </svg>
-                `);
-                if (typeof intervalBookingBus !== 'undefined' && intervalBookingBus) {
-                    clearInterval(intervalBookingBus);
-                }
             }
-
 
             fetch('{{ route('booking.update') }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
                     },
                     body: JSON.stringify({
                         status: status,
@@ -364,7 +358,7 @@
                 $('#modal_loading').css('display', 'none').removeClass('is-visible'); // Ẩn và xóa class
             }
         });
-        
+
         $(document).ready(function() {
             var api = $(".sss").peShiner({
                 api: true,

@@ -22,9 +22,11 @@
                     <!-- QR chuyển khoản/ Ví điện tử -->
                     <div class="form-check mb-2">
 
-                        <input checked class="form-check-input" id="paymentMethod1" name="paymentMethod" onclick="toggleQRDetails()" type="radio">
+                        <input checked class="form-check-input" id="paymentMethod1" name="paymentMethod"
+                            onclick="toggleQRDetails()" type="radio">
                         <label class="form-check-label" for="paymentMethod1">
-                            <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg"> QR chuyển khoản/ Ví
+                            <img alt="Icon" class="payment-icon"
+                                src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg"> QR chuyển khoản/ Ví
                             điện tử
                         </label>
                         <p class="text-muted">Không cần nhập thông tin. Xác nhận thanh toán tức thì, nhanh chóng và ít sai
@@ -65,12 +67,14 @@
                                 <div class="bank-details" id="bank-details" style="display: block">
                                     <p><strong>Ngân hàng:</strong> VIETCOMBANK</p>
                                     <p><strong>Số tài khoản:</strong> 0021000337309
-                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')" title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')"
+                                            title="Sao chép"></i>
                                     </p>
                                     <p><strong>Chủ tài khoản:</strong> NGUYEN THE TRINH</p>
                                     <p><strong>Tổng tiền:</strong>
                                         {{ number_format(session('order_price'), 0, ',', '.') . ' ₫' }}
-                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('{{ session('order_price') }}')" title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon"
+                                            onclick="copyToClipboard('{{ session('order_price') }}')" title="Sao chép"></i>
                                     </p>
                                     <p><strong>Vui lòng nhập lời nhắn là:</strong> {{ session('order_code') }}</p>
                                     <p class="text-muted">Hệ thống sẽ tự động xác thực giao dịch</p>
@@ -87,13 +91,20 @@
                                 </div>
                                 <div class="support-info expandable" id="support-info">
 
-                                    <img alt="MoMo" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png">
-                                    <img alt="viettel" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png">
-                                    <img alt="cake" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png">
-                                    <img alt="ACB" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png">
-                                    <img alt="Bank 1" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png">
-                                    <img alt="Bank 2" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png">
-                                    <img alt="Bank 3" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png">
+                                    <img alt="MoMo"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png">
+                                    <img alt="viettel"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png">
+                                    <img alt="cake"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png">
+                                    <img alt="ACB"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png">
+                                    <img alt="Bank 1"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png">
+                                    <img alt="Bank 2"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png">
+                                    <img alt="Bank 3"
+                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png">
                                 </div>
                             </div>
                         </div>
@@ -114,15 +125,19 @@
                             </div>
                         </div>
                         <div class="alert alert-warning-custom">
-                            <i class="bi bi-exclamation-triangle-fill"></i> Giá khuyến mãi không áp dụng khi thanh toán tại nhà
+                            <i class="bi bi-exclamation-triangle-fill"></i> Giá khuyến mãi không áp dụng khi thanh toán tại
+                            nhà
                             xe hoặc khi lên xe. Bạn hãy chọn phương thức thanh toán khác để được mua vé với giá ưu đãi!
                         </div>
 
                         <!-- Thanh toán khi lên xe -->
                         <div class="form-check mb-2 d-none">
-                            <input class="form-check-input" id="paymentMethod2" name="paymentMethod" onclick="showPaymentDetails()" type="radio">
+                            <input class="form-check-input" id="paymentMethod2" name="paymentMethod"
+                                onclick="showPaymentDetails()" type="radio">
                             <label class="form-check-label" for="paymentMethod2">
-                                <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"> Thanh toán khi lên xe
+                                <img alt="Icon" class="payment-icon"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"> Thanh toán khi
+                                lên xe
                             </label>
                             <p class="text-muted">Bạn có thể thanh toán cho tài xế khi lên xe</p>
                         </div>
@@ -130,12 +145,14 @@
                         <!-- Hiển thị chi tiết thanh toán khi chọn "Thanh toán khi lên xe" -->
                         <div class="payment-details" id="paymentDetails">
                             <h5>Hướng dẫn thanh toán</h5>
-                            <p>Bạn hãy nói rằng đã đặt chỗ qua Vexere và thanh toán <strong>900.000đ</strong> cho tài xế khi lên
+                            <p>Bạn hãy nói rằng đã đặt chỗ qua Vexere và thanh toán <strong>900.000đ</strong> cho tài xế khi
+                                lên
                                 xe.</p>
                             <h6>Lưu ý quan trọng</h6>
                             <div class="alert alert-warning">
                                 <i class="bi bi-exclamation-triangle-fill"></i> Hãy hủy vé khi không còn nhu cầu di chuyển.
-                                Vexere sẽ yêu cầu bạn thanh toán trước cho những lần sau nếu bạn đặt vé nhưng không đi hoặc hủy
+                                Vexere sẽ yêu cầu bạn thanh toán trước cho những lần sau nếu bạn đặt vé nhưng không đi hoặc
+                                hủy
                                 vé quá nhiều lần.
                             </div>
                         </div>
@@ -179,13 +196,19 @@
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
                     <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
-                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
-                        <i class="bi bi-shield-check"></i> Chưa thanh toán
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.paid') }})">
+                        <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
-                    <button class="btn mt-2 custom-payment-button bg-primary ms-3 text-white" id="btn_payment_paid"
-                    onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.paid') }})">
-                    <i class="bi bi-shield-check"></i> Đã thanh toán
-                    </button>
+                    {{-- <form action="{{ route('booking.update') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="order_code" value="{{ session('order_code') }}">
+                        <input type="hidden" name="status" value="{{ config('apps.common.status_booking.reserve') }}">
+
+                        <button type="submit" class="btn mt-2 custom-payment-button">
+                            <i class="bi bi-shield-check"></i> Đã thanh toán
+                        </button>
+                    </form> --}}
+
                 </div>
                 <p class="text-center mt-2 mb-0 w-100 order-1 order-md-0">
                     Bằng việc nhấn nút Thanh toán, bạn đồng ý với <a class="text-primary" href="#">Chính sách bảo

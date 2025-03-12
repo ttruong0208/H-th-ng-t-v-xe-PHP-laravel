@@ -23,10 +23,13 @@
                             <div class="mb-3">
                                 <i class="fas fa-circle-xmark" style="font-size: 50px"></i>
                             </div>
-                            <img alt="" class="confetti-background" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
-                            <h4 class="font-weight-bold">Vé đã bị hủy {{ !isset($infoBooking[0]['type']) ? 'trên hệ thống' : '' }}</h4>
+                            <img alt="" class="confetti-background"
+                                src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
+                            <h4 class="font-weight-bold">Vé đã bị hủy
+                                {{ !isset($infoBooking[0]['type']) ? 'trên hệ thống' : '' }}</h4>
                             @if (!isset($infoBooking[0]['type']))
-                                <p class="mb-0 position-relative">Vé tàu <b>chưa hỗ trợ huỷ vé trực tuyến.</b> Quý khách vui lòng huỷ vé tại ga tàu.</p>
+                                <p class="mb-0 position-relative">Vé tàu <b>chưa hỗ trợ huỷ vé trực tuyến.</b> Quý khách vui
+                                    lòng huỷ vé tại ga tàu.</p>
                             @else
                                 @php
                                     $countPaid = count(
@@ -36,9 +39,13 @@
                                     );
                                 @endphp
                                 @if ($countPaid > 0)
-                                    <p class="mb-0 position-relative">Số vé còn lại vì chưa hỗ trợ huỷ: {{ $countPaid }}</p>
+                                    <p class="mb-0 position-relative">Số vé còn lại vì chưa hỗ trợ huỷ: {{ $countPaid }}
+                                    </p>
                                 @endif
-                                <p class="mb-0 position-relative">Thông tin chuyến đi đã huỷ được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                                <p class="mb-0 position-relative">Thông tin chuyến đi đã huỷ được gửi đến <a
+                                        class="text-white" href="https://mail.google.com/"
+                                        target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn
+                                    hãy kiểm tra nhé!</p>
                             @endif
                         </div>
                     </div>
@@ -48,13 +55,15 @@
                             <div class="mb-3">
                                 <i class="fa-solid fa-circle-exclamation" style="font-size: 50px"></i>
                             </div>
-                            <img alt="" class="confetti-background" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
+                            <img alt="" class="confetti-background"
+                                src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
                             <h4 class="font-weight-bold">Vé của bạn đang chờ thanh toán</h4>
                             <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến
                                 <a class="text-white" href="https://mail.google.com/" target="_blank">
                                     <strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!
                             </p>
-                            <p class="mb-0 position-relative">Nếu bạn chưa nhận được thông tin vé vui lòng liên hệ 0967 041 900 để được hỗ trợ kịp thời!</p>
+                            <p class="mb-0 position-relative">Nếu bạn chưa nhận được thông tin vé vui lòng liên hệ 0967 041
+                                900 để được hỗ trợ kịp thời!</p>
                         </div>
                     </div>
                 @else
@@ -63,9 +72,13 @@
                             <div class="mb-3">
                                 <i class="fas fa-check-circle"></i>
                             </div>
-                            <img alt="" class="confetti-background" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
+                            <img alt="" class="confetti-background"
+                                src="https://229a2c9fe669f7b.cmccloud.com.vn/images/confetti_desktop.png">
                             <h4 class="font-weight-bold">Đặt chỗ thành công</h4>
-                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white" href="https://mail.google.com/" target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!</p>
+                            <p class="mb-0 position-relative">Thông tin chuyến đi đã được gửi đến <a class="text-white"
+                                    href="https://mail.google.com/"
+                                    target="_blank"><strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy
+                                kiểm tra nhé!</p>
                         </div>
                     </div>
                 @endif
@@ -125,7 +138,8 @@
                             <span>Tổng tiền</span>
                             <span class="toggle-details" id="toggle-details">
                                 {{ formatCurrency((int) $infoBooking[0]['price'] + (int) ($infoBooking[1]['price'] ?? 0)) }}
-                                <img alt="Toggle Icon" class="arrow-icon" id="arrow-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_more.svg">
+                                <img alt="Toggle Icon" class="arrow-icon" id="arrow-icon"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/expand_more.svg">
                             </span>
                         </div>
 
@@ -137,7 +151,8 @@
                                     {{ formatCurrency((int) $infoBooking[0]['price'] + (int) ($infoBooking[1]['price'] ?? 0)) }}
                                 </span>
                             </div>
-                            @if (isset($infoBooking[0]['type']) && ($infoBooking[0]['surcharge_pickup'] != 0 || $infoBooking[0]['surcharge_dropoff'] != 0))
+                            @if (isset($infoBooking[0]['type']) &&
+                                    ($infoBooking[0]['surcharge_pickup'] != 0 || $infoBooking[0]['surcharge_dropoff'] != 0))
                                 <div class="d-flex justify-content-between align-items-center">
                                     <p class="mb-1">Phụ thu điểm đón: </p>
                                     <span class="toggle-details" id="toggle-details">
@@ -157,10 +172,13 @@
 
                 <div class="card mb-4">
                     <div class="card-body">
-                        <h5 class="card-title">{{ $infoBooking[0]['status'] !== config('apps.common.status_booking.cancel') ? 'Quản lý đơn hàng' : 'Hỗ trợ' }}</h5>
+                        <h5 class="card-title">
+                            {{ $infoBooking[0]['status'] !== config('apps.common.status_booking.cancel') ? 'Quản lý đơn hàng' : 'Hỗ trợ' }}
+                        </h5>
                         <ul class="list-group">
                             <li class="list-group-item d-flex justify-content-between align-items-center custom-help">
-                                <button class="btn d-flex align-items-center w-100 text-start p-0 custom-button" data-bs-target="#supportOffcanvas" data-bs-toggle="offcanvas">
+                                <button class="btn d-flex align-items-center w-100 text-start p-0 custom-button"
+                                    data-bs-target="#supportOffcanvas" data-bs-toggle="offcanvas">
                                     <span class="d-flex align-items-center bcCBBz">
                                         <i class="fas fa-question-circle text-primary me-2"></i>
                                         Trung tâm Hỗ trợ
@@ -171,9 +189,11 @@
                                 </button>
                             </li>
 
-                            <div aria-labelledby="supportOffcanvasLabel" class="offcanvas offcanvas-end" id="supportOffcanvas" tabindex="-1">
+                            <div aria-labelledby="supportOffcanvasLabel" class="offcanvas offcanvas-end"
+                                id="supportOffcanvas" tabindex="-1">
                                 <div class="offcanvas-header">
-                                    <button aria-label="Close" class="btn btn-link text-white p-0" data-bs-dismiss="offcanvas" type="button">
+                                    <button aria-label="Close" class="btn btn-link text-white p-0"
+                                        data-bs-dismiss="offcanvas" type="button">
                                         <i class="fas fa-arrow-left"></i>
                                     </button>
                                     <h5 class="offcanvas-title ms-3" id="supportOffcanvasLabel">Liên hệ</h5>
@@ -182,7 +202,8 @@
                                     <div class="contact-info card">
                                         <div class="card-body">
                                             <p class="mb-2"><strong>Liên hệ qua email</strong></p>
-                                            <a class="btn btn-outline-secondary d-inline-flex align-items-center" href="mailto:cs@vexere.com">
+                                            <a class="btn btn-outline-secondary d-inline-flex align-items-center"
+                                                href="mailto:cs@vexere.com">
                                                 <i class="fas fa-envelope me-2"></i> hanhchinhsbay@gmail.com
                                             </a>
                                         </div>
@@ -190,8 +211,10 @@
                                 </div>
                             </div>
                             @if (session('order_status') == config('apps.common.status_booking.paid'))
-                                <li class="list-group-item d-flex justify-content-between align-items-center custom-cancel">
-                                    <button class="btn d-flex align-items-center w-100 text-start p-0 custom-cancel-button" onclick="showModalCancel('{{ session('order_code') }}')">
+                                <li
+                                    class="list-group-item d-flex justify-content-between align-items-center custom-cancel">
+                                    <button class="btn d-flex align-items-center w-100 text-start p-0 custom-cancel-button"
+                                        onclick="showModalCancel('{{ session('order_code') }}')">
                                         <span class="d-flex align-items-center bcCBBz">
                                             <i class="fas fa-times-circle text-danger me-2"></i>
                                             Hủy đơn hàng
@@ -206,15 +229,18 @@
                     </div>
                 </div>
 
-                <div aria-labelledby="cancelOrderOffcanvasLabel" class="offcanvas offcanvas-end" id="cancelOrderOffcanvas" tabindex="-1">
+                <div aria-labelledby="cancelOrderOffcanvasLabel" class="offcanvas offcanvas-end"
+                    id="cancelOrderOffcanvas" tabindex="-1">
                     <div class="offcanvas-header">
-                        <button aria-label="Close" class="btn btn-link text-white p-0" data-bs-dismiss="offcanvas" type="button">
+                        <button aria-label="Close" class="btn btn-link text-white p-0" data-bs-dismiss="offcanvas"
+                            type="button">
                             <i class="fas fa-arrow-left"></i>
                         </button>
                         <h5 class="offcanvas-title ms-3" id="cancelOrderOffcanvasLabel">Chọn vé cần hủy</h5>
                     </div>
                     <div class="offcanvas-body">
-                        <div class="form-check d-flex flex-column align-items-start justify-content-between border-bottom py-2 mb-2 refund-ticket">
+                        <div
+                            class="form-check d-flex flex-column align-items-start justify-content-between border-bottom py-2 mb-2 refund-ticket">
                             <div class="d-flex align-items-start">
                                 <input checked class="form-check-input mt-1 me-2" id="ticket1" type="checkbox">
                                 <div>
@@ -230,7 +256,8 @@
                         </div>
 
                         <div class="alert alert-info custom-alert" role="alert">
-                            <i class="fa-sharp fa-solid fa-circle-exclamation"></i> <span class="refund-note">Phí hủy được tính trên giá gốc và không
+                            <i class="fa-sharp fa-solid fa-circle-exclamation"></i> <span class="refund-note">Phí hủy được
+                                tính trên giá gốc và không
                                 vượt quá số tiền bạn đã thanh toán (giá gốc không bao gồm mã giảm giá).</span>
                         </div>
                     </div>
@@ -251,13 +278,16 @@
                                 <span class="refund-fee">0đ</span>
                             </div>
                         </div>
-                        <button class="btn btn-primary w-100 mt-2 btn-refund-check" data-bs-target="#reasonOffcanvas" data-bs-toggle="offcanvas" disabled>Tiếp tục</button>
+                        <button class="btn btn-primary w-100 mt-2 btn-refund-check" data-bs-target="#reasonOffcanvas"
+                            data-bs-toggle="offcanvas" disabled>Tiếp tục</button>
                     </div>
                 </div>
 
-                <div aria-labelledby="reasonOffcanvasLabel" class="offcanvas offcanvas-end" id="reasonOffcanvas" tabindex="-1">
+                <div aria-labelledby="reasonOffcanvasLabel" class="offcanvas offcanvas-end" id="reasonOffcanvas"
+                    tabindex="-1">
                     <div class="offcanvas-header bg-primary text-white">
-                        <button aria-label="Close" class="btn btn-link text-white p-0" data-bs-dismiss="offcanvas" type="button">
+                        <button aria-label="Close" class="btn btn-link text-white p-0" data-bs-dismiss="offcanvas"
+                            type="button">
                             <i class="fas fa-arrow-left"></i>
                         </button>
                         <h5 class="offcanvas-title ms-3" id="reasonOffcanvasLabel">Lí do hủy</h5>
@@ -265,7 +295,8 @@
                     <div class="offcanvas-body">
                         <ul class="list-group list-group-flush">
                             <li class="list-group-item">
-                                <input class="form-check-input me-2" id="reason1" name="reason" type="radio" checked>
+                                <input class="form-check-input me-2" id="reason1" name="reason" type="radio"
+                                    checked>
                                 <label class="form-check-label" for="reason1">Tôi bận nên không đi nữa</label>
                             </li>
                             <li class="list-group-item">
@@ -299,42 +330,57 @@
                     </div>
 
                     <div class="offcanvas-footer p-3">
-                        <button class="btn btn-primary w-100 mt-2" data-bs-target="#confirmCancelModal" data-bs-toggle="modal">Xong</button>
+                        <button class="btn btn-primary w-100 mt-2" data-bs-target="#confirmCancelModal"
+                            data-bs-toggle="modal">Xong</button>
                     </div>
                 </div>
 
-                <div aria-hidden="true" aria-labelledby="confirmCancelModalLabel" class="modal fade" id="confirmCancelModal" tabindex="-1">
+                <div aria-hidden="true" aria-labelledby="confirmCancelModalLabel" class="modal fade"
+                    id="confirmCancelModal" tabindex="-1">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content text-center p-4">
                             <div class="modal-icon mb-3">
-                                <img alt="Question Icon" class="img-fluid modal-icon-image" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/popup_icon_question_rounded.svg">
+                                <img alt="Question Icon" class="img-fluid modal-icon-image"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/popup_icon_question_rounded.svg">
                             </div>
                             <h5 class="modal-title mb-2" id="confirmCancelModalLabel">Xác nhận hủy vé</h5>
                             <div class="modal-body">
                                 Chúng tôi sẽ không giữ chỗ bạn đã chọn nữa.
                             </div>
+
+                            {{-- <div>
+                                <input class="form-control border border-primary rounded" type="text"
+                                    name="ticket_code">
+                            </div> --}}
+
                             <div class="modal-footer border-0 justify-content-center">
-                                <button class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" type="button">Quay
+                                <button class="btn btn-outline-secondary me-1" data-bs-dismiss="modal"
+                                    type="button">Quay
                                     lại</button>
-                                <button class="btn btn-danger" type="button" onclick="handleCancelTicket('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">Hủy đơn hàng</button>
+                                <button class="btn btn-danger" type="button"
+                                    onclick="handleCancelTicket('{{ session('order_code') }}')">Hủy
+                                    đơn hàng</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div aria-hidden="true" aria-labelledby="cancelSuccessModalLabel" class="modal fade" id="cancelSuccessModal" tabindex="-1">
+                <div aria-hidden="true" aria-labelledby="cancelSuccessModalLabel" class="modal fade"
+                    id="cancelSuccessModal" tabindex="-1">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content text-center p-4">
                             <!-- Success icon at the top -->
                             <div class="modal-icon mb-3">
-                                <img alt="Success Icon" class="img-fluid success-icon-image" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/check-circle-shadow.svg">
+                                <img alt="Success Icon" class="img-fluid success-icon-image"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/check-circle-shadow.svg">
                             </div>
                             <h5 class="modal-title mb-2" id="cancelSuccessModalLabel">Hủy đơn hàng thành công</h5>
                             <div class="modal-body">
                                 Bạn có thể đặt lại vé khác bất kỳ lúc nào.
                             </div>
                             <div class="modal-footer border-0 justify-content-center">
-                                <button class="btn btn-dark full-width-button" data-bs-dismiss="modal" type="button">Đóng</button>
+                                <button class="btn btn-dark full-width-button" data-bs-dismiss="modal"
+                                    type="button">Đóng</button>
                             </div>
                         </div>
                     </div>
@@ -343,7 +389,8 @@
                 <div class="img mb-5">
                     <div class="img-body">
                         <a href="#">
-                            <img alt="" src="//static.vexere.com/production/banners/1085/__banner-mobile_960x-(2).jpg">
+                            <img alt=""
+                                src="//static.vexere.com/production/banners/1085/__banner-mobile_960x-(2).jpg">
                         </a>
                     </div>
                 </div>
@@ -357,7 +404,8 @@
                                     <h6 class="service-title">Thuê xe máy đời mới, giao tận khách sạn</h6>
                                     <p class="service-description">Đà Lạt, Vũng Tàu, Sa Pa, Hà Giang</p>
                                 </div>
-                                <img alt="Motorbike" class="service-image" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/motobiker-rental.png">
+                                <img alt="Motorbike" class="service-image"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/images/motobiker-rental.png">
                             </div>
                         </a>
                         <a href="#">
@@ -366,7 +414,8 @@
                                     <h6 class="service-title">Thuê xe du lịch giá rẻ</h6>
                                     <p class="service-description">Trên toàn quốc, đa dạng loại xe</p>
                                 </div>
-                                <img alt="Tourist Car" class="service-image" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bus-hide.png">
+                                <img alt="Tourist Car" class="service-image"
+                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bus-hide.png">
                             </div>
                         </a>
                     </div>
@@ -542,18 +591,23 @@
 
                                         // Update policy note and percent if available
                                         if (policy.note) {
-                                            $('#cancelOrderOffcanvas .refund-note').html(policy.note);
+                                            $('#cancelOrderOffcanvas .refund-note').html(policy
+                                                .note);
                                         }
                                         if (policy.percent) {
-                                            $('#cancelOrderOffcanvas .refund-percent').html(policy.percent);
+                                            $('#cancelOrderOffcanvas .refund-percent').html(
+                                                policy.percent);
                                         }
                                     }
                                 });
 
                                 // Update the display
-                                $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(totalPrice));
-                                $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(totalCancelFee));
-                                $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(totalRefund));
+                                $('#cancelOrderOffcanvas .refund-amount').html(formatCurrency(
+                                    totalPrice));
+                                $('#cancelOrderOffcanvas .refund-cancel-fee').html(formatCurrency(
+                                    totalCancelFee));
+                                $('#cancelOrderOffcanvas .refund-fee').html(formatCurrency(
+                                    totalRefund));
 
                                 // Disable/enable continue button based on selection
                                 // Check cancellation policy first
@@ -568,11 +622,13 @@
 
                                 if (hasUncancelableTicket) {
                                     $('.ticket-checkbox:checked').prop('checked', false);
-                                    $('#cancelOrderOffcanvas .btn-refund-check').text('Vé không hỗ trợ huỷ');
+                                    $('#cancelOrderOffcanvas .btn-refund-check').text(
+                                        'Vé không hỗ trợ huỷ');
                                     $('#cancelOrderOffcanvas .btn-refund-check').attr('disabled', true);
                                     $('#mechanismModal').modal('show');
                                 } else if ($('.ticket-checkbox:checked').length > 0) {
-                                    $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled', false);
+                                    $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled',
+                                        false);
                                     $('#cancelOrderOffcanvas .btn-refund-check').text('Tiếp tục');
                                 } else {
                                     $('#cancelOrderOffcanvas .btn-refund-check').prop('disabled', true);
