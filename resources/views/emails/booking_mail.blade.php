@@ -59,6 +59,10 @@
                         <td style="font-weight: bold;">Điểm đến:</td>
                         <td>{{ $data['from'] }}</td>
                     </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Mã vé:</td>
+                        <td>{{ $data['ticket_code'] }}</td>
+                    </tr>
                 </table>
 
                 <!-- Thông tin vé -->

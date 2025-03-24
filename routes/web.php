@@ -166,3 +166,11 @@ Route::get('/ai', [AIController::class, 'index'])->name('ai.index');
 Route::get('/hoi-dap', [FqaController::class, 'showFaq'])->name('faq');
 Route::get('/ajax-get-faq', [FqaController::class, 'showFaqDetail']);
 Route::get('/search-faq', [FqaController::class, 'search'])->name('faq.search');
+
+
+//Delete Session and Back
+Route::post('/clear-session-back', [BookingController::class, 'ClearSessionAndBack'])->name('clear.session.back');
+
+
+
+

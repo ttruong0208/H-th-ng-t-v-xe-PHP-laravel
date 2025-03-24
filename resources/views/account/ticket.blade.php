@@ -384,6 +384,24 @@
                                 </div>
                             </div>
 
+                            {{-- Modal show mã vé (ticket code) không đúng --}}
+                            <div class="modal fade " id="errorTicketCodeModal" tabindex="-1"
+                                aria-labelledby="errorModalTicketCodeLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <p id="errorMessage">Mã vé (Ticket Code) không đúng</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-primary"
+                                                data-bs-dismiss="modal">Đóng</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
                             <div class="tab-pane fade" id="canceled" role="tabpanel" aria-labelledby="canceled-tab">
                                 @foreach ($arrayData as $result)
                                     @if ($result['status'] === config('apps.common.status_booking.cancel'))
@@ -442,7 +460,6 @@
         // Cancel Ticket With Ticket Code
         function handleCancelWithTicketCode(order_code) {
             let ticket_code = document.querySelector('input[name="ticket_code"]').value;
-            const token = document.querySelector('meta[name="api-token"]').getAttribute('content');
             const tickets = $('.ticket-checkbox:checked');
             let completedRequests = 0;
             let responses = [];
@@ -467,10 +484,9 @@
                         handleComplete();
                     }
                 },
-                error: function(error) {
+                error: function(error, xhr) {
                     completedRequests++;
-                    console.error(error);
-                    alert('Hãy nhập Ticket Code vào Input.');
+                    $('#errorTicketCodeModal').modal('show'); // Hiển thị modal
 
                     // Still check completion even on error
                     if (completedRequests === tickets.length) {

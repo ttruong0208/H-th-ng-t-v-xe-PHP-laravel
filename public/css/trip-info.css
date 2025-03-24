@@ -421,6 +421,7 @@
     background-color: rgb(227, 237, 252);
 }
 
+
 @media (max-width: 775px) {
     .main-content {
         display: block !important;
@@ -429,10 +430,23 @@
     .right-section {
         min-width: 100%;
     }
+
 }
 
 @media (max-width: 992px) {
     .right-section {
         min-width: 45%;
     }
+
+    .modal-dialog {
+        max-width: 80%;
+        max-height: 70vh;
+        margin: auto;
+    }
+
+    .modal-content {
+        max-height: 50vh;
+        overflow-y: hidden;
+    }
+
 }

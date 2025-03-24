@@ -18,6 +18,35 @@
             <!-- Payment Method Section -->
             <div class="col-md-8">
                 <div class="payment-methods">
+
+                    <!-- Modal xác nhận -->
+                    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog modal-md modal-dialog-scrollable"> <!-- Giữ modal vừa và căn giữa -->
+                            <div class="modal-content">
+                                <div class="modal-header d-flex justify-content-center">
+                                    <h5 class="modal-title text-center w-100" id="confirmModalLabel">Xác nhận</h5>
+                                    <button type="button" class="btn-close position-absolute end-0 me-3"
+                                        data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+
+                                <div class="modal-body text-center">
+                                    <p class="fw-bold">Bạn có chắc chắn muốn quay về?</p>
+                                    <p class="text-primary">Thông tin thanh toán sẽ bị mất!</p>
+                                </div>
+                                <div class="modal-footer justify-content-center">
+                                    <button type="button" class="btn btn-warning text-dark"
+                                        data-bs-dismiss="modal">Hủy</button>
+                                    <form action="{{ route('clear.session.back') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="btn btn-danger">Có, quay về</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
                     <h4 class="mb-4">Phương thức thanh toán</h4>
                     <!-- QR chuyển khoản/ Ví điện tử -->
                     <div class="form-check mb-2">
@@ -190,25 +219,19 @@
                     <p class="total-money mb-0" onclick="toggleModal()">Tổng tiền:
                         {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow">^</span></p>
                 </div>
-                <div class="d-flex justify-content-center align-items-center w-75">
+                <div class="d-flex justify-content-center align-items-center w-100">
+                    <button type="button" class="btn mt-2 custom-payment-button text-white bg-primary me-3"
+                        data-bs-toggle="modal" data-bs-target="#confirmModal">
+                        <i class="bi bi-shield-check"></i> Quay về
+                    </button>
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
                         onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
-                    <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
+                    <button class="btn mt-2 custom-payment-button text-white bg-success me-3" id="btn_payment_pending"
                         onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.paid') }})">
                         <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
-                    {{-- <form action="{{ route('booking.update') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="order_code" value="{{ session('order_code') }}">
-                        <input type="hidden" name="status" value="{{ config('apps.common.status_booking.reserve') }}">
-
-                        <button type="submit" class="btn mt-2 custom-payment-button">
-                            <i class="bi bi-shield-check"></i> Đã thanh toán
-                        </button>
-                    </form> --}}
-
                 </div>
                 <p class="text-center mt-2 mb-0 w-100 order-1 order-md-0">
                     Bằng việc nhấn nút Thanh toán, bạn đồng ý với <a class="text-primary" href="#">Chính sách bảo
@@ -456,6 +479,50 @@
                 arrow.classList.add('rotate');
             }
         }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            history.pushState(null, "", window.location.href); // Lưu trạng thái vào history
+
+            let modalElement = document.getElementById("confirmModal");
+            let modal = new bootstrap.Modal(modalElement);
+            let isBackButton = false;
+
+            // 📌 Khi nhấn nút Back
+            window.addEventListener("popstate", function(event) {
+                isBackButton = true;
+                modal.show();
+                history.pushState(null, "", window.location.href); // Ngăn back lần nữa
+            });
+
+            // 📌 Khi tải lại trang (Reload)
+            window.addEventListener("beforeunload", function(event) {
+                if (!isBackButton) {
+                    sessionStorage.setItem("showReloadModal", "true"); // Lưu trạng thái reload
+                }
+            });
+
+            // 📌 Kiểm tra nếu trang vừa được reload
+            if (performance.navigation.type === 1 && sessionStorage.getItem("showReloadModal") === "true") {
+                sessionStorage.removeItem("showReloadModal"); // Xóa trạng thái sau khi hiển thị
+                modal.show(); // Hiển thị modal xác nhận
+            }
+
+            // 📌 Khi nhấn "Có, quay về"
+            document.getElementById("confirmBtn").addEventListener("click", function() {
+                fetch("{{ route('clear.session.back') }}", {
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Content-Type": "application/json"
+                        }
+                    })
+                    .then(response => {
+                        console.log("Response:", response);
+                        window.location.href = "/"; // Điều hướng sau khi xác nhận
+                    })
+                    .catch(error => console.error("Lỗi:", error));
+            });
+        });
     </script>
 @endpush
 

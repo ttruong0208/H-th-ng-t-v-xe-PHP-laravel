@@ -18,6 +18,34 @@
                 <!-- Left section -->
                 <div class="d-flex flex-column p-4 left-top border bg-white card-border-radius">
                     <div class="left-section">
+
+                        <!-- Modal xác nhận -->
+                        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
+                            aria-hidden="true">
+                            <div class="modal-dialog modal-md modal-dialog-scrollable"> <!-- Giữ modal vừa và căn giữa -->
+                                <div class="modal-content">
+                                    <div class="modal-header d-flex justify-content-center">
+                                        <h5 class="modal-title text-center w-100" id="confirmModalLabel">Xác nhận</h5>
+                                        <button type="button" class="btn-close position-absolute end-0 me-3"
+                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+
+                                    <div class="modal-body text-center">
+                                        <p class="fw-bold">Bạn có chắc chắn muốn quay về?</p>
+                                        <p class="text-primary">Thông tin thanh toán sẽ bị mất!</p>
+                                    </div>
+                                    <div class="modal-footer justify-content-center">
+                                        <button type="button" class="btn btn-warning text-dark"
+                                            data-bs-dismiss="modal">Hủy</button>
+                                        <form action="{{ route('clear.session.back') }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn btn-danger">Có, quay về</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
                         <form accept-charset="UTF-8" action="{{ route('booking.store') }}" id="bookingForm" method="POST">
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
@@ -26,9 +54,11 @@
                             <input name="seats" type="hidden" value="{{ $seatInfo['seat'] }}">
                             <input name="price" type="hidden" value="{{ $seatTicket['totalFare'] }}">
                             <input name="surcharge_pickup" type="hidden" value="{{ $seatTicket['totalSurPickup'] ?? 0 }}">
-                            <input name="surcharge_type_pickup" type="hidden" value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
+                            <input name="surcharge_type_pickup" type="hidden"
+                                value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
                             <input name="surcharge_drop" type="hidden" value="{{ $seatTicket['totalSurDrop'] ?? 0 }}">
-                            <input name="surcharge_type_drop" type="hidden" value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
+                            <input name="surcharge_type_drop" type="hidden"
+                                value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
                                 <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">
@@ -38,54 +68,79 @@
                             @endif
                             @if (isset($seatInfo['drop_off_point_id']))
                                 <input name="drop_off_info" type="hidden" value="{{ $seatInfo['drop_off_info'] }}">
-                                <input name="drop_off_point_id" type="hidden" value="{{ $seatInfo['drop_off_point_id'] }}">
+                                <input name="drop_off_point_id" type="hidden"
+                                    value="{{ $seatInfo['drop_off_point_id'] }}">
                             @else
-                                <input name="drop_off_transfer_info" type="hidden" value="{{ $seatInfo['drop_off_transfer_info'] }}">
-                                <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
+                                <input name="drop_off_transfer_info" type="hidden"
+                                    value="{{ $seatInfo['drop_off_transfer_info'] }}">
+                                <input name="arrive_transfer_id" type="hidden"
+                                    value="{{ $seatInfo['arrive_transfer_id'] }}">
                             @endif
                             @if (session()->has('return'))
-                                <input name="return_price" type="hidden" value="{{ session('return')['seatTicket']['totalFare'] }}">
-                                <input name="return_surcharge_pickup" type="hidden" value="{{ session('return')['seatTicket']['totalSurPickup'] ?? 0 }}">
-                                <input name="return_surcharge_type_pickup" type="hidden" value="{{ session('return')['seatTicket']['surchargeTypePickup'] ?? 0 }}">
-                                <input name="return_surcharge_drop" type="hidden" value="{{ session('return')['seatTicket']['totalSurDrop'] ?? 0 }}">
-                                <input name="return_surcharge_type_drop" type="hidden" value="{{ session('return')['seatTicket']['surchargeTypeDrop'] ?? 0 }}">
+                                <input name="return_price" type="hidden"
+                                    value="{{ session('return')['seatTicket']['totalFare'] }}">
+                                <input name="return_surcharge_pickup" type="hidden"
+                                    value="{{ session('return')['seatTicket']['totalSurPickup'] ?? 0 }}">
+                                <input name="return_surcharge_type_pickup" type="hidden"
+                                    value="{{ session('return')['seatTicket']['surchargeTypePickup'] ?? 0 }}">
+                                <input name="return_surcharge_drop" type="hidden"
+                                    value="{{ session('return')['seatTicket']['totalSurDrop'] ?? 0 }}">
+                                <input name="return_surcharge_type_drop" type="hidden"
+                                    value="{{ session('return')['seatTicket']['surchargeTypeDrop'] ?? 0 }}">
                                 @if (isset(session('return')['seatInfo']['pickup_id']))
-                                    <input name="return_pickup" type="hidden" value="{{ session('return')['seatInfo']['pickup'] }}">
-                                    <input name="return_pickup_id" type="hidden" value="{{ session('return')['seatInfo']['pickup_id'] }}">
+                                    <input name="return_pickup" type="hidden"
+                                        value="{{ session('return')['seatInfo']['pickup'] }}">
+                                    <input name="return_pickup_id" type="hidden"
+                                        value="{{ session('return')['seatInfo']['pickup_id'] }}">
                                 @else
-                                    <input name="return_transfer" type="hidden" value="{{ session('return')['seatInfo']['transfer'] }}">
-                                    <input name="return_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['transfer_id'] }}">
+                                    <input name="return_transfer" type="hidden"
+                                        value="{{ session('return')['seatInfo']['transfer'] }}">
+                                    <input name="return_transfer_id" type="hidden"
+                                        value="{{ session('return')['seatInfo']['transfer_id'] }}">
                                 @endif
                                 @if (isset(session('return')['seatInfo']['drop_off_point_id']))
-                                    <input name="return_drop_off_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_info'] }}">
-                                    <input name="return_drop_off_point_id" type="hidden" value="{{ session('return')['seatInfo']['drop_off_point_id'] }}">
+                                    <input name="return_drop_off_info" type="hidden"
+                                        value="{{ session('return')['seatInfo']['drop_off_info'] }}">
+                                    <input name="return_drop_off_point_id" type="hidden"
+                                        value="{{ session('return')['seatInfo']['drop_off_point_id'] }}">
                                 @else
-                                    <input name="return_drop_off_transfer_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_transfer_info'] }}">
-                                    <input name="return_arrive_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['arrive_transfer_id'] }}">
+                                    <input name="return_drop_off_transfer_info" type="hidden"
+                                        value="{{ session('return')['seatInfo']['drop_off_transfer_info'] }}">
+                                    <input name="return_arrive_transfer_id" type="hidden"
+                                        value="{{ session('return')['seatInfo']['arrive_transfer_id'] }}">
                                 @endif
                             @endif
 
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đi <span class="text-danger">*</span></label>
-                                <input class="form-control" id="name" name="customer_name" placeholder="Nhập tên người đi" required type="text" value="{{ Auth::user()->name ?? null }}">
+                                <input class="form-control" id="name" name="customer_name"
+                                    placeholder="Nhập tên người đi" required type="text"
+                                    value="{{ Auth::user()->name ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
-                                <input class="form-control" id="phone" name="customer_phone" placeholder="Nhập số điện thoại" required type="text" value="{{ Auth::user()->phone ?? null }}">
+                                <input class="form-control" id="phone" name="customer_phone"
+                                    placeholder="Nhập số điện thoại" required type="text"
+                                    value="{{ Auth::user()->phone ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
-                                <label for="email">Email để nhận thông tin đặt chỗ <span class="text-danger">*</span></label>
-                                <input class="form-control" id="email" name="customer_email" placeholder="Nhập email để nhận thông tin" required type="email" value="{{ Auth::user()->email ?? null }}">
+                                <label for="email">Email để nhận thông tin đặt chỗ <span
+                                        class="text-danger">*</span></label>
+                                <input class="form-control" id="email" name="customer_email"
+                                    placeholder="Nhập email để nhận thông tin" required type="email"
+                                    value="{{ Auth::user()->email ?? null }}">
                                 <div class="error-message text-danger"></div>
                             </div>
 
-                            <div class="d-flex align-items-center p-2 rounded-2" style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
+                            <div class="d-flex align-items-center p-2 rounded-2"
+                                style="border-radius: 5px; border: 1px solid #28a745; background-color: #e9f7ec;">
                                 <i class="fa-solid fa-user-shield text-success m-2 p-1"></i>
-                                <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng và
+                                <p class="mb-0">Bạn cần nhập số điện thoại và email chính xác để gửi thông tin đơn hàng
+                                    và
                                     liên hệ khi cần thiết.</p>
                             </div>
                         </form>
@@ -96,21 +151,32 @@
                     @include('payment._trip_info')
                 </div>
             </div>
-            <div class="border-top bg-white position-fixed bottom-0 start-50 translate-middle-x w-100" style="z-index: 999;">
+            <div class="border-top bg-white position-fixed bottom-0 start-50 translate-middle-x w-100"
+                style="z-index: 999;">
+
                 <div class="container note d-flex py-4 mx-auto">
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
-                            <button class="btn fw-bold rounded-3 w-100" id="submitButton" style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;" type="submit">
+                            <button type="button" class="btn bg-primary fw-bold rounded-3 w-25 justìy-content-center"
+                                style="color: #fff; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap"
+                                data-bs-toggle="modal" data-bs-target="#confirmModal">
+                                <span>Quay về</span>
+                            </button>
+                            <button class="btn fw-bold rounded-3 w-75" id="submitButton"
+                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;"
+                                type="submit">
                                 <span>Thanh toán</span>
                             </button>
                         </div>
 
                         <div class="flex-fill text-dark lh-base text-center">
                             Bằng việc tiếp tục, bạn đồng ý với
-                            <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
+                            <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#"
+                                target="_blank">
                                 Chính sách bảo mật thanh toán
                             </a>
-                            và <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
+                            và <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#"
+                                target="_blank">
                                 Quy chế
                             </a>
                         </div>
@@ -123,7 +189,8 @@
                                         Đặt thêm chiều về, giảm ngay 20k!
                                     </p>
                                     <p class="fw-normal mb-0 lh-sm" style="letter-spacing: 0px;">
-                                        Áp dụng khi đặt cùng nhà xe Hải Phòng Travel (Đất Cảng) (dùng mã giảm giá khứ hồi ở bước thanh toán).
+                                        Áp dụng khi đặt cùng nhà xe Hải Phòng Travel (Đất Cảng) (dùng mã giảm giá khứ hồi ở
+                                        bước thanh toán).
                                     <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1"
                                         data-bs-content="
                                         <div class='popup-info-section terms-and-conditions border-bottom pb-2'>
@@ -158,7 +225,9 @@
                                             </p>
                                         </div>
                                     "
-                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-trigger="manual" id="detailsButton" title="<div class='text-center'>Phạm vi áp dụng</div>">
+                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover"
+                                        data-bs-trigger="manual" id="detailsButton"
+                                        title="<div class='text-center'>Phạm vi áp dụng</div>">
                                         Chi tiết
                                     </p>
                                 </div>
@@ -315,7 +384,9 @@
             $('#submitButton').on('click', function() {
                 if ($('#bookingForm').valid()) {
                     $(this).attr('disabled', true);
-                    $(this).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...')
+                    $(this).html(
+                        '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...'
+                    )
                     $('#bookingForm').submit();
                 } else {
                     console.log("Form không hợp lệ"); // Ghi thông báo ra console nếu không hợp lệ
@@ -327,19 +398,24 @@
                 e.preventDefault();
                 const pickupInput = $('input[name="rdPickupPoint"]:checked');
                 const parentDiv = pickupInput.closest('.point-item');
-                const transferArriveAddressTextArea = parentDiv.find(`#transferAddress-${parentDiv.data('id')}`);
+                const transferArriveAddressTextArea = parentDiv.find(
+                    `#transferAddress-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressPoint-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeRight').offcanvas('show');
-                    });
+                    $(`#changeAddressPoint-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeRight').offcanvas('show');
+                        });
                     return false;
                 }
 
                 const pickupAddressTextArea = parentDiv.find(`#transferAddressP-${parentDiv.data('id')}`);
                 if (pickupAddressTextArea.length > 0 && pickupAddressTextArea.val() == "") {
-                    $(`#changeAddressPPoint-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeRight').offcanvas('show');
-                    });
+                    $(`#changeAddressPPoint-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeRight').offcanvas('show');
+                        });
                     return false;
                 }
 
@@ -378,7 +454,8 @@
                 let surchargeDrop = parseInt($('#totalFateAll').data('surcharge-dropoff'));
                 let surchargeDropType = parseInt($('#totalFateAll').data('surcharge-dropoff-type'));
 
-                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (surchargeDropType == 1 ? 0 : surchargeDrop) + totalFareReturn;
+                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (
+                    surchargeDropType == 1 ? 0 : surchargeDrop) + totalFareReturn;
                 $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
 
                 if (surchargeTotal > 0) {
@@ -415,7 +492,8 @@
                 $('.outbound .note-pickup').hide();
                 if (parseInt(surcharge) > 0) {
                     $('.outbound .surcharge-pickup').removeClass('d-none').addClass('d-block');
-                    $('.outbound .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                    $('.outbound .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' :
+                        'VXR phụ thu');
                 } else {
                     $('.outbound .surcharge-pickup').removeClass('d-block').addClass('d-none');
                 }
@@ -428,22 +506,26 @@
                 e.preventDefault();
                 const dropInput = $('input[name="rdDropPoint"]:checked');
                 const parentDiv = dropInput.closest('.point-item');
-                const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddress-${parentDiv.data('id')}`);
+                const transferArriveAddressTextArea = parentDiv.find(
+                    `#transferArriveAddress-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressArrivePoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas('show').on('shown.bs.offcanvas', function() {
+                    $(`#changeAddressArrivePoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas(
+                        'show').on('shown.bs.offcanvas', function() {
                         $('#changeLeft').offcanvas('show');
                     });
                     return false;
                 }
 
-                const dropoffAddressTextArea = parentDiv.find(`#transferArriveAddressD-${parentDiv.data('id')}`);
+                const dropoffAddressTextArea = parentDiv.find(
+                    `#transferArriveAddressD-${parentDiv.data('id')}`);
                 if (dropoffAddressTextArea.length > 0 && dropoffAddressTextArea.val() == "") {
-                    $(`#changeAddressArriveDPoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas('show').on('shown.bs.offcanvas', function() {
+                    $(`#changeAddressArriveDPoint-${parentDiv.data('id')}`).offcanvas('show').offcanvas(
+                        'show').on('shown.bs.offcanvas', function() {
                         $('#changeLeft').offcanvas('show');
                     });
                     return false;
                 }
-               
+
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
@@ -481,7 +563,8 @@
                 let surchargePickup = parseInt($('#totalFateAll').data('surcharge-pickup'));
                 let surchargePickType = parseInt($('#totalFateAll').data('surcharge-pickup-type'));
 
-                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (surchargePickType == 1 ? 0 : surchargePickup) + totalFareReturn;
+                const totalFare = ticketFareOutBound + (surchargeType == 1 ? 0 : surchargeTotal) + (
+                    surchargePickType == 1 ? 0 : surchargePickup) + totalFareReturn;
                 $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
                 console.log(totalFare, surchargeTotal);
 
@@ -519,7 +602,8 @@
                 $('.outbound .note-drop').hide();
                 if (parseInt(surcharge) > 0) {
                     $('.outbound .surcharge-drop').removeClass('d-none').addClass('d-block');
-                    $('.outbound .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                    $('.outbound .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' :
+                        'VXR phụ thu');
                 } else {
                     $('.outbound .surcharge-drop').removeClass('d-block').addClass('d-none');
                 }
@@ -531,7 +615,8 @@
             $('.outbound .address-points.pickup-points').on('click', '.point-item', function() {
                 $(this).closest('.address-points').find('.point-item').removeClass('active');
                 $(this).addClass('active');
-                $(this).closest('.address-points').find('input[name="rdPickupPoint"]').prop('checked', false)
+                $(this).closest('.address-points').find('input[name="rdPickupPoint"]').prop('checked',
+                    false)
                 $(this).find('input[name="rdPickupPoint"]').prop('checked', true);
             });
 
@@ -592,19 +677,25 @@
                 e.preventDefault();
                 const pickupInput = $('input[name="rdPickupPointReturn"]:checked');
                 const parentDiv = pickupInput.closest('.point-item');
-                const transferArriveAddressTextArea = parentDiv.find(`#transferAddressReturn-${parentDiv.data('id')}`);
+                const transferArriveAddressTextArea = parentDiv.find(
+                    `#transferAddressReturn-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeRightReturn').offcanvas('show');
-                    });
+                    $(`#changeAddressPointReturn-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeRightReturn').offcanvas('show');
+                        });
                     return 0;
                 }
 
-                const pickupAddressTextArea = parentDiv.find(`#transferAddressPReturn-${parentDiv.data('id')}`);
+                const pickupAddressTextArea = parentDiv.find(
+                    `#transferAddressPReturn-${parentDiv.data('id')}`);
                 if (pickupAddressTextArea.length > 0 && pickupAddressTextArea.val() == "") {
-                    $(`#changeAddressPPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeRightReturn').offcanvas('show');
-                    });
+                    $(`#changeAddressPPointReturn-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeRightReturn').offcanvas('show');
+                        });
                     return 0;
                 }
 
@@ -641,9 +732,11 @@
                 let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
                 let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
                 let returnSurchargeDrop = parseInt($('#totalFateAll').data('return-surcharge-dropoff'));
-                let returnSurchargeDropType = parseInt($('#totalFateAll').data('return-surcharge-dropoff-type'));
+                let returnSurchargeDropType = parseInt($('#totalFateAll').data(
+                    'return-surcharge-dropoff-type'));
 
-                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (returnSurchargeDropType == 1 ? 0 : returnSurchargeDrop) + ticketFareOutBound;
+                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (
+                    returnSurchargeDropType == 1 ? 0 : returnSurchargeDrop) + ticketFareOutBound;
                 $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
 
                 if (surchargeTotal > 0) {
@@ -679,7 +772,8 @@
                 $('.return .note-pickup').hide();
                 if (parseInt(surcharge) > 0) {
                     $('.return .surcharge-pickup').removeClass('d-none').addClass('d-block');
-                    $('.return .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                    $('.return .surcharge-pickup').text(surchargeType == 1 ? 'Nhà xe phụ thu' :
+                        'VXR phụ thu');
                 } else {
                     $('.return .surcharge-pickup').removeClass('d-block').addClass('d-none');
                 }
@@ -693,22 +787,28 @@
                 e.preventDefault();
                 const dropInput = $('input[name="rdDropPointReturn"]:checked');
                 const parentDiv = dropInput.closest('.point-item');
-                const transferArriveAddressTextArea = parentDiv.find(`#transferArriveAddressReturn-${parentDiv.data('id')}`);
+                const transferArriveAddressTextArea = parentDiv.find(
+                    `#transferArriveAddressReturn-${parentDiv.data('id')}`);
                 if (transferArriveAddressTextArea.length > 0 && transferArriveAddressTextArea.val() == "") {
-                    $(`#changeAddressArrivePointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeLeftReturn').offcanvas('show');
-                    });
+                    $(`#changeAddressArrivePointReturn-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeLeftReturn').offcanvas('show');
+                        });
                     return 0;
                 }
 
-                const dropoffAddressTextArea = parentDiv.find(`#transferArriveAddressDReturn-${parentDiv.data('id')}`);
+                const dropoffAddressTextArea = parentDiv.find(
+                    `#transferArriveAddressDReturn-${parentDiv.data('id')}`);
                 if (dropoffAddressTextArea.length > 0 && dropoffAddressTextArea.val() == "") {
-                    $(`#changeAddressArriveDPointReturn-${parentDiv.data('id')}`).offcanvas('show').on('shown.bs.offcanvas', function() {
-                        $('#changeLeftReturn').offcanvas('show');
-                    });
+                    $(`#changeAddressArriveDPointReturn-${parentDiv.data('id')}`).offcanvas('show').on(
+                        'shown.bs.offcanvas',
+                        function() {
+                            $('#changeLeftReturn').offcanvas('show');
+                        });
                     return 0;
                 }
-                
+
                 const selectedValue = dropInput.val();
                 const name = dropInput.data('name');
                 const readTime = dropInput.data('real-time');
@@ -744,9 +844,11 @@
                 let totalFareReturn = parseInt($('#totalFateAll').data('total-fare-return') ?? 0);
                 let ticketFareOutBound = parseInt($('#totalFateAll').data('ticket-fare-outbound'));
                 let returnSurchargePickup = parseInt($('#totalFateAll').data('return-surcharge-pickup'));
-                let returnSurchargePickType = parseInt($('#totalFateAll').data('return-surcharge-pickup-type'));
+                let returnSurchargePickType = parseInt($('#totalFateAll').data(
+                    'return-surcharge-pickup-type'));
 
-                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (returnSurchargePickType == 1 ? 0 : returnSurchargePickup) + ticketFareOutBound;
+                const totalFare = totalFareReturn + (surchargeType == 1 ? 0 : surchargeTotal) + (
+                    returnSurchargePickType == 1 ? 0 : returnSurchargePickup) + ticketFareOutBound;
                 $('#totalFateAll').attr('data-total-fare-outbound', totalFare);
                 console.log(totalFare, surchargeTotal);
 
@@ -782,7 +884,8 @@
                 $('.return .note-drop').hide();
                 if (parseInt(surcharge) > 0) {
                     $('.return .surcharge-drop').removeClass('d-none').addClass('d-block');
-                    $('.return .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' : 'VXR phụ thu');
+                    $('.return .surcharge-drop').text(surchargeType == 1 ? 'Nhà xe phụ thu' :
+                        'VXR phụ thu');
                 } else {
                     $('.return .surcharge-drop').removeClass('d-block').addClass('d-none');
                 }
@@ -794,7 +897,8 @@
             $('.return .address-points.pickup-points').on('click', '.point-item', function() {
                 $(this).closest('.address-points').find('.point-item').removeClass('active');
                 $(this).addClass('active');
-                $(this).closest('.address-points').find('input[name="rdPickupPointReturn"]').prop('checked', false)
+                $(this).closest('.address-points').find('input[name="rdPickupPointReturn"]').prop('checked',
+                    false)
                 $(this).find('input[name="rdPickupPointReturn"]').prop('checked', true);
                 console.log("Address Return:", $(this));
             });
@@ -802,7 +906,8 @@
             $('.return .address-points.dropoff-points').on('click', '.point-item', function() {
                 $(this).closest('.address-points').find('.point-item').removeClass('active');
                 $(this).addClass('active');
-                $(this).closest('.address-points').find('input[name="rdDropPointReturn"]').prop('checked', false)
+                $(this).closest('.address-points').find('input[name="rdDropPointReturn"]').prop('checked',
+                    false)
                 $(this).find('input[name="rdDropPointReturn"]').prop('checked', true);
                 console.log("Address Return:", $(this));
                 // Add show canvas click btn
@@ -852,5 +957,50 @@
                 }
             });
         });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            history.pushState(null, "", window.location.href); // Lưu trạng thái vào history
+
+            let modalElement = document.getElementById("confirmModal");
+            let modal = new bootstrap.Modal(modalElement);
+            let isBackButton = false;
+
+            // 📌 Khi nhấn nút Back
+            window.addEventListener("popstate", function(event) {
+                isBackButton = true;
+                modal.show();
+                history.pushState(null, "", window.location.href); // Ngăn back lần nữa
+            });
+
+            // 📌 Khi tải lại trang (Reload)
+            window.addEventListener("beforeunload", function(event) {
+                if (!isBackButton) {
+                    sessionStorage.setItem("showReloadModal", "true"); // Lưu trạng thái reload
+                }
+            });
+
+            // 📌 Kiểm tra nếu trang vừa được reload
+            if (performance.navigation.type === 1 && sessionStorage.getItem("showReloadModal") === "true") {
+                sessionStorage.removeItem("showReloadModal"); // Xóa trạng thái sau khi hiển thị
+                modal.show(); // Hiển thị modal xác nhận
+            }
+
+            // 📌 Khi nhấn "Có, quay về"
+            document.getElementById("confirmBtn").addEventListener("click", function() {
+                fetch("{{ route('clear.session.back') }}", {
+                        method: "POST",
+                        headers: {
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Content-Type": "application/json"
+                        }
+                    })
+                    .then(response => {
+                        console.log("Response:", response);
+                        window.location.href = "/"; // Điều hướng sau khi xác nhận
+                    })
+                    .catch(error => console.error("Lỗi:", error));
+            });
+        });
+        
     </script>
 @endpush

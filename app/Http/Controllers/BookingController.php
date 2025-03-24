@@ -494,6 +494,7 @@ class BookingController extends Controller
                 // 'data_booking' => $data_booking['data'],
             ]);
 
+
             //gửi tin nhắn zalo
             //             $arrayNumber = ['0795633204'];
             //             foreach ($arrayNumber as $phoneNumber) {
@@ -787,7 +788,6 @@ class BookingController extends Controller
                 ];
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond(
                 $statusConfig['cancel'],
                 'Success',
@@ -833,6 +833,7 @@ class BookingController extends Controller
             $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_type, $check_date) {
                 return ($item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
             });
+
             if ($result != null) {
                 $amount = (str_replace([',', '+'], '', $result['money']));
 
@@ -840,7 +841,7 @@ class BookingController extends Controller
                     ->where('order_code', $orderCode)
                     ->selectRaw('SUM(CAST(price AS UNSIGNED)) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
                     ->groupBy('order_code')
-                    ->havingRaw('(total_price <= ? AND count_ids > 1) OR (count_ids = 1 AND total_price >= ?)', [$amount, $amount])
+                    // ->havingRaw('(total_price <= ? AND count_ids > 1) OR (count_ids = 1 AND total_price >= ?)', [$amount, $amount])
                     ->get();
 
                 // Nếu tìm thấy các bản ghi thỏa mãn
@@ -879,6 +880,7 @@ class BookingController extends Controller
                                     'email'          => $data[0]['customer']['email'],
                                     'name'           => $data[0]['customer']['name'],
                                     'phone'          => $data[0]['customer']['phone'],
+                                    'ticket_code'    => $data[0]['ticket']['code']
                                 ];
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }
@@ -906,6 +908,17 @@ class BookingController extends Controller
         session()->forget('info_booking');  // Xóa session 'info_booking'
         session(['order_status' => $status]);
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);
+    }
+
+    // Xử lý huỷ thông tin thanh toán
+    public function clearSessionAndBack()
+    {
+        $status = 'back';
+        $message = "Đã huỷ thông tin thanh toán";
+        $url = '/';
+        $code = 200;
+        $this->updateSessionAndRespond($status, $message, $url, $code);
+        return redirect('/')->with("message", "Thông tin thanh toán đã bị xoá");
     }
 
     private function jsonResponse($code, $message, $url = '')
@@ -1319,7 +1332,7 @@ class BookingController extends Controller
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid()->toString();
             $data = session('train_booking');
-            // dd($data)
+
             // Format data booking
             $formattedData = [
                 "booking_code" => $bookingCode,
@@ -1367,7 +1380,6 @@ class BookingController extends Controller
                     $passenger['train_ticket']['signature'] = $discounts[$ticketId]['signature'];
                 }
             }
-            // dd($formattedData);
 
             $responseData = [];
             $response = Http::withHeaders([
