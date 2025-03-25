@@ -51,11 +51,6 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            @if (session('message'))
-                                                <div class="alert alert-warning">
-                                                    {{ session('message') }}
-                                                </div>
-                                            @endif
                                         </div>
                                         <ul class="custom-dropdown-menu bus-dropdown-menu">
                                             <li class="custom-dropdown-item-group custom-dropdown-item-group-xe-tau">

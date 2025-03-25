@@ -9,7 +9,7 @@
         <div class="container  mx-auto flex-column flex gap-3" style="padding: 20px 0px;">
             <!-- Back button and image -->
             <div class="d-flex align-items-center mb-3">
-                <img alt="" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg">
+                <img src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/chevron_left_gray.svg" alt="">
                 <a class="fw-medium mb-0 text-decoration-none  " href="{{ URL::previous() }}" style="font-size: 14px;">Quay
                     lại</a>
             </div>
@@ -20,14 +20,13 @@
                     <div class="left-section">
 
                         <!-- Modal xác nhận -->
-                        <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
-                            aria-hidden="true">
+                        <div class="modal fade" id="confirmModal" aria-labelledby="confirmModalLabel" aria-hidden="true" tabindex="-1">
                             <div class="modal-dialog modal-md modal-dialog-scrollable"> <!-- Giữ modal vừa và căn giữa -->
                                 <div class="modal-content">
                                     <div class="modal-header d-flex justify-content-center">
                                         <h5 class="modal-title text-center w-100" id="confirmModalLabel">Xác nhận</h5>
-                                        <button type="button" class="btn-close position-absolute end-0 me-3"
-                                            data-bs-dismiss="modal" aria-label="Close"></button>
+                                        <button class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" type="button"
+                                            aria-label="Close"></button>
                                     </div>
 
                                     <div class="modal-body text-center">
@@ -35,11 +34,10 @@
                                         <p class="text-primary">Thông tin thanh toán sẽ bị mất!</p>
                                     </div>
                                     <div class="modal-footer justify-content-center">
-                                        <button type="button" class="btn btn-warning text-dark"
-                                            data-bs-dismiss="modal">Hủy</button>
+                                        <button class="btn btn-warning text-dark" data-bs-dismiss="modal" type="button">Hủy</button>
                                         <form action="{{ route('clear.session.back') }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="btn btn-danger">Có, quay về</button>
+                                            <button class="btn btn-danger" type="submit">Có, quay về</button>
                                         </form>
                                     </div>
                                 </div>
@@ -47,18 +45,16 @@
                         </div>
 
                         <h1 class="fw-bold fs-5">Thông tin liên hệ</h1>
-                        <form accept-charset="UTF-8" action="{{ route('booking.store') }}" id="bookingForm" method="POST">
+                        <form id="bookingForm" accept-charset="UTF-8" action="{{ route('booking.store') }}" method="POST">
                             <input name="_token" type="hidden" value="{{ csrf_token() }}" />
                             {{-- Data form booking --}}
                             <input name="trip_code" type="hidden" value="{{ $seatInfo['trip_code'] }}">
                             <input name="seats" type="hidden" value="{{ $seatInfo['seat'] }}">
                             <input name="price" type="hidden" value="{{ $seatTicket['totalFare'] }}">
                             <input name="surcharge_pickup" type="hidden" value="{{ $seatTicket['totalSurPickup'] ?? 0 }}">
-                            <input name="surcharge_type_pickup" type="hidden"
-                                value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
+                            <input name="surcharge_type_pickup" type="hidden" value="{{ $seatTicket['surchargeTypePickup'] ?? 0 }}">
                             <input name="surcharge_drop" type="hidden" value="{{ $seatTicket['totalSurDrop'] ?? 0 }}">
-                            <input name="surcharge_type_drop" type="hidden"
-                                value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
+                            <input name="surcharge_type_drop" type="hidden" value="{{ $seatTicket['surchargeTypeDrop'] ?? 0 }}">
                             @if (isset($seatInfo['pickup_id']))
                                 <input name="pickup" type="hidden" value="{{ $seatInfo['pickup'] }}">
                                 <input name="pickup_id" type="hidden" value="{{ $seatInfo['pickup_id'] }}">
@@ -68,39 +64,29 @@
                             @endif
                             @if (isset($seatInfo['drop_off_point_id']))
                                 <input name="drop_off_info" type="hidden" value="{{ $seatInfo['drop_off_info'] }}">
-                                <input name="drop_off_point_id" type="hidden"
-                                    value="{{ $seatInfo['drop_off_point_id'] }}">
+                                <input name="drop_off_point_id" type="hidden" value="{{ $seatInfo['drop_off_point_id'] }}">
                             @else
-                                <input name="drop_off_transfer_info" type="hidden"
-                                    value="{{ $seatInfo['drop_off_transfer_info'] }}">
-                                <input name="arrive_transfer_id" type="hidden"
-                                    value="{{ $seatInfo['arrive_transfer_id'] }}">
+                                <input name="drop_off_transfer_info" type="hidden" value="{{ $seatInfo['drop_off_transfer_info'] }}">
+                                <input name="arrive_transfer_id" type="hidden" value="{{ $seatInfo['arrive_transfer_id'] }}">
                             @endif
                             @if (session()->has('return'))
-                                <input name="return_price" type="hidden"
-                                    value="{{ session('return')['seatTicket']['totalFare'] }}">
+                                <input name="return_price" type="hidden" value="{{ session('return')['seatTicket']['totalFare'] }}">
                                 <input name="return_surcharge_pickup" type="hidden"
                                     value="{{ session('return')['seatTicket']['totalSurPickup'] ?? 0 }}">
                                 <input name="return_surcharge_type_pickup" type="hidden"
                                     value="{{ session('return')['seatTicket']['surchargeTypePickup'] ?? 0 }}">
-                                <input name="return_surcharge_drop" type="hidden"
-                                    value="{{ session('return')['seatTicket']['totalSurDrop'] ?? 0 }}">
+                                <input name="return_surcharge_drop" type="hidden" value="{{ session('return')['seatTicket']['totalSurDrop'] ?? 0 }}">
                                 <input name="return_surcharge_type_drop" type="hidden"
                                     value="{{ session('return')['seatTicket']['surchargeTypeDrop'] ?? 0 }}">
                                 @if (isset(session('return')['seatInfo']['pickup_id']))
-                                    <input name="return_pickup" type="hidden"
-                                        value="{{ session('return')['seatInfo']['pickup'] }}">
-                                    <input name="return_pickup_id" type="hidden"
-                                        value="{{ session('return')['seatInfo']['pickup_id'] }}">
+                                    <input name="return_pickup" type="hidden" value="{{ session('return')['seatInfo']['pickup'] }}">
+                                    <input name="return_pickup_id" type="hidden" value="{{ session('return')['seatInfo']['pickup_id'] }}">
                                 @else
-                                    <input name="return_transfer" type="hidden"
-                                        value="{{ session('return')['seatInfo']['transfer'] }}">
-                                    <input name="return_transfer_id" type="hidden"
-                                        value="{{ session('return')['seatInfo']['transfer_id'] }}">
+                                    <input name="return_transfer" type="hidden" value="{{ session('return')['seatInfo']['transfer'] }}">
+                                    <input name="return_transfer_id" type="hidden" value="{{ session('return')['seatInfo']['transfer_id'] }}">
                                 @endif
                                 @if (isset(session('return')['seatInfo']['drop_off_point_id']))
-                                    <input name="return_drop_off_info" type="hidden"
-                                        value="{{ session('return')['seatInfo']['drop_off_info'] }}">
+                                    <input name="return_drop_off_info" type="hidden" value="{{ session('return')['seatInfo']['drop_off_info'] }}">
                                     <input name="return_drop_off_point_id" type="hidden"
                                         value="{{ session('return')['seatInfo']['drop_off_point_id'] }}">
                                 @else
@@ -113,26 +99,22 @@
 
                             <div class="form-input mb-3">
                                 <label for="name">Tên người đi <span class="text-danger">*</span></label>
-                                <input class="form-control" id="name" name="customer_name"
-                                    placeholder="Nhập tên người đi" required type="text"
-                                    value="{{ Auth::user()->name ?? null }}">
+                                <input class="form-control" id="name" name="customer_name" type="text"
+                                    value="{{ Auth::user()->name ?? null }}" placeholder="Nhập tên người đi" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
                                 <label for="phone">Số điện thoại <span class="text-danger">*</span></label>
-                                <input class="form-control" id="phone" name="customer_phone"
-                                    placeholder="Nhập số điện thoại" required type="text"
-                                    value="{{ Auth::user()->phone ?? null }}">
+                                <input class="form-control" id="phone" name="customer_phone" type="text"
+                                    value="{{ Auth::user()->phone ?? null }}" placeholder="Nhập số điện thoại" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
                             <div class="form-input mb-3">
-                                <label for="email">Email để nhận thông tin đặt chỗ <span
-                                        class="text-danger">*</span></label>
-                                <input class="form-control" id="email" name="customer_email"
-                                    placeholder="Nhập email để nhận thông tin" required type="email"
-                                    value="{{ Auth::user()->email ?? null }}">
+                                <label for="email">Email để nhận thông tin đặt chỗ <span class="text-danger">*</span></label>
+                                <input class="form-control" id="email" name="customer_email" type="email"
+                                    value="{{ Auth::user()->email ?? null }}" placeholder="Nhập email để nhận thông tin" required>
                                 <div class="error-message text-danger"></div>
                             </div>
 
@@ -151,32 +133,23 @@
                     @include('payment._trip_info')
                 </div>
             </div>
-            <div class="border-top bg-white position-fixed bottom-0 start-50 translate-middle-x w-100"
-                style="z-index: 999;">
+            <div class="border-top bg-white position-fixed bottom-0 start-50 translate-middle-x w-100" style="z-index: 999;">
 
                 <div class="container note d-flex py-4 mx-auto">
                     <div class="d-flex flex-column gap-3 w-100">
                         <div class="note d-flex gap-3 w-100 text-center justify-content-center">
-                            <button type="button" class="btn bg-primary fw-bold rounded-3 w-25 justìy-content-center"
-                                style="color: #fff; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap"
-                                data-bs-toggle="modal" data-bs-target="#confirmModal">
-                                <span>Quay về</span>
-                            </button>
-                            <button class="btn fw-bold rounded-3 w-75" id="submitButton"
-                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;"
-                                type="submit">
+                            <button class="btn fw-bold rounded-3 w-75" id="submitButton" type="submit"
+                                style="color: #fff;background: #f37539; border-color: #f37539; height: 48px; line-height: 24px; white-space: nowrap;">
                                 <span>Thanh toán</span>
                             </button>
                         </div>
 
                         <div class="flex-fill text-dark lh-base text-center">
                             Bằng việc tiếp tục, bạn đồng ý với
-                            <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#"
-                                target="_blank">
+                            <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
                                 Chính sách bảo mật thanh toán
                             </a>
-                            và <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#"
-                                target="_blank">
+                            và <a class="fw-bold mb-0 text-decoration-underline lh-sm text-primary" href="#" target="_blank">
                                 Quy chế
                             </a>
                         </div>
@@ -191,7 +164,7 @@
                                     <p class="fw-normal mb-0 lh-sm" style="letter-spacing: 0px;">
                                         Áp dụng khi đặt cùng nhà xe Hải Phòng Travel (Đất Cảng) (dùng mã giảm giá khứ hồi ở
                                         bước thanh toán).
-                                    <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1"
+                                    <p class="fw-bold mb-0 text-decoration-underline lh-sm text-primary pointer mt-1" id="detailsButton"
                                         data-bs-content="
                                         <div class='popup-info-section terms-and-conditions border-bottom pb-2'>
                                             <div class='popup-info-row d-flex align-items-center mb-1'>
@@ -225,8 +198,7 @@
                                             </p>
                                         </div>
                                     "
-                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover"
-                                        data-bs-trigger="manual" id="detailsButton"
+                                        data-bs-html="true" data-bs-placement="top" data-bs-toggle="popover" data-bs-trigger="manual"
                                         title="<div class='text-center'>Phạm vi áp dụng</div>">
                                         Chi tiết
                                     </p>
@@ -958,49 +930,32 @@
             });
         });
 
-        document.addEventListener("DOMContentLoaded", function() {
-            history.pushState(null, "", window.location.href); // Lưu trạng thái vào history
+        document.addEventListener("DOMContentLoaded", () => {
+            history.pushState(null, "", window.location.href);
+            const modal = new bootstrap.Modal(document.querySelector("#confirmModal"));
 
-            let modalElement = document.getElementById("confirmModal");
-            let modal = new bootstrap.Modal(modalElement);
-            let isBackButton = false;
-
-            // 📌 Khi nhấn nút Back
-            window.addEventListener("popstate", function(event) {
-                isBackButton = true;
+            window.addEventListener("popstate", () => {
                 modal.show();
-                history.pushState(null, "", window.location.href); // Ngăn back lần nữa
+                history.pushState(null, "", window.location.href);
             });
 
-            // 📌 Khi tải lại trang (Reload)
-            window.addEventListener("beforeunload", function(event) {
-                if (!isBackButton) {
-                    sessionStorage.setItem("showReloadModal", "true"); // Lưu trạng thái reload
-                }
-            });
+            window.addEventListener("beforeunload", () => sessionStorage.setItem("reload", "1"));
 
-            // 📌 Kiểm tra nếu trang vừa được reload
-            if (performance.navigation.type === 1 && sessionStorage.getItem("showReloadModal") === "true") {
-                sessionStorage.removeItem("showReloadModal"); // Xóa trạng thái sau khi hiển thị
-                modal.show(); // Hiển thị modal xác nhận
+            if (performance.navigation.type === 1 && sessionStorage.getItem("reload")) {
+                sessionStorage.removeItem("reload");
+                modal.show();
             }
 
-            // 📌 Khi nhấn "Có, quay về"
-            document.getElementById("confirmBtn").addEventListener("click", function() {
-                fetch("{{ route('clear.session.back') }}", {
-                        method: "POST",
-                        headers: {
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                            "Content-Type": "application/json"
-                        }
-                    })
-                    .then(response => {
-                        console.log("Response:", response);
-                        window.location.href = "/"; // Điều hướng sau khi xác nhận
-                    })
-                    .catch(error => console.error("Lỗi:", error));
+            document.querySelector("#confirmBtn").addEventListener("click", async () => {
+                await fetch("{{ route('clear.session.back') }}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                        "Content-Type": "application/json"
+                    }
+                });
+                window.location.href = "/";
             });
         });
-        
     </script>
 @endpush

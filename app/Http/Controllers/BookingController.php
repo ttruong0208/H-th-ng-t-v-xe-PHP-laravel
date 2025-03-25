@@ -750,7 +750,7 @@ class BookingController extends Controller
         // Gọi api giao dịch
         $response = Http::get('https://sbaygroup.net/global-apis/bun-vcb.php', [
             'key' => env('PAYMENT_VCB_KEY', 'tin_sbay_key_vcb'),
-            'gidzl' => env('PAYMENT_VCB_GIDZL', 'CG1I0wNkjcOm65G2elctPp0LN0I-zBOqV1fSLk_wksCfHmrIkgRlCdiR3rQz--HWAH802ZAWsDDJe-gnQ0')
+            'gidzl' => env('PAYMENT_VCB_GIDZL')
         ]);
 
         $status = $request->status;
@@ -830,8 +830,8 @@ class BookingController extends Controller
         }
         // Xử lý trạng thái đã thanh toán
         else if ($response->successful() && $status == $statusConfig['paid']) {
-            $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_type, $check_date) {
-                return ($item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
+            $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_memo, $check_type, $check_date) {
+                return ($item['memo'] == $check_memo && $item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
             });
 
             if ($result != null) {
@@ -839,9 +839,9 @@ class BookingController extends Controller
 
                 $records = DB::table('booking')
                     ->where('order_code', $orderCode)
-                    ->selectRaw('SUM(CAST(price AS UNSIGNED)) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
+                    ->selectRaw('SUM(price) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
                     ->groupBy('order_code')
-                    // ->havingRaw('(total_price <= ? AND count_ids > 1) OR (count_ids = 1 AND total_price >= ?)', [$amount, $amount])
+                    ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
                     ->get();
 
                 // Nếu tìm thấy các bản ghi thỏa mãn
@@ -913,12 +913,11 @@ class BookingController extends Controller
     // Xử lý huỷ thông tin thanh toán
     public function clearSessionAndBack()
     {
-        $status = 'back';
         $message = "Đã huỷ thông tin thanh toán";
         $url = '/';
         $code = 200;
-        $this->updateSessionAndRespond($status, $message, $url, $code);
-        return redirect('/')->with("message", "Thông tin thanh toán đã bị xoá");
+        $this->updateSessionAndRespond($message, $url, $code);
+        return redirect('/');
     }
 
     private function jsonResponse($code, $message, $url = '')

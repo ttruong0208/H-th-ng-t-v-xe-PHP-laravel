@@ -18,44 +18,15 @@
             <!-- Payment Method Section -->
             <div class="col-md-8">
                 <div class="payment-methods">
-
-                    <!-- Modal xác nhận -->
-                    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel"
-                        aria-hidden="true">
-                        <div class="modal-dialog modal-md modal-dialog-scrollable"> <!-- Giữ modal vừa và căn giữa -->
-                            <div class="modal-content">
-                                <div class="modal-header d-flex justify-content-center">
-                                    <h5 class="modal-title text-center w-100" id="confirmModalLabel">Xác nhận</h5>
-                                    <button type="button" class="btn-close position-absolute end-0 me-3"
-                                        data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-
-                                <div class="modal-body text-center">
-                                    <p class="fw-bold">Bạn có chắc chắn muốn quay về?</p>
-                                    <p class="text-primary">Thông tin thanh toán sẽ bị mất!</p>
-                                </div>
-                                <div class="modal-footer justify-content-center">
-                                    <button type="button" class="btn btn-warning text-dark"
-                                        data-bs-dismiss="modal">Hủy</button>
-                                    <form action="{{ route('clear.session.back') }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="btn btn-danger">Có, quay về</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
                     <h4 class="mb-4">Phương thức thanh toán</h4>
                     <!-- QR chuyển khoản/ Ví điện tử -->
                     <div class="form-check mb-2">
 
-                        <input checked class="form-check-input" id="paymentMethod1" name="paymentMethod"
-                            onclick="toggleQRDetails()" type="radio">
+                        <input checked class="form-check-input" id="paymentMethod1" name="paymentMethod" onclick="toggleQRDetails()" type="radio">
                         <label class="form-check-label" for="paymentMethod1">
-                            <img alt="Icon" class="payment-icon"
-                                src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg"> QR chuyển khoản/ Ví
+                            <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/transfer_va.svg"> QR
+                            chuyển
+                            khoản/ Ví
                             điện tử
                         </label>
                         <p class="text-muted">Không cần nhập thông tin. Xác nhận thanh toán tức thì, nhanh chóng và ít sai
@@ -96,14 +67,13 @@
                                 <div class="bank-details" id="bank-details" style="display: block">
                                     <p><strong>Ngân hàng:</strong> VIETCOMBANK</p>
                                     <p><strong>Số tài khoản:</strong> 0021000337309
-                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')"
-                                            title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('0021000337309')" title="Sao chép"></i>
                                     </p>
                                     <p><strong>Chủ tài khoản:</strong> NGUYEN THE TRINH</p>
                                     <p><strong>Tổng tiền:</strong>
                                         {{ number_format(session('order_price'), 0, ',', '.') . ' ₫' }}
-                                        <i class="bi bi-clipboard copy-icon"
-                                            onclick="copyToClipboard('{{ session('order_price') }}')" title="Sao chép"></i>
+                                        <i class="bi bi-clipboard copy-icon" onclick="copyToClipboard('{{ session('order_price') }}')"
+                                            title="Sao chép"></i>
                                     </p>
                                     <p><strong>Vui lòng nhập lời nhắn là:</strong> {{ session('order_code') }}</p>
                                     <p class="text-muted">Hệ thống sẽ tự động xác thực giao dịch</p>
@@ -120,20 +90,13 @@
                                 </div>
                                 <div class="support-info expandable" id="support-info">
 
-                                    <img alt="MoMo"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png">
-                                    <img alt="viettel"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png">
-                                    <img alt="cake"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png">
-                                    <img alt="ACB"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png">
-                                    <img alt="Bank 1"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png">
-                                    <img alt="Bank 2"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png">
-                                    <img alt="Bank 3"
-                                        src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png">
+                                    <img alt="MoMo" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-0.png">
+                                    <img alt="viettel" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-7.png">
+                                    <img alt="cake" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Wallet-6.png">
+                                    <img alt="ACB" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-1.png">
+                                    <img alt="Bank 1" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-2.png">
+                                    <img alt="Bank 2" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-4.png">
+                                    <img alt="Bank 3" src="https://229a2c9fe669f7b.cmccloud.com.vn/images/bank_wallet/Bank-38.png">
                                 </div>
                             </div>
                         </div>
@@ -161,11 +124,10 @@
 
                         <!-- Thanh toán khi lên xe -->
                         <div class="form-check mb-2 d-none">
-                            <input class="form-check-input" id="paymentMethod2" name="paymentMethod"
-                                onclick="showPaymentDetails()" type="radio">
+                            <input class="form-check-input" id="paymentMethod2" name="paymentMethod" onclick="showPaymentDetails()" type="radio">
                             <label class="form-check-label" for="paymentMethod2">
-                                <img alt="Icon" class="payment-icon"
-                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"> Thanh toán khi
+                                <img alt="Icon" class="payment-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/httpImage/bus_station.svg"> Thanh
+                                toán khi
                                 lên xe
                             </label>
                             <p class="text-muted">Bạn có thể thanh toán cho tài xế khi lên xe</p>
@@ -220,10 +182,6 @@
                         {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow">^</span></p>
                 </div>
                 <div class="d-flex justify-content-center align-items-center w-100">
-                    <button type="button" class="btn mt-2 custom-payment-button text-white bg-primary me-3"
-                        data-bs-toggle="modal" data-bs-target="#confirmModal">
-                        <i class="bi bi-shield-check"></i> Quay về
-                    </button>
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
                         onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
@@ -479,55 +437,8 @@
                 arrow.classList.add('rotate');
             }
         }
-
-        document.addEventListener("DOMContentLoaded", function() {
-            history.pushState(null, "", window.location.href); // Lưu trạng thái vào history
-
-            let modalElement = document.getElementById("confirmModal");
-            let modal = new bootstrap.Modal(modalElement);
-            let isBackButton = false;
-
-            // 📌 Khi nhấn nút Back
-            window.addEventListener("popstate", function(event) {
-                isBackButton = true;
-                modal.show();
-                history.pushState(null, "", window.location.href); // Ngăn back lần nữa
-            });
-
-            // 📌 Khi tải lại trang (Reload)
-            window.addEventListener("beforeunload", function(event) {
-                if (!isBackButton) {
-                    sessionStorage.setItem("showReloadModal", "true"); // Lưu trạng thái reload
-                }
-            });
-
-            // 📌 Kiểm tra nếu trang vừa được reload
-            if (performance.navigation.type === 1 && sessionStorage.getItem("showReloadModal") === "true") {
-                sessionStorage.removeItem("showReloadModal"); // Xóa trạng thái sau khi hiển thị
-                modal.show(); // Hiển thị modal xác nhận
-            }
-
-            // 📌 Khi nhấn "Có, quay về"
-            document.getElementById("confirmBtn").addEventListener("click", function() {
-                fetch("{{ route('clear.session.back') }}", {
-                        method: "POST",
-                        headers: {
-                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                            "Content-Type": "application/json"
-                        }
-                    })
-                    .then(response => {
-                        console.log("Response:", response);
-                        window.location.href = "/"; // Điều hướng sau khi xác nhận
-                    })
-                    .catch(error => console.error("Lỗi:", error));
-            });
-        });
     </script>
 @endpush
-
-
-
 
 {{-- <!-- Thẻ thanh toán quốc tế -->
                 <div class="form-check mb-2">
