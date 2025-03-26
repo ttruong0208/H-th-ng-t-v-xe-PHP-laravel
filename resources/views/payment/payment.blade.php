@@ -181,16 +181,17 @@
                     <p class="total-money mb-0" onclick="toggleModal()">Tổng tiền:
                         {{ formatCurrency(session('order_price')) }} <span class="arrow" id="toggle-arrow">^</span></p>
                 </div>
-                <div class="d-flex justify-content-center align-items-center w-100">
+                <div class="d-flex justify-content-center align-items-center w-75">
                     <button class="btn mt-2 custom-payment-button text-white bg-secondary me-3" id="btn_payment_cancel"
                         onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.cancel') }})">
                         <i class="bi bi-shield-check"></i> Hủy thanh toán
                     </button>
-                    <button class="btn mt-2 custom-payment-button text-white bg-success me-3" id="btn_payment_pending"
-                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.paid') }})">
+                    <button class="btn mt-2 custom-payment-button" id="btn_payment_pending"
+                        onclick="handleChangeStatusBookingBus('{{ session('order_code') }}', {{ config('apps.common.status_booking.pending') }})">
                         <i class="bi bi-shield-check"></i> Đã thanh toán
                     </button>
                 </div>
+
                 <p class="text-center mt-2 mb-0 w-100 order-1 order-md-0">
                     Bằng việc nhấn nút Thanh toán, bạn đồng ý với <a class="text-primary" href="#">Chính sách bảo
                         mật thanh

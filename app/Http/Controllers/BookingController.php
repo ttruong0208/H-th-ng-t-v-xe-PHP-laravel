@@ -828,8 +828,8 @@ class BookingController extends Controller
             }
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $orderCode);
         }
-        // Xử lý trạng thái đã thanh toán
-        else if ($response->successful() && $status == $statusConfig['paid']) {
+        // Xử lý trạng thái giữ chỗ
+        else if ($response->successful() && $status == $statusConfig['reserve']) {
             $result = array_reduce($response->json()['data'], function ($carry, $item) use ($check_memo, $check_type, $check_date) {
                 return ($item['memo'] == $check_memo && $item['type'] == $check_type && $item['date'] == $check_date) ? $item : $carry;
             });
@@ -880,7 +880,7 @@ class BookingController extends Controller
                                     'email'          => $data[0]['customer']['email'],
                                     'name'           => $data[0]['customer']['name'],
                                     'phone'          => $data[0]['customer']['phone'],
-                                    'ticket_code'    => $data[0]['ticket']['code']
+                                    'ticket_code'   => $data[0]['ticket']['code']
                                 ];
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }

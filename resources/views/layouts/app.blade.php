@@ -35,8 +35,7 @@
     <link href="{{ asset_ver('css/lightbox.min.css') }}" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
-    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-        rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
     {{-- <link content="{{ csrf_token() }}" name="csrf-token"> --}}
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
@@ -87,8 +86,7 @@
     @if (!Request::is('/'))
         <div id="modal_loading">
             <svg class="spinner" height="65px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
-                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round"
-                    stroke-width="6"></circle>
+                <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
             </svg>
         </div>
     @endif
@@ -97,8 +95,7 @@
     <script src="https://vinasoftware.com.vn/assets/js/jquery.pixelentity.shiner.min.js?v=YDIzBkdPtz"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-    </script>
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ asset('js/lightbox.min.js') }}"></script>
     {{-- user account --}}
     <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
@@ -162,7 +159,7 @@
         }
 
         function handleChangeStatusBookingBus(order_code, status) {
-            if (status == '{{ config('apps.common.status_booking.paid') }}') {
+            if (status == '{{ config('apps.common.status_booking.pending') }}') {
                 $('#btn_payment_pending').attr('disabled', true).html(`
                     <svg class="spinner" height="25px" viewBox="0 0 66 66" width="65px" xmlns="http://www.w3.org/2000/svg">
                     <circle class="path" cx="33" cy="33" fill="none" r="30" stroke-linecap="round" stroke-width="6"></circle>
@@ -186,7 +183,7 @@
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     body: JSON.stringify({
                         status: status,
