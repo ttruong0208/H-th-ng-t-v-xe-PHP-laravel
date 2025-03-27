@@ -21,8 +21,8 @@ class InfoController extends Controller
 
     public function __construct()
     {
-        $this->main_url = env('VXR_ACOUNT_SERVICE_URL_TEST');
-        $this->use_profile_url = env('VXR_USER_PROFILE_URL_TEST');
+        $this->main_url = env('VXR_ACOUNT_SERVICE_URL_PRO');
+        $this->use_profile_url = env('VXR_USER_PROFILE_URL_PRO');
         $this->client_id = env('VEXERE_CLIENT_ID');
         $this->client_secret = env('VEXERE_CLIENT_SECRET');
     }
@@ -140,7 +140,7 @@ class InfoController extends Controller
     }
     public function logout(Request $request)
     {
-        if($request->user()) {
+        if ($request->user()) {
             $request->user()->tokens()->delete();
         }
         Auth::logout();

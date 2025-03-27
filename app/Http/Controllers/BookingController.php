@@ -113,7 +113,6 @@ class BookingController extends Controller
     public function index(Request $request)
     {
         $seatInfo = $request->all();
-        // dd($seatInfo);
         $tripCode = [];
         if (!empty(session('dataSeat'))) {
             $dataSeat = session('dataSeat');
@@ -243,9 +242,6 @@ class BookingController extends Controller
             'selectedDropPoint' => session('outbound')['selectedDropPoint'],
             'selectedTranferArrivePoint' => session('outbound')['selectedTranferArrivePoint'],
             'seatTemplateMap' => session('outbound')['seatTemplateMap'],
-            // 'dataTo' => json_encode(session('outbound')),
-            // 'dataFrom' => json_encode(session('return')),
-
         ]);
     }
 
@@ -255,7 +251,6 @@ class BookingController extends Controller
         $data_booking = $request->all();
         $outbound = session('outbound') ?? [];
         $return = session('return') ?? [];
-        // dd($data_booking, $outbound, $return);
 
         // chuyến đi
         if (!isset($data_booking['pickup']) && isset($data_booking['transfer'])) {
@@ -405,7 +400,6 @@ class BookingController extends Controller
                 'body' => json_encode($apiData),
             ]);
             $responseBody = json_decode($response->getBody(), true);
-            // dd($responseBody);
             if (!empty(session('dataSeat'))) {
                 $data = [
                     [
@@ -500,29 +494,30 @@ class BookingController extends Controller
                 // 'data_booking' => $data_booking['data'],
             ]);
 
+
             //gửi tin nhắn zalo
-//             $arrayNumber = ['0795633204'];
-//             foreach ($arrayNumber as $phoneNumber) {
-//                 $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
-// Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
+            //             $arrayNumber = ['0795633204'];
+            //             foreach ($arrayNumber as $phoneNumber) {
+            //                 $this->sendMessageZalo($phoneNumber, 'Kính gửi Bộ phận Chăm sóc Khách hàng,
+            // Chúng tôi xin thông báo vừa có một đơn đặt vé xe mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-// Họ và tên khách hàng: ' . $request->customer_name . '
-// Số điện thoại liên hệ: ' . $request->customer_phone . '
-// Email khách hàng: ' . $request->customer_email . '
-// Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
-// Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
-// Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
-// Mã vé: ' . $order_code . '
-// Trạng thái đơn hàng: Chờ xác nhận
-// Yêu cầu thực hiện:
+            // Họ và tên khách hàng: ' . $request->customer_name . '
+            // Số điện thoại liên hệ: ' . $request->customer_phone . '
+            // Email khách hàng: ' . $request->customer_email . '
+            // Tuyến đường: [' . ($outbound['seatInfo']['pickup'] ?? $request->transfer) . '] → [' . ($outbound['seatInfo']['drop_off_info'] ??  $request->drop_off_transfer_info) . ']
+            // Thời gian khởi hành: ' . ($outbound['selectedPickupPoint']['real_time'] ?? '') . '
+            // Số tiền: ' . formatCurrency($outbound['seatTicket']['totalFare']) . '
+            // Mã vé: ' . $order_code . '
+            // Trạng thái đơn hàng: Chờ xác nhận
+            // Yêu cầu thực hiện:
 
-// Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
-// Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
-// Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
-// Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+            // Kiểm tra và xác nhận thông tin đặt vé với khách hàng nếu cần.
+            // Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+            // Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất xác nhận.
+            // Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
 
-// Trân trọng,');
-//             }
+            // Trân trọng,');
+            //             }
             return redirect()->route('payment');
         } catch (RequestException $e) {
             return redirect()->route('home')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau.');
@@ -644,11 +639,11 @@ class BookingController extends Controller
             if (isset($responseData['data'])) {
                 $booking->update(['status' => config('apps.common.status_booking.cancel')]);
                 Mail::to($booking->customer_email)->send(new CancelMail($booking));
-                
+
                 $totalBookings = Booking::where('order_code', $order_code)
-                                       ->where('status', 4)
-                                       ->count();
-                
+                    ->where('status', 4)
+                    ->count();
+
                 $responseData = $responseData['data'];
                 $result = [
                     'success' => true,
@@ -656,16 +651,16 @@ class BookingController extends Controller
                     'data' => [
                         'booking_code' => $booking->ticket_code,
                         'cancel_fee' => $responseData['cancel_fee'],
-                        'refund_amount' => $responseData['refund'], 
+                        'refund_amount' => $responseData['refund'],
                         'transaction_id' => $responseData['vxr_transaction_id']
                     ]
                 ];
 
                 if ($totalBookings == 1) {
                     $booking = Booking::where('order_code', $order_code)
-                                     ->where('status', 4)
-                                     ->first();
-                                     
+                        ->where('status', 4)
+                        ->first();
+
                     $refundResponse = $client->get("{$this->main_url}/v3/booking/refund", [
                         'query' => ['code' => $booking->booking_code],
                         'headers' => ['Authorization' => "Bearer {$token}"]
@@ -674,7 +669,6 @@ class BookingController extends Controller
                     $refundData = json_decode($refundResponse->getBody(), true);
                     $result['count'] = $refundData['data']['cancelable'] ?? false ? 1 : 0;
                 }
-
                 return response()->json($result);
             }
 
@@ -792,10 +786,8 @@ class BookingController extends Controller
                     'name'          => $data[0]['customer']['name'],
                     'phone'         => $data[0]['customer']['phone'],
                 ];
-                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond(
                 $statusConfig['cancel'],
                 'Success',
@@ -808,7 +800,6 @@ class BookingController extends Controller
             $booking = Booking::where('order_code', $orderCode)->update([
                 'status' => $statusConfig['pending']
             ]);
-
             $bookings = Booking::where('order_code', $orderCode)->get();
             if ($bookings->isEmpty()) {
                 return $this->updateSessionAndRespond($statusConfig['cancel'], 'No bookings found', '/payment-result');
@@ -833,10 +824,8 @@ class BookingController extends Controller
                     'name'           => $data[0]['customer']['name'],
                     'phone'          => $data[0]['customer']['phone'],
                 ];
-                //  dd($data ,$mailData);
                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
             }
-
             return $this->updateSessionAndRespond($statusConfig['pending'], 'Success', '/payment-result/' . $orderCode);
         }
         // Xử lý trạng thái giữ chỗ
@@ -846,13 +835,15 @@ class BookingController extends Controller
             });
 
             if ($result != null) {
-                $amount = intval(str_replace([',', '+'], '', $result['money']));
+                $amount = (str_replace([',', '+'], '', $result['money']));
+
                 $records = DB::table('booking')
                     ->where('order_code', $orderCode)
                     ->selectRaw('SUM(price) as total_price, GROUP_CONCAT(id) as ids, COUNT(id) as count_ids')
                     ->groupBy('order_code')
                     ->havingRaw('(CAST(total_price AS UNSIGNED) = ? AND count_ids > 1) OR (count_ids = 1 AND CAST(total_price AS UNSIGNED) = ?)', [$amount, $amount])
                     ->get();
+
                 // Nếu tìm thấy các bản ghi thỏa mãn
                 if ($records->isNotEmpty()) {
                     foreach ($records as $record) {
@@ -889,8 +880,8 @@ class BookingController extends Controller
                                     'email'          => $data[0]['customer']['email'],
                                     'name'           => $data[0]['customer']['name'],
                                     'phone'          => $data[0]['customer']['phone'],
+                                    'ticket_code'   => $data[0]['ticket']['code']
                                 ];
-                                //  dd($data ,$mailData);
                                 Mail::to($booking->customer_email)->send(new ExampleMail($mailData));
                             }
                         }
@@ -919,6 +910,16 @@ class BookingController extends Controller
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);
     }
 
+    // Xử lý huỷ thông tin thanh toán
+    public function clearSessionAndBack()
+    {
+        $message = "Đã huỷ thông tin thanh toán";
+        $url = '/';
+        $code = 200;
+        $this->updateSessionAndRespond($message, $url, $code);
+        return redirect('/');
+    }
+
     private function jsonResponse($code, $message, $url = '')
     {
         return response()->json(['code' => $code, 'message' => $message, 'url' => $url]);
@@ -943,7 +944,6 @@ class BookingController extends Controller
     /* ------------------ TRAIN BOOKING FUNCTIONS ---------------- */
     public function getInfoBookingsTrain($booking_code)
     {
-        // dd($booking_code);
         $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
         $client = new Client();
         $response = $client->request(
@@ -1331,7 +1331,7 @@ class BookingController extends Controller
             $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
             $uniqueToken = Str::uuid()->toString();
             $data = session('train_booking');
-            // dd($data)
+
             // Format data booking
             $formattedData = [
                 "booking_code" => $bookingCode,
@@ -1379,7 +1379,6 @@ class BookingController extends Controller
                     $passenger['train_ticket']['signature'] = $discounts[$ticketId]['signature'];
                 }
             }
-            // dd($formattedData);
 
             $responseData = [];
             $response = Http::withHeaders([

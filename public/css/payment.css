@@ -7,6 +7,7 @@ body {
     font-size: 14px;
     line-height: 1.6;
 }
+
 .insurance-section {
     padding: 10px;
     border: 2px solid #f7bc65;
@@ -15,6 +16,13 @@ body {
     margin-bottom: 10px;
     font-size: 14px;
 }
+
+
+.modal-dialog {
+    margin-top: 120px;
+
+}
+
 
 .insurance-info,
 .insurance-details {
@@ -74,23 +82,29 @@ body {
     margin-bottom: 10px;
     font-size: 14px;
 }
+
 .payment-methods .mb-4 {
     font-size: 18px;
 }
+
 .payment-methods .discount-text {
     font-weight: 500;
     font-size: 14px;
 }
+
 .payment-methods .form-check-label {
     font-weight: 500;
     font-size: 16px;
 }
+
 .discount-text {
     color: green;
 }
+
 .justify-content-between .toggle-support {
     font-size: 12px;
 }
+
 .text-center,
 .small {
     font-weight: normal !important;
@@ -382,14 +396,17 @@ body {
     align-items: center;
     box-sizing: border-box;
 }
+
 .rich,
 .info-search {
     font-size: 18px;
     font-weight: bold;
 }
+
 .rich-1 {
     font-size: 16px;
 }
+
 .payment-text {
     text-align: right;
     display: none;
@@ -406,9 +423,11 @@ body {
     color: white;
     text-decoration: underline;
 }
+
 .modal-fullscreen .modal-content {
     display: none;
 }
+
 .total-money-container {
     margin: 10px 0;
     text-align: center;
@@ -425,6 +444,7 @@ body {
     display: inline-block;
     transition: transform 0.3s ease;
 }
+
 .modal-bottom {
     display: none;
     position: fixed;
@@ -444,9 +464,11 @@ body {
     overflow-y: auto;
     font-size: 14px;
 }
-.modal-content-bottom .total-amount-1{
+
+.modal-content-bottom .total-amount-1 {
     font-size: 16px;
 }
+
 .close {
     color: #aaa;
     float: right;
@@ -454,6 +476,7 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+
 .trip-info-card {
     margin: 20px auto;
     background-color: #fff;
@@ -463,6 +486,7 @@ body {
     width: 100%;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
 }
+
 .trip-header-container {
     border-bottom: 1px solid #eaeaea;
     margin-bottom: 15px;
@@ -515,6 +539,7 @@ body {
     display: flex;
     align-items: center;
 }
+
 .trip-detail-container {
     display: flex;
     gap: 10px;
@@ -546,6 +571,7 @@ body {
     margin-top: 5px;
     font-size: 10px;
 }
+
 .route-info-container {
     padding: 10px 0;
     justify-content: space-between;
@@ -685,6 +711,7 @@ body {
     align-items: center;
     gap: 5px;
 }
+
 .pickup-dropoff-info {
     margin-top: 20px;
 }
@@ -738,6 +765,7 @@ body {
     font-size: 12px;
     margin: 0 0 5px 0;
 }
+
 .update-button {
     background-color: #ffc107;
     color: #000;
@@ -752,6 +780,7 @@ body {
 .update-button:hover {
     background-color: #e0a800;
 }
+
 .report-section {
     border-top: 1px solid #eaeaea;
     padding: 15px;
@@ -813,6 +842,7 @@ body {
     color: rgb(36, 116, 229);
     margin-left: 4px;
 }
+
 .location-options-content {
     overflow-x: hidden;
     padding: 0;
@@ -876,6 +906,7 @@ body {
     line-height: 20px;
     margin: 0;
 }
+
 .view-map-button {
     display: flex;
     align-items: center;
@@ -897,9 +928,11 @@ body {
     font-weight: bold;
     color: #007bff;
 }
+
 .modal-backdrop.show {
     display: none;
 }
+
 .text-primary.edit-link {
     font-weight: bold;
     font-size: 12px;
@@ -911,10 +944,12 @@ body {
     text-decoration: none;
     cursor: pointer;
 }
+
 .modal-bottom.open {
     display: block;
     transform: translateY(0);
 }
+
 .close-link-1,
 .close-link-2 {
     color: #fff;
@@ -932,21 +967,42 @@ body {
     border-radius: inherit !important;
     border-bottom: none !important;
 }
+
 .material-icons-round {
     color: #fff;
 }
+
 @media only screen and (max-width: 994px) {
     body {
         padding-top: 90px;
     }
+
     .countdown-timer {
         top: 62px;
         font-size: 14px;
     }
+
     .route-item .text-muted {
         display: none;
     }
+
+    .modal-dialog {
+        max-width: 80%;
+        max-height: 70vh;
+        margin: auto;
+    }
+
+    .modal-content {
+        max-height: 50vh;
+        overflow-y: hidden;
+    }
+
+    .custom-payment-button {
+        width: 30%;
+    }
+
 }
+
 @media only screen and (max-width: 768px) {
     body {
         padding-top: 130px;
@@ -968,10 +1024,6 @@ body {
     .total-money-container,
     .total-money {
         display: block;
-    }
-
-    .custom-payment-button {
-        width: 50%;
     }
 
     .trip-info-card {
@@ -1051,42 +1103,53 @@ body {
     .modal-backdrop.show {
         display: block;
     }
+
     .payment-text {
         display: block;
     }
+
     .info-card-container {
         display: none;
     }
+
     .info-card-container-1 {
         display: block;
     }
+
     .card-body {
         display: none;
     }
+
     .modal-fullscreen .modal-content {
         background-color: #f0f0f0;
         display: block;
         padding: 0;
     }
+
     .container.mt-5 {
         margin-top: 0 !important;
     }
+
     .offcanvas.offcanvas-end {
         width: 100%;
     }
-    .custom-payment-button{
+
+    .custom-payment-button {
         padding: 10px 5px;
         font-size: 14px;
     }
 }
+
 @media only screen and (max-width: 550px) {
- 
+
     body {
         padding-top: 100px;
     }
+
     .countdown-timer {
         font-size: 12px;
     }
+
     .justify-content-between {
         font-size: 12px;
     }
@@ -1094,4 +1157,5 @@ body {
     .show-more-bank {
         margin-left: 50px;
     }
+
 }

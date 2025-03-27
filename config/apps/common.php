@@ -1,7 +1,7 @@
 <?php
 return [
     'status_booking' => [
-        'reserve'  => 1, // Đang đặt vé nhưng chưa chuyển khoản khoản
+        'reserve'  => 1, // Đang đặt vé nhưng chưa chuyển khoản
         'pending' => 2, // đợi thanh toán
         'refund' => 3,   // hoàn tiền
         'paid' => 4,    // Đã thanh toán

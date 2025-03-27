@@ -55,3 +55,6 @@ Route::get('/images/xe-khach/{companyId}',  [RouteController::class, 'busImageCo
 // Train view api
 Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
 Route::post('/discount/tau-hoa',  [BookingController::class, 'getDiscountSeat']);
+
+
+
