@@ -68,9 +68,9 @@
 </head>
 
 <body>
-    @if (Request::is('/'))
+    {{-- @if (Request::is('/'))
         @include('layouts.popup')
-    @endif
+    @endif --}}
 
     @if (Request::is('/'))
         @include('layouts.chatbot')

@@ -1,0 +1,32 @@
+/* Desktop (từ 992px đến 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    
+}
+
+/* Tablet (từ 768px đến 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+
+}
+
+/* Mobile lớn (từ 576px đến 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .search-sunworld1-inner {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .sw-form-group {
+        width: 100% !important;
+    }
+
+    #sw_search {
+        width: 100%;
+    }
+}
+
+/* Mobile nhỏ (dưới 576px) */
+@media (max-width: 575px) {
+    #plane_template .nav-airline .nav-link {
+        padding: 8px 12px !important;
+    }
+}

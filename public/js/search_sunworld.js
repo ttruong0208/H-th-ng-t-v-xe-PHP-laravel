@@ -1,0 +1,44 @@
+$(document).ready(function () {
+        // Chọn ngày
+        $(document).ready(function () {
+            $('#sw_date').datepicker({
+                format: "dd/mm/yyyy",         // Format hiển thị
+                language: "vi",               // Ngôn ngữ tiếng Việt
+                autoclose: true,              // Đóng sau khi chọn
+                todayHighlight: true,        // Tô sáng ngày hôm nay
+                startDate: new Date(),       // Không cho chọn ngày quá khứ
+                orientation: "bottom auto"   // Hiển thị popup bên dưới
+            });
+        });
+
+        // Xử lý cộng/trừ số lượng
+        $(document).ready(function () {
+            // Gán sự kiện cho nút cộng/trừ mới
+            $('.sw-btn-minus, .sw-btn-plus').on('click', function () {
+                const target = $(this).data('target');
+                const $input = $('#' + target);
+                let value = parseInt($input.val());
+        
+                if ($(this).hasClass('sw-btn-minus') && value > 0) {
+                    $input.val(value - 1);
+                }
+        
+                if ($(this).hasClass('sw-btn-plus')) {
+                    $input.val(value + 1);
+                }
+            });
+        });
+        
+
+        // Nút tìm kiếm
+        $('#sw_search').on('click', function () {
+            const location = $('#sw_location').val();
+            const date = $('#sw_date').val();
+            const adult = $('#adult').val();
+            const child = $('#child').val();
+
+            alert(`Địa điểm: ${location}\nNgày: ${date}\nNgười lớn: ${adult}, Trẻ em: ${child}`);
+
+            // Sau này bạn gọi API tại đây
+        });
+});

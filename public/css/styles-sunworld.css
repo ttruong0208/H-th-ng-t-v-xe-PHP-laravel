@@ -1,0 +1,17 @@
+#plane_template .nav-airline .fa-plane {
+    font-size: 17px !important;
+}
+
+#plane_template .nav-airline .nav-link {
+    padding: 8px 15px !important;
+}
+
+#sw_search{
+    border-radius: 8px;
+    background: #f37539;
+    text-transform: unset;
+    font-size: 16px;
+    font-weight: bold;
+    border: 0px;
+    color: #fff;
+}
