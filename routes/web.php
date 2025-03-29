@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Http\Controllers\FqaController;
+use App\Http\Controllers\Sunworld\SunworldSearchController;
 
 # Admin page
 Route::post('/admin/auth/login', [AuthAdminController::class, 'doLogin'])->name('admin.auth.login');
@@ -170,7 +171,4 @@ Route::get('/search-faq', [FqaController::class, 'search'])->name('faq.search');
 
 //Delete Session and Back
 Route::post('/clear-session-back', [BookingController::class, 'ClearSessionAndBack'])->name('clear.session.back');
-
-
-
-
+Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])->name('route.sunworld');

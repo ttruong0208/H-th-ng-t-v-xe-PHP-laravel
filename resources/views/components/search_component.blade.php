@@ -1,30 +1,50 @@
 <ul class="nav nav-pills nav-airline" id="pills-tab" role="tablist">
+
+    {{-- tab vé máy bay --}}
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill"
             data-bs-target="#pills-plane" type="button" role="tab" aria-controls="pills-plane"
             aria-selected="{{ $key == 2 ? 'true' : 'false' }}"><i class="fa fa-plane" aria-hidden="true"></i> <span>Máy
                 bay</span></button>
     </li>
+    
+    {{-- tab vé xe khách --}}
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 1 ? 'active' : '' }}" id="pills-bus-tab" data-bs-toggle="pill"
             data-bs-target="#pills-bus" type="button" role="tab" aria-controls="pills-bus"
             aria-selected="{{ $key == 1 ? 'true' : 'false' }}"><i class="fa-solid fa-bus-simple"></i> <span>Xe
                 khách</span></button>
     </li>
+
+    {{-- tab vé tàu --}}
     {{-- <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 3 ? 'active' : '' }}" id="pills-train-tab" data-bs-toggle="pill"
             data-bs-target="#pills-train" type="button" role="tab" aria-controls="pills-train" aria-selected="{{ $key == 3 ? 'true' : 'false' }}"><i
                 class="fa fa-train" aria-hidden="true"></i> <span>Tàu hỏa</span></button>
     </li> --}}
+
+    {{-- tab vé sunworld --}}
+    <li class="nav-item" role="presentation">
+        <button class="nav-link {{ $key == 4 ? 'active' : '' }}" id="pills-sunworld-tab"
+            data-bs-target="#pills-sunworld" type="button" role="tab" aria-controls="pills-sunworld"
+            aria-selected="{{ $key == 4 ? 'true' : 'false' }}">
+            <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
+        </button>
+    </li>
+    
 </ul>
 <div class="tab-content" id="pills-tabContent">
+
+    {{-- tab vé máy bay --}}
     <div class="tab-pane fade {{ $key == 2 ? 'show active' : '' }}" id="pills-plane" role="tabpanel"
         aria-labelledby="pills-plane-tab" tabindex="0">
         <div class="ant-row-flex search-widget-inner-content">
             {{-- @include('plane.plane_template') --}}
         </div>
     </div>
-    @if (Route::currentRouteName() != 'home')
+
+    {{-- tab vé xe khách --}}
+    @if (Route::currentRouteName() != 'home' && $key == 1)
         <div class="tab-pane fade p-3 {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel"
             aria-labelledby="pills-bus-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
@@ -115,6 +135,10 @@
                 </div>
             </div>
         </div>
+    @endif
+
+    {{-- tab vé tàu --}}
+    @if (Route::currentRouteName() != 'home' && $key == 3)
         <div class="tab-pane fade p-3 {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel"
             aria-labelledby="pills-train-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
@@ -239,47 +263,95 @@
             </div>
         </div>
     @endif
+
+    {{-- tab vé sunworld --}}
+    <div class="tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel"
+        aria-labelledby="pills-sunworld-tab" tabindex="0">
+        <div class=" search-widget-inner-content">
+            <div class="sw-search-box search-sunworld1 p-3 rounded-3 shadow-sm bg-white border">
+                <div class="d-flex flex-wrap align-items-end gap-3 w-100 search-sunworld1-inner">
+                    {{-- Địa điểm --}}
+                    <div class="sw-form-group sw-lg">
+                        <label class="form-label mb-1">Địa điểm</label>
+                        <select class="form-select" id="sw_location">
+                            <option value="BNC">Đà Nẵng</option>
+                            <option value="HTI">Tây Ninh</option>
+                            <option value="HLS">Phú Quốc</option>
+                        </select>
+                    </div>
+            
+                    {{-- Ngày đi --}}
+                    <div class="sw-form-group sw-lg">
+                        <label class="form-label mb-1">Ngày đi</label>
+                        <input type="text" class="form-control" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
+                    </div>
+            
+                    {{-- Người lớn --}}
+                    <div class="sw-form-group sw-sm">
+                        <label class="form-label mb-1">Người lớn</label>
+                        <div class="sw-input-group">
+                            <button class="sw-btn-minus" data-target="adult">-</button>
+                            <input type="text" class="sw-quantity" id="adult" value="1" readonly>
+                            <button class="sw-btn-plus" data-target="adult">+</button>
+                        </div>
+                    </div>
+            
+                    {{-- Trẻ em --}}
+                    <div class="sw-form-group sw-sm">
+                        <label class="form-label mb-1">Trẻ em</label>
+                        <div class="sw-input-group">
+                            <button class="sw-btn-minus" data-target="child">-</button>
+                            <input type="text" class="sw-quantity" id="child" value="0" readonly>
+                            <button class="sw-btn-plus" data-target="child">+</button>
+                        </div>
+                    </div>
+            
+                    {{-- Nút tìm kiếm --}}
+                    <div class="sw-form-group sw-btn">
+                        <label class="form-label mb-1 invisible">Tìm kiếm</label>
+                        <button class="btn btn-primary fw-bold px-4" id="sw_search">Tìm kiếm</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
 </div>
 @push('page-scripts')
     <script src="{{ asset('js/search_train_user.js') }}"></script>
+    <script src="{{ asset('js/search_sunworld.js') }}"></script>
+    {{-- Bootstrap Datepicker --}}
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+    {{-- Ngôn ngữ tiếng Việt --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.vi.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $('#pills-plane-tab').click((event) => {
-                // Lấy path hiện tại
-                event.preventDefault();
-                var currentPath = window.location.pathname;
-
-                // Kiểm tra xem path có phải là "/route-search/may-bay" hay không
-                if (currentPath === '/') {
-                    return;
-                } else {
-                    window.location.href = '/';
+        $(document).ready(function () {
+            const tabRoutes = {
+                'pills-plane-tab': '/',
+                'pills-bus-tab': '/route-search/xe-khach',
+                'pills-train-tab': '/route-search/tau-hoa',
+                'pills-sunworld-tab': '/route-search/sunworld',
+            };
+    
+            // Gắn 1 sự kiện duy nhất cho tất cả các nút tab
+            $(document).on('click', 'button.nav-link', function (e) {
+                const tabId = $(this).attr('id');
+                const targetPath = tabRoutes[tabId];
+    
+                if (targetPath) {
+                    e.preventDefault();
+    
+                    const currentPath = window.location.pathname;
+    
+                    // Nếu đường dẫn hiện tại khác thì chuyển hướng
+                    if (currentPath !== targetPath) {
+                        window.location.href = targetPath;
+                    }
                 }
             });
-
-            //
-            $('#pills-train-tab').click((event) => {
-                event.preventDefault();
-                // Lấy path hiện tại
-                var currentPath = window.location.pathname;
-
-                // Kiểm tra xem path có phải là "/" hay không
-                if (currentPath === '/') {
-                    window.location.href = '/route-search/tau-hoa';
-                }
-            });
-
-            //
-            $('#pills-bus-tab').click((event) => {
-                event.preventDefault();
-                // Lấy path hiện tại
-                var currentPath = window.location.pathname;
-
-                // Kiểm tra xem path có phải là "/" hay không
-                if (currentPath === '/') {
-                    window.location.href = '/route-search/xe-khach';
-                }
-            });
-        })
+        });
     </script>
 @endpush
