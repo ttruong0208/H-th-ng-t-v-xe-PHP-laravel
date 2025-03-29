@@ -888,7 +888,7 @@ class BookingController extends Controller
 
                         return $this->updateSessionAndRespond($status, 'Success', '/payment-result/' . $orderCode);
                     }
-                } else {
+                    
                     // Không tìm thấy bản ghi nào thỏa mãn
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
                 }
