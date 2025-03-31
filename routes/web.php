@@ -171,4 +171,7 @@ Route::get('/search-faq', [FqaController::class, 'search'])->name('faq.search');
 
 //Delete Session and Back
 Route::post('/clear-session-back', [BookingController::class, 'ClearSessionAndBack'])->name('clear.session.back');
+
+//Route SunWorld
 Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])->name('route.sunworld');
+Route::post('/sunworld/product-list', [SunworldSearchController::class, 'showProductList'])->name('route.sunworld.showProductList');

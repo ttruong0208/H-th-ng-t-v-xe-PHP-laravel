@@ -65,4 +65,36 @@ class Helpers
 
         return $tokenData['token'];
     }
+
+    public static function getTokenSunWorld($token_url, $client_id, $client_secret, $scope)
+    {
+        $tokenData = Cache::get('api_token_sunworld');
+
+        if (!$tokenData || !isset($tokenData['expires_at']) || $tokenData['expires_at'] <= now()) {
+            try {
+                $response = Http::asForm()->post($token_url, [
+                    'client_id' => $client_id,
+                    'client_secret' => $client_secret,
+                    'grant_type' => 'client_credentials',
+                    'scope' => $scope
+                ]);
+
+                if ($response->successful()) {
+                    $tokenData = $response->json();
+                    $expiresAt = now()->addSeconds($tokenData['expires_in']);
+                    Cache::put('api_token_sunworld', [
+                        'token' => $tokenData['access_token'],
+                        'expires_at' => $expiresAt,
+                    ], $tokenData['expires_in']);
+
+                    return $tokenData['access_token'];
+                }
+            } catch (\Exception $e) {
+                return "Lỗi rồi " . $e->getMessage();
+            }
+            return null;
+        }
+
+        return $tokenData['token'];
+    }
 }
