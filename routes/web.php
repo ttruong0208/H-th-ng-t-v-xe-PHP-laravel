@@ -174,4 +174,5 @@ Route::post('/clear-session-back', [BookingController::class, 'ClearSessionAndBa
 
 //Route SunWorld
 Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])->name('route.sunworld');
-Route::post('/sunworld/product-list', [SunworldSearchController::class, 'showProductList'])->name('route.sunworld.showProductList');
+Route::post('/sunworld/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('route.sunworld.showProductList');
+Route::get('/sunworld/product-list', [SunworldSearchController::class, 'showProductList']);

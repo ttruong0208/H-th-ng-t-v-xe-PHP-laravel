@@ -59,7 +59,7 @@ class SunworldSearchController extends Controller
         return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
     }
 
-    public function showProductList(Request $request)
+    public function getProductList(Request $request)
     {
         //Lấy request từ client để truyền vô url
         $code = $request->code;
@@ -84,13 +84,27 @@ class SunworldSearchController extends Controller
             ]);
 
             $responseBody = json_decode($response->getBody(), true);
+            $product = $responseBody['result'];
             $url = '/sunworld/product-list';
-            return response()->json(['result' => $responseBody,  'url' => $url, 'success' => 200]);
+
+            // Lưu vào session
+            session()->put('productData', $product);
+
+            return response()->json(['url' => $url, 'code' => 200, 'success' => "Lấy danh sách vé thành công!"]);
         } catch (\Throwable $th) {
+            $product = [];
+            session()->put('productData', $product);
             return response()->json([
+                'code' => "404",
                 'error' => 'Có lỗi xảy ra!',
                 'message' => $th->getMessage()
             ], 500);
         }
+    }
+
+    public function showProductList()
+    {
+        $product = session('productData', []);
+        return view('sunworld.sunworld_list', compact('product'));
     }
 }

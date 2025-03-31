@@ -6,13 +6,14 @@
 @endsection
 
 @section('content')
-    <div class="bg-planewidget">
+    <div class="div-contener-sunworld">
         <div id="plane_template">
             <div class="container-airlinetickets">
                 @include('components.search_component', [
                     'key' => 4,
                 ])
             </div>
+
         </div>
     </div>
 @endsection

@@ -259,7 +259,7 @@
             <div class="sw-search-box search-sunworld1 p-3 rounded-3 shadow-sm bg-white border">
                 <div class="d-flex flex-wrap align-items-end gap-3 w-100 search-sunworld1-inner">
                     {{-- Địa điểm --}}
-                    <div class="sw-form-group sw-lg">
+                    <div class="sw-form-group sw-lg sw-lg-tin">
                         <label class="form-label mb-1">Địa điểm</label>
                         <select class="form-select" id="sw_location">
                             {{-- Kiểm tra nếu result không rỗng thì tiến hành foreach render dữ liệu --}}
@@ -272,28 +272,31 @@
                     </div>
 
                     {{-- Ngày đi --}}
-                    <div class="sw-form-group sw-lg">
+                    <div class="sw-form-group sw-lg sw-lg-tin">
                         <label class="form-label mb-1">Ngày đi</label>
                         <input type="text" class="form-control" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
                     </div>
 
-                    {{-- Người lớn --}}
-                    <div class="sw-form-group sw-sm">
-                        <label class="form-label mb-1">Người lớn</label>
-                        <div class="sw-input-group">
-                            <button class="sw-btn-minus" data-target="adult">-</button>
-                            <input type="text" class="sw-quantity" id="adult" value="1" readonly>
-                            <button class="sw-btn-plus" data-target="adult">+</button>
+                    
+                    <div class="div-nl-te">
+                        {{-- Người lớn --}}
+                        <div class="sw-form-group sw-sm div-nl">
+                            <label class="form-label mb-1">Người lớn</label>
+                            <div class="sw-input-group">
+                                <button class="sw-btn-minus" data-target="adult">-</button>
+                                <input type="text" class="sw-quantity" id="adult" value="1" readonly>
+                                <button class="sw-btn-plus" data-target="adult">+</button>
+                            </div>
                         </div>
-                    </div>
-
-                    {{-- Trẻ em --}}
-                    <div class="sw-form-group sw-sm">
-                        <label class="form-label mb-1">Trẻ em</label>
-                        <div class="sw-input-group">
-                            <button class="sw-btn-minus" data-target="child">-</button>
-                            <input type="text" class="sw-quantity" id="child" value="0" readonly>
-                            <button class="sw-btn-plus" data-target="child">+</button>
+                
+                        {{-- Trẻ em --}}
+                        <div class="sw-form-group sw-sm">
+                            <label class="form-label mb-1">Trẻ em</label>
+                            <div class="sw-input-group">
+                                <button class="sw-btn-minus" data-target="child">-</button>
+                                <input type="text" class="sw-quantity" id="child" value="0" readonly>
+                                <button class="sw-btn-plus" data-target="child">+</button>
+                            </div>
                         </div>
                     </div>
 
