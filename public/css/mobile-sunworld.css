@@ -1,15 +1,20 @@
-/* Desktop (từ 992px đến 1199px) */
-@media (min-width: 992px) and (max-width: 1199px) {
+@media (max-width: 992px) and (max-width: 1199px) {
+    .img-sunworld img{
+        height: 250px !important;
+    }
+}
+
+@media (max-width: 768px) and (max-width: 991px) {
+    .wrap-sunworld{
+        width: calc(100%/2);
+    }  
+    .container-sunworld{
+        width: 97%;
+    }
     
 }
 
-/* Tablet (từ 768px đến 991px) */
-@media (min-width: 768px) and (max-width: 991px) {
-
-}
-
-/* Mobile lớn (từ 576px đến 767px) */
-@media (min-width: 576px) and (max-width: 767px) {
+@media (max-width: 576px) and (max-width: 767px) {
     .search-sunworld1-inner {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -24,9 +29,41 @@
     }
 }
 
-/* Mobile nhỏ (dưới 576px) */
 @media (max-width: 575px) {
     #plane_template .nav-airline .nav-link {
         padding: 8px 12px !important;
+    }
+    .img-sunworld img{
+        height: 165px !important;
+    }
+    .name-sunworld a{
+        font-size: 14px;
+        line-height: 17px;
+    }
+    .name-sunworld{
+        min-height: 35px;
+    }
+    .wrap-sunworld {
+        padding: 5px;
+    }
+    .div-wrap-sunworld{
+        margin: -5px;
+    }
+    .price-sunworld{
+        margin: 3px 0px;
+    }
+    .promotional-original{
+        font-size: 16px;
+    }
+    .button-book-sunworld a{
+        padding: 2px;
+        font-size: 15px;
+    }
+    .sw-lg-tin{
+        min-width: 100%;
+        max-width: 100%;
+    }
+    .div-nl{
+        margin-right: 1px;
     }
 }
