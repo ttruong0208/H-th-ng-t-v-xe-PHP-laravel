@@ -69,7 +69,11 @@ $(document).ready(function () {
         })
             .then((response) => response.json())
             .then((data) => {
-                console.log("Success:", data);
+                if (data.code == 200) {
+                    window.location.href = data.url;
+                } else {
+                    console.info(data.error);
+                }
             })
             .catch((error) => {
                 console.error("Error:", error);
