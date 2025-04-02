@@ -71,7 +71,7 @@ class SunworldSearchController extends Controller
         $adult = (int)$request->adult ?: 1;
         $child = (int)$request->child ?: 0;
         // Tham số sắp xếp
-        $sortOrder = $request->sort ?? 'asc';
+        $sortOrder = $request->order ?? 'asc';
 
         // Tham số phân trang
         $page = (int)$request->page ?: 1;
@@ -117,7 +117,7 @@ class SunworldSearchController extends Controller
 
             // Sort the products by price
             if (!empty($allProducts)) {
-                usort($allProducts, function($a, $b) use ($sortOrder) {
+                usort($allProducts, function ($a, $b) use ($sortOrder) {
                     // Get price from pricePolicy object
                     $priceA = $a['pricePolicy']['unitPrice'] ?? 0;
                     $priceB = $b['pricePolicy']['unitPrice'] ?? 0;
@@ -166,9 +166,7 @@ class SunworldSearchController extends Controller
                         'products' => $allProducts,
                         'performances' => $performanceResult,
                         'pagination' => $paginationData,
-                        'sort' => [
-                            'order' => $sortOrder
-                        ],
+                        'order' => $sortOrder,
                         'travelers' => [
                             'adult' => $adult,
                             'child' => $child
@@ -204,6 +202,8 @@ class SunworldSearchController extends Controller
                 'adult' => $adult,
                 'child' => $child,
                 'site' => $site,
+                'order' => "asc",
+                'pagination' => []
             ]);
         }
     }
