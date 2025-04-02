@@ -65,6 +65,8 @@ $(document).ready(function () {
             body: JSON.stringify({
                 code: code,
                 date: date,
+                adult: adult,
+                child: child,
             }),
         })
             .then((response) => response.json())

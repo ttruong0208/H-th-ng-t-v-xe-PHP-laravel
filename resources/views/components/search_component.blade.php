@@ -277,7 +277,6 @@
                         <input type="text" class="form-control" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
                     </div>
 
-                    
                     <div class="div-nl-te">
                         {{-- Người lớn --}}
                         <div class="sw-form-group sw-sm div-nl">
@@ -288,7 +287,7 @@
                                 <button class="sw-btn-plus" data-target="adult">+</button>
                             </div>
                         </div>
-                
+
                         {{-- Trẻ em --}}
                         <div class="sw-form-group sw-sm">
                             <label class="form-label mb-1">Trẻ em</label>
@@ -316,7 +315,7 @@
 
     <script>
         //Truyền apiUrl sang cho bên js/search_sunworld để gọi tới controller
-        let apiUrl = "{{ route('route.sunworld.showProductList') }}";
+        let apiUrl = "{{ route('route.sunworld.getProductList') }}";
     </script>
 
     <script src="{{ asset('js/search_sunworld.js') }}"></script>
