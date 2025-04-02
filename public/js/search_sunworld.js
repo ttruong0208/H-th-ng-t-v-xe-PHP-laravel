@@ -60,35 +60,14 @@ $(document).ready(function () {
 
     //Lấy value địa điểm
     let selectElement = document.getElementById("sw_location");
+    let name = selectElement.options[selectElement.selectedIndex].text;
     let code = selectElement.value;
 
-    // Lấy csrf token
-    let csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-
-    // Gọi fetch API (// Sau này bạn gọi API tại đây)
-    fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": csrfToken, // Laravel CSRF Token
-      },
-      body: JSON.stringify({
-        code: code,
-        date: date,
-        adult: adult,
-        child: child,
-      }),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.code == 200) {
-          window.location.href = data.url;
-        } else {
-          console.info(data.error);
-        }
-      })
-      .catch((error) => {
-        console.error("Error:", error);
-      });
+    // Redirect đến trang kết quả
+    let apiUrl = "/sunworld/product?q=" + name + "&code=" + code + "&date=" + date + "&adult=" + adult;
+    if (child > 0) {
+      apiUrl += "&child=" + child;
+    }
+    window.location.href = apiUrl;
   });
 });
