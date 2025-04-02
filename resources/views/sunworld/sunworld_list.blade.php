@@ -23,12 +23,12 @@
                 </div>
                 <div class="card-body p-3">
                     <form id="sortForm" action="{{ route('sunworld.product.list') }}" method="GET">
+                        <input type="hidden" name="q" value="{{ $site ?? "Sun World" }}">
                         <input type="hidden" name="code" value="{{ $code }}">
                         <input type="hidden" name="date" value="{{ $date }}">
                         <input type="hidden" name="adult" value="{{ $adult }}">
                         <input type="hidden" name="child" value="{{ $child }}">
-                        <input type="hidden" id="sortOrder" name="sortOrder" value="{{ $order }}">
-
+                        <input type="hidden" id="sortOrder" name="order" value="{{ $order ?? 'asc' }}">
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <div class="d-flex align-items-center">
@@ -53,7 +53,7 @@
                                     </div>
                                     <div class="ms-3">
                                         <div class="small text-muted">Ngày du lịch</div>
-                                        <div class="fw-bold">{{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}</div>
+                                        <div class="fw-bold">{{ formatDateTime($date, 'd/m/Y') }}</div>
                                     </div>
                                 </div>
                             </div>
