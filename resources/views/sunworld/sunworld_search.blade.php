@@ -16,6 +16,16 @@
                 ])
             </div>
 
+            <div>
+                @if (!empty($order_detail))
+                    <p>Order Detail: {{ print_r($order_detail) }}</p>
+                @endif
+
+                @if (!empty($order_code))
+                    <p>Order Code: {{ $order_code }}</p>
+                @endif
+            </div>
+
         </div>
     </div>
 @endsection

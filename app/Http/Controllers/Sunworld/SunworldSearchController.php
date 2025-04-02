@@ -117,7 +117,7 @@ class SunworldSearchController extends Controller
 
             // Sort the products by price
             if (!empty($allProducts)) {
-                usort($allProducts, function($a, $b) use ($sortOrder) {
+                usort($allProducts, function ($a, $b) use ($sortOrder) {
                     // Get price from pricePolicy object
                     $priceA = $a['pricePolicy']['unitPrice'] ?? 0;
                     $priceB = $b['pricePolicy']['unitPrice'] ?? 0;
@@ -293,6 +293,11 @@ class SunworldSearchController extends Controller
 
         // Trường hợp thành công - hiển thị thông tin đơn hàng
         $result = $res['result'];
+
+        // Lưu vào session:
+        session()->put('orderDetail', $result);
+        session()->put('order_code', $order_code);
+
         return view('sunworld.result_order', compact('result', 'order_code'));
     }
 

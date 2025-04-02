@@ -9,7 +9,9 @@ use App\Repositories\Interface\AuthRepositoryInterface;
 use App\Repositories\Interface\UserRepositoryInterface;
 use App\Repositories\Interface\BlogRepositoryInterface;
 use App\Repositories\Repository\BlogRepository;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
         if (config('app.env') !== 'local') {
             URL::forceScheme('https');
         }
+
+        //Chỉ chia sẻ dữ liệu cho sunworld_search.blade 
+        View::composer(['sunworld.sunworld_search'], function ($view) {
+            $view->with('order_code', Session::get('order_code'))
+                ->with('order_detail', Session::get('orderDetail'));
+        });
     }
 }
-
