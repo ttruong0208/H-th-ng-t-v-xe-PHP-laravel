@@ -274,10 +274,10 @@
                     {{-- Ngày đi --}}
                     <div class="sw-form-group sw-lg sw-lg-tin">
                         <label class="form-label mb-1">Ngày đi</label>
-                        <input type="text" class="form-control" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
+                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
                     </div>
 
-                    
+
                     <div class="div-nl-te">
                         {{-- Người lớn --}}
                         <div class="sw-form-group sw-sm div-nl">
@@ -288,7 +288,7 @@
                                 <button class="sw-btn-plus" data-target="adult">+</button>
                             </div>
                         </div>
-                
+
                         {{-- Trẻ em --}}
                         <div class="sw-form-group sw-sm">
                             <label class="form-label mb-1">Trẻ em</label>
@@ -316,16 +316,10 @@
 
     <script>
         //Truyền apiUrl sang cho bên js/search_sunworld để gọi tới controller
-        let apiUrl = "{{ route('route.sunworld.showProductList') }}";
+        let apiUrl = "{{ route('sunworld.product.get') }}";
     </script>
 
     <script src="{{ asset('js/search_sunworld.js') }}"></script>
-    {{-- Bootstrap Datepicker --}}
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
-
-    {{-- Ngôn ngữ tiếng Việt --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.vi.min.js"></script>
     <script>
         $(document).ready(function() {
             const tabRoutes = {
