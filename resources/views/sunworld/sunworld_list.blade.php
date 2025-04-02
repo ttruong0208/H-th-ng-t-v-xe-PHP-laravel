@@ -6,6 +6,22 @@
 @endsection
 
 @section('content')
+
+    {{-- Test xem adult child đã được lưu hay chưa ? --}}
+    @if (session('adult') && session('child'))
+        <p>Adult quantity: {{ session('adult') }}</p>
+        <p>Child quantity: {{ session('child') }}</p>
+    @else
+        <p>No quanity of adult or child in session !</p>
+    @endif
+
+    {{-- Gọi performance Result --}}
+    @if (!empty($performanceResult))
+        <pre>{{ json_encode($performanceResult, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
+    @else
+        <p>Hãy chọn ngày khác hoặc địa điểm khác</p>
+    @endif
+
     <div class="container-sunworld">
         @if (!empty($product))
             <div class="div-wrap-sunworld">
@@ -26,11 +42,18 @@
                         </div>
                         <div class="price-sunworld">
                             <div class="promotional-original">
-                                {{ $item['unitPrice'] }}
+                                {{ formatCurrency($item['unitPrice']) }}
                             </div>
-                            <div class="price-original">
-                                {{ $item['publicPrice'] }}
-                            </div>
+                            {{-- Xử lý ẩn public Price nếu nó bằng 0 --}}
+                            @if ($item['publicPrice'] === 0)
+                                <div class="price-original" style="display: none">
+                                    {{ $item['publicPrice'] }}
+                                </div>
+                            @else
+                                <div class="price-original">
+                                    {{ formatCurrency($item['publicPrice']) }}
+                                </div>
+                            @endif
                         </div>
 
                         <div class="mt-3 button-book-sunworld">

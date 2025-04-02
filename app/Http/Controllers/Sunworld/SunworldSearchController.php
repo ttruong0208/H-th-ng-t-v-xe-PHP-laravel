@@ -34,6 +34,7 @@ class SunworldSearchController extends Controller
 
         //Get Token
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
+
         if (!$token) {
             return response()->json([
                 'error' => 'Failed to retrieve token',
@@ -42,6 +43,7 @@ class SunworldSearchController extends Controller
 
         try {
             $client = new Client();
+            // Call API Get Site List
             $response = $client->get($this->base_url . '/ota/site/listing', [
                 'headers' => [
                     'Authorization' => 'Bearer ' .  $token,
@@ -61,10 +63,13 @@ class SunworldSearchController extends Controller
 
     public function getProductList(Request $request)
     {
-        //Lấy request từ client để truyền vô url
+        //Get Request From Client Trans To Controller
         $code = $request->code;
         $date = $request->date;
+        $adult = $request->adult;
+        $child = $request->child;
 
+        //Get Token
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
 
         if (!$token) {
@@ -75,6 +80,8 @@ class SunworldSearchController extends Controller
 
         try {
             $client = new Client();
+
+            // Call API Get Product List
             $response = $client->get($this->base_url . "/ota/product/listing?siteCodes={$code}&date={$date}", [
                 'headers' => [
                     'Authorization' => 'Bearer ' .  $token,
@@ -85,11 +92,30 @@ class SunworldSearchController extends Controller
 
             $responseBody = json_decode($response->getBody(), true);
             $product = $responseBody['result'];
+
+
+            // Call API Get Performance List
+            $responsePerformance = $client->get($this->base_url . "/ota/product/performance?siteCodes={$code}&fromDate={$date}", [
+                'headers' => [
+                    'Authorization' => 'Bearer ' .  $token,
+                    'Content-Type' => 'application/json',
+                    'swg-subscription-key' => $this->sub_key,
+                ],
+            ]);
+
+            $responseBodyPerformance = json_decode($responsePerformance->getBody(), true);
+            $performanceResult = $responseBodyPerformance['result'];
+
+            // Save to session  
+            session()->put('productData', $product);
+            session()->put('adult', $adult);
+            session()->put('child', $child);
+            session()->put('performanceResult', $performanceResult);
+
+            //URL Redirect
             $url = '/sunworld/product-list';
 
-            // Lưu vào session
-            session()->put('productData', $product);
-
+            // Return response
             return response()->json(['url' => $url, 'code' => 200, 'success' => "Lấy danh sách vé thành công!"]);
         } catch (\Throwable $th) {
             $product = [];
@@ -105,7 +131,9 @@ class SunworldSearchController extends Controller
     public function showProductList()
     {
         $product = session('productData', []);
-        return view('sunworld.sunworld_list', compact('product'));
+        $performanceResult = session('performanceResult', []);
+
+        return view('sunworld.sunworld_list', compact('product', 'performanceResult'));
     }
 
     public function createOrder(Request $request)

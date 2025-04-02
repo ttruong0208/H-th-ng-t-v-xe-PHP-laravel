@@ -277,7 +277,6 @@
                         <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
                     </div>
 
-
                     <div class="div-nl-te">
                         {{-- Người lớn --}}
                         <div class="sw-form-group sw-sm div-nl">
