@@ -1,134 +1,282 @@
 #plane_template .nav-airline .fa-plane {
-    font-size: 17px !important;
+  font-size: 17px !important;
 }
 
 #plane_template .nav-airline .nav-link {
-    padding: 8px 15px !important;
+  padding: 8px 15px !important;
 }
 
-#sw_search{
-    border-radius: 8px;
-    background: #f37539;
-    text-transform: unset;
-    font-size: 16px;
-    font-weight: bold;
-    border: 0px;
-    color: #fff;
+#sw_search {
+  border-radius: 8px;
+  background: #f37539;
+  text-transform: unset;
+  font-size: 16px;
+  font-weight: bold;
+  border: 0px;
+  color: #fff;
 }
 
-.container-sunworld{
-    max-width: 1026px;
-    margin: auto;
-    margin-top: 20px;
-    position: relative;
-    background-color: #fff;
-    padding: 10px;
-    margin-bottom: 20px;
+.container-sunworld {
+  max-width: 1026px;
+  margin: auto;
+  margin-top: 20px;
+  position: relative;
+  background-color: #fff;
+  padding: 10px;
+  margin-bottom: 20px;
 }
 
-.div-wrap-sunworld{
-    display: flex;
-    flex-wrap: wrap;
-    margin: -10px;
+.div-wrap-sunworld {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px;
 }
 
-.wrap-sunworld{
-    width: calc(100%/3);
-    padding: 10px;
+.wrap-sunworld {
+  width: calc(100% / 3);
+  padding: 10px;
 }
 
-.img-sunworld img{
-    width: 100%;
-    height: 280px !important;
-    object-fit: cover;
-    border-radius: 10px;
+.img-sunworld img {
+  width: 100%;
+  height: 280px !important;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.price-sunworld{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 5px 0px;
+.price-sunworld {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0px;
 }
 
-.price-original{
-    color: #999;
-    text-decoration: line-through;
-    font-size: 16px;
+.price-original {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 16px;
 }
 
-.promotional-original{
-    color: red;
-    font-size: 18px;
-    font-weight: 600;
+.promotional-original {
+  color: red;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.name-sunworld{
-    margin: 5px 0px;
-    min-height: 45px;
+.name-sunworld {
+  margin: 5px 0px;
+  min-height: 45px;
 }
 
-.name-sunworld a{
-    color: #f37539;
-    font-weight: 700;
-    font-size: 17px;
-    line-height: 18px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.name-sunworld a {
+  color: #f37539;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.button-book-sunworld a{
-    text-align: center;
-    display: flex;
-    border-radius: 20px;
-    width: 100%;
-    justify-content: center;
-    border: 1px solid #f37539;
-    font-size: 17px;
-    font-weight: 600;
-    color: #f37539;
-    padding: 5px;
+.button-book-sunworld a {
+  text-align: center;
+  display: flex;
+  border-radius: 20px;
+  width: 100%;
+  justify-content: center;
+  border: 1px solid #f37539;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f37539;
+  padding: 5px;
 }
 
-.button-book-sunworld button{
-    text-align: center;
-    display: flex;
-    border-radius: 20px;
-    width: 100%;
-    justify-content: center;
-    border: 1px solid #f37539;
-    font-size: 17px;
-    font-weight: 600;
-    color: #f37539;
-    padding: 5px;
+.button-book-sunworld button {
+  text-align: center;
+  display: flex;
+  border-radius: 20px;
+  width: 100%;
+  justify-content: center;
+  border: 1px solid #f37539;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f37539;
+  padding: 5px;
 }
 
-
-.button-book-sunworld{
-    margin-top: 10px;
+.button-book-sunworld {
+  margin-top: 10px;
 }
 
-.button-book-sunworld:hover a{
-    background-color: #f37539;
-    color: #fff;
-    transition: .5s all;
+.button-book-sunworld:hover a {
+  background-color: #f37539;
+  color: #fff;
+  transition: 0.5s all;
 }
 
-.button-book-sunworld:hover button{
-    background-color: #f37539;
-    color: #fff;
-    transition: .5s all;
+.button-book-sunworld:hover button {
+  background-color: #f37539;
+  color: #fff;
+  transition: 0.5s all;
 }
 
-.div-nl-te{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.div-nl-te {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.div-nl{
-    margin-right: 20px;
+.div-nl {
+  margin-right: 20px;
+}
+
+.performance-dates {
+  max-height: 200px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.performance-date {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  margin-right: 5px;
+}
+
+.performance-date.active {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.step {
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin: 0 5px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #6c757d;
+  background-color: #e9ecef;
+}
+
+.step.active {
+  color: white;
+  background-color: #0d6efd;
+}
+
+#loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+}
+
+.booking-steps {
+  margin: 20px 0;
+}
+
+.step-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  max-width: 180px;
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.step-title {
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.step-arrow {
+  margin: 0 15px;
+  color: #adb5bd;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+.step-item.active .step-number {
+  background-color: #0d6efd;
+  color: white;
+}
+
+.step-item.active .step-title {
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.step-item.completed .step-number {
+  background-color: #198754;
+  color: white;
+}
+
+.bg-orange {
+  background-color: #ff8c00 !important;
+}
+
+.text-orange {
+  color: #ff8c00 !important;
+}
+
+.btn-orange {
+  background-color: #ff8c00;
+  border-color: #ff8c00;
+  color: white;
+}
+
+.btn-orange:hover {
+  background-color: #e67e00;
+  border-color: #e67e00;
+  color: white;
+}
+
+.alert-orange {
+  background-color: #fff3e0;
+  border-color: #ffe0b2;
+  color: #e65100;
+}
+
+.table-orange {
+  background-color: #ff8c00;
+  color: white;
 }

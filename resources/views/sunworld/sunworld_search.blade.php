@@ -3,6 +3,8 @@
 @section('styles')
     <link href="{{ asset_ver('css/styles-sunworld.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/mobile-sunworld.css') }}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.css" rel="stylesheet">
+    <link href="{{ asset('css/air-datepicker.css') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -17,3 +19,8 @@
         </div>
     </div>
 @endsection
+
+@push('page-scripts')
+    <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.5.3/air-datepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/moon-time@2.4.0/calculate.min.js"></script>
+@endpush

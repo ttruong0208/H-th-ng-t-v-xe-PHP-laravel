@@ -85,7 +85,7 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     });
     Route::get('/booking-overview', [ControllerPayment::class, 'index'])->name('admin.booking.overview');
 
-    // Qas 
+    // Qas
     Route::prefix('/qas')->group(function () {
         Route::get('/', [AdminFqaController::class, 'index'])->name('admin.qas.index');
         Route::get('/fetch-data-category', [AdminFqaController::class, 'fetchDataCategory'])->name('admin.qasCategory.fetchDataCategory');
@@ -173,6 +173,10 @@ Route::get('/search-faq', [FqaController::class, 'search'])->name('faq.search');
 Route::post('/clear-session-back', [BookingController::class, 'ClearSessionAndBack'])->name('clear.session.back');
 
 //Route SunWorld
-Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])->name('route.sunworld');
-Route::post('/sunworld/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('route.sunworld.getProductList');
-Route::get('/sunworld/product-list', [SunworldSearchController::class, 'showProductList']);
+Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])->name('sunworld.index');
+Route::prefix('/sunworld')->name('sunworld.')->group(function () {
+    Route::post('/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('product.get');
+    Route::get('/product-list', [SunworldSearchController::class, 'showProductList'])->name('product.list');
+    Route::post('/create-order', [SunworldSearchController::class, 'createOrder'])->name('order.create');
+    Route::get('/result-order/{order_code}', [SunworldSearchController::class, 'resultOrder'])->name('order.result');
+});
