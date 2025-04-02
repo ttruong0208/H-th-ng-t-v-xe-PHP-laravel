@@ -16,10 +16,12 @@ class SunworldSearchController extends Controller
     private $sub_key;
     private $client_id;
     private $client_secret;
+    private $client;
 
 
     public function __construct()
     {
+        $this->client = new Client();
         $this->base_url = env('SUNWORLD_BASE_URL');
         $this->token_url = env('SUNWORLD_TOKEN_URL');
         $this->scope = env('SUNWOLRD_SCOPE');
@@ -42,9 +44,8 @@ class SunworldSearchController extends Controller
         }
 
         try {
-            $client = new Client();
-            // Call API Get Site List
-            $response = $client->get($this->base_url . '/ota/site/listing', [
+
+            $response = $this->client->get($this->base_url . '/ota/site/listing', [
                 'headers' => [
                     'Authorization' => 'Bearer ' .  $token,
                     'Content-Type' => 'application/x-www-form-urlencoded',
@@ -61,87 +62,157 @@ class SunworldSearchController extends Controller
         return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
     }
 
-    public function getProductList(Request $request)
+    public function showProductList(Request $request)
     {
-        //Get Request From Client Trans To Controller
+        // Lấy thông tin từ request
         $code = $request->code;
         $date = $request->date;
-        $adult = $request->adult;
-        $child = $request->child;
+        $site = $request->q;
+        $adult = (int)$request->adult ?: 1;
+        $child = (int)$request->child ?: 0;
+        // Tham số sắp xếp
+        $sortOrder = $request->sort ?? 'asc';
 
-        //Get Token
+        // Tham số phân trang
+        $page = (int)$request->page ?: 1;
+        $perPage = (int)$request->perPage ?: 5;
+
+        // Khởi tạo biến lưu trữ dữ liệu
+        $allProducts = [];
+        $performanceResult = [];
+        $paginationData = [];
+
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
 
         if (!$token) {
-            return response()->json([
-                'error' => "Failed to retrieve token",
+            if ($request->ajax()) {
+                return response()->json([
+                    'code' => 500,
+                    'error' => "Failed to retrieve token",
+                ], 500);
+            }
+            return view('sunworld.sunworld_list', [
+                'error' => 'Không thể xác thực với hệ thống. Vui lòng thử lại sau!'
             ]);
         }
 
         try {
-            $client = new Client();
-
-            // Call API Get Product List
-            $response = $client->get($this->base_url . "/ota/product/listing?siteCodes={$code}&date={$date}", [
+            $response = $this->client->get($this->base_url . "/ota/product/listing", [
+                'query' => [
+                    'siteCodes' => $code,
+                    'date' => $date,
+                    'page' => $page,
+                    'per_page' => $perPage,
+                    'order' => $sortOrder
+                ],
                 'headers' => [
-                    'Authorization' => 'Bearer ' .  $token,
+                    'Authorization' => 'Bearer ' . $token,
                     'Content-Type' => 'application/x-www-form-urlencoded',
                     'swg-subscription-key' => $this->sub_key,
                 ],
             ]);
 
             $responseBody = json_decode($response->getBody(), true);
-            $product = $responseBody['result'];
+            $allProducts = $responseBody['result'] ?? [];
 
+            // Sort the products by price
+            if (!empty($allProducts)) {
+                usort($allProducts, function($a, $b) use ($sortOrder) {
+                    // Get price from pricePolicy object
+                    $priceA = $a['pricePolicy']['unitPrice'] ?? 0;
+                    $priceB = $b['pricePolicy']['unitPrice'] ?? 0;
+                    if ($sortOrder === 'asc') {
+                        return $priceA - $priceB;
+                    } else {
+                        return $priceB - $priceA;
+                    }
+                });
+            }
 
-            // Call API Get Performance List
-            $responsePerformance = $client->get($this->base_url . "/ota/product/performance?siteCodes={$code}&fromDate={$date}", [
-                'headers' => [
-                    'Authorization' => 'Bearer ' .  $token,
-                    'Content-Type' => 'application/json',
-                    'swg-subscription-key' => $this->sub_key,
-                ],
+            $paginationData = $responseBody['paginationData'] ?? [
+                'current' => $page,
+                'numItemsPerPage' => $perPage,
+                'currentItemCount' => count($allProducts),
+                'pageCount' => 1,
+                'totalCount' => count($allProducts)
+            ];
+
+            // // Gọi API lấy thông tin suất diễn (nếu có)
+            // try {
+            //     $responsePerformance = $this->client->get($this->base_url . "/ota/product/performance", [
+            //         'query' => [
+            //             'siteCodes' => $code,
+            //             'fromDate' => $date
+            //         ],
+            //         'headers' => [
+            //             'Authorization' => 'Bearer ' . $token,
+            //             'Content-Type' => 'application/json',
+            //             'swg-subscription-key' => $this->sub_key,
+            //         ],
+            //     ]);
+
+            //     $responseBodyPerformance = json_decode($responsePerformance->getBody(), true);
+            //     $performanceResult = $responseBodyPerformance['result'] ?? [];
+            // } catch (\Throwable $performanceEx) {
+            //     // Xử lý nếu không lấy được thông tin suất diễn
+            //     $performanceResult = [];
+            // }
+
+            if ($request->ajax()) {
+                return response()->json([
+                    'code' => 200,
+                    'success' => "Lấy danh sách vé thành công!",
+                    'data' => [
+                        'products' => $allProducts,
+                        'performances' => $performanceResult,
+                        'pagination' => $paginationData,
+                        'sort' => [
+                            'order' => $sortOrder
+                        ],
+                        'travelers' => [
+                            'adult' => $adult,
+                            'child' => $child
+                        ]
+                    ]
+                ]);
+            }
+
+            return view('sunworld.sunworld_list', [
+                'products' => $allProducts,
+                'performanceResult' => $performanceResult,
+                'code' => $code,
+                'date' => $date,
+                'adult' => $adult,
+                'child' => $child,
+                'order' => $sortOrder,
+                'site' => $site,
+                'pagination' => $paginationData
             ]);
-
-            $responseBodyPerformance = json_decode($responsePerformance->getBody(), true);
-            $performanceResult = $responseBodyPerformance['result'];
-
-            // Save to session  
-            session()->put('productData', $product);
-            session()->put('adult', $adult);
-            session()->put('child', $child);
-            session()->put('performanceResult', $performanceResult);
-
-            //URL Redirect
-            $url = '/sunworld/product-list';
-
-            // Return response
-            return response()->json(['url' => $url, 'code' => 200, 'success' => "Lấy danh sách vé thành công!"]);
         } catch (\Throwable $th) {
-            $product = [];
-            session()->put('productData', $product);
-            return response()->json([
-                'code' => "404",
-                'error' => 'Có lỗi xảy ra!',
-                'message' => $th->getMessage()
-            ], 500);
+            if ($request->ajax()) {
+                return response()->json([
+                    'code' => 500,
+                    'error' => 'Có lỗi xảy ra khi lấy danh sách vé!',
+                    'message' => $th->getMessage()
+                ], 500);
+            }
+
+            return view('sunworld.sunworld_list', [
+                'error' => 'Có lỗi xảy ra khi lấy danh sách vé: ' . $th->getMessage(),
+                'code' => $code,
+                'date' => $date,
+                'adult' => $adult,
+                'child' => $child,
+                'site' => $site,
+            ]);
         }
-    }
-
-    public function showProductList()
-    {
-        $product = session('productData', []);
-        $performanceResult = session('performanceResult', []);
-
-        return view('sunworld.sunworld_list', compact('product', 'performanceResult'));
     }
 
     public function createOrder(Request $request)
     {
         $orderData = $request->all();
-
         // Generate a random 6-digit third party number
-        $thirdPartyNumber = 'SB' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
+        $thirdPartyNumber = 'SBAY' . str_pad(rand(0, 999999), 8, '0', STR_PAD_LEFT);
 
         // Get token for API authentication
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
@@ -171,8 +242,7 @@ class SunworldSearchController extends Controller
                 'fullname' => $orderData['customerName'] ?? '',
             ];
 
-            $client = new Client();
-            $response = $client->post($this->base_url . '/ota/order/create-order', [
+            $response = $this->client->post($this->base_url . '/ota/order/create-order', [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $token,
                     'Content-Type' => 'application/json',
@@ -230,8 +300,7 @@ class SunworldSearchController extends Controller
     {
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
         try {
-            $client = new Client();
-            $response = $client->get("{$this->base_url}/ota/order/get?orderCode={$order_code}", [
+            $response = $this->client->get("{$this->base_url}/ota/order/get?orderCode={$order_code}", [
                 'headers' => [
                     'Authorization' => "Bearer {$token}",
                     'Content-Type' => 'application/json',

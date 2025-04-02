@@ -3,93 +3,257 @@
 @section('styles')
     <link href="{{ asset_ver('css/styles-sunworld.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/mobile-sunworld.css') }}" rel="stylesheet">
+    <style>
+
+    </style>
 @endsection
 
 @section('content')
+    <!-- Chức năng sắp xếp và thông tin tìm kiếm -->
+    <div class="container pt-4">
+        <div class="sorting-container mb-4">
+            <div class="card rounded-3 shadow-sm">
+                <div class="card-header bg-orange text-white py-2">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Kết quả tìm kiếm</h5>
+                        <span class="badge bg-light text-orange rounded-pill px-3 py-1">
+                            <i class="fas fa-ticket-alt me-1"></i> {{ $pagination['totalCount'] ?? '0' }} vé
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body p-3">
+                    <form id="sortForm" action="{{ route('sunworld.product.list') }}" method="GET">
+                        <input type="hidden" name="code" value="{{ $code }}">
+                        <input type="hidden" name="date" value="{{ $date }}">
+                        <input type="hidden" name="adult" value="{{ $adult }}">
+                        <input type="hidden" name="child" value="{{ $child }}">
+                        <input type="hidden" id="sortOrder" name="sortOrder" value="{{ $order }}">
 
-    {{-- Test xem adult child đã được lưu hay chưa ? --}}
-    @if (session('adult') && session('child'))
-        <p>Adult quantity: {{ session('adult') }}</p>
-        <p>Child quantity: {{ session('child') }}</p>
-    @else
-        <p>No quanity of adult or child in session !</p>
-    @endif
-
-    {{-- Gọi performance Result --}}
-    @if (!empty($performanceResult))
-        <pre>{{ json_encode($performanceResult, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
-    @else
-        <p>Hãy chọn ngày khác hoặc địa điểm khác</p>
-    @endif
-
-    <div class="container-sunworld">
-        @if (!empty($product))
-            <div class="div-wrap-sunworld">
-                @foreach ($product as $item)
-                    <div class="wrap-sunworld">
-                        <div class="img-sunworld">
-                            <a href="">
-                                <img src="{{ asset('images/img-sunworld.webp') }}" alt="name">
-                            </a>
-                        </div>
-                        <div class="name-sunworld">
-                            <a href="">
-                                {{ $item['name'] }}
-                            </a>
-                        </div>
-                        <div class="sold-sunworld">
-                            Đã bán: 100 vé
-                        </div>
-                        <div class="price-sunworld">
-                            <div class="promotional-original">
-                                {{ formatCurrency($item['unitPrice']) }}
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-light rounded-circle p-2">
+                                            <i class="fas fa-map-marker-alt text-orange"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="small text-muted">Điểm đến</div>
+                                        <div class="fw-bold">{{ $site }}</div>
+                                    </div>
+                                </div>
                             </div>
-                            {{-- Xử lý ẩn public Price nếu nó bằng 0 --}}
-                            @if ($item['publicPrice'] === 0)
-                                <div class="price-original" style="display: none">
-                                    {{ $item['publicPrice'] }}
+
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-light rounded-circle p-2">
+                                            <i class="fas fa-calendar text-orange"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="small text-muted">Ngày du lịch</div>
+                                        <div class="fw-bold">{{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}</div>
+                                    </div>
                                 </div>
-                            @else
-                                <div class="price-original">
-                                    {{ formatCurrency($item['publicPrice']) }}
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-light rounded-circle p-2">
+                                            <i class="fas fa-users text-orange"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="small text-muted">Số lượng khách</div>
+                                        <div class="fw-bold">
+                                            <span class="me-2"><i class="fas fa-user text-primary"></i> {{ $adult }} người lớn</span>
+                                            <span><i class="fas fa-child text-info"></i> {{ $child }} trẻ em</span>
+                                        </div>
+                                    </div>
                                 </div>
-                            @endif
+                            </div>
                         </div>
 
-                        <div class="mt-3 button-book-sunworld">
-                            <button type="button" class="choose-performance" data-performances="{{ json_encode($item['performances']) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['unitPrice'] }}" data-public-price="{{ $item['publicPrice'] }}" data-person-type="{{ $item['personType'] }}">
-                                Đặt vé
-                            </button>
+                        <hr class="my-3">
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <span class="me-2 text-nowrap"><i class="fas fa-sort-amount-down text-orange me-1"></i> Sắp xếp:</span>
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn {{ $order == 'asc' ? 'btn-orange' : 'btn-outline-secondary' }}" onclick="document.getElementById('sortOrder').value='asc';document.getElementById('sortForm').submit();">
+                                        <i class="fas fa-sort-amount-up-alt me-1"></i> Thấp đến cao
+                                    </button>
+                                    <button type="button" class="btn {{ $order == 'desc' ? 'btn-orange' : 'btn-outline-secondary' }}" onclick="document.getElementById('sortOrder').value='desc';document.getElementById('sortForm').submit();">
+                                        <i class="fas fa-sort-amount-down me-1"></i> Cao đến thấp
+                                    </button>
+                                </div>
+                            </div>
+
+                            <a href="{{ route('sunworld.index') }}" class="btn btn-outline-orange btn-sm mt-2 mt-md-0">
+                                <i class="fas fa-search me-1"></i> Tìm kiếm mới
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hiển thị sản phẩm -->
+        <div class="product-container mb-5">
+            @if (!empty($products))
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    @foreach ($products as $item)
+                        <div class="col">
+                            <div class="card h-100 product-card border-0 shadow-sm hover-shadow">
+                                <div class="position-relative">
+                                    <img src="{{ asset('images/img-sunworld.webp') }}" class="card-img-top" alt="{{ $item['name'] }}">
+                                    <div class="position-absolute top-0 end-0 m-2">
+                                        <span class="badge bg-orange">
+                                            <i class="fas fa-star me-1"></i> Hot
+                                        </span>
+                                    </div>
+                                    <div class="position-absolute top-0 start-0 m-2">
+                                        <span class="badge text-bg-warning">
+                                            <i class="fa-solid fa-tag me-1"></i> {{ $item['productType'] == 'S3' ? 'Vé lẻ' : 'Combo' }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title fw-bold">{{ $item['name'] }}</h5>
+                                    <div class="d-flex text-muted small">
+                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $site }}</span>
+                                        <span><i class="fas fa-calendar-check me-1 text-primary"></i> {{ formatDateTime($date, 'd-m-Y') }}</span>
+                                    </div>
+
+                                    <div class="text-muted small">
+                                        <i class="fas fa-shopping-cart me-1"></i> Đã bán: 10 vé
+                                    </div>
+
+                                    <div class="mt-auto">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['unitPrice']) }}</div>
+                                                @if (isset($item['publicPrice']) && $item['publicPrice'] !== 0 && $item['publicPrice'] != $item['unitPrice'])
+                                                    <div class="text-decoration-line-through text-muted small">
+                                                        {{ formatCurrency($item['publicPrice']) }}
+                                                    </div>
+                                                @endif
+                                            </div>
+                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['unitPrice'] }}"
+                                                data-public-price="{{ $item['publicPrice'] ?? $item['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}">
+                                                Đặt vé
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <!-- Phân trang -->
+                <div class="pagination-wrapper my-4">
+                    @if ($pagination['pageCount'] > 1)
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination justify-content-center flex-wrap">
+                                <!-- Nút previous -->
+                                <li class="page-item {{ $pagination['current'] <= 1 ? 'disabled' : '' }}">
+                                    <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] - 1])) }}" aria-label="Previous">
+                                        <i class="fas fa-chevron-left small"></i>
+                                    </a>
+                                </li>
+
+                                <!-- Các nút trang -->
+                                @php
+                                    $startPage = max(1, min($pagination['current'] - 1, $pagination['pageCount'] - 3));
+                                    $endPage = min($pagination['pageCount'], max($pagination['current'] + 1, 4));
+                                    if ($endPage - $startPage < 2) {
+                                        $endPage = min($pagination['pageCount'], $startPage + 2);
+                                        $startPage = max(1, $endPage - 2);
+                                    }
+                                @endphp
+
+                                <!-- Trang đầu tiên -->
+                                @if ($startPage > 1)
+                                    <li class="page-item">
+                                        <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => 1])) }}">1</a>
+                                    </li>
+                                    @if ($startPage > 2)
+                                        <li class="page-item disabled">
+                                            <span class="page-link border-0 bg-transparent">...</span>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                <!-- Các trang giữa -->
+                                @for ($i = $startPage; $i <= $endPage; $i++)
+                                    <li class="page-item {{ $pagination['current'] == $i ? 'active' : '' }}">
+                                        <a class="page-link rounded-circle mx-1 {{ $pagination['current'] == $i ? 'bg-orange border-orange' : '' }}" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $i])) }}">{{ $i }}</a>
+                                    </li>
+                                @endfor
+
+                                <!-- Trang cuối -->
+                                @if ($endPage < $pagination['pageCount'])
+                                    @if ($endPage < $pagination['pageCount'] - 1)
+                                        <li class="page-item disabled">
+                                            <span class="page-link border-0 bg-transparent">...</span>
+                                        </li>
+                                    @endif
+                                    <li class="page-item">
+                                        <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['pageCount']])) }}">{{ $pagination['pageCount'] }}</a>
+                                    </li>
+                                @endif
+
+                                <!-- Nút next -->
+                                <li class="page-item {{ $pagination['current'] >= $pagination['pageCount'] ? 'disabled' : '' }}">
+                                    <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] + 1])) }}" aria-label="Next">
+                                        <i class="fas fa-chevron-right small"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    @endif
+                </div>
+            @else
+                <div class="alert alert-warning text-center my-5 shadow-sm rounded-3">
+                    <div class="py-4">
+                        <i class="fas fa-exclamation-circle fa-3x text-warning mb-3"></i>
+                        <h5>Không tìm thấy sản phẩm nào phù hợp</h5>
+                        <p class="mb-0">Vui lòng thử lại với tiêu chí tìm kiếm khác.</p>
+                        <div class="mt-3">
+                            <a href="{{ route('sunworld.index') }}" class="btn btn-outline-orange px-4 py-2">
+                                <i class="fas fa-search me-2"></i>Tìm kiếm mới
+                            </a>
                         </div>
                     </div>
-                @endforeach
-            </div>
-        @else
-        @endif
+                </div>
+            @endif
+        </div>
     </div>
 
+
     <!-- Booking Modal -->
-    <div class="modal fade" id="bookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal fade" id="bookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="bookingModalLabel">Đặt vé</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header bg-orange text-white">
+                    <h5 class="modal-title" id="bookingModalLabel"><i class="fas fa-ticket-alt me-2"></i>Đặt vé</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body p-4">
                     <!-- Step Indicator -->
                     <div class="booking-steps mb-4">
-                        <div class="step-container">
-                            <div class="step-item active" id="step1">
-                                <div class="step-number">1</div>
-                                <div class="step-title">Chọn vé</div>
+                        <div class="d-flex align-items-center justify-content-center position-relative">
+                            <div class="step-item d-flex flex-column align-items-center active" id="step1">
+                                <div class="step-number d-flex align-items-center justify-content-center">1</div>
+                                <div class="step-title mt-2">Chọn vé</div>
                             </div>
-                            <div class="step-arrow">
-                                <i class="fas fa-chevron-right"></i>
-                            </div>
-                            <div class="step-item" id="step2">
-                                <div class="step-number">2</div>
-                                <div class="step-title">Nhập thông tin</div>
+                            <div class="step-line flex-grow-1 mx-2"></div>
+                            <div class="step-item d-flex flex-column align-items-center" id="step2">
+                                <div class="step-number d-flex align-items-center justify-content-center">2</div>
+                                <div class="step-title mt-2">Nhập thông tin</div>
                             </div>
                         </div>
                     </div>
@@ -103,59 +267,73 @@
                         <div id="ticketSelectionStep">
                             <!-- Performance Selection -->
                             <div class="mb-4">
-                                <h2 class="fs-5 text-dark mb-3">Chọn ngày sử dụng</h2>
-                                <div class="performance-dates overflow-auto pb-2">
-                                    <div class="d-flex gap-2" id="performanceList">
+                                <label class="form-label fw-bold text-dark d-flex align-items-center">
+                                    <i class="fas fa-calendar-day text-orange me-2"></i>Chọn ngày sử dụng
+                                </label>
+                                <div class="performance-dates overflow-auto pb-2 mt-3">
+                                    <div class="d-flex flex-wrap gap-2" id="performanceList">
                                         <!-- Performance dates will be populated here -->
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Ticket Info -->
-                            <div class="ticket-info p-3 rounded bg-light mb-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h3 class="fs-5 mb-0" id="ticketName">Tên vé</h3>
-                                    <span class="badge bg-info" id="personType">Loại</span>
+                            <div class="ticket-info p-3 rounded bg-light border mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                    <h3 class="fs-5 mb-0 fw-bold" id="ticketName">Tên vé</h3>
+                                    <span class="badge bg-orange rounded-pill px-3 py-1" id="personType">Loại</span>
                                 </div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted">Giá vé:</span>
-                                    <div>
-                                        <span class="text-decoration-line-through text-muted me-2" id="originalPrice">₫0</span>
-                                        <span class="fw-bold text-primary" id="salePrice">₫0</span>
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="d-flex align-items-start">
+                                        <div class="ms-3">
+                                            <small class="text-muted d-block"><i class="fas fa-tag text-orange"></i> Giá vé:</small>
+                                            <div class="mt-1">
+                                                <span class="text-decoration-line-through text-muted me-2" id="originalPrice">₫0</span>
+                                                <span class="fw-bold text-orange fs-5" id="salePrice">₫0</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="d-flex justify-content-between mb-2">
-                                    <span class="text-muted">Địa điểm:</span>
-                                    <span id="siteName">Sun World</span>
+                                    <div class="d-flex align-items-start">
+                                        <div class="ms-3">
+                                            <small class="text-muted d-block"><i class="fas fa-map-marker-alt text-orange"></i> Địa điểm:</small>
+                                            <div class="fw-bold mt-1" id="siteName">{{ $site }}</div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Quantity Selection -->
-                            <div class="d-flex align-items-center justify-content-between p-3 rounded bg-light mb-4">
-                                <div>
-                                    <h4 class="fs-6 mb-1">Số lượng vé</h4>
-                                    <small class="text-muted" id="validText">Mỗi giao dịch tối đa 10 vé</small>
-                                </div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <button type="button" class="btn btn-outline-primary rounded-circle" id="decreaseBtn" style="width:38px;height:38px">
-                                        <i class="fas fa-minus"></i>
-                                    </button>
-                                    <input type="text" class="form-control text-center" id="ticketQuantity" name="quantity" value="1" readonly style="width: 60px">
-                                    <button type="button" class="btn btn-outline-primary rounded-circle" id="increaseBtn" style="width:38px;height:38px">
-                                        <i class="fas fa-plus"></i>
-                                    </button>
+                            <div class="quantity-section p-3 rounded bg-light border mb-4">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <label class="fw-bold d-flex align-items-center">
+                                            <i class="fas fa-ticket-alt text-orange me-2"></i>Số lượng vé
+                                        </label>
+                                        <small class="text-muted d-block mt-1" id="validText">Mỗi giao dịch tối đa 10 vé</small>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="decreaseBtn" style="width:40px;height:40px">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="text" class="form-control text-center fw-bold" id="ticketQuantity" name="quantity" value="1" readonly style="width: 60px">
+                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="increaseBtn" style="width:40px;height:40px">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Total -->
-                            <div class="d-flex justify-content-between p-3 bg-light rounded mb-4">
-                                <h4 class="fs-5 mb-0">Tổng tiền:</h4>
-                                <span class="fs-5 fw-bold text-primary" id="totalAmount">₫0</span>
+                            <div class="total-section p-3 rounded border border-orange mb-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h4 class="fs-5 mb-0 fw-bold">Tổng tiền:</h4>
+                                    <span class="fs-4 fw-bold text-orange" id="totalAmount">₫0</span>
+                                </div>
                             </div>
 
                             <div class="text-center">
-                                <button type="button" id="nextStepBtn" class="btn btn-primary px-5 py-2 rounded-pill">
-                                    Tiếp tục
+                                <button type="button" id="nextStepBtn" class="btn btn-outline-orange btn-lg px-5 py-2 rounded-pill">
+                                    <i class="fas fa-arrow-right me-2"></i>Tiếp tục
                                 </button>
                             </div>
                         </div>
@@ -163,70 +341,95 @@
                         <!-- Step 2: Customer Information -->
                         <div id="customerInfoStep" class="d-none">
                             <div class="mb-4">
-                                <h2 class="fs-5 text-dark mb-3">Thông tin người đặt vé</h2>
+                                <label class="form-label fw-bold text-dark d-flex align-items-center">
+                                    <i class="fas fa-user-edit text-orange me-2"></i>Thông tin người đặt vé
+                                </label>
                             </div>
 
-                            <div class="ticket-summary p-3 rounded bg-light mb-4">
-                                <div class="d-flex justify-content-between">
-                                    <span class="text-muted">Tên vé:</span>
-                                    <span id="summaryTicketName" class="fw-bold"></span>
-                                </div>
-                                <div class="d-flex justify-content-between mt-2">
-                                    <span class="text-muted">Ngày sử dụng:</span>
-                                    <span id="summaryUsageDate"></span>
-                                </div>
-                                <div class="d-flex justify-content-between mt-2">
-                                    <span class="text-muted">Số lượng:</span>
-                                    <span id="summaryQuantity"></span>
-                                </div>
-                                <div class="d-flex justify-content-between mt-2">
-                                    <span class="text-muted">Tổng tiền:</span>
-                                    <span id="summaryTotal" class="fw-bold text-primary"></span>
+                            <!-- Ticket Summary -->
+                            <div class="ticket-summary p-3 rounded bg-light border border-orange mb-4">
+                                <h6 class="fw-bold mb-3 text-orange">Chi tiết đơn hàng</h6>
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fas fa-ticket-alt text-orange me-2"></i>
+                                            <span class="text-muted">Tên vé:</span>
+                                        </div>
+                                        <div class="ps-4 fw-bold" id="summaryTicketName">-</div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fas fa-calendar-check text-orange me-2"></i>
+                                            <span class="text-muted">Ngày sử dụng:</span>
+                                        </div>
+                                        <div class="ps-4" id="summaryUsageDate">-</div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fas fa-list-ol text-orange me-2"></i>
+                                            <span class="text-muted">Số lượng:</span>
+                                        </div>
+                                        <div class="ps-4" id="summaryQuantity">-</div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="fas fa-money-bill-wave text-orange me-2"></i>
+                                            <span class="text-muted">Tổng tiền:</span>
+                                        </div>
+                                        <div class="ps-4 fw-bold text-orange fs-5" id="summaryTotal">-</div>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Form validation error message -->
                             <div class="alert alert-danger d-none" id="bookingErrorMessage">
-                                Vui lòng điền đầy đủ thông tin.
+                                <i class="fas fa-exclamation-triangle me-2"></i>Vui lòng điền đầy đủ thông tin.
                             </div>
 
-                            <div class="mb-3">
-                                <label for="customerName" class="form-label">Họ và tên <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="customerName" name="customerName" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="customerEmail" class="form-label">Email <span class="text-danger">*</span></label>
-                                <input type="email" class="form-control" id="customerEmail" name="customerEmail" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="customerPhone" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
-                                <input type="tel" class="form-control" id="customerPhone" name="customerPhone" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="specialRequest" class="form-label">Yêu cầu đặc biệt</label>
-                                <textarea class="form-control" id="specialRequest" name="specialRequest" rows="3"></textarea>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control" id="customerName" name="customerName" placeholder="Nhập họ tên" required>
+                                        <label for="customerName">Họ và tên <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="tel" class="form-control" id="customerPhone" name="customerPhone" placeholder="Nhập số điện thoại" required>
+                                        <label for="customerPhone">Số điện thoại <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="email" class="form-control" id="customerEmail" name="customerEmail" placeholder="Nhập email" required>
+                                        <label for="customerEmail">Email <span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="specialRequest" name="specialRequest" style="height: 100px" placeholder="Nhập yêu cầu đặc biệt"></textarea>
+                                        <label for="specialRequest">Yêu cầu đặc biệt (nếu có)</label>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="d-flex justify-content-between mt-4">
                                 <button type="button" id="backStepBtn" class="btn btn-outline-secondary px-4 py-2 rounded-pill">
-                                    Quay lại
+                                    <i class="fas fa-arrow-left me-2"></i>Quay lại
                                 </button>
-                                <button type="button" id="submitBookingBtn" class="btn btn-primary px-5 py-2 rounded-pill">
-                                    Đặt vé
+                                <button type="button" id="submitBookingBtn" class="btn btn-orange px-5 py-2 rounded-pill">
+                                    <i class="fas fa-check-circle me-2"></i>Đặt vé
                                 </button>
                             </div>
                         </div>
 
                         <!-- Loading overlay for form submission -->
-                        <div id="loadingOverlay" class="d-none">
-                            <div class="d-flex justify-content-center align-items-center h-100">
-                                <div class="spinner-border text-primary" role="status">
+                        <div id="loadingOverlay" class="d-none position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex align-items-center justify-content-center" style="z-index: 1050;">
+                            <div class="text-center">
+                                <div class="spinner-border text-orange mb-2" style="width: 3rem; height: 3rem;" role="status">
                                     <span class="visually-hidden">Đang xử lý...</span>
                                 </div>
-                                <span class="ms-2">Đang xử lý đơn hàng của bạn...</span>
+                                <div class="fw-bold text-orange">Đang xử lý đơn hàng của bạn...</div>
                             </div>
                         </div>
                     </form>
@@ -234,6 +437,7 @@
             </div>
         </div>
     </div>
+
 @endsection
 
 @push('page-scripts')
@@ -274,9 +478,8 @@
                 // Update display
                 $('#ticketName').text(data.name);
                 $('#personType').text(data.personType);
-                $('#originalPrice').text('₫' + parseFloat(data.unitPrice).toLocaleString('vi-VN'));
-                $('#salePrice').text('₫' + parseFloat(data.publicPrice).toLocaleString('vi-VN'));
-                $('#siteName').text("Sun World");
+                $('#originalPrice').text('₫' + parseFloat(data.publicPrice).toLocaleString('vi-VN'));
+                $('#salePrice').text('₫' + parseFloat(data.unitPrice).toLocaleString('vi-VN'));
 
                 // Reset UI
                 $('#ticketQuantity').val(1);

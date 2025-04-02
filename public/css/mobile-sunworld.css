@@ -11,6 +11,28 @@
   .container-sunworld {
     width: 97%;
   }
+  .pagination .page-link {
+    width: 32px;
+    height: 32px;
+    margin: 0 2px;
+    font-size: 12px;
+  }
+
+  .search-info,
+  .traveler-info,
+  .sort-container {
+    margin-bottom: 15px;
+  }
+
+  #bookingModal .modal-body {
+    padding: 1rem;
+  }
+
+  .performance-date {
+    min-width: 90px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
 }
 
 @media (max-width: 576px) and (max-width: 767px) {
