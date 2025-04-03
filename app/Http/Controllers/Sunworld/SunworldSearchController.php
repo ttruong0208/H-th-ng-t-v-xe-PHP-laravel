@@ -62,18 +62,15 @@ class SunworldSearchController extends Controller
 
         // Xử LÝ Tìm kiếm
         $order_code = $request->input('order_code');
+        $customer_email = $request->input('customer_email');
 
-        if ($order_code) {
-            $request->validate([
-                'order_code' => 'required|string|max:255',
-            ]);
+        if ($order_code && $customer_email) {
+            $order = BookingSunworld::where('order_code', $order_code)->where('customer_email', $customer_email)->first();
 
-            $order = BookingSunworld::where('order_code', $order_code)->first();
             if ($order) {
                 return redirect()->route('sunworld.order.result', ['order_code' => $order->order_code]);
             }
-
-            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng!');
+            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng! Kiểm tra lại mã đơn hàng hoặc email');
         }
 
         return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));

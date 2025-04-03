@@ -309,26 +309,34 @@
         </div>
 
         <div class="mt-4 d-flex justify-content-center">
-            <div class="card shadow-lg p-2 w-75 w-md-75 w-lg-50">
+            <div class="card shadow-lg p-2 w-100 w-lg-50">
                 <div class="card-body">
                     <form action="{{ route('sunworld.index') }}" method="GET">
                         @csrf
-                        <div class="mb-2">
-                            <label for="order_code" class="form-label">Nhập mã đơn hàng</label>
-                            <div class="d-flex flex-column flex-md-row gap-2">
-                                <input type="text" id="order_code" name="order_code"
-                                    class="input-order form-control border border-secondary rounded-2 px-2 py-1 w-100 input-lg-70" required>
-                                <button type="submit" class="button-search-order btn btn-success fw-semibold w-100 w-md-auto button-lg-30">Tìm kiếm
-                                    đơn hàng</button>
+                        <div class="order-search-row row g-2">
+                            <div class="col-12 col-lg-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control input-order" id="order_code" name="order_code" required>
+                                    <label for="order_code">Nhập mã đơn hàng <span class="text-danger">*</span></label>
+                                </div>
                             </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="customerEmail" name="customer_email" required>
+                                    <label for="customerEmail">Nhập email <span class="text-danger">*</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end mt-1 mt-md-3">
+                            <button type="submit" class="btn-search-order btn btn-primary fw-semibold w-100 w-lg-auto">Tìm kiếm đơn hàng</button>
                         </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
-    
 </div>
+
 @push('page-scripts')
     <script src="{{ asset('js/search_train_user.js') }}"></script>
 

@@ -6,14 +6,23 @@
 }
 
 @media (min-width: 992px) {
-  .input-order {
-    flex: 0 0 70%;             
-     max-width: 70%;
+  .order-search-row {
+    --bs-gutter-x: 1.3rem;
+      /* Giảm khoảng cách giữa các cột */
   }
 
-  .button-search-order {
-    flex: 0 0 30%;
-    max-width: 30%;
+  .form-floating {
+    margin-bottom: 0;
+  }
+
+  .btn-search-order {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .form-floating {
+    margin-bottom: 1rem;
   }
 }
 
