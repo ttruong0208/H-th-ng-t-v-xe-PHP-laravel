@@ -6,6 +6,7 @@ use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class SunworldSearchController extends Controller
 {
@@ -33,33 +34,31 @@ class SunworldSearchController extends Controller
     public function index()
     {
         $key = 4; // để active tab Sunworld
-
-        //Get Token
-        $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
-
-        if (!$token) {
-            return response()->json([
-                'error' => 'Failed to retrieve token',
-            ], 500);
-        }
-
         try {
+            $cacheKey = 'sunworld_site_listing';
+            $cacheDuration = 3 * 60 * 24;
 
-            $response = $this->client->get($this->base_url . '/ota/site/listing', [
-                'headers' => [
-                    'Authorization' => 'Bearer ' .  $token,
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                    'swg-subscription-key' => $this->sub_key,
-                ],
-            ]);
+            $responseBody = Cache::remember($cacheKey, $cacheDuration, function () {
+                $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
+                $response = $this->client->get($this->base_url . '/ota/site/listing', [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' .  $token,
+                        'Content-Type' => 'application/x-www-form-urlencoded',
+                        'swg-subscription-key' => $this->sub_key,
+                    ],
+                ]);
+                return json_decode($response->getBody(), true);
+            });
 
-            $responseBody = json_decode($response->getBody(), true);
-            $result = $responseBody['result'];
+            $result = $responseBody['result'] ?? null;
+
+            return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
         } catch (\Throwable $th) {
-            return null;
+            return view('sunworld.sunworld_search', [
+                'key' => $key,
+                'error' => 'Có lỗi xảy ra khi lấy danh sách địa điểm: ' . $th->getMessage()
+            ]);
         }
-
-        return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
     }
 
     public function showProductList(Request $request)
