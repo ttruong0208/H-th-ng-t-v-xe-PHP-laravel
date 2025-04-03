@@ -2,6 +2,19 @@
   .img-sunworld img {
     height: 250px !important;
   }
+
+}
+
+@media (min-width: 992px) {
+  .input-order {
+    flex: 0 0 70%;             
+     max-width: 70%;
+  }
+
+  .button-search-order {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
 }
 
 @media (max-width: 768px) and (max-width: 991px) {

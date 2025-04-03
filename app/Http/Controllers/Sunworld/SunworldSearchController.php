@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Sunworld;
 
 use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
+use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 
@@ -30,7 +31,7 @@ class SunworldSearchController extends Controller
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $key = 4; // để active tab Sunworld
 
@@ -57,6 +58,22 @@ class SunworldSearchController extends Controller
             $result = $responseBody['result'];
         } catch (\Throwable $th) {
             return null;
+        }
+
+        // Xử LÝ Tìm kiếm
+        $order_code = $request->input('order_code');
+
+        if ($order_code) {
+            $request->validate([
+                'order_code' => 'required|string|max:255',
+            ]);
+
+            $order = BookingSunworld::where('order_code', $order_code)->first();
+            if ($order) {
+                return redirect()->route('sunworld.order.result', ['order_code' => $order->order_code]);
+            }
+
+            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng!');
         }
 
         return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
@@ -252,6 +269,18 @@ class SunworldSearchController extends Controller
             ]);
 
             $responseBody = json_decode($response->getBody(), true);
+            $result = $responseBody['result'];
+
+            // Save to Booking Sunworld Table
+            BookingSunworld::create([
+                'order_code' => $result['orderCode'],
+                'order_status' => $result['orderStatus'],
+                'customer_name' => $orderData['customerName'],
+                'customer_email' => $orderData['customerEmail'],
+                'customer_phone' => $orderData['customerPhone']
+
+            ]);
+
             // Check for errors in the response
             if (isset($responseBody["errors"]) && count($responseBody['errors']) > 0) {
                 return response()->json([
@@ -293,10 +322,6 @@ class SunworldSearchController extends Controller
 
         // Trường hợp thành công - hiển thị thông tin đơn hàng
         $result = $res['result'];
-
-        // Lưu vào session:
-        session()->put('orderDetail', $result);
-        session()->put('order_code', $order_code);
 
         return view('sunworld.result_order', compact('result', 'order_code'));
     }

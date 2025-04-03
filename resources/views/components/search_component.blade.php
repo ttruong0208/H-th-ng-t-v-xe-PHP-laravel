@@ -274,7 +274,8 @@
                     {{-- Ngày đi --}}
                     <div class="sw-form-group sw-lg sw-lg-tin">
                         <label class="form-label mb-1">Ngày đi</label>
-                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
+                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày"
+                            autocomplete="off">
                     </div>
 
                     <div class="div-nl-te">
@@ -305,10 +306,28 @@
                     </div>
                 </div>
             </div>
+        </div>
 
+        <div class="mt-4 d-flex justify-content-center">
+            <div class="card shadow-lg p-2 w-75 w-md-75 w-lg-50">
+                <div class="card-body">
+                    <form action="{{ route('sunworld.index') }}" method="GET">
+                        @csrf
+                        <div class="mb-2">
+                            <label for="order_code" class="form-label">Nhập mã đơn hàng</label>
+                            <div class="d-flex flex-column flex-md-row gap-2">
+                                <input type="text" id="order_code" name="order_code"
+                                    class="input-order form-control border border-secondary rounded-2 px-2 py-1 w-100 input-lg-70" required>
+                                <button type="submit" class="button-search-order btn btn-success fw-semibold w-100 w-md-auto button-lg-30">Tìm kiếm
+                                    đơn hàng</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-
+    
 </div>
 @push('page-scripts')
     <script src="{{ asset('js/search_train_user.js') }}"></script>
