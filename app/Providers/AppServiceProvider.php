@@ -34,11 +34,5 @@ class AppServiceProvider extends ServiceProvider
         if (config('app.env') !== 'local') {
             URL::forceScheme('https');
         }
-
-        //Chỉ chia sẻ dữ liệu cho sunworld_search.blade 
-        View::composer(['sunworld.sunworld_search'], function ($view) {
-            $view->with('order_code', Session::get('order_code'))
-                ->with('order_detail', Session::get('orderDetail'));
-        });
     }
 }
