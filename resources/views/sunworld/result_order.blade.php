@@ -67,12 +67,15 @@
                                             <div class="col-md-6">
                                                 <p><strong>Mã sản phẩm:</strong> {{ $item['productCode'] }}</p>
                                                 <p><strong>Số lượng:</strong> {{ $item['quantity'] }}</p>
-                                                <p><strong>Mã điểm đến:</strong> {{ $item['siteCode'] }}</p>
+                                                <p><strong>Mã khu vực:</strong> {{ $item['siteCode'] }}</p>
                                             </div>
                                             <div class="col-md-6">
                                                 <p><strong>Giá đơn vị:</strong> {{ number_format($item['unitPrice'], 0, ',', '.') }}đ</p>
                                                 <p><strong>Tổng tiền:</strong> {{ number_format($item['totalPrice'], 0, ',', '.') }}đ</p>
-                                                <p><strong>Ngày sử dụng:</strong> {{ $item['usageDate'] }}</p>
+                                                <p><strong>Ngày sử dụng:</strong> {{ formatDateTime($item['usageDate'], "d-m-Y") }}</p>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <strong>Lưu ý khi kiểm vé:</strong> {{ tranferIsFaceIdRequired($item['isFaceIdRequired']) }}
                                             </div>
                                         </div>
 
@@ -116,12 +119,18 @@
                     <div class="row mt-4">
                         <div class="col-12">
                             <div class="alert alert-warning">
-                                <i class="fas fa-info-circle me-2"></i> <strong>Lưu ý:</strong> Vui lòng lưu lại thông tin vé để sử dụng khi check-in.
+                                <i class="fas fa-info-circle me-2"></i> <strong>Lưu ý:</strong>
+                                <ul class="mb-0 mt-2">
+                                    <li>Vui lòng lưu lại thông tin vé để sử dụng khi check-in.</li>
+                                    <li>Hãy kiểm tra thông tin vé kỹ trước khi rời khỏi trang này.</li>
+                                    <li>Vé sau khi đặt không được hoàn trả.</li>
+                                    <li>Khách hàng vui lòng đến trước giờ khởi hành 30 phút.</li>
+                                </ul>
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="alert alert-info">
-                                <i class="fas fa-headset me-2"></i> <strong>Hỗ trợ:</strong> Nếu bạn muốn hủy vé hoặc có bất kỳ thắc mắc nào, vui lòng liên hệ bộ phận hỗ trợ khách hàng qua số hotline <strong>1900 xxxx</strong> hoặc email <strong>support@sbay.com.vn</strong>
+                                <i class="fas fa-headset me-2"></i> <strong>Hỗ trợ:</strong> Nếu bạn muốn hủy vé hoặc có bất kỳ thắc mắc nào, vui lòng liên hệ bộ phận hỗ trợ khách hàng qua số hotline <strong>0967041900</strong> hoặc email <strong>support@sbay.com.vn</strong>
                             </div>
                         </div>
                         <div class="col-12 text-center mt-4">
@@ -197,7 +206,7 @@
                         </div>
                         <div class="col-12">
                             <div class="alert alert-info">
-                                <i class="fas fa-headset me-2"></i> <strong>Hỗ trợ:</strong> Nếu bạn cần trợ giúp, vui lòng liên hệ bộ phận hỗ trợ khách hàng qua số hotline <strong>1900 xxxx</strong> hoặc email <strong>support@sbay.com.vn</strong>
+                                <i class="fas fa-headset me-2"></i> <strong>Hỗ trợ:</strong> Nếu bạn cần trợ giúp, vui lòng liên hệ bộ phận hỗ trợ khách hàng qua số hotline <strong>0967041900</strong> hoặc email <strong>support@sbay.com.vn</strong>
                             </div>
                         </div>
                         <div class="col-12 text-center mt-4">
