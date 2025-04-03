@@ -312,7 +312,6 @@
             <div class="card shadow-lg p-2 w-100 w-lg-50">
                 <div class="card-body">
                     <form action="{{ route('sunworld.index') }}" method="GET">
-                        @csrf
                         <div class="order-search-row row g-2">
                             <div class="col-12 col-lg-6">
                                 <div class="form-floating">
@@ -340,13 +339,10 @@
 </div>
 
 @push('page-scripts')
-    <script src="{{ asset('js/search_train_user.js') }}"></script>
-
+    {{-- <script src="{{ asset('js/search_train_user.js') }}"></script> --}}
     <script>
-        //Truyền apiUrl sang cho bên js/search_sunworld để gọi tới controller
         let apiUrl = "{{ route('sunworld.product.get') }}";
     </script>
-
     <script src="{{ asset('js/search_sunworld.js') }}"></script>
     <script>
         $(document).ready(function() {

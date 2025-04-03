@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class SunworldSearchController extends Controller
 {
@@ -34,33 +35,31 @@ class SunworldSearchController extends Controller
     public function index(Request $request)
     {
         $key = 4; // để active tab Sunworld
-
-        //Get Token
-        $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
-
-        if (!$token) {
-            return response()->json([
-                'error' => 'Failed to retrieve token',
-            ], 500);
-        }
-
         try {
+            $cacheKey = 'sunworld_site_listing';
+            $cacheDuration = 3 * 60 * 24;
 
-            $response = $this->client->get($this->base_url . '/ota/site/listing', [
-                'headers' => [
-                    'Authorization' => 'Bearer ' .  $token,
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                    'swg-subscription-key' => $this->sub_key,
-                ],
-            ]);
+            $responseBody = Cache::remember($cacheKey, $cacheDuration, function () {
+                $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
+                $response = $this->client->get($this->base_url . '/ota/site/listing', [
+                    'headers' => [
+                        'Authorization' => 'Bearer ' .  $token,
+                        'Content-Type' => 'application/x-www-form-urlencoded',
+                        'swg-subscription-key' => $this->sub_key,
+                    ],
+                ]);
+                return json_decode($response->getBody(), true);
+            });
 
-            $responseBody = json_decode($response->getBody(), true);
-            $result = $responseBody['result'];
+            $result = $responseBody['result'] ?? null;
         } catch (\Throwable $th) {
-            return null;
+            return view('sunworld.sunworld_search', [
+                'key' => $key,
+                'error' => 'Có lỗi xảy ra khi lấy danh sách địa điểm: ' . $th->getMessage()
+            ]);
         }
 
-        // Xử LÝ Tìm kiếm
+        // Xử Lý Tìm kiếm
         $order_code = $request->input('order_code');
         $customer_email = $request->input('customer_email');
 
@@ -85,7 +84,7 @@ class SunworldSearchController extends Controller
         $adult = (int)$request->adult ?: 1;
         $child = (int)$request->child ?: 0;
         // Tham số sắp xếp
-        $sortOrder = $request->sort ?? 'asc';
+        $sortOrder = $request->order ?? 'asc';
 
         // Tham số phân trang
         $page = (int)$request->page ?: 1;
@@ -180,9 +179,7 @@ class SunworldSearchController extends Controller
                         'products' => $allProducts,
                         'performances' => $performanceResult,
                         'pagination' => $paginationData,
-                        'sort' => [
-                            'order' => $sortOrder
-                        ],
+                        'order' => $sortOrder,
                         'travelers' => [
                             'adult' => $adult,
                             'child' => $child
@@ -218,6 +215,8 @@ class SunworldSearchController extends Controller
                 'adult' => $adult,
                 'child' => $child,
                 'site' => $site,
+                'order' => "asc",
+                'pagination' => []
             ]);
         }
     }
@@ -269,14 +268,16 @@ class SunworldSearchController extends Controller
             $result = $responseBody['result'];
 
             // Save to Booking Sunworld Table
-            BookingSunworld::create([
-                'order_code' => $result['orderCode'],
-                'order_status' => $result['orderStatus'],
-                'customer_name' => $orderData['customerName'],
-                'customer_email' => $orderData['customerEmail'],
-                'customer_phone' => $orderData['customerPhone']
+            if (!empty($result)) {
+                BookingSunworld::create([
+                    'order_code' => $result['orderCode'],
+                    'order_status' => $result['orderStatus'],
+                    'customer_name' => $orderData['customerName'],
+                    'customer_email' => $orderData['customerEmail'],
+                    'customer_phone' => $orderData['customerPhone']
 
-            ]);
+                ]);
+            }
 
             // Check for errors in the response
             if (isset($responseBody["errors"]) && count($responseBody['errors']) > 0) {

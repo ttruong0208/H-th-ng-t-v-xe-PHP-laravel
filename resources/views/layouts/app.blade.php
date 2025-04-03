@@ -9,21 +9,13 @@
     <link href="{{ asset('images/1.png') }}" rel="shortcut icon" type="image/x-icon">
     <!-- Meta tag cho SEO -->
     <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="title">
-    <meta
-        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
-        name="description">
-    <meta
-        content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel , công ty sbay đà nẵng, công ty sbay, cong ty sbay "
-        name="keywords">
+    <meta content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel." name="description">
+    <meta content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel , công ty sbay đà nẵng, công ty sbay, cong ty sbay " name="keywords">
 
     <!-- Meta tag cho chia sẻ mạng xã hội -->
     <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" property="og:title">
-    <meta
-        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
-        property="og:description">
-    <meta
-        content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel, công ty sbay đà nẵng, công ty sbay, cong ty sbay "
-        property="og:keywords">
+    <meta content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel." property="og:description">
+    <meta content="sbaygroup, vexere, vietjetair, vietnam airline, bamboo airways , vé máy bay giá rẻ, vé xe giá rẻ, vé tàu giá rẻ, ve xe gia re, ve may bay gia re, ve tau gia re, sbaytravel, công ty sbay đà nẵng, công ty sbay, cong ty sbay " property="og:keywords">
     <meta content="https://sbaygroup.com/" property="og:url">
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" property="og:image">
     <meta content="website" property="og:type">
@@ -33,19 +25,14 @@
     <link href="{{ asset_ver('css/styles.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/stylesmobile.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/lightbox.min.css') }}" rel="stylesheet">
-    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
     {{-- <link content="{{ csrf_token() }}" name="csrf-token"> --}}
     <!-- Meta tag cho chia sẻ mạng xã hội twitter -->
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:card">
-    <meta
-        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
-        name="twitter:site">
+    <meta content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel." name="twitter:site">
     <meta content="Sbay-Travel đưa bạn đi khắp mọi nơi" name="twitter:title">
-    <meta
-        content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel."
-        name="twitter:description">
+    <meta content="Chúng tôi cam kết luôn cung cấp dịch vụ chăm sóc khách hàng tận tâm và chuyên nghiệp, sẵn sàng hỗ trợ bạn mọi lúc, mọi nơi, từ lúc bạn đặt vé cho đến khi chuyến đi kết thúc, đảm bảo bạn có một trải nghiệm tuyệt vời cùng Sbay-Travel." name="twitter:description">
     <meta content="https://sbaygroup.com/images/logosbaytravel.png" name="twitter:image">
     {{-- icon --}}
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
@@ -94,12 +81,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="https://vinasoftware.com.vn/assets/js/jquery.pixelentity.shiner.min.js?v=YDIzBkdPtz"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ asset('js/lightbox.min.js') }}"></script>
     {{-- user account --}}
-    <script src="{{ asset_ver('js/frontend/user.js') }}"></script>
+    {{-- <script src="{{ asset_ver('js/frontend/user.js') }}"></script> --}}
     <script>
+        // Config
+        const vn = {
+            days: ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
+            daysShort: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+            daysMin: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+            months: ["Tháng Một", "Tháng Hai", "Tháng Ba", "Tháng Tư", "Tháng Năm", "Tháng Sáu", "Tháng Bảy", "Tháng Tám", "Tháng Chín", "Tháng Mười", "Tháng Mười Một", "Tháng Mười Hai"],
+            monthsShort: ["Th1", "Th2", "Th3", "Th4", "Th5", "Th6", "Th7", "Th8", "Th9", "Th10", "Th11", "Th12"],
+            today: "Hôm Nay",
+            clear: "Bỏ chọn ngày về",
+            dateFormat: "dd/mm/yyyy",
+            timeFormat: "HH:ii",
+            firstDay: 1,
+        };
+
         function logout() {
             localStorage.removeItem('activeTab');
             localStorage.removeItem('assistantId');

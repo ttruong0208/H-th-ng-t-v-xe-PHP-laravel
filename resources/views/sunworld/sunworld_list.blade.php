@@ -23,12 +23,12 @@
                 </div>
                 <div class="card-body p-3">
                     <form id="sortForm" action="{{ route('sunworld.product.list') }}" method="GET">
+                        <input type="hidden" name="q" value="{{ $site ?? 'Sun World' }}">
                         <input type="hidden" name="code" value="{{ $code }}">
                         <input type="hidden" name="date" value="{{ $date }}">
                         <input type="hidden" name="adult" value="{{ $adult }}">
                         <input type="hidden" name="child" value="{{ $child }}">
-                        <input type="hidden" id="sortOrder" name="sortOrder" value="{{ $order }}">
-
+                        <input type="hidden" id="sortOrder" name="order" value="{{ $order ?? 'asc' }}">
                         <div class="row g-3">
                             <div class="col-md-4">
                                 <div class="d-flex align-items-center">
@@ -53,7 +53,7 @@
                                     </div>
                                     <div class="ms-3">
                                         <div class="small text-muted">Ngày du lịch</div>
-                                        <div class="fw-bold">{{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}</div>
+                                        <div class="fw-bold">{{ formatDateTime($date, 'd/m/Y') }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -110,20 +110,26 @@
                                 <div class="position-relative">
                                     <img src="{{ asset('images/img-sunworld.webp') }}" class="card-img-top" alt="{{ $item['name'] }}">
                                     <div class="position-absolute top-0 end-0 m-2">
-                                        <span class="badge bg-orange">
+                                        <span class="badge text-bg-danger">
                                             <i class="fas fa-star me-1"></i> Hot
                                         </span>
                                     </div>
                                     <div class="position-absolute top-0 start-0 m-2">
-                                        <span class="badge text-bg-warning">
-                                            <i class="fa-solid fa-tag me-1"></i> {{ $item['productType'] == 'S3' ? 'Vé lẻ' : 'Combo' }}
+                                        @php
+                                            $isCombo = ($item['productType'] == 'S3' && $item['personType'] == 'ALL');
+                                            $badgeClass = $isCombo ? 'text-bg-info' : 'text-bg-warning';
+                                            $iconClass = $isCombo ? 'fa-user-group' : 'fa-user-tag';
+                                            $badgeText = $isCombo ? 'Combo' : 'Vé lẻ';
+                                        @endphp
+                                        <span class="badge {{ $badgeClass }}">
+                                            <i class="fa-solid {{ $iconClass }} me-1"></i> {{ $badgeText }}
                                         </span>
                                     </div>
                                 </div>
                                 <div class="card-body d-flex flex-column">
                                     <h5 class="card-title fw-bold">{{ $item['name'] }}</h5>
                                     <div class="d-flex text-muted small">
-                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $site }}</span>
+                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $item["site"]['name'] ?? $site }}</span>
                                         <span><i class="fas fa-calendar-check me-1 text-primary"></i> {{ formatDateTime($date, 'd-m-Y') }}</span>
                                     </div>
 
@@ -566,14 +572,14 @@
                         });
 
                         const dateBtn = $(`
-                        <button type="button"
-                            class="btn rounded-pill px-3 py-2 performance-date ${index === 0 ? 'active' : ''}"
-                            data-performance-id="${perf.performanceId}"
-                            data-start-date="${perf.startDate}"
-                            data-end-date="${perf.endDate}">
-                            ${formattedDate}
-                        </button>
-                    `);
+                            <button type="button"
+                                class="btn rounded-pill px-3 py-2 performance-date ${(index === 0 && perf.status == "Active") ? 'active' : ''}"
+                                data-performance-id="${perf.performanceId}"
+                                data-start-date="${perf.startDate}"
+                                data-end-date="${perf.endDate}">
+                                ${formattedDate}
+                            </button>
+                        `);
 
                         if (index === 0) {
                             $('#selectedPerformanceId').val(perf.performanceId);

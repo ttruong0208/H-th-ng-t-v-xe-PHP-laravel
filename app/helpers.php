@@ -6,9 +6,9 @@ use Illuminate\Support\Str;
 function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'vi',  $timezone = 'Asia/Ho_Chi_Minh')
 {
     try {
-        
+
         $date = Carbon::parse($dateTimeStr, $timezone);
-        
+
         if ($hours != 0) {
             $date->subHours((int)$hours);
         }
@@ -268,7 +268,32 @@ function getTypePassengerStr($type, &$custommerType = [])
     return '';
 }
 
-function slugify($string) {
+function slugify($string)
+{
     $string = Str::slug($string, "-");
     return $string;
+}
+
+function tranferIsFaceIdRequired($isFaceIdRequired, $typeTicket = null, $lang = 'vi')
+{
+    $messages = [
+        'vi' => [
+            '2' => 'Không được phép vào cổng, phải đến quầy vé để chụp mặt và xuất trình giấy tờ.',
+            '1' => 'Được phép vào cổng, bắt buộc chụp khuôn mặt.',
+            '0_combo' => 'Hỏi du khách có muốn chụp khuôn mặt không.',
+            '0_single' => 'Cho phép vào cổng không cần chụp mặt.'
+        ],
+        'en' => [
+            '2' => 'Entry is not allowed at the gate; visitor must go to the ticket counter for face capture and ID verification.',
+            '1' => 'Entry is allowed at the gate, but face capture is mandatory.',
+            '0_combo' => 'Ask if the visitor wants to capture their face.',
+            '0_single' => 'Allow entry without face capture.'
+        ]
+    ];
+    $lang = in_array($lang, ['vi', 'en']) ? $lang : 'vi';
+    if ($isFaceIdRequired == 2) return $messages[$lang]['2'];
+    if ($isFaceIdRequired == 1) return $messages[$lang]['1'];
+    // Trường hợp blank (0 hoặc null)
+    $key = ($typeTicket == 'COMBO') ? '0_combo' : '0_single';
+    return $messages[$lang][$key];
 }
