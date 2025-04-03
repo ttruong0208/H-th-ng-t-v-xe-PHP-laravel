@@ -253,8 +253,8 @@
     @endif
 
     {{-- tab vé sunworld --}}
-    <div class="tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel" aria-labelledby="pills-sunworld-tab"
-        tabindex="0">
+    <div class="banner-sunworld tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel"
+        aria-labelledby="pills-sunworld-tab" tabindex="0">
         <div class=" search-widget-inner-content">
             <div class="sw-search-box search-sunworld1 p-3 rounded-3 shadow-sm bg-white border">
                 <div class="d-flex flex-wrap align-items-end gap-3 w-100 search-sunworld1-inner">
@@ -335,6 +335,8 @@
             </div>
         </div>
     </div>
+    {{-- end tab vé sunworld --}}
+
 </div>
 
 @push('page-scripts')
