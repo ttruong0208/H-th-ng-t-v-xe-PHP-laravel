@@ -411,5 +411,5 @@
             $(this).css('transform', `rotate(${rotation}deg)`);
         })
     </script>
-    <script src="{{ asset('/template/admin/ajax/bookingManagement.js') }}"></script>
+    <script src="{{ asset_ver('/template/admin/ajax/bookingManagement.js') }}"></script>
 @endsection
