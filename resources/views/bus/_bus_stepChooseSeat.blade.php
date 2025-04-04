@@ -91,7 +91,10 @@
                                                         <div class="seat-thumbnail-helm">
                                                             {!! renderSeat(0) !!}
                                                         </div>
+                                                    @else
+                                                        <div class="seat-thumbnail-helm" style="height: 28px;"></div>
                                                     @endif
+
                                                 </tr>
                                                 @for ($row = 1; $row <= $coach['num_rows']; $row++)
                                                     <tr class="coach-row">

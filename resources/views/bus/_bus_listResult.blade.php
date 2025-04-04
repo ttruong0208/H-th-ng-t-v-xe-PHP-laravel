@@ -119,12 +119,12 @@
     @endforeach
 </div>
 @if ($totalPages > 1)
-    <nav class="d-flex justify-content-center">
-        <ul class="pagination">
+    <nav aria-label="Page navigation" class="my-4">
+        <ul class="pagination pagination-orange justify-content-center">
             {{-- Nút Previous --}}
             @if ($currentPage > 1)
                 <li class="page-item">
-                    <a class="page-link"
+                    <a class="page-link rounded-circle"
                        href="javascript:void(0);"
                        onclick="searchBuses({{ $currentPage - 1 }}, true)"
                        rel="prev">
@@ -133,7 +133,7 @@
                 </li>
             @else
                 <li class="page-item disabled">
-                    <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
+                    <span class="page-link rounded-circle"><i class="fa-solid fa-chevron-left"></i></span>
                 </li>
             @endif
 
@@ -155,32 +155,32 @@
 
             @if ($start > 1)
                 <li class="page-item">
-                    <a class="page-link" href="javascript:void(0);" onclick="searchBuses(1)">1</a>
+                    <a class="page-link rounded-circle" href="javascript:void(0);" onclick="searchBuses(1)">1</a>
                 </li>
                 <li class="page-item disabled">
-                    <span class="page-link">...</span>
+                    <span class="page-link border-0 bg-transparent">...</span>
                 </li>
             @endif
             @for ($i = $start; $i <= $end; $i++)
                 <li class="page-item {{ $i == $currentPage ? 'active' : '' }}">
-                    <a class="page-link"
+                    <a class="page-link rounded-circle"
                        href="javascript:void(0);"
                        onclick="searchBuses({{ $i }})">{{ $i }}</a>
                 </li>
             @endfor
             @if ($end < $totalPages)
                 <li class="page-item disabled">
-                    <span class="page-link">...</span>
+                    <span class="page-link border-0 bg-transparent">...</span>
                 </li>
                 <li class="page-item">
-                    <a class="page-link"
+                    <a class="page-link rounded-circle"
                        href="javascript:void(0);"
                        onclick="searchBuses({{ $totalPages }})">{{ $totalPages }}</a>
                 </li>
             @endif
             @if ($currentPage < $totalPages)
                 <li class="page-item">
-                    <a class="page-link"
+                    <a class="page-link rounded-circle"
                        href="javascript:void(0);"
                        onclick="searchBuses({{ $currentPage + 1 }})"
                        rel="next">
@@ -189,7 +189,7 @@
                 </li>
             @else
                 <li class="page-item disabled">
-                    <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
+                    <span class="page-link rounded-circle"><i class="fa-solid fa-chevron-right"></i></span>
                 </li>
             @endif
         </ul>

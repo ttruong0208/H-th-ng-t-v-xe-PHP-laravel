@@ -64,7 +64,7 @@ function searchBuses(pageNumber, ...params) {
         available_seat_min: params[0]?.seatMin ?? seatMin ?? "",
         page: (pageNumber ? pageNumber : urlParams.get("page")) ?? 1,
     };
-    
+
     // Xóa các key không có giá trị
     function toQueryString(obj) {
         return Object.keys(obj)
@@ -119,7 +119,11 @@ function searchBuses(pageNumber, ...params) {
         console.log("queryString: ", queryString);
     }
 
+    updateSearchResults(queryString);
+}
 
+// Hiển thị loading trước khi gọi API
+function showLoading() {
     $(".wrap-filter .right-filter").html(`<div class='container loading-wrap-page'>
         <svg class="truck" viewBox="0 0 48 24" width="48px" height="24px">
             <g fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
@@ -146,19 +150,62 @@ function searchBuses(pageNumber, ...params) {
             </g>
         </svg>
     </div>`);
+
+    // Thêm hiệu ứng animation cho xe
+    $(".truck").css({
+        "animation": "truck-move 2s infinite linear"
+    });
+}
+
+// Cập nhật kết quả tìm kiếm
+function updateSearchResults(queryString) {
+    // Hiển thị loading
+    showLoading();
+
+    // Giới hạn thời gian tối thiểu hiển thị loading để tránh nhấp nháy
+    const loadingStartTime = Date.now();
+    const minLoadingTime = 500; // Thời gian tối thiểu hiển thị loading (ms)
+
     // Gọi API
     fetch(`/api/search/xe-khach?${queryString}`)
-        .then((response) => response.json())
-        .then((result) => {
-            $(".wrap-filter .right-filter").html(result.dataHTML);
-            $("#total-route").text(result.total > 0 ? `Có ${result.total} chuyến đi` : `Không có chuyến đi nào`);
-            if (result.filters) {
-                updateCompanyFilter(result.filters.companies);
-                updatePickupPointFilter(result.filters.pickup_points);
-                updateDropoffPointFilter(result.filters.dropoff_points);
-                updateVehicleTypeFilter(result.filters.vehicle_types);
-                updateSeatTypeFilter(result.filters.template_seats);
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
             }
+            return response.json();
+        })
+        .then(result => {
+            // Tính thời gian đã hiển thị loading
+            const elapsedTime = Date.now() - loadingStartTime;
+
+            // Nếu đã hiển thị đủ thời gian tối thiểu thì cập nhật ngay, nếu không thì chờ
+            const updateDelay = Math.max(0, minLoadingTime - elapsedTime);
+
+            setTimeout(() => {
+                // Cập nhật nội dung
+                $(".wrap-filter .right-filter").html(result.dataHTML);
+                $("#total-route").text(result.total > 0 ? `Có ${result.total} chuyến đi` : `Không có chuyến đi nào`);
+
+                // Thêm hiệu ứng fade-in cho kết quả
+                $(".wrap-filter .right-filter").css('opacity', 0).animate({
+                    opacity: 1
+                }, 300);
+
+                // Cập nhật các bộ lọc
+                if (result.filters) {
+                    updateCompanyFilter(result.filters.companies);
+                    updatePickupPointFilter(result.filters.pickup_points);
+                    updateDropoffPointFilter(result.filters.dropoff_points);
+                    updateVehicleTypeFilter(result.filters.vehicle_types);
+                    updateSeatTypeFilter(result.filters.template_seats);
+                }
+
+                // Thêm hiệu ứng highlight cho các item mới
+                $(".bus-route-item").addClass("highlight-new");
+                setTimeout(() => {
+                    $(".bus-route-item").removeClass("highlight-new");
+                }, 1000);
+            }, updateDelay);
         });
 }
 
@@ -185,8 +232,8 @@ function updateCompanyFilter(listCompanyCount) {
             const isChecked = selectedCompany.includes(company.id.toString()) ? "checked" : "";
             return `
                 <label class="checkbox-item list-search_filter">
-                    <span class="checkbox-wrapper">
-                        <input class="checkbox-input select_company" type="checkbox" value="${company.id}" ${isChecked}>
+                    <span class="checkbox-wrapper ps-2 pe-1">
+                        <input class="form-check-input tree-checkbox-inner select_company" type="checkbox" value="${company.id}" ${isChecked}>
                         <span class="checkbox-inner"></span>
                     </span>
                     <span>${company.name} (${company.trip_count})</span>
@@ -751,7 +798,7 @@ function updateSeatTypeFilter(listSeatType) {
             const isChecked = selectedSeatType.includes(type_number.toString()) ? "checked" : ""; // Đánh dấu nếu trùng
             return `
                 <label class="tree-treenode-switcher checkbox-item list-search_filter">
-                    <span class="checkbox-wrapper">
+                    <span class="checkbox-wrapper ps-2 pe-1">
                         <input class="form-check-input tree-checkbox-inner selectSeat_type" type="checkbox" value="${type_number}" ${isChecked}>
                         <span class="checkbox-inner"></span>
                     </span>

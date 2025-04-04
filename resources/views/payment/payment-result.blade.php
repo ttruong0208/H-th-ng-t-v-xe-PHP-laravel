@@ -62,8 +62,8 @@
                                 <a class="text-white" href="https://mail.google.com/" target="_blank">
                                     <strong>{{ $infoBooking[0]['customer_email'] }}</strong></a>, bạn hãy kiểm tra nhé!
                             </p>
-                            <p class="mb-0 position-relative">Nếu bạn chưa nhận được thông tin vé vui lòng liên hệ 0967 041
-                                900 để được hỗ trợ kịp thời!</p>
+                            <p class="mb-0 position-relative">Nếu bạn chưa nhận được thông tin vé vui lòng liên hệ <b>0967 041
+                                900</b> để được hỗ trợ kịp thời!</p>
                         </div>
                     </div>
                 @else
@@ -100,7 +100,7 @@
                                             </div>
                                             <div class="text-center">
                                                 <i class="fa-solid fa-check-circle"></i>
-                                                <p>Hoàn tất thanh toán, chờ Vexere xác nhận</p>
+                                                <p>Hoàn tất thanh toán, chờ Sbay xác nhận</p>
                                             </div>
                                         </div>
                                     </div>
@@ -548,8 +548,8 @@
                                     const refundRoute = `
                                         <div class="d-flex justify-content-between">
                                             <div class="d-flex align-items-start">
-                                                <input class="form-check-input mt-1 me-2 ticket-checkbox" 
-                                                       id="ticket-${i}" 
+                                                <input class="form-check-input mt-1 me-2 ticket-checkbox"
+                                                       id="ticket-${i}"
                                                        type="checkbox"
                                                        data-ticket-code="${info.ticket_code}"
                                                        data-price="${info.price}"
@@ -564,7 +564,7 @@
                                                 </div>
                                             </div>
                                             <div class="text-end custom-text">
-                                                <span class="text-muted">Giá tiền</span> 
+                                                <span class="text-muted">Giá tiền</span>
                                                 <span class="text-danger fw-bold">${formatCurrency(parseInt(info.price))}</span>
                                             </div>
                                         </div>

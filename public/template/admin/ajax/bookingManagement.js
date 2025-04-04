@@ -112,6 +112,40 @@ $(document).ready(function () {
         const userId = $(this).data("id");
         $("#deleteUserModal").data("userId", userId).removeClass("hidden");
     });
+
+     // -------------- Huỷ vé ------------
+     $(document).on("click", ".cancelBooking", function () {
+        const orderCode = $(this).data("order-code");
+        const bookingCode = $(this).data("booking-code");
+        $.ajax({
+            url: `/admin/booking/cancel`,
+            method: "POST",
+            headers: {
+            "Content-Type": "application/json",
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+            data: JSON.stringify({
+                order_code: orderCode,
+                booking_code: bookingCode,
+            }),
+            success: function (data) {
+            if (data.success) {
+                dataTables.ajax.reload(() => {
+                dataTables.draw();
+                });
+                toastr.success(data.message);
+            } else {
+                toastr.error(data.message);
+            }
+            },
+            error: function (jqXHR) {
+            const errors = jqXHR.responseJSON.errors;
+            for (let key in errors) {
+                toastr.error(errors[key]);
+            }
+            },
+        });
+    });
 });
 // -------------- Hàm ------------
 function closeModalAdd(event) {
@@ -162,7 +196,7 @@ function openEditUserModal(Id) {
                 $("#droff_off_info_e").val(data.user.drop_off_info);
                 $("#droff_off_point_id_e").val(data.user.drop_off_id);
 
-                if (data.user.status == '4' || data.user.status == '5' || data.user.status == '6') { // disabled khi status là cancel và đã hoàn thành 
+                if (data.user.status == '4' || data.user.status == '5' || data.user.status == '6') { // disabled khi status là cancel và đã hoàn thành
                     $("#status_e").attr("disabled", true);
                 } else {
                     $("#status_e").attr("disabled", false);

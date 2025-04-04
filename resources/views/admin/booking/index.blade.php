@@ -6,7 +6,9 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
         </div>
         <div class="panel mt-5 overflow-hidden border-0 p-4">
-            <div class="flex" style="justify-content: space-between"><h2 class="text-xl fw-bold">{{ $title }}</h2><button class="restart_table" style="transition: transform 0.5s"><img src="{{ asset('/template/admin/assets/images/icons/ic_restart.svg') }}" alt="Icon"></button></div>
+            <div class="flex" style="justify-content: space-between">
+                <h2 class="text-xl fw-bold">{{ $title }}</h2><button class="restart_table" style="transition: transform 0.5s"><img src="{{ asset('/template/admin/assets/images/icons/ic_restart.svg') }}" alt="Icon"></button>
+            </div>
             <div class="table-responsive">
                 <table class="table-striped table-hover" id="dataTables-example">
                     <thead>
@@ -31,7 +33,9 @@
 
         </div>
         <div class="panel mt-5 overflow-hidden border-0 p-4">
-            <div class="w-full text-center"><h2 class="fw-bold text-xl">Bảng giao dịch gần đây</h2></div>
+            <div class="w-full text-center">
+                <h2 class="fw-bold text-xl">Bảng giao dịch gần đây</h2>
+            </div>
             <div class="table-responsive mt-2">
                 <table class="table-striped table-hover" id="table_transaction">
                     <thead>
@@ -55,8 +59,7 @@
             <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
                 <!-- Modal Header -->
                 <h3 class="text-lg font-medium text-center mb-4">Thêm người dùng</h3>
-                <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black"
-                    onclick="closeModalAdd()">
+                <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black" onclick="closeModalAdd()">
                     <img src="{{ asset('/template/admin/assets/images/icons/ic_close.svg') }} " alt="Icon">
                 </button>
                 <!-- Modal Add -->
@@ -127,15 +130,13 @@
         </div>
     </div>
     <!-- Modal chỉnh sửa người dùng -->
-    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="editUserModal"
-        onclick="closeModalEdit(event)">
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="editUserModal" onclick="closeModalEdit(event)">
         <div class="flex items-center justify-center min-h-screen px-4">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
                 <h3 class="text-lg font-medium text-center mb-4">Chỉnh sửa Booking người dùng
                 </h3>
-                <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black"
-                    onclick="closeModalEdit()">
+                <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black" onclick="closeModalEdit()">
                     <img src="{{ asset('/template/admin/assets/images/icons/ic_close.svg') }} " alt="Icon">
                 </button>
                 <!-- Modal Form -->
@@ -143,6 +144,9 @@
                     <form id="userForm_edit">
                         @csrf
                         <input type="hidden" id="userId_edit">
+                        <input id="price_e" type="hidden" class="form-input">
+                        <input id="pickup_id_e" type="hidden" class="form-input">
+                        <input id="droff_off_point_id_e" type="hidden" class="form-input">
                         <div class="mb-5">
                             <label for="name_e">Customer Name</label>
                             <input id="name_e" type="text" placeholder="Nhập tên" class="form-input">
@@ -159,35 +163,23 @@
                         </div>
                         <div class="mb-5">
                             <label for="seats_e">Seats</label>
-                            <input id="seats_e" type="text" placeholder="Nhập Seat" class="form-input">
+                            <input id="seats_e" type="text" placeholder="Nhập Seat" class="form-input" readonly>
                         </div>
                         <div class="mb-5">
                             <label for="code_e">Code</label>
-                            <input id="code_e" type="text" placeholder="Nhập code" class="form-input">
+                            <input id="code_e" type="text" placeholder="Nhập code" class="form-input" readonly>
                         </div>
                         <div class="mb-5">
                             <label for="booking_code_e">Booking Code</label>
-                            <input id="booking_code_e" type="text" placeholder="Nhập booking code" class="form-input">
+                            <input id="booking_code_e" type="text" placeholder="Nhập booking code" class="form-input" readonly>
                         </div>
                         <div class="mb-5">
                             <label for="ticket_e">Ticket</label>
-                            <input id="ticket_e" type="text" placeholder="Nhập ticket" class="form-input">
-                        </div>
-                        <div class="mb-5">
-                            <label for="price_e">Price</label>
-                            <input id="price_e" type="text" placeholder="Nhập price" class="form-input">
-                        </div>
-                        <div class="mb-5">
-                            <label for="pickup_id_e">Pickup Id</label>
-                            <input id="pickup_id_e" type="text" placeholder="Nhập pickup id" class="form-input">
+                            <input id="ticket_e" type="text" placeholder="Nhập ticket" class="form-input" readonly>
                         </div>
                         <div class="mb-5">
                             <label for="droff_off_info_e">Drop Off Info</label>
-                            <input id="droff_off_info_e" type="text" placeholder="Nhập drop off info" class="form-input">
-                        </div>
-                        <div class="mb-5">
-                            <label for="droff_off_point_id_e">Drop Off Id</label>
-                            <input id="droff_off_point_id_e" type="text" placeholder="Nhập Drop Off Point" class="form-input">
+                            <input id="droff_off_info_e" type="text" placeholder="Nhập drop off info" class="form-input" readonly>
                         </div>
                         <div class="mb-5">
                             <label for="status_e">Status </label>
@@ -198,7 +190,7 @@
                                 <option value="4">Hoàn thành</option>
                                 <option value="5">Đã hủy</option>
                                 <option value="6">Hết hạn</option>
-                              </select>
+                            </select>
                         </div>
 
                         <!-- Action Buttons -->
@@ -217,21 +209,88 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
     <script>
+        // Đếm số lượng yêu cầu Ajax đang chạy
+        var ajaxCount = 0;
+        var loadingTimeout;
+
+        // Thêm loading overlay
+        $('body').append(`
+        <div id="ajax-loading-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); z-index:9999; display:flex; align-items:center; justify-content:center;">
+            <div class="card border-0 shadow-sm p-3 bg-white" style="max-width:200px;">
+            <div class="d-flex flex-column align-items-center">
+                <div class="spinner-border text-primary mb-2"></div>
+                <div>Đang xử lý...</div>
+            </div>
+            </div>
+        </div>
+        `);
+
+        // Hàm hiển thị và ẩn loading
+        function showLoading() {
+            ajaxCount++;
+            clearTimeout(loadingTimeout);
+            $('#ajax-loading-overlay').fadeIn(200);
+        }
+
+        function hideLoading() {
+            ajaxCount--;
+            if (ajaxCount <= 0) {
+                ajaxCount = 0;
+                $('#ajax-loading-overlay').fadeOut(200);
+            }
+        }
+
+        // Đăng ký sự kiện Ajax
+        $(document)
+            .ajaxSend(function() {
+                showLoading();
+                // Set timeout 15 giây để tránh treo
+                loadingTimeout = setTimeout(function() {
+                    if ($('#ajax-loading-overlay').is(':visible')) {
+                        console.log('Force hide loading overlay after timeout');
+                        ajaxCount = 0;
+                        $('#ajax-loading-overlay').fadeOut(200);
+                    }
+                }, 15000);
+            })
+            .ajaxComplete(hideLoading)
+            .ajaxError(hideLoading);
+
+        // Đảm bảo ẩn loading khi tải trang xong
+        $(window).on('load', function() {
+            setTimeout(function() {
+                if ($('#ajax-loading-overlay').is(':visible')) {
+                    ajaxCount = 0;
+                    $('#ajax-loading-overlay').fadeOut(200);
+                }
+            }, 1000);
+        });
+    </script>
+    <script>
         var resultData;
         const pathname = window.location.pathname;
         const segments = pathname.split('/');
-        const lastSegment = segments.pop();  
+        const lastSegment = segments.pop();
         const dataTables = $('#dataTables-example').DataTable({
             ajax: {
-                url: `/admin/booking/get-data-table/${lastSegment}`,  // Thêm pathSegment vào URL
+                url: `/admin/booking/get-data-table/${lastSegment}`, // Thêm pathSegment vào URL
                 type: 'GET',
             },
-            columns: [
-                { data: 'order_code' },
-                { data: 'booking_code' },
-                { data: 'customer_name' },
-                { data: 'customer_email' },
-                { data: 'customer_phone' },
+            columns: [{
+                    data: 'order_code'
+                },
+                {
+                    data: 'booking_code'
+                },
+                {
+                    data: 'customer_name'
+                },
+                {
+                    data: 'customer_email'
+                },
+                {
+                    data: 'customer_phone'
+                },
                 {
                     data: 'price',
                     render: function(data, type) {
@@ -245,30 +304,37 @@
                 {
                     data: 'status',
                     render: function(data) {
-                        switch(data) {
-                            case 1: return '<span class="badge bg-info">Chưa chuyển</span>';
-                            case 2: return '<span class="badge bg-warning">Đợi thanh toán</span>';
-                            case 3: return '<span class="badge bg-secondary">Hoàn vé</span>';
-                            case 4: return '<span class="badge bg-success">Hoàn thành</span>';
-                            case 5: return '<span class="badge bg-dark">Đã hủy</span>';
-                            case 6: return '<span class="badge bg-secondary">Hết hạn</span>';
-                            default: return '<span class="badge bg-light text-secondary">Unknown</span>';
+                        switch (data) {
+                            case 1:
+                                return '<span class="badge bg-info text-nowrap">Chưa chuyển</span>';
+                            case 2:
+                                return '<span class="badge bg-warning text-nowrap">Đợi thanh toán</span>';
+                            case 3:
+                                return '<span class="badge bg-secondary text-nowrap">Hoàn vé</span>';
+                            case 4:
+                                return '<span class="badge bg-success text-nowrap">Hoàn thành</span>';
+                            case 5:
+                                return '<span class="badge bg-dark text-nowrap">Đã hủy</span>';
+                            case 6:
+                                return '<span class="badge bg-secondary text-nowrap">Hết hạn</span>';
+                            default:
+                                return '<span class="badge bg-light text-secondary text-nowrap">Unknown</span>';
                         }
                     }
                 },
                 {
                     data: 'created_at',
-                    render: function (data, type) {
+                    render: function(data, type) {
                         if (type === 'display' || type === 'filter') {
                             return formatDate(data);
                         } else {
                             return new Date(data).getTime();
                         }
                     }
-                },  
+                },
                 {
                     data: 'expires_at',
-                    render: function (data, type) {
+                    render: function(data, type) {
                         if (type === 'display' || type === 'filter') {
                             return formatDate(data);
                         } else {
@@ -280,36 +346,53 @@
                     data: null,
                     orderable: false,
                     render: function(data, type, row) {
-                        return `<div class="flex items-center justify-center gap-2">
-                                <button class="btn btn-sm btn-outline-primary text-nowrap editUser"
-                                    data-id="${data.id}">Chỉnh Sửa</button>
-                                <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}/?q=${row.status}'"
-                                    data-id="${data.id}" >Chi tiết</button>
+                        return `<div class="flex flex-col items-center justify-center gap-2">
+                            <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}/?q=${row.status}'"
+                                data-id="${data.id}" >Chi tiết</button>
+                            ${data.status !== 5 && data.status !== 4 && data.status !== 6 ?
+                                `<button class="btn btn-sm btn-outline-danger text-nowrap cancelBooking"
+                                        data-order-code="${data.order_code}" data-booking-code="${data.booking_code}">Hủy Đơn</button>
+                                    <button class="btn btn-sm btn-outline-primary text-nowrap editUser"
+                                       data-id="${data.id}">Chỉnh Sửa</button>
+                                        ` :
+                                ''}
+
                             </div>`;
                     }
                 },
             ],
-            order: [[7, 'desc']], 
+            order: [
+                [7, 'desc']
+            ],
         });
+
         function formatDate(input) {
             const date = new Date(input);
             return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')} - ${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}/${date.getFullYear()}`;
         }
 
         function formatCurrency(amount) {
-            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+            return new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND'
+            }).format(amount);
         }
-        
+
         // -------------------
         const dataTransactionTables = $('#table_transaction').DataTable({
             ajax: ({
-                url: "{{route('admin.booking.dataTransactionTable')}}",
+                url: "{{ route('admin.booking.dataTransactionTable') }}",
                 type: 'GET',
             }),
-            columns: [
-                { data: 'memo' },
-                { data: 'money' },
-                { data: 'date' },
+            columns: [{
+                    data: 'memo'
+                },
+                {
+                    data: 'money'
+                },
+                {
+                    data: 'date'
+                },
             ],
             ordering: false // Tắt chức năng sắp xếp mặc định
         });

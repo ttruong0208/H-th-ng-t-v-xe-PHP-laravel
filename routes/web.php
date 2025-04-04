@@ -84,6 +84,7 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::get('/bus/{id}', [AdminBookingController::class, 'show'])->name('admin.booking.detail');
         Route::get('/edit/{id}', [AdminBookingController::class, 'edit'])->name('admin.booking.edit');
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
+        Route::post('/cancel', [AdminBookingController::class, 'cancel'])->name('admin.booking.cancel');
         Route::get('/train', [AdminBookingController::class, 'showTrainIndex'])->name('admin.booking.train');
         Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
         Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
