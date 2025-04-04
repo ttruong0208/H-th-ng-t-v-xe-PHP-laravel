@@ -2,7 +2,7 @@
 
 return [
     'commission' => [
-        'bus' => 50000,
+        'bus' => 30000,
         'train' => 0.05
     ],
     'status_booking' => [
