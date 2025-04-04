@@ -70,6 +70,12 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::post('/update', [ImageUploadController::class, 'updateSlider'])->name('admin.slider.update');
     });
 
+    // Settings page
+    Route::prefix('/settings')->group(function () {
+        Route::get('/', [AdminBookingController::class, 'configSettings'])->name('admin.settings.index');
+        Route::post('/save', [AdminBookingController::class, 'saveConfigSettings'])->name('admin.settings.save');
+    });
+
     Route::prefix('/booking')->group(function () {
         Route::get('/bus-train/{param}', [AdminBookingController::class, 'index'])->name('admin.booking');
         Route::get('/get-data-table/{type}', [AdminBookingController::class, 'showDataTable'])->name('admin.booking.dataTable');

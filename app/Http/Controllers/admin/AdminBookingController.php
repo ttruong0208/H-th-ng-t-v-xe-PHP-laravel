@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use function Ramsey\Uuid\v1;
+use Illuminate\Support\Facades\Artisan;
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -45,17 +47,17 @@ class AdminBookingController extends Controller
     {
         if ($param == "bus") {
             $title = 'Danh sách người dùng Booking bus';
-            return view('admin.booking.index', compact( 'title'));
+            return view('admin.booking.index', compact('title'));
         } elseif ($param == 'train') {
             $title = 'Danh sách người dùng Booking train';
-            return view('admin.booking.index', compact( 'title'));
+            return view('admin.booking.index', compact('title'));
         }
     }
 
     public function showDataTable($type)
     {
         if ($type == 'bus') {
-            $bookings = Booking::whereIn('type',[config('apps.common.type_booking.bus'), config('apps.common.type_booking.one_way'), config('apps.common.type_booking.two_way')])->get();
+            $bookings = Booking::whereIn('type', [config('apps.common.type_booking.bus'), config('apps.common.type_booking.one_way'), config('apps.common.type_booking.two_way')])->get();
             return response()->json(['data' => $bookings]);
         } elseif ($type == 'train') {
             $bookings = Booking::where('type', config('apps.common.type_booking.train'))->get();
@@ -63,23 +65,25 @@ class AdminBookingController extends Controller
         }
     }
 
-    public function showTrainIndex () {
+    public function showTrainIndex()
+    {
         return view('admin.booking.booking_train');
     }
 
-    public function showDataTrainTable ()
+    public function showDataTrainTable()
     {
         $bookings = BookingTrain::get();
         return response()->json(['data' => $bookings]);
     }
 
-    public function showDataTransactionsTable() {
+    public function showDataTransactionsTable()
+    {
         // Gọi api giao dịch
         $response = Http::get('https://sbaygroup.net/global-apis/bun-vcb.php', [
             'key' => env('PAYMENT_VCB_KEY', 'tin_sbay_key_vcb'),
             'gidzl' => env('PAYMENT_VCB_GIDZL')
         ]);
-        
+
         if ($response !== null) {
             $data = json_decode($response, true);
 
@@ -101,28 +105,28 @@ class AdminBookingController extends Controller
             return response()->json([]);
         }
     }
-    
+
     public function show($id)
     {
-    $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
-    $client = new Client();
-    try {
-        $response = $client->get($this->main_url . '/v3/booking?code=' . $id, [
-            'headers' => [
-                'Postman-Token' => (string) $token,
-                'cache-control' => 'no-cache',
-                'Authorization' => 'Bearer ' . $token,
-            ]
-        ]);
-        $responseBody = json_decode($response->getBody(), true);
-        // dd($responseBody);
-        return view('admin.booking.booking_detail', ['data' => $responseBody['data'][0]]);
-    } catch (Exception $e) {
-        // Xử lý lỗi
-        return response()->json(['message' => 'Error occurred: ' . $e->getMessage()], 500);
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        $client = new Client();
+        try {
+            $response = $client->get($this->main_url . '/v3/booking?code=' . $id, [
+                'headers' => [
+                    'Postman-Token' => (string) $token,
+                    'cache-control' => 'no-cache',
+                    'Authorization' => 'Bearer ' . $token,
+                ]
+            ]);
+            $responseBody = json_decode($response->getBody(), true);
+            // dd($responseBody);
+            return view('admin.booking.booking_detail', ['data' => $responseBody['data'][0]]);
+        } catch (Exception $e) {
+            // Xử lý lỗi
+            return response()->json(['message' => 'Error occurred: ' . $e->getMessage()], 500);
+        }
     }
-    }
-    
+
     public function edit($id)
     {
         // Kiểm tra order_code trong bảng booking trước
@@ -135,7 +139,7 @@ class AdminBookingController extends Controller
                 'message' => 'Không tìm thấy thông tin đặt vé'
             ], 404);
         }
-    
+
         // Nếu tìm thấy, trả về dữ liệu
         return response()->json([
             'success' => true,
@@ -155,7 +159,7 @@ class AdminBookingController extends Controller
                 'message' => 'Không tìm thấy thông tin đặt vé'
             ], 404);
         }
-    
+
         // Nếu tìm thấy, trả về dữ liệu
         return response()->json([
             'success' => true,
@@ -223,7 +227,7 @@ class AdminBookingController extends Controller
         } else {
             $booking->status = $request->status;
         }
-        
+
         $booking->customer_name     = $request->name;
         $booking->customer_email    = $request->email;
         $booking->customer_phone    = $request->phone;
@@ -241,6 +245,91 @@ class AdminBookingController extends Controller
             'success' => true,
             'message' => 'Cập nhật thông tin đặt chỗ thành công.'
         ]);
+    }
+
+    public function configSettings(Request $request)
+    {
+
+        return view('admin.setting.index');
+    }
+
+    public function saveConfigSettings(Request $request)
+    {
+        $commission = $request->commission;
+
+        if ($commission) {
+            try {
+                // Lấy cấu hình hiện tại
+                $config = config('apps.common.commission');
+                $config['bus'] = $commission;
+                config(['apps.common.commission' => $config]);
+
+                // Lưu cấu hình vào file config/apps/common.php
+                $this->updateConfigFile('commission.bus', (int) $commission);
+
+                // Redirect về trang setting với thông báo thành công
+                return redirect()->route('admin.settings.index')
+                    ->with('success', 'Cập nhật chênh giá thành công');
+            } catch (\Exception $e) {
+                // Xử lý lỗi nếu có
+                return redirect()->route('admin.settings.index')
+                    ->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
+            }
+        }
+
+        // Trường hợp không có giá trị commission
+        return redirect()->route('admin.settings.index')
+            ->with('error', 'Không có giá trị chênh giá được cung cấp');
+    }
+
+    private function updateConfigFile($key, $value)
+    {
+        $configPath = config_path('apps/common.php');
+        $config = include($configPath);
+
+        // Phân tích khóa thành mảng (ví dụ: 'commission.bus' => ['commission', 'bus'])
+        $keys = explode('.', $key);
+
+        // Cập nhật giá trị trong mảng cấu hình
+        $temp = &$config;
+        foreach ($keys as $i => $k) {
+            if ($i < count($keys) - 1) {
+                $temp = &$temp[$k];
+            } else {
+                $temp[$k] = (int) $value;
+            }
+        }
+
+        $content = "<?php\n\nreturn " . $this->varExport($config) . ";\n";
+
+        // Ghi nội dung mới vào file
+        file_put_contents($configPath, $content);
+        Artisan::call('config:clear');
+    }
+
+    private function varExport($var, $indent = "")
+    {
+        switch (gettype($var)) {
+            case 'string':
+                return '\'' . addcslashes($var, "\\\$\'\r\n\t\v\f") . '\'';
+            case 'array':
+                $indexed = array_keys($var) === range(0, count($var) - 1);
+                $r = [];
+                foreach ($var as $key => $value) {
+                    $r[] = "$indent    "
+                        . ($indexed ? "" : $this->varExport($key) . " => ")
+                        . $this->varExport($value, "$indent    ");
+                }
+                return "[\n" . implode(",\n", $r) . "\n" . $indent . "]";
+            case 'boolean':
+                return $var ? 'true' : 'false';
+            case 'NULL':
+                return 'null';
+            case 'integer':
+            case 'double':
+            default:
+                return (string) $var;
+        }
     }
 
     public function updateTrain(Request $request, $id)
@@ -302,7 +391,7 @@ class AdminBookingController extends Controller
         } else {
             $booking->status = $request->status;
         }
-        
+
         $booking->customer_name     = $request->name;
         $booking->customer_email    = $request->email;
         $booking->customer_phone    = $request->phone;
@@ -468,6 +557,4 @@ class AdminBookingController extends Controller
             return response()->json(['message' => 'Error occurred: ' . $th->getMessage()], 500);
         }
     }
-
-    
 }

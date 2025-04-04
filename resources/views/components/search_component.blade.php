@@ -25,9 +25,10 @@
 
     {{-- tab vé sunworld --}}
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 4 ? 'active' : '' }}" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
+        <button disabled class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
             role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}">
             <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
+            <span class="badge text-bg-warning position-absolute top-0 start-100 translate-middle">Sắp mở bán</span>
         </button>
     </li>
 
