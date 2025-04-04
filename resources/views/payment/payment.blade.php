@@ -46,7 +46,7 @@
                                         </div>
                                         <div class="text-center">
                                             <i class="fa-solid fa-check-circle"></i>
-                                            <p>Hoàn tất thanh toán, chờ Vexere xác nhận</p>
+                                            <p>Hoàn tất thanh toán, chờ Sbay xác nhận</p>
                                         </div>
                                     </div>
                                 </div>

@@ -59,7 +59,7 @@
                         <div class="filters-wrapper">
                             <div class="filter-title">
                                 <div class="filter-header">Lọc</div>
-                                <p class="btn-clear">Xóa lọc</p>
+                                <p class="btn-clear pagination-orange">Xóa lọc</p>
                             </div>
                             <div class="filter-item">
                                 <div class="filter-group filter-times">
@@ -237,10 +237,9 @@
 
             <!-- //////////////// -->
             <div class="right-filter">
-                {{-- Load list item is here --}}
                 {{-- @include('components._brand_slide') --}}
                 <div class="container loading-wrap-page">
-                    @include('components._loading')
+                    {{-- Load list item is here --}}
                 </div>
             </div>
         </div>
@@ -1101,7 +1100,7 @@
                                     let seatCount = parseInt(Object.keys(proxies[keyId]).length);
                                     let selectedDropMinCustomer = parseInt($(this).attr('data-min-custommer'));
                                     console.log(seatCount, selectedDropMinCustomer);
-                                    
+
                                     if (selectedDropMinCustomer && seatCount < selectedDropMinCustomer) {
                                         $('#modals-warning-points').find('.conent-warning').html(
                                             `Vị trí trả này yêu cầu đặt tối thiểu ${selectedDropMinCustomer} ghế. Vui lòng chọn thêm ghế`)

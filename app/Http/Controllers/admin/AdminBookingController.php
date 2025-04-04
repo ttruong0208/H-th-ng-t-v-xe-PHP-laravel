@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use function Ramsey\Uuid\v1;
 use Illuminate\Support\Facades\Artisan;
+
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -245,6 +246,63 @@ class AdminBookingController extends Controller
             'success' => true,
             'message' => 'Cập nhật thông tin đặt chỗ thành công.'
         ]);
+    }
+
+    public function cancel(Request $request)
+    {
+        try {
+            $orderCode = $request->order_code;
+            $bookingCode = $request->booking_code;
+
+            if (!$orderCode || !$bookingCode) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Thiếu thông tin mã đơn hàng hoặc mã booking"
+                ], 400);
+            }
+
+            $booking = Booking::where('order_code', $orderCode)->where('booking_code', $bookingCode)->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Không tìm thấy thông tin đặt vé"
+                ], 404);
+            }
+
+            // Kiểm tra nếu booking đã bị hủy rồi
+            if ($booking->status === config('apps.common.status_booking.cancel')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Booking đã bị huỷ trước đó"
+                ]);
+            }
+
+            $bookingController = new BookingController();
+            $dataBooking = $bookingController->getInfoBookings($booking->booking_code);
+            $cancelBooking = $bookingController->cancelBookingByOne($orderCode, $bookingCode);
+
+            if ($cancelBooking != null) {
+                $booking->status = config('apps.common.status_booking.cancel');
+                $booking->save();
+
+                return response()->json([
+                    'success' => true,
+                    'message' => "Huỷ đặt vé thành công"
+                ]);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Không thể huỷ đặt vé, vui lòng thử lại sau"
+                ]);
+            }
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'success' => false,
+                'message' => "Đã xảy ra lỗi: " . $e->getMessage()
+            ], 500);
+        }
     }
 
     public function configSettings(Request $request)

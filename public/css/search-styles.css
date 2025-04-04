@@ -102,11 +102,16 @@
     font-weight: bold;
 }
 
+.form-check-input:checked {
+    background-color: #FF7D26 !important;
+    border-color: #FF7D26 !important;
+}
+
 .btn-clear {
     font-size: 14px;
     cursor: pointer;
     margin-bottom: 0rem;
-    color: rgb(36, 116, 229);
+    color: #FF7D26;
     cursor: pointer;
     text-decoration: underline;
     font-weight: 500;
@@ -184,13 +189,13 @@
 
 .slider-track {
     height: 4px;
-    background-color: #1890ff;
+    background-color: #FF7D26;
 }
 
 .slider-handle {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(36, 116, 229) !important;
+    border: 2px solid #FF7D26 !important;
     background-color: rgb(227, 237, 252) !important;
     border-radius: 50%;
     cursor: pointer;
@@ -279,13 +284,13 @@
 
 .custom-slider-track {
     height: 4px;
-    background-color: #1890ff;
+    background-color: #FF7D26;
 }
 
 .custom-slider-handle {
     width: 18px;
     height: 18px;
-    border: 2px solid rgb(36, 116, 229);
+    border: 2px solid #FF7D26;
     background-color: rgb(227, 237, 252);
     border-radius: 50%;
     cursor: pointer;

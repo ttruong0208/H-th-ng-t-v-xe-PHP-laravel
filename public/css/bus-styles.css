@@ -746,6 +746,60 @@
     padding: 2px;
 }
 
+/* Định dạng cho phân trang màu cam */
+.pagination-orange {
+    --bs-pagination-color: #FF7D26;
+    --bs-pagination-hover-color: #FF7D26;
+    --bs-pagination-focus-color: #FF7D26;
+}
+
+.pagination-orange .page-link {
+    color: #FF7D26;
+    border-color: #FFE0CC;
+    margin: 0 3px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pagination-orange .page-link:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 125, 38, 0.25);
+}
+
+.pagination-orange .page-link:hover {
+    background-color: #FFF1E6;
+    border-color: #FF7D26;
+    color: #FF7D26;
+    transform: scale(1.05);
+}
+
+.pagination-orange .page-item.active .page-link {
+    background-color: #FF7D26;
+    border-color: #FF7D26;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(255, 125, 38, 0.4);
+}
+
+.pagination-orange .page-item.disabled .page-link {
+    color: #adb5bd;
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+/* Hiệu ứng nhẹ nhàng */
+.pagination-orange .page-item {
+    transition: transform 0.2s;
+}
+
+.pagination-orange .page-item:not(.disabled):not(.active):hover {
+    transform: translateY(-2px);
+}
+
 .facility-description {
     padding: 12px;
     background: rgb(245, 245, 245);

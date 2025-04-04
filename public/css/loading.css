@@ -217,3 +217,13 @@
         stroke-dashoffset: 171;
     }
 }
+
+.highlight-new {
+    animation: highlight 1s ease-out;
+}
+
+@keyframes highlight {
+    0% { background-color: rgba(13, 110, 253, 0.1); }
+    100% { background-color: transparent; }
+}
+

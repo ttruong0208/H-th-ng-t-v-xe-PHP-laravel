@@ -741,6 +741,48 @@ class BookingController extends Controller
         }
     }
 
+    public function cancelBookingByOne($order_code, $booking_code)
+    {
+        $token = Helpers::getToken($this->main_url, $this->client_id, $this->client_secret);
+        if (!$token) {
+            return ['error' => 'Failed to retrieve authentication token.'];
+        }
+
+        try {
+            $client = new Client();
+            $headers = [
+                'Authorization' => 'Bearer ' . $token,
+                'cache-control' => 'no-cache',
+                'Postman-Token' => (string) Str::uuid(),
+                'Content-Type' => 'application/x-www-form-urlencoded',
+            ];
+
+            // Check if booking can be canceled
+            $refundData = json_decode($client->get("{$this->main_url}/v3/booking/refund", [
+                'headers' => $headers,
+                'query' => ['code' => $booking_code],
+            ])->getBody(), true);
+
+            if (!isset($refundData['data']['cancelable']) || !$refundData['data']['cancelable']) {
+                return ['error' => 'Booking cannot be canceled.'];
+            }
+
+            // Process cancellation
+            $response = $client->post("{$this->main_url}/v3/booking/refund", [
+                'headers' => $headers,
+                'form_params' => ['code' => $booking_code],
+            ]);
+
+            return [
+                'order_code' => $order_code,
+                'response' => json_decode($response->getBody(), true),
+            ];
+        } catch (\Throwable $th) {
+            Log::error("Cancel booking failed: {$order_code}, booking {$booking_code}: {$th->getMessage()}");
+            return ['error' => 'An error occurred during cancellation.'];
+        }
+    }
+
     public function updateBookingStatus(Request $request)
     {
         $check_memo = $request->order_code; // truyền vào order_code
@@ -888,7 +930,7 @@ class BookingController extends Controller
 
                         return $this->updateSessionAndRespond($status, 'Success', '/payment-result/' . $orderCode);
                     }
-                    
+
                     // Không tìm thấy bản ghi nào thỏa mãn
                     return $this->updateSessionAndRespond($statusConfig['reserve'], 'Không tìm thấy Booking', '', 400);
                 }
@@ -937,8 +979,13 @@ class BookingController extends Controller
                 'Authorization' => "Bearer $token",
             ]
         ]);
-
         $data = json_decode($response->getBody(), true);
+        if (isset($data['data']) && $data['data'][0]['status'] != 1) {
+            Booking::where('booking_code', $booking_code)
+                ->update([
+                    'status' => $data['data'][0]['status'],
+                ]);
+        }
         return $data['data'];
     }
     /* ------------------ TRAIN BOOKING FUNCTIONS ---------------- */
