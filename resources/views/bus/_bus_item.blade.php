@@ -107,12 +107,12 @@
                     <div class="fare-info-l">
                         <div class="fare-l">
                             {{ isset($route['available_seat_info']) && count($route['available_seat_info']['seat_group']) > 1 ? 'Từ ' : '' }}
-                            {{ $dataRoute['schedules'][0]['fare']['discount'] != -1 ? formatCurrency($dataRoute['schedules'][0]['fare']['discount']) : formatCurrency($dataRoute['schedules'][0]['fare']['original']) }}
+                            {{ $dataRoute['schedules'][0]['fare']['discount'] != -1 ? formatCurrency($dataRoute['schedules'][0]['fare']['discount'] + config('apps.common.commission.bus')) : formatCurrency($dataRoute['schedules'][0]['fare']['original'] + config('apps.common.commission.bus')) }}
                         </div>
                         @if ($route['discount_score'] > 0)
                             <div class="fareSmall">
                                 <div class="small">
-                                    {{ formatCurrency($dataRoute['schedules'][0]['fare']['original']) }}
+                                    {{ formatCurrency($dataRoute['schedules'][0]['fare']['original'] + config('apps.common.commission.bus')) }}
                                 </div>
                             </div>
                         @endif
@@ -164,7 +164,7 @@
                     <li class="nav-item" role="presentation">
                         <button aria-controls="policy-{{ $key }}" aria-selected="false" class="nav-link policy-tab" data-bs-target="#policy-{{ $key }}"
                             data-bs-toggle="pill" data-seat-template-id="{{ $dataRoute['schedules'][0]['seat_template_id'] }}"
-                            data-trip-code="{{ $dataRoute['schedules'][0]['trip_code'] }}" id="policy-tab-{{ $key }}"  
+                            data-trip-code="{{ $dataRoute['schedules'][0]['trip_code'] }}" id="policy-tab-{{ $key }}"
                             data-refundable="{{$dataRoute['schedules'][0]['refundable']}}" role="tab" type="button">
                             Chính sách</button>
                     </li>

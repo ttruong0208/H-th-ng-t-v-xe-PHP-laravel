@@ -46,10 +46,10 @@
                                                         <div class="seat-name">{{ $seat['seat_group'] }}</div>
                                                         <div class="seat-original">
                                                             @if ($seat['fares']['operator_discount'] != null && $seat['fares']['operator_discount'] != 0)
-                                                                <strong>{{ formatCurrency($seat['fare']) }}</strong>
-                                                                <span class="seat-fare-original">{{ formatCurrency($seat['fares']['original']) }}</span>
+                                                                <strong>{{ formatCurrency($seat['fare'] + config('apps.common.commission.bus')) }}</strong>
+                                                                <span class="seat-fare-original">{{ formatCurrency($seat['fares']['original'] + config('apps.common.commission.bus')) }}</span>
                                                             @else
-                                                                <strong>{{ formatCurrency($seat['fare']) }}</strong>
+                                                                <strong>{{ formatCurrency($seat['fare'] + config('apps.common.commission.bus')) }}</strong>
                                                             @endif
                                                         </div>
                                                     @endforeach
@@ -57,10 +57,10 @@
                                                     <div class="seat-name">{{ $seatFare['seat_group'] }}</div>
                                                     <div class="seat-original">
                                                         @if ($seatFare['fares']['operator_discount'] != null && $seatFare['fares']['operator_discount'] != 0)
-                                                            <strong>{{ formatCurrency($seatFare['fare']) }}</strong>
-                                                            <span class="seat-fare-original">{{ formatCurrency($seatFare['fares']['original']) }}</span>
+                                                            <strong>{{ formatCurrency($seatFare['fare'] + config('apps.common.commission.bus')) }}</strong>
+                                                            <span class="seat-fare-original">{{ formatCurrency($seatFare['fares']['original'] + config('apps.common.commission.bus')) }}</span>
                                                         @else
-                                                            <strong>{{ formatCurrency($seatFare['fare']) }}</strong>
+                                                            <strong>{{ formatCurrency($seatFare['fare'] + config('apps.common.commission.bus')) }}</strong>
                                                         @endif
                                                     </div>
                                                 @endif
@@ -109,25 +109,20 @@
                                                                     </div>
                                                                 </td>
                                                             @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat && $seat['seat_code'] != 'nhà vs')
-                                                                <td @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif
-                                                                    class="seat">
+                                                                <td @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif class="seat">
                                                                     <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}" data-bs-toggle="modal"
-                                                                        @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency($seat['fare'] ?? (int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) }}" @endif
-                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}"
-                                                                        data-fare-seat="{{ $seat['fare'] ?? (int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount'] }}"
-                                                                        data-full-code="{{ $seat['full_code'] }}" data-seat-code="{{ $seat['seat_code'] }}"
+                                                                        @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency(($seat['fare'] + config('apps.common.commission.bus')) ?? ((int)$seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + config('apps.common.commission.bus')) }}" @endif
+                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}" data-fare-seat="{{ $seat['fare'] + config('apps.common.commission.bus') ?? ((int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + config('apps.common.commission.bus') }}" data-full-code="{{ $seat['full_code'] }}" data-seat-code="{{ $seat['seat_code'] }}"
                                                                         data-seat-groups='@json($seat['seat_groups'] ?? [])'>
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
                                                                     @if (isset($seat['seat_groups']) && is_array($seat['seat_groups']))
-                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
-                                                                            id="seat-group-{{ $seat['seat_code'] }}">
+                                                                        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="seat-group-{{ $seat['seat_code'] }}">
                                                                             <div class="modal-dialog modal-dialog-new modal-dialog-centered">
                                                                                 <div class="modal-content">
                                                                                     <div class="wrap-content">
                                                                                         <h6 class="modal-title fs-5">Mã giường: {{ $seat['seat_code'] }}</h6>
-                                                                                        <button aria-label="close" class="btn-close btn-modal-content btn-close-group"
-                                                                                            data-bs-dismiss="modal" type="button"></button>
+                                                                                        <button aria-label="close" class="btn-close btn-modal-content btn-close-group" data-bs-dismiss="modal" type="button"></button>
                                                                                     </div>
                                                                                     <div class="text-modal text-left">
                                                                                         <p class="text-start">Đây là giường có thể nằm tối đa 2 khách.<br>
@@ -136,9 +131,7 @@
                                                                                     <div class="group-chosen mb-2">
                                                                                         <ul class="list-group list-group-horizontal border-0 w-100">
                                                                                             @foreach ($seat['seat_groups'] as $i => $val)
-                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}"
-                                                                                                    data-code="{{ $val['seat_group_id'] }}"
-                                                                                                    data-fare="{{ $val['fare'] ?? (int) $val['fares']['original'] - (int) $val['fares']['operator_discount'] }}">
+                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}" data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] + config('apps.common.commission.bus') ?? ((int) $val['fares']['original'] - (int) $val['fares']['operator_discount'])+ config('apps.common.commission.bus') }}">
                                                                                                     <p class="text-chosen-t">{{ $val['seat_group'] }}</p>
                                                                                                     <p class="text-chosen-b">{{ formatCurrency($val['fare']) }}</p>
                                                                                                 </li>
@@ -181,10 +174,9 @@
                                             <div class="d-flex w-100 justify-content-between pt-1 pb-1">
                                                 <div class="d-flex flex-row align-items-center">
                                                     {!! renderSeat($seats[0]['seat_type'], '', '', $seats[0]['seat_color']) !!}
-                                                    <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare) }}</div>
+                                                    <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare + config('apps.common.commission.bus')) }}</div>
                                                 </div>
-                                                <div class="seat-quantity-input" data-fare="{{ $fare }}" data-key="{{ $keyId }}"
-                                                    data-seats="{{ json_encode($seats) }}" data-unchoosable="{{ $unchoosable }}">
+                                                <div class="seat-quantity-input" data-fare="{{ $fare + config('apps.common.commission.bus') }}" data-key="{{ $keyId }}" data-seats="{{ json_encode($seats) }}" data-unchoosable="{{ $unchoosable }}">
                                                     <i class="fas fa-minus-circle qty-sub-icon"></i>
                                                     <span class="qty-value" data-max-value={{ count($seats) }}>0</span>
                                                     <i class="fas fa-plus-circle qty-plus-icon"></i>
@@ -249,14 +241,9 @@
                             <div class="container-group-items-pick-up-point d-flex flex-column" id="items-pick-up-point">
                                 @foreach ($pickupPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
-                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
-                                                data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
-                                                id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio" 
-                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
-                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['id'] }}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}" id="rdioCheckPickup-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckPickup-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }}
@@ -273,14 +260,12 @@
                                             </p>
                                             <div class="form-check-label-map">
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                                <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#"
-                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] ?? 0 }}', '{{ $point['areaDetail']['longitude'] ?? 0 }}')">
+                                                <a data-bs-target="#mapModal{{ $index }}" data-bs-toggle="modal" href="#" onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] ?? 0 }}', '{{ $point['areaDetail']['longitude'] ?? 0 }}')">
                                                     Bản đồ</a>
-                                            </div> 
+                                            </div>
                                             @if ($point['unfixed_point'] == 1)
                                                 <p class="text-form-check-label-t">Vui lòng nhập địa chỉ cụ thể muốn được đón</p>
-                                                <textarea class="ant-input transfer-address p-1" id="rdioPickupPointAddress-{{ $keyId }}" name="pickupNonFixed" placeholder="Nhập địa chỉ của điểm đón" required
-                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="rdioPickupPointAddress-{{ $keyId }}" name="pickupNonFixed" placeholder="Nhập địa chỉ của điểm đón" required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                             <!-- Modal Structure -->
                                             <div aria-labelledby="mapModalLabel{{ $index }}" class="modal fade" id="mapModal{{ $index }}" tabindex="-1">
@@ -314,13 +299,9 @@
                                 {{-- {{ dd($transferPoints) }} --}}
                                 @foreach ($transferPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
-                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
-                                                id="rdioCheckTransfer-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio"
-                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
-                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['id'] }}">
+                                        <div class="form-check item point_id-1 item-pick-up" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
+                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}" id="rdioCheckTransfer-{{ $index }}" name="rdioPickupPoint-{{ $keyId }}" type="radio" @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckTransfer-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -339,8 +320,7 @@
                                                 {{ $point['areaDetail']['state_name'] }}</p>
                                             <b><i class="fa-solid fa-location-dot"></i>{{ $point['areaDetail']['city_name'] }}, {{ $point['areaDetail']['state_name'] }}</b>
                                             @if ($point['unfixed_point'] == 1)
-                                                <textarea class="ant-input transfer-address p-1" id="transferAddress-{{ $keyId }}" name="transferNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm đón" required
-                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="transferAddress-{{ $keyId }}" name="transferNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm đón" required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                         </div>
                                     @else
@@ -375,14 +355,9 @@
                             <div class="container-group-items-pick-up-point d-flex flex-column" id="items-dropoff-point">
                                 @foreach ($dropOffPoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
-                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point"
-                                                data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}"
-                                                id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
-                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
-                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                value="{{ $point['id'] }}">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
+                                            <input {{ $index == 0 ? 'checked' : '' }} class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}" id="rdioCheckDropoff-{{ $index }}" name="rdioDropoff-{{ $keyId }}" type="radio"
+                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckDropoff-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }}
@@ -399,18 +374,15 @@
                                             </p>
                                             <div class="form-check-label-map">
                                                 <i class="fa-solid fa-location-dot me-1"></i>{{ $point['address'] }}
-                                                <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#"
-                                                    onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">
+                                                <a data-bs-target="#mapModalDrop{{ $index }}" data-bs-toggle="modal" href="#" onclick="loadMap('{{ $index }}', '{{ $point['areaDetail']['latitude'] }}', '{{ $point['areaDetail']['longitude'] }}', 'mapContainerDrop')">
                                                     Bản đồ</a>
                                             </div>
                                             @if ($point['unfixed_point'] == 1)
                                                 <p class="text-form-check-label-t">Vui lòng nhập địa chỉ cụ thể muốn được trả</p>
-                                                <textarea class="ant-input transfer-address p-1" id="rdioDropoffPointAddress-{{ $keyId }}" name="dropoffNonFixed" placeholder="Nhập địa chỉ của điểm trả" required
-                                                    style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="rdioDropoffPointAddress-{{ $keyId }}" name="dropoffNonFixed" placeholder="Nhập địa chỉ của điểm trả" required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                             <!-- Modal Structure -->
-                                            <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}"
-                                                tabindex="-1">
+                                            <div aria-labelledby="mapModalLabelDrop{{ $index }}" class="modal fade" id="mapModalDrop{{ $index }}" tabindex="-1">
                                                 <div class="modal-dialog modal-lg">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
@@ -441,13 +413,9 @@
                                 {{-- {{ dd($dropOffPoints) }} --}}
                                 @foreach ($transferArrivePoints as $index => $point)
                                     @if (isset($point['areaDetail']))
-                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}"
-                                            data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
-                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}"
-                                                data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}" name="rdioDropoff-{{ $keyId }}"
-                                                @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
-                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}"
-                                                type="radio" value="{{ $point['id'] }}">
+                                        <div class="form-check item point_id-1 item-dropoff" data-id="{{ $point['id'] }}" data-point-id="{{ $point['point_id'] }}" data-time="{{ $point['real_time'] }}" style="height: 200px; display: inline-table;">
+                                            <input class="form-check-input radio-point" data-min-custommer="{{ $point['min_customer'] ?? 0 }}" data-name="{{ $point['name'] }}" id="rdioCheckTransferArrive-{{ $index }}" name="rdioDropoff-{{ $keyId }}" @if ($point['surcharge'] > 0) data-surcharge-tiers="{{ $point['surcharge_tiers'] }}" @endif
+                                                data-surcharge-type="{{ $point['surcharge_type'] }}" data-surcharge="{{ $point['surcharge'] }}" type="radio" value="{{ $point['id'] }}">
                                             <label class="form-check-label-title" for="rdioCheckTransferArrive-{{ $index }}">
                                                 <div class="fw-bold">
                                                     {{ formatDateTime($point['real_time'], 'H:i • (d/m)') }} <span class="badge text-bg-success">Trung chuyển</span>
@@ -467,8 +435,7 @@
                                             </p>
                                             <b><i class="fa-solid fa-location-dot"></i>{{ $point['areaDetail']['city_name'] }}, {{ $point['areaDetail']['state_name'] }}</b>
                                             @if ($point['unfixed_point'] == 1)
-                                                <textarea class="ant-input transfer-address p-1" id="transferArriveAddress-{{ $keyId }}" name="transferArriveNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm trả"
-                                                    required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
+                                                <textarea class="ant-input transfer-address p-1" id="transferArriveAddress-{{ $keyId }}" name="transferArriveNonFixed" placeholder="Nhập địa chỉ trung chuyển điểm trả" required style="width: 90%; border: 1px solid rgb(192, 192, 192)"></textarea>
                                             @endif
                                         </div>
                                     @else
