@@ -2,6 +2,28 @@
   .img-sunworld img {
     height: 250px !important;
   }
+
+}
+
+@media (min-width: 992px) {
+  .order-search-row {
+    --bs-gutter-x: 1.3rem;
+      /* Giảm khoảng cách giữa các cột */
+  }
+
+  .form-floating {
+    margin-bottom: 0;
+  }
+
+  .btn-search-order {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .form-floating {
+    margin-bottom: 1rem;
+  }
 }
 
 @media (max-width: 768px) and (max-width: 991px) {

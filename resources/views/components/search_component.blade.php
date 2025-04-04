@@ -253,8 +253,8 @@
     @endif
 
     {{-- tab vé sunworld --}}
-    <div class="tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel" aria-labelledby="pills-sunworld-tab"
-        tabindex="0">
+    <div class="banner-sunworld tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel"
+        aria-labelledby="pills-sunworld-tab" tabindex="0">
         <div class=" search-widget-inner-content">
             <div class="sw-search-box search-sunworld1 p-3 rounded-3 shadow-sm bg-white border">
                 <div class="d-flex flex-wrap align-items-end gap-3 w-100 search-sunworld1-inner">
@@ -274,7 +274,8 @@
                     {{-- Ngày đi --}}
                     <div class="sw-form-group sw-lg sw-lg-tin">
                         <label class="form-label mb-1">Ngày đi</label>
-                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày" autocomplete="off">
+                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày"
+                            autocomplete="off">
                     </div>
 
                     <div class="div-nl-te">
@@ -305,9 +306,35 @@
                     </div>
                 </div>
             </div>
+        </div>
 
+        <div class="mt-4 d-flex justify-content-center">
+            <div class="card shadow-lg p-2 w-100 w-lg-50">
+                <div class="card-body">
+                    <form action="{{ route('sunworld.index') }}" method="GET">
+                        <div class="order-search-row row g-2">
+                            <div class="col-12 col-lg-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control input-order" id="order_code" name="order_code" required>
+                                    <label for="order_code">Nhập mã đơn hàng <span class="text-danger">*</span></label>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="customerEmail" name="customer_email" required>
+                                    <label for="customerEmail">Nhập email <span class="text-danger">*</span></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end mt-1 mt-md-3">
+                            <button type="submit" class="btn-search-order btn btn-primary fw-semibold w-100 w-lg-auto">Tìm kiếm đơn hàng</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
+    {{-- end tab vé sunworld --}}
 
 </div>
 
