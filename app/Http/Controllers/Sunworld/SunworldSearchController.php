@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Sunworld;
 
 use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
+use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -31,7 +32,7 @@ class SunworldSearchController extends Controller
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $key = 4; // để active tab Sunworld
         try {
@@ -51,14 +52,27 @@ class SunworldSearchController extends Controller
             });
 
             $result = $responseBody['result'] ?? null;
-
-            return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
         } catch (\Throwable $th) {
             return view('sunworld.sunworld_search', [
                 'key' => $key,
                 'error' => 'Có lỗi xảy ra khi lấy danh sách địa điểm: ' . $th->getMessage()
             ]);
         }
+
+        // Xử Lý Tìm kiếm
+        $order_code = $request->input('order_code');
+        $customer_email = $request->input('customer_email');
+
+        if ($order_code && $customer_email) {
+            $order = BookingSunworld::where('order_code', $order_code)->where('customer_email', $customer_email)->first();
+
+            if ($order) {
+                return redirect()->route('sunworld.order.result', ['order_code' => $order->order_code]);
+            }
+            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng! Kiểm tra lại mã đơn hàng hoặc email');
+        }
+
+        return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
     }
 
     public function showProductList(Request $request)
@@ -251,6 +265,20 @@ class SunworldSearchController extends Controller
             ]);
 
             $responseBody = json_decode($response->getBody(), true);
+            $result = $responseBody['result'];
+
+            // Save to Booking Sunworld Table
+            if (!empty($result)) {
+                BookingSunworld::create([
+                    'order_code' => $result['orderCode'],
+                    'order_status' => $result['orderStatus'],
+                    'customer_name' => $orderData['customerName'],
+                    'customer_email' => $orderData['customerEmail'],
+                    'customer_phone' => $orderData['customerPhone']
+
+                ]);
+            }
+
             // Check for errors in the response
             if (isset($responseBody["errors"]) && count($responseBody['errors']) > 0) {
                 return response()->json([
@@ -292,6 +320,7 @@ class SunworldSearchController extends Controller
 
         // Trường hợp thành công - hiển thị thông tin đơn hàng
         $result = $res['result'];
+
         return view('sunworld.result_order', compact('result', 'order_code'));
     }
 

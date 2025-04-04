@@ -9,7 +9,9 @@ use App\Repositories\Interface\AuthRepositoryInterface;
 use App\Repositories\Interface\UserRepositoryInterface;
 use App\Repositories\Interface\BlogRepositoryInterface;
 use App\Repositories\Repository\BlogRepository;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,4 +36,3 @@ class AppServiceProvider extends ServiceProvider
         }
     }
 }
-
