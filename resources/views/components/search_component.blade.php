@@ -28,7 +28,7 @@
         <button class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
             role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}">
             <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
-            <span class="badge text-bg-warning position-absolute top-0 start-100 translate-middle">Sắp mở bán</span>
+            <span class="badge text-bg-success position-absolute top-0 start-100 translate-middle blink-badge">New</span>
         </button>
     </li>
 
@@ -442,3 +442,15 @@
         });
     </script>
 @endpush
+
+<style>
+    @keyframes blinkVisible {
+        0%, 100% { opacity: 1; visibility: visible; }
+        50% { opacity: 0; visibility: hidden; }
+    }
+
+    .blink-badge {
+        animation: blinkVisible 0.6s step-end infinite;
+        font-weight: bold;
+    }
+</style>
