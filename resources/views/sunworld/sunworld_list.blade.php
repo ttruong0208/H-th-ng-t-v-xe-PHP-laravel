@@ -105,36 +105,51 @@
             @if (!empty($products))
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     @foreach ($products as $item)
+                        @php
+                            $isCombo = $item['productType'] == 'S3' && $item['personType'] == 'ALL';
+                            $badgeClass = $isCombo ? 'text-bg-info' : 'text-bg-warning';
+                            $iconClass = $isCombo ? 'fa-user-group' : 'fa-user-tag';
+                            $badgeText = $isCombo ? 'Combo' : 'Vé lẻ';
+                            $typeProductText = match($item['productType']) {
+                                'S1' => 'Nội tỉnh',
+                                'S4' => 'MTTN',
+                                default => 'Ngoại tỉnh'
+                            };
+                            $badgeClassProduct = match($item['productType']) {
+                                'S1' => 'text-bg-light',
+                                'S4' => 'text-bg-success',
+                                default => 'text-bg-dark'
+                            };
+                        @endphp
                         <div class="col">
                             <div class="card h-100 product-card border-0 shadow-sm hover-shadow">
                                 <div class="position-relative">
-                                    <img src="{{ asset('images/img-sunworld.webp') }}" class="card-img-top" alt="{{ $item['name'] }}">
+                                    <img src="{{ getSunworldProductImage($item['site']['code'], $item['name']) }}" class="card-img-top" alt="{{ $item['name'] }}">
                                     <div class="position-absolute top-0 end-0 m-2">
                                         <span class="badge text-bg-danger">
                                             <i class="fas fa-star me-1"></i> Hot
                                         </span>
                                     </div>
                                     <div class="position-absolute top-0 start-0 m-2">
-                                        @php
-                                            $isCombo = ($item['productType'] == 'S3' && $item['personType'] == 'ALL');
-                                            $badgeClass = $isCombo ? 'text-bg-info' : 'text-bg-warning';
-                                            $iconClass = $isCombo ? 'fa-user-group' : 'fa-user-tag';
-                                            $badgeText = $isCombo ? 'Combo' : 'Vé lẻ';
-                                        @endphp
                                         <span class="badge {{ $badgeClass }}">
                                             <i class="fa-solid {{ $iconClass }} me-1"></i> {{ $badgeText }}
                                         </span>
+                                        @if ($item['productType'] != 'S3')
+                                            <span class="badge {{ $badgeClassProduct }}">
+                                                <i class="fa-solid fa-ticket me-1"></i> {{ $typeProductText }}
+                                            </span>
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="card-body d-flex flex-column">
                                     <h5 class="card-title fw-bold">{{ $item['name'] }}</h5>
                                     <div class="d-flex text-muted small">
-                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $item["site"]['name'] ?? $site }}</span>
+                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $item['site']['name'] ?? $site }}</span>
                                         <span><i class="fas fa-calendar-check me-1 text-primary"></i> {{ formatDateTime($date, 'd-m-Y') }}</span>
                                     </div>
 
                                     <div class="text-muted small">
-                                        <i class="fas fa-shopping-cart me-1"></i> Đã bán: 10 vé
+                                        <i class="fas fa-shopping-cart me-1"></i> Đã bán: {{ rand(10, 20) }} vé
                                     </div>
 
                                     <div class="mt-auto">
@@ -338,7 +353,7 @@
                             </div>
 
                             <div class="text-center">
-                                <button type="button" id="nextStepBtn" class="btn btn-outline-orange btn-lg px-5 py-2 rounded-pill">
+                                <button type="button" id="nextStepBtn" class="btn btn-outline-orange btn-lg px-5 py-2 rounded-pill fs-6">
                                     <i class="fas fa-arrow-right me-2"></i>Tiếp tục
                                 </button>
                             </div>

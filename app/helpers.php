@@ -2,6 +2,7 @@
 
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Cache;
 
 function formatDateTime($dateTimeStr, string $format = 'H:i d-m-Y', $hours = 0, $addDate = 0, $locale = 'vi',  $timezone = 'Asia/Ho_Chi_Minh')
 {
@@ -296,4 +297,137 @@ function tranferIsFaceIdRequired($isFaceIdRequired, $typeTicket = null, $lang = 
     // Trường hợp blank (0 hoặc null)
     $key = ($typeTicket == 'COMBO') ? '0_combo' : '0_single';
     return $messages[$lang][$key];
+}
+
+// Get image for Sunworld product
+function getSunworldProductImage($siteCode, $productNameCode)
+{
+    // Chuẩn hóa site code và tên sản phẩm
+    $siteCode = mb_strtolower($siteCode);
+    $cleanName = slugify($productNameCode);
+
+    // Thử khớp chính xác trước
+    $exactPath = "images/sunworld/{$siteCode}_{$cleanName}.webp";
+    if (file_exists(public_path($exactPath))) {
+        return asset($exactPath);
+    }
+
+    // Tối ưu: Cache danh sách tệp tin trong 1 tháng để tránh quét lại nhiều lần
+    $cacheKey = 'sunworld_image_files';
+    $imageFiles = Cache::remember($cacheKey, now()->addMonth(), function () {
+        $files = glob(public_path('images/sunworld/*.{jpg,jpeg,png,webp,gif}'), GLOB_BRACE);
+        return array_map('basename', $files);
+    });
+
+    // Lấy từ khóa quan trọng từ tên sản phẩm
+    $nameLower = mb_strtolower($productNameCode);
+
+    // Các từ khóa quan trọng để nhận dạng loại sản phẩm
+    $keyTerms = [
+        'cap-treo' => ['cap-treo', 'cap', 'cáp', 'cáp treo'],
+        'buffet' => ['buffet', 'mango'],
+        'combo' => ['combo', 'cb'],
+        'cau-hon' => ['cau-hon', 'cầu hôn', 'cauhon'],
+        'bao-tang' => ['bao-tang', 'bảo tàng', 'baotang', 'tang sap', 'tượng sáp'],
+        'ham-ruou' => ['ham-ruou', 'hầm rượu', 'ruou'],
+        'show' => ['show', 'symphony', 'sea'],
+        'nguoi-lon' => ['nguoi-lon', 'người lớn', 'adult'],
+        'tre-em' => ['tre-em', 'trẻ em', 'child'],
+        've' => ['ve', 'vé', 'ticket'],
+        'khu-hoi' => ['khu-hoi', 'khứ hồi'],
+        'cong-vien' => ['cong-vien', 'công viên', 'park'],
+        'tham-quan' => ['tham-quan', 'tham quan'],
+        'chieu' => ['chieu', 'chiều', '1 chiều'],
+    ];
+
+    // Tìm ảnh phù hợp nhất trong một vòng lặp duy nhất
+    $bestMatch = null;
+    $highestScore = 0;
+
+    foreach ($imageFiles as $fileName) {
+        $fileNameLower = mb_strtolower($fileName);
+
+        // Bỏ qua nếu không bắt đầu bằng site code
+        if (strpos($fileNameLower, "{$siteCode}_") !== 0) {
+            continue;
+        }
+
+        $score = 0;
+
+        // Cho điểm cao cho từng nhóm từ khóa quan trọng
+        foreach ($keyTerms as $mainKey => $variants) {
+            $keyInProduct = false;
+            $keyInFile = false;
+
+            // Kiểm tra xem key chính hoặc biến thể có xuất hiện trong tên sản phẩm không
+            foreach ($variants as $term) {
+                if (strpos($nameLower, $term) !== false) {
+                    $keyInProduct = true;
+                    break;
+                }
+            }
+
+            // Kiểm tra xem key chính hoặc biến thể có xuất hiện trong tên file không
+            foreach ($variants as $term) {
+                if (strpos($fileNameLower, $term) !== false) {
+                    $keyInFile = true;
+                    break;
+                }
+            }
+
+            // Nếu cả tên sản phẩm và tên file đều chứa từ khóa này hoặc biến thể của nó
+            if ($keyInProduct && $keyInFile) {
+                $score += 8;
+
+                // Trường hợp đặc biệt cho từ khóa bao-tang-sap cần match chính xác hơn
+                if ($mainKey == 'bao-tang' && (strpos($fileNameLower, 'bao-tang-sap') !== false || strpos($fileNameLower, 'bao-tang') !== false)) {
+                    $score += 5;
+                }
+            }
+        }
+
+        // Xử lý đặc biệt cho "combo" và "cb" trong tên sản phẩm
+        if ((strpos($nameLower, 'combo') !== false || strpos($nameLower, 'cb') !== false)
+            && (strpos($fileNameLower, 'combo') !== false)
+        ) {
+            $score += 10;
+        }
+
+        // Tìm từ khóa dài hơn 3 ký tự trong tên sản phẩm và kiểm tra với tên file
+        $words = preg_split('/[\s_\-&,\.]+/u', $nameLower);
+        foreach ($words as $word) {
+            if (mb_strlen($word) >= 3 && strpos($fileNameLower, $word) !== false) {
+                $score += 3;
+            }
+        }
+
+        // Cập nhật nếu có điểm cao hơn
+        if ($score > $highestScore) {
+            $highestScore = $score;
+            $bestMatch = $fileName;
+        }
+    }
+
+    // Nếu không tìm thấy kết quả phù hợp, kiểm tra các trường hợp đặc biệt
+    if (!$bestMatch) {
+        // Kiểm tra nếu tên có chứa "combo" hoặc "cb" thì dùng ảnh combo mặc định
+        if (strpos($nameLower, 'combo') !== false || strpos($nameLower, 'cb') !== false) {
+            return asset('images/sunworld/default-combo.webp');
+        }
+
+        // Kiểm tra nếu tên có chứa "bao tang" hoặc "tượng sáp" thì dùng ảnh bao tang mặc định
+        if (
+            strpos($nameLower, 'bao tang') !== false || strpos($nameLower, 'bảo tàng') !== false ||
+            strpos($nameLower, 'tượng sáp') !== false || strpos($nameLower, 'tang sap') !== false
+        ) {
+            foreach ($imageFiles as $fileName) {
+                if (strpos($fileName, 'bao-tang-sap') !== false) {
+                    return asset("images/sunworld/{$fileName}");
+                }
+            }
+        }
+    }
+
+    // Trả về ảnh phù hợp nhất hoặc ảnh mặc định
+    return $bestMatch ? asset("images/sunworld/{$bestMatch}") : asset('images/sunworld/default.webp');
 }
