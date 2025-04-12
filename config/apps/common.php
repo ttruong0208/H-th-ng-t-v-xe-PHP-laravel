@@ -62,5 +62,22 @@ return [
         'trial' => 0,
         'plus' => 1,
         'pro' => 2
+    ],
+    'zalo_mkt_plane' => [
+        '6' => 1,
+        '1' => 30,
+        '2' => 90,
+        '3' => 180,
+        '4' => 365,
+        '5' => 3650
+    ],
+
+    'zalo_mkt_plan_name' => [
+        '6' => 'Trial',
+        '1' => '1 Month',
+        '2' => '3 Month',
+        '3' => '6 Month',
+        '4' => '1 Year',
+        '5' => 'Lifetime'
     ]
 ];

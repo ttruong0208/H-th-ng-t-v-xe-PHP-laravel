@@ -17,6 +17,11 @@ return [
 
     'paths' => ['*', 'sanctum/csrf-cookie'],
 
+    // Exclude ext-user API routes from CORS checks
+    'excluded_paths' => [
+        'api/mkt/user/*',
+    ],
+
     'allowed_methods' => ['*'],
 
     'allowed_origins' => ['*'],

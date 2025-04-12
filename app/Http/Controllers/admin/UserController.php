@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\UserZaloMkt;
 use App\Repositories\Interface\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
@@ -49,7 +50,7 @@ class UserController extends Controller
             'role.required' => 'Vui lòng chọn quyền hạn'
         ]);
 
-        try { 
+        try {
             $this->userRepository->create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
@@ -59,16 +60,16 @@ class UserController extends Controller
                 'role' => $validated['role'],
             ]);
             return response()->json([
-                'success' => true, 
+                'success' => true,
                 'message' => 'Thêm thành viên thành công'
             ]);
-    
-        } catch (\Exception $e) { 
+        } catch (\Exception $e) {
             return response()->json([
-                'success' => false, 
-                'error' => 'Có lỗi xảy ra khi thêm dữ liệu.'], 500);
+                'success' => false,
+                'error' => 'Có lỗi xảy ra khi thêm dữ liệu.'
+            ], 500);
         }
-    } 
+    }
 
     public function edit($id)
     {
@@ -99,7 +100,7 @@ class UserController extends Controller
             'role.required' => 'Vui lòng chọn quyền hạn'
         ]);
 
-        try { 
+        try {
             $this->userRepository->update($id, [
                 'name' => $request->name,
                 'email' => $request->email,
@@ -108,28 +109,27 @@ class UserController extends Controller
                 'role' => $request->role
             ]);
             return response()->json(['success' => true, 'message' => 'Cập nhật thông tin thành công']);
-    
-        } catch (\Exception $e) { 
+        } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => 'Có lỗi xảy ra khi cập nhật dữ liệu. Vui lòng thử lại.'], 500);
         }
     }
 
     public function destroy($id)
     {
-        try { 
-            $this->userRepository->delete($id); 
+        try {
+            $this->userRepository->delete($id);
             return response()->json(['success' => true, 'message' => 'Xóa người dùng thành công.']);
-        } catch (\Exception $e) { 
+        } catch (\Exception $e) {
             return response()->json(['success' => false, 'error' => 'Có lỗi xảy ra khi xóa người dùng.'], 500);
         }
-    } 
+    }
     public function delete($id)
     {
         if (!auth()->user() || auth()->user()->role == config('apps.common.role.user')) {
             return response()->json([
                 'success' => false,
                 'error' => 'Bạn không có quyền xóa người dùng.'
-            ],403);
+            ], 403);
         }
         $user = User::find($id);
         if (!$user) {
@@ -157,7 +157,7 @@ class UserController extends Controller
             return response()->json([
                 'success' => false,
                 'error' => 'Bạn không có quyền chỉnh sửa người dùng.'
-            ], 403); 
+            ], 403);
         }
         $user = User::find($id);
 
@@ -165,15 +165,199 @@ class UserController extends Controller
             return response()->json([
                 'success' => false,
                 'error' => 'Người dùng không tồn tại.'
-            ], 404); 
+            ], 404);
         }
 
         return response()->json([
             'success' => true,
             'user' => $user
-        ], 200); 
+        ], 200);
     }
 
+    public function checkDateExpired(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email'
+        ]);
 
-    
+        $user = UserZaloMkt::where('email', $validated['email'])->first();
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Người dùng không tồn tại.'
+            ], 404);
+        }
+
+        $currentDate = now();
+        $plan = config('apps.common.zalo_mkt_plan_name.' . $user->plan);
+        if ($user->plan == 5) {
+            return response()->json([
+                'success' => true,
+                'days_remaining' => "Vĩnh viễn",
+                'register_date' => $user->created_at,
+                'expiry_date' => $user->subscriptionEndDate,
+                'email' => $user->email,
+                'address' => $user->address,
+                'plan' => $user->plan,
+                'license_type' => $plan,
+                'id' => $user->id,
+                'expired' => false
+            ]);
+        }
+        $subscriptionEndDate = $user->subscription_end_date;
+
+        if (!$subscriptionEndDate || $user->plan == 5) {
+            return response()->json([
+                'success' => true,
+                'id' => $user->id,
+                'expired' => true
+            ]);
+        }
+
+        $endDate = \Carbon\Carbon::parse($subscriptionEndDate);
+        $diffHours = $currentDate->diffInHours($endDate);
+        $diffDays = $currentDate->diffInDays($endDate);
+
+        if ($currentDate->greaterThan($endDate)) {
+            return response()->json([
+                'success' => true,
+                'id' => $user->id,
+                'expired' => true
+            ]);
+        }
+
+        $remainingTime = '';
+        if ($diffHours >= 24) {
+            $totalHours = $currentDate->diffInHours($endDate, false);
+            $decimalDays = number_format($totalHours / 24, 1);
+            $remainingTime = $decimalDays . ' ngày';
+        } else {
+            $totalMinutes = $currentDate->diffInMinutes($endDate);
+            $decimalHours = number_format($totalMinutes / 60, 1);
+            $remainingTime = $decimalHours . ' tiếng';
+        }
+
+        return response()->json([
+            'success' => true,
+            'days_remaining' => $remainingTime,
+            'register_date' => formatDateTime($user->created_at, 'd/m/Y'),
+            'expiry_date' => formatDateTime($endDate, 'd/m/Y'),
+            'email' => $user->email,
+            'address' => $user->address,
+            'plan' => $user->plan,
+            'license_type' => $plan,
+            'id' => $user->id,
+            'expired' => false
+        ]);
+    }
+
+    public function registerZaloMkt(Request $request)
+    {
+        // Validate request parameters
+        $validated = $request->validate([
+            'email' => 'required|email|unique:users_zalo_mkt,email',
+            'password' => 'required|string|min:5',
+            'app_id' => 'required|numeric',
+            'phone' => 'required|string',
+            'address' => 'required|string',
+            'plan' => 'required|numeric',
+            'fullname' => 'required|string'
+        ]);
+
+        $subscriptionEndDate = now()->addDays((int)config('apps.common.zalo_mkt_plane.' . $validated['plan']));
+        $user = UserZaloMkt::create([
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'app_id' => $validated['app_id'],
+            'phone' => $validated['phone'],
+            'address' => $validated['address'],
+            'plan' => $validated['plan'] ?? 1,
+            'fullname' => $validated['fullname'],
+            'subscription_end_date' => $subscriptionEndDate,
+        ]);
+
+
+        if (!$user) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Có lỗi xảy ra khi đăng ký tài khoản.'
+            ], 500);
+        }
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Đăng ký tài khoản thành công!'
+        ]);
+    }
+
+    public function loginZaloMkt(Request $request)
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $user = UserZaloMkt::where('email', $validated['email'])->first();
+        if (!$user) {
+            return response()->json([
+                'status' => false,
+                'error' => 'Tài khoản không tồn tại.'
+            ], 404);
+        }
+
+        if (!Hash::check($validated['password'], $user->password)) {
+            return response()->json([
+                'status' => false,
+                'error' => 'Mật khẩu không chính xác.'
+            ], 401);
+        }
+
+        return response()->json([
+            'status' => true,
+            'user' => $user->makeHidden('password'),
+            'message' => 'Đăng nhập thành công!'
+        ]);
+    }
+
+    public function changePasswordZaloMkt(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|numeric',
+            'old_password' => 'required|string|min:5',
+            'new_password' => 'required|string|min:5',
+        ]);
+
+        $user = UserZaloMkt::find($validated['id']);
+
+        if (!$user) {
+            return response()->json([
+                'status' => false,
+                'error' => 'Tài khoản không tồn tại.'
+            ], 404);
+        }
+
+        if (!Hash::check($validated['old_password'], $user->password)) {
+            return response()->json([
+                'status' => false,
+                'error' => 'Mật khẩu cũ không chính xác.'
+            ], 401);
+        }
+
+        $user->password = Hash::make($validated['new_password']);
+        $user->save();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Đổi mật khẩu thành công!'
+        ]);
+    }
+
+    public function getZaloMkt()
+    {
+        $user = UserZaloMkt::all();
+        return response()->json([
+            'success' => true,
+            'user' => $user
+        ]);
+    }
 }
