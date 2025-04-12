@@ -25,7 +25,7 @@
 
     {{-- tab vé sunworld --}}
     <li class="nav-item" role="presentation">
-        <button disabled class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
+        <button class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
             role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}">
             <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
             <span class="badge text-bg-warning position-absolute top-0 start-100 translate-middle">Sắp mở bán</span>
@@ -256,81 +256,150 @@
     {{-- tab vé sunworld --}}
     <div class="banner-sunworld tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel"
         aria-labelledby="pills-sunworld-tab" tabindex="0">
-        <div class=" search-widget-inner-content">
-            <div class="sw-search-box search-sunworld1 p-3 rounded-3 shadow-sm bg-white border">
-                <div class="d-flex flex-wrap align-items-end gap-3 w-100 search-sunworld1-inner">
-                    {{-- Địa điểm --}}
-                    <div class="sw-form-group sw-lg sw-lg-tin">
-                        <label class="form-label mb-1">Địa điểm</label>
-                        <select class="form-select" id="sw_location">
-                            {{-- Kiểm tra nếu result không rỗng thì tiến hành foreach render dữ liệu --}}
-                            @if (!empty($result))
-                                @foreach ($result as $item)
-                                    <option value="{{ $item['code'] }}">{{ $item['name'] }}</option>
-                                @endforeach
-                            @endif
-                        </select>
-                    </div>
-
-                    {{-- Ngày đi --}}
-                    <div class="sw-form-group sw-lg sw-lg-tin">
-                        <label class="form-label mb-1">Ngày đi</label>
-                        <input type="text" class="form-control date-input sw-data-input" id="sw_date" placeholder="Chọn ngày"
-                            autocomplete="off">
-                    </div>
-
-                    <div class="div-nl-te">
-                        {{-- Người lớn --}}
-                        <div class="sw-form-group sw-sm div-nl">
-                            <label class="form-label mb-1">Người lớn</label>
-                            <div class="sw-input-group">
-                                <button class="sw-btn-minus" data-target="adult">-</button>
-                                <input type="text" class="sw-quantity" id="adult" value="1" readonly>
-                                <button class="sw-btn-plus" data-target="adult">+</button>
-                            </div>
-                        </div>
-
-                        {{-- Trẻ em --}}
-                        <div class="sw-form-group sw-sm">
-                            <label class="form-label mb-1">Trẻ em</label>
-                            <div class="sw-input-group">
-                                <button class="sw-btn-minus" data-target="child">-</button>
-                                <input type="text" class="sw-quantity" id="child" value="0" readonly>
-                                <button class="sw-btn-plus" data-target="child">+</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Nút tìm kiếm --}}
-                    <div class="sw-form-group sw-btn">
-                        <button type="submit" class="btn btn-primary fw-bold px-4" id="sw_search">Tìm kiếm</button>
-                    </div>
+        <div class="container search-widget-inner-content mb-5">
+            <div class="card shadow-orange border-0 rounded-4 overflow-hidden">
+                <!-- Tab điều hướng -->
+                <div class="card-header bg-orange p-0">
+                    <ul class="nav nav-pills nav-fill" id="sunworld-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white active py-3" id="search-ticket-tab" data-bs-toggle="pill"
+                                data-bs-target="#search-ticket" type="button" role="tab">
+                                <i class="fa-solid fa-ticket-alt me-2"></i>Tìm kiếm vé
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white py-3" id="search-order-tab" data-bs-toggle="pill"
+                                data-bs-target="#search-order" type="button" role="tab">
+                                <i class="fa-solid fa-magnifying-glass me-2"></i>Tra cứu đơn hàng
+                            </button>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-        </div>
 
-        <div class="mt-4 d-flex justify-content-center">
-            <div class="card shadow-lg p-2 w-100 w-lg-50">
-                <div class="card-body">
-                    <form action="{{ route('sunworld.index') }}" method="GET">
-                        <div class="order-search-row row g-2">
-                            <div class="col-12 col-lg-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control input-order" id="order_code" name="order_code" required>
-                                    <label for="order_code">Nhập mã đơn hàng <span class="text-danger">*</span></label>
+                <div class="card-body p-4">
+                    <div class="tab-content" id="sunworld-tabContent">
+                        <!-- Tab tìm kiếm vé -->
+                        <div class="tab-pane fade show active" id="search-ticket" role="tabpanel">
+                            <div class="row g-4">
+                                <!-- Địa điểm -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label fw-semibold mb-2 fs-6">
+                                            <i class="fa-solid fa-map-marker-alt text-orange me-2"></i>Địa điểm
+                                        </label>
+                                        <select class="form-select border-orange shadow-sm" id="sw_location">
+                                            @if (!empty($result))
+                                                @foreach ($result as $item)
+                                                    <option value="{{ $item['code'] }}">{{ $item['name'] }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-12 col-lg-6">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control" id="customerEmail" name="customer_email" required>
-                                    <label for="customerEmail">Nhập email <span class="text-danger">*</span></label>
+
+                                <!-- Ngày đi -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="form-label fw-semibold mb-2 fs-6">
+                                            <i class="fa-solid fa-calendar-alt text-orange me-2"></i>Ngày đi
+                                        </label>
+                                        <input type="text" class="form-control date-input sw-data-input border-orange shadow-sm"
+                                            id="sw_date" placeholder="Chọn ngày đi" autocomplete="off">
+                                    </div>
+                                </div>
+
+                                <!-- Số lượng khách -->
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="form-label fw-semibold mb-2 fs-6">
+                                            <i class="fa-solid fa-users text-orange me-2"></i>Số lượng khách
+                                        </label>
+                                        <div class="p-2">
+                                            <div class="row g-0">
+                                                <!-- Người lớn -->
+                                                <div class="col-md-4 mb-2 mb-md-0 pe-md-2">
+                                                    <div class="d-flex align-items-center border rounded-3 py-2 px-3 bg-white">
+                                                        <div class="me-2">
+                                                            <i class="fa-solid fa-user text-orange"></i>
+                                                        </div>
+                                                        <div class="fw-semibold me-auto">Người lớn</div>
+                                                        <div class="d-flex align-items-center">
+                                                            <button class="btn btn-outline-orange btn-sm rounded-circle sw-btn-minus small-btn" data-target="adult">
+                                                                <i class="fa-solid fa-minus"></i>
+                                                            </button>
+                                                            <span class="mx-2 fw-bold" id="adult-count">1</span>
+                                                            <input type="hidden" id="adult" value="1">
+                                                            <button class="btn btn-orange btn-sm rounded-circle sw-btn-plus small-btn" data-target="adult">
+                                                                <i class="fa-solid fa-plus"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Trẻ em -->
+                                                <div class="col-md-4 ps-md-2">
+                                                    <div class="d-flex align-items-center border rounded-3 py-2 px-3 bg-white">
+                                                        <div class="me-2">
+                                                            <i class="fa-solid fa-child text-orange"></i>
+                                                        </div>
+                                                        <div class="fw-semibold me-auto">Trẻ em</div>
+                                                        <div class="d-flex align-items-center">
+                                                            <button class="btn btn-outline-orange btn-sm rounded-circle sw-btn-minus small-btn" data-target="child">
+                                                                <i class="fa-solid fa-minus"></i>
+                                                            </button>
+                                                            <span class="mx-2 fw-bold" id="child-count">0</span>
+                                                            <input type="hidden" id="child" value="0">
+                                                            <button class="btn btn-orange btn-sm rounded-circle sw-btn-plus small-btn" data-target="child">
+                                                                <i class="fa-solid fa-plus"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Nút tìm kiếm -->
+                                <div class="col-12">
+                                    <button type="submit" id="sw_search" class="btn btn-orange btn-lg fw-bold w-100 py-3 shadow-sm fs-6">
+                                        <i class="fa-solid fa-search me-2"></i>Tìm kiếm vé
+                                    </button>
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-end mt-1 mt-md-3">
-                            <button type="submit" class="btn-search-order btn btn-primary fw-semibold w-100 w-lg-auto">Tìm kiếm đơn hàng</button>
+
+                        <!-- Tab tra cứu đơn hàng -->
+                        <div class="tab-pane fade" id="search-order" role="tabpanel">
+                            <form action="{{ route('sunworld.index') }}" method="GET">
+                                <div class="row g-4">
+                                    <div class="col-12 text-center mb-2">
+                                        <h5 class="fw-bold text-orange">
+                                            <i class="fa-solid fa-ticket-alt me-2"></i>Tra cứu thông tin đơn hàng
+                                        </h5>
+                                        <p class="text-muted">Nhập mã đơn hàng và email để kiểm tra thông tin vé đã đặt</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="text" class="form-control border-orange shadow-sm" id="order_code" name="order_code" required>
+                                            <label for="order_code">Mã đơn hàng <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            <input type="email" class="form-control border-orange shadow-sm" id="customerEmail" name="customer_email" required>
+                                            <label for="customerEmail">Email <span class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-orange btn-lg fw-bold w-100 py-3 shadow-sm fs-6">
+                                            <i class="fa-solid fa-search me-2"></i>Tìm kiếm đơn hàng
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
-                    </form>
+                    </div>
                 </div>
             </div>
         </div>

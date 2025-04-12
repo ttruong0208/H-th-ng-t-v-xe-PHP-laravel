@@ -24,37 +24,58 @@ $(document).ready(function () {
       }
     },
   });
-  // Gán sự kiện cho nút cộng/trừ mới
-  $(".sw-btn-minus, .sw-btn-plus").on("click", function () {
-    const target = $(this).data("target");
-    const $input = $("#" + target);
-    let value = parseInt($input.val());
+  // Xử lý tăng/giảm số lượng người lớn và trẻ em
+  $(document).on("click", ".sw-btn-plus", function () {
+    var target = $(this).data("target");
+    var currentValue = parseInt($("#" + target).val());
+    var maxValue = target === "adult" ? 10 : 10;
 
-    if ($(this).hasClass("sw-btn-minus") && value > 0) {
-      $input.val(value - 1);
-    }
-
-    if ($(this).hasClass("sw-btn-plus")) {
-      $input.val(value + 1);
+    if (currentValue < maxValue) {
+      $("#" + target).val(currentValue + 1);
+      $("#" + target + "-count").text(currentValue + 1);
     }
   });
-  // Nút tìm kiếm
-  $("#sw_search").on("click", function () {
-    const location = $("#sw_location").val();
-    let date = $("#sw_date").val();
-    const adult = $("#adult").val();
-    const child = $("#child").val();
 
-    //Lấy value địa điểm
-    let selectElement = document.getElementById("sw_location");
-    let name = selectElement.options[selectElement.selectedIndex].text;
-    let code = selectElement.value;
+  $(document).on("click", ".sw-btn-minus", function () {
+    var target = $(this).data("target");
+    var currentValue = parseInt($("#" + target).val());
+    var minValue = target === "adult" ? 1 : 0;
 
-    // Redirect đến trang kết quả
-    let apiUrl = "/sunworld/product?q=" + name + "&code=" + code + "&date=" + date + "&adult=" + adult;
-    if (child > 0) {
-      apiUrl += "&child=" + child;
+    if (currentValue > minValue) {
+      $("#" + target).val(currentValue - 1);
+      $("#" + target + "-count").text(currentValue - 1);
     }
-    window.location.href = apiUrl;
+  });
+
+  // Hiệu ứng hover cho quantity box
+  $('.quantity-box').hover(
+    function() {
+      $(this).addClass('border-orange');
+    },
+    function() {
+      $(this).removeClass('border-orange');
+    }
+  );
+
+  // Xử lý nút tìm kiếm
+  $("#sw_search").click(function () {
+    var siteCode = $("#sw_location").val();
+    var siteName = $("#sw_location option:selected").text();
+    var dateInput = $("#sw_date").val();
+    var adult = $("#adult").val();
+    var child = $("#child").val();
+
+    // Thay đổi text của nút tìm kiếm
+    var $button = $(this);
+    var originalText = $button.html();
+    $button.html('<i class="fas fa-spinner fa-spin"></i> Đang tìm kiếm...');
+    $button.prop('disabled', true);
+
+    var redirectUrl = "/sunworld/product?q=" + encodeURIComponent(siteName) + "&code=" + encodeURIComponent(siteCode) + "&date=" + encodeURIComponent(dateInput) + "&adult=" + encodeURIComponent(adult) + "&child=" + encodeURIComponent(child);
+
+    // Sử dụng setTimeout để đảm bảo UI được cập nhật trước khi chuyển trang
+    setTimeout(function() {
+      window.location.href = redirectUrl;
+    }, 100);
   });
 });
