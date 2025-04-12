@@ -50,12 +50,18 @@
 
                         <li>
                             <a class="nav-link group flex items-center py-3 {{ request()->is('admin/booking') ? 'active text-blue-500' : '' }}" href="/admin/booking/bus-train/bus">
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking bus</span>
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking Bus</span>
                             </a>
                         </li>
                         <li>
                             <a class="nav-link group flex items-center py-3 {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}" href="/admin/booking/train">
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking train</span>
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking Train</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link group flex items-center py-3 {{ request()->is('admin/booking-overview') ? 'active text-blue-500' : '' }}" href="/admin/booking/sunworld">
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">- Booking Sunworld</span>
                             </a>
                         </li>
                     </ul>

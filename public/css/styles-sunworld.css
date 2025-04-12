@@ -1,435 +1,763 @@
 #plane_template .nav-airline .fa-plane {
-    font-size: 17px !important;
+  font-size: 17px !important;
 }
 
 #plane_template .nav-airline .nav-link {
-    padding: 8px 15px !important;
+  padding: 8px 15px !important;
 }
 
 /* CSS cho route-search sunworld với hình nền banner */
 .banner-sunworld {
-    background-image: url("../images/home-sunworld.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    min-height: 600px;
+  background-image: url("../images/home-sunworld.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 600px;
 }
 
 .banner-sunworld::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(169, 167, 167, 0.4);
-    z-index: 1;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(169, 167, 167, 0.4);
+  z-index: 1;
 }
 
 /* Đảm bảo nội dung nằm trên lớp phủ */
 .banner-sunworld > * {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 }
 
 #sw_search {
-    border-radius: 8px;
-    background: #f37539;
-    text-transform: unset;
-    font-size: 16px;
-    font-weight: bold;
-    border: 0px;
-    color: #fff;
+  border-radius: 8px;
+  background: #f37539;
+  text-transform: unset;
+  font-size: 16px;
+  font-weight: bold;
+  border: 0px;
+  color: #fff;
 }
 
 .container-sunworld {
-    max-width: 1026px;
-    margin: auto;
-    margin-top: 20px;
-    position: relative;
-    background-color: #fff;
-    padding: 10px;
-    margin-bottom: 20px;
+  max-width: 1026px;
+  margin: auto;
+  margin-top: 20px;
+  position: relative;
+  background-color: #fff;
+  padding: 10px;
+  margin-bottom: 20px;
 }
 
 .div-wrap-sunworld {
-    display: flex;
-    flex-wrap: wrap;
-    margin: -10px;
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px;
 }
 
 .wrap-sunworld {
-    width: calc(100% / 3);
-    padding: 10px;
+  width: calc(100% / 3);
+  padding: 10px;
 }
 
 .img-sunworld img {
-    width: 100%;
-    height: 280px !important;
-    object-fit: cover;
-    border-radius: 10px;
+  width: 100%;
+  height: 280px !important;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .price-sunworld {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 5px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5px 0px;
 }
 
 .price-original {
-    color: #999;
-    text-decoration: line-through;
-    font-size: 16px;
+  color: #999;
+  text-decoration: line-through;
+  font-size: 16px;
 }
 
 .promotional-original {
-    color: red;
-    font-size: 18px;
-    font-weight: 600;
+  color: red;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .name-sunworld {
-    margin: 5px 0px;
-    min-height: 45px;
+  margin: 5px 0px;
+  min-height: 45px;
 }
 
 .name-sunworld a {
-    color: #f37539;
-    font-weight: 700;
-    font-size: 17px;
-    line-height: 18px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  color: #f37539;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 18px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .button-book-sunworld a,
 .button-book-sunworld button {
-    text-align: center;
-    display: flex;
-    border-radius: 20px;
-    width: 100%;
-    justify-content: center;
-    border: 1px solid #f37539;
-    font-size: 17px;
-    font-weight: 600;
-    color: #f37539;
-    padding: 5px;
+  text-align: center;
+  display: flex;
+  border-radius: 20px;
+  width: 100%;
+  justify-content: center;
+  border: 1px solid #f37539;
+  font-size: 17px;
+  font-weight: 600;
+  color: #f37539;
+  padding: 5px;
 }
 
 .button-book-sunworld {
-    margin-top: 10px;
+  margin-top: 10px;
 }
 
 .button-book-sunworld:hover a,
 .button-book-sunworld:hover button {
-    background-color: #f37539;
-    color: #fff;
-    transition: 0.5s all;
+  background-color: #f37539;
+  color: #fff;
+  transition: 0.5s all;
 }
 
 .div-nl-te {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .div-nl {
-    margin-right: 20px;
+  margin-right: 20px;
 }
 
 /* Step Indicators & Booking Steps */
 .step-indicator {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
 }
 
 .step {
-    padding: 8px 15px;
-    border-radius: 20px;
-    margin: 0 5px;
-    font-weight: 500;
-    font-size: 14px;
-    color: #6c757d;
-    background-color: #e9ecef;
+  padding: 8px 15px;
+  border-radius: 20px;
+  margin: 0 5px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #6c757d;
+  background-color: #e9ecef;
 }
 
 .step.active {
-    color: white;
-    background-color: #ff8c00;
+  color: white;
+  background-color: #ff8c00;
 }
 
 .booking-steps {
-    margin: 20px 0;
+  margin: 20px 0;
 }
 
 .step-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Step Items */
 .step-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    flex: 1;
-    max-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  flex: 1;
+  max-width: 180px;
 }
 
 .step-number {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: #e9ecef;
-    color: #6c757d;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    margin-bottom: 8px;
-    transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
 }
 
 .step-title {
-    font-size: 14px;
-    color: #6c757d;
-    font-weight: 500;
-    text-align: center;
-    transition: all 0.3s ease;
+  font-size: 14px;
+  color: #6c757d;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
 .step-arrow {
-    margin: 0 15px;
-    color: #adb5bd;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    padding-bottom: 8px;
+  margin: 0 15px;
+  color: #adb5bd;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  padding-bottom: 8px;
 }
 
 .step-item.active .step-number {
-    background-color: #ff8c00;
-    color: white;
+  background-color: #ff8c00;
+  color: white;
 }
 
 .step-item.active .step-title {
-    color: #ff8c00;
-    font-weight: 600;
+  color: #ff8c00;
+  font-weight: 600;
 }
 
 .step-item.completed .step-number {
-    background-color: #198754;
-    color: white;
+  background-color: #198754;
+  color: white;
 }
 
 /* Performance Date Controls */
 .performance-dates {
-    max-height: 200px;
-    overflow-x: auto;
-    white-space: nowrap;
+  max-height: 200px;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .performance-date {
-    border: 1px solid #dee2e6;
-    background-color: white;
-    color: #495057;
-    transition: all 0.2s;
-    min-width: 110px;
-    margin-right: 5px;
+  border: 1px solid #dee2e6;
+  background-color: white;
+  color: #495057;
+  transition: all 0.2s;
+  min-width: 110px;
+  margin-right: 5px;
 }
 
 .performance-date:hover {
-    border-color: #ff8c00;
-    color: #ff8c00;
+  border-color: #ff8c00;
+  color: #ff8c00;
 }
 
 .performance-date.active {
-    background-color: #ff8c00;
-    border-color: #ff8c00;
-    color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #ff8c00;
+  border-color: #ff8c00;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Booking Modal Styles */
 #bookingModal .modal-content {
-    border: none;
-    border-radius: 12px;
-    overflow: hidden;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 #bookingModal .modal-header {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 /* Step Line */
 .booking-steps .step-line {
-    height: 3px;
-    background: linear-gradient(to right, #ff8c00 50%, #e9ecef 50%);
-    position: relative;
-    z-index: 0;
+  height: 3px;
+  background: linear-gradient(to right, #ff8c00 50%, #e9ecef 50%);
+  position: relative;
+  z-index: 0;
 }
 
 .booking-steps .step-item:not(.active) ~ .step-line {
-    background: #e9ecef;
+  background: #e9ecef;
 }
 
 /* Form Controls */
 .form-control:focus {
-    border-color: #ff8c00;
-    box-shadow: 0 0 0 0.25rem rgba(255, 140, 0, 0.25);
+  border-color: #ff8c00;
+  box-shadow: 0 0 0 0.25rem rgba(255, 140, 0, 0.25);
 }
 
 /* Quantity Controls */
 #decreaseBtn,
 #increaseBtn {
-    border-color: #ff8c00;
-    color: #ff8c00;
+  border-color: #ff8c00;
+  color: #ff8c00;
 }
 
 #decreaseBtn:hover,
 #increaseBtn:hover {
-    background-color: #ff8c00;
-    color: white;
+  background-color: #ff8c00;
+  color: white;
 }
 
 /* Form Floating Labels */
 .form-floating > .form-control:focus ~ label,
 .form-floating > .form-control:not(:placeholder-shown) ~ label {
-    color: #ff8c00;
+  color: #ff8c00;
 }
 
 /* Loading Overlay */
 #loadingOverlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.8);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.375rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
 }
 
 /* Color Theme */
 .bg-orange {
-    background-color: #ff8c00 !important;
+  background-color: #f37539 !important;
 }
 
 .text-orange {
-    color: #ff8c00 !important;
+  color: #f37539 !important;
 }
 
 .btn-orange {
-    background-color: #ff8c00;
-    border-color: #ff8c00;
-    color: white;
+  background-color: #f37539 !important;
+  border-color: #f37539 !important;
+  color: white !important;
+  transition: all 0.3s ease;
 }
 
 .btn-orange:hover {
-    background-color: #e67e00;
-    border-color: #e67e00;
-    color: white;
+  background-color: #e65d1e !important;
+  border-color: #e65d1e !important;
+  box-shadow: 0 0.2rem 0.5rem rgba(243, 117, 57, 0.3) !important;
 }
 
 .btn-outline-orange {
-    color: #ff8c00;
-    border-color: #ff8c00;
+  color: #f37539 !important;
+  border-color: #f37539 !important;
+  transition: all 0.3s ease;
 }
 
 .btn-outline-orange:hover {
-    background-color: #ff8c00;
-    color: white;
+  background-color: #f37539 !important;
+  color: white !important;
+  box-shadow: 0 0.2rem 0.5rem rgba(243, 117, 57, 0.3) !important;
 }
 
-.alert-orange {
-    background-color: #fff3e0;
-    border-color: #ffe0b2;
-    color: #e65100;
+.btn-orange-light {
+  background-color: #fff !important;
+  border: 1px solid #f37539 !important;
+  color: #f37539 !important;
 }
 
-.table-orange {
-    background-color: #ff8c00;
-    color: white;
+.border-orange {
+  border-color: #f37539 !important;
 }
 
-/* Card Product Styles */
+.hover-shadow:hover {
+  box-shadow: 0 0.5rem 1rem rgba(243, 117, 57, 0.15) !important;
+  transform: translateY(-3px);
+  transition: all 0.3s ease;
+}
+
+/* Search Form Styles */
+.sw-input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sw-input-group button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sw-quantity {
+  width: 40px;
+  text-align: center;
+  margin: 0 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 4px;
+  font-weight: bold;
+}
+
+.performance-date.active {
+  background-color: #f37539;
+  color: white;
+  border-color: #f37539;
+  font-weight: bold;
+}
+
+/* Product Card Enhancements */
 .product-card {
-    transition: transform 0.3s, box-shadow 0.3s;
-    border-radius: 12px;
-    overflow: hidden;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  border-radius: 12px !important;
+}
+
+.product-card img {
+  transition: all 0.5s ease;
+  object-fit: cover;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
 }
 
 .product-card .card-title {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    height: 3rem;
-    line-height: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 48px;
 }
 
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+.card-img-top {
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
 }
 
-.text-truncate-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    height: 2.5rem;
+/* Shadow utilities */
+.shadow-hover:hover {
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.shadow-orange {
+  box-shadow: 0 0.5rem 1.5rem rgba(243, 117, 57, 0.15) !important;
 }
 
 /* Avatar Circle */
 .avatar-circle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Pagination */
 .pagination .page-link {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555;
-    border: 1px solid #dee2e6;
-    line-height: 1;
-    font-size: 14px;
-    transition: all 0.2s ease;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  border: 1px solid #dee2e6;
+  line-height: 1;
+  font-size: 14px;
+  transition: all 0.2s ease;
 }
 
 .pagination .page-item.active .page-link {
-    background-color: #ff8c00;
-    border-color: #ff8c00;
-    color: white;
+  background-color: #ff8c00;
+  border-color: #ff8c00;
+  color: white;
 }
 
 .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
-    background-color: #f8f9fa;
-    border-color: #ff8c00;
-    color: #ff8c00;
+  background-color: #f8f9fa;
+  border-color: #ff8c00;
+  color: #ff8c00;
 }
 
 .pagination .page-item.disabled .page-link {
-    color: #aaa;
-    pointer-events: none;
+  color: #aaa;
+  pointer-events: none;
+}
+
+/* Sunworld Tabs Styling */
+#sunworld-search-tabs .nav-link {
+  position: relative;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+#sunworld-search-tabs .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+#sunworld-search-tabs .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+#sunworld-search-tabs .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: white;
+}
+
+#sunworld-search-content .form-select:focus,
+#sunworld-search-content .form-control:focus {
+  border-color: #f37539;
+  box-shadow: 0 0 0 0.25rem rgba(243, 117, 57, 0.25);
+}
+
+#sunworld-search-content .input-group-text {
+  border-color: #f37539;
+}
+
+/* Button adjustment for quantity selector */
+.sw-input-group .btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sw-input-group .form-control:focus {
+  box-shadow: none;
+}
+
+/* Floating Labels */
+.form-floating > .form-control:focus,
+.form-floating > .form-control:not(:placeholder-shown) {
+  padding-top: 1.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  opacity: 0.65;
+  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  color: #f37539;
+}
+
+/* Card styling */
+#sunworld-search-content .card {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Banner height adjustment for better mobile view */
+@media (max-width: 768px) {
+  .banner-sunworld {
+    min-height: 700px;
+  }
+}
+
+/* Tab con Sunworld Styling */
+#sunworld-tab .nav-link {
+  position: relative;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+#sunworld-tab .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+#sunworld-tab .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+#sunworld-tab .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: white;
+}
+
+/* Form controls */
+#search-ticket .form-control:focus,
+#search-ticket .form-select:focus,
+#search-order .form-control:focus {
+  border-color: #f37539;
+  box-shadow: 0 0 0 0.25rem rgba(243, 117, 57, 0.25);
+}
+
+/* Button styling */
+.btn-orange {
+  background-color: #f37539;
+  border-color: #f37539;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-orange:hover {
+  background-color: #e65d1e;
+  border-color: #e65d1e;
+  box-shadow: 0 0.25rem 0.75rem rgba(243, 117, 57, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Mobile responsive adjustments for sunworld tabs */
+@media (max-width: 576px) {
+  #sunworld-tab .nav-link {
+    font-size: 0.85rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  #sunworld-tab .nav-link i {
+    margin-right: 0.25rem !important;
+  }
+}
+
+/* Quantity Selector Styling - Added for new UI */
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.quantity-btn {
+  width: 36px !important;
+  height: 36px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  transition: all 0.2s ease;
+  overflow: visible !important;
+  line-height: 1 !important;
+}
+
+.quantity-btn i {
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.quantity-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Đảm bảo nút không bị cắt trong container */
+.flex-grow-1 {
+  position: relative;
+  overflow: visible !important;
+}
+
+/* Tab Navigation and Form Styling */
+#sunworld-tab .nav-link {
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+}
+
+#search-ticket .form-control,
+#search-ticket .form-select,
+#search-order .form-control {
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  height: auto;
+}
+
+#sw_search {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Quantity Box Styling */
+.quantity-box {
+  border-color: #dee2e6;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+  height: 35px;
+  display: flex;
+  align-items: center;
+}
+
+.quantity-box:hover {
+  border-color: #f37539;
+  background-color: #fff8f5 !important;
+}
+
+.icon-sm {
+  font-size: 0.85rem;
+  line-height: 1;
+  width: 18px;
+  text-align: center;
+}
+
+.small-btn {
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 1;
+  font-size: 0.7rem;
+  padding: 0 !important;
+}
+
+.small-btn i {
+  font-size: 8px !important;
+}
+
+/* Smaller inputs for compact design */
+.form-control-sm,
+.form-select-sm {
+  height: 35px;
+  font-size: 0.9rem;
+}
+
+/* Tab styling */
+#sunworld-tab .nav-link {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Floating label styling for smaller inputs */
+.form-floating > .form-control-sm {
+  height: calc(3.5rem + 2px);
+  padding: 1rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.form-floating > .form-control-sm ~ label {
+  padding: 0.75rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.form-floating > .form-control-sm:focus ~ label,
+.form-floating > .form-control-sm:not(:placeholder-shown) ~ label {
+  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+  font-size: 0.75rem;
+}
+
+/* Thêm responsive styling cho layout mới */
+@media (max-width: 768px) {
+  #search-ticket .col-md-2,
+  #search-ticket .col-md-3,
+  #search-ticket .col-md-4 {
+    width: 100%;
+  }
+
+  .quantity-box {
+    height: 35px;
+    margin-bottom: 10px;
+  }
 }

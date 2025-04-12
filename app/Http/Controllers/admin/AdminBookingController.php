@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Booking;
+use App\Models\BookingSunworld;
 use App\Repositories\Interface\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -614,5 +615,16 @@ class AdminBookingController extends Controller
         } catch (\Throwable $th) {
             return response()->json(['message' => 'Error occurred: ' . $th->getMessage()], 500);
         }
+    }
+
+    function showSunworldIndex()
+    {
+        return view('admin.booking.booking_sunworld');
+    }
+
+    function showDataSunworldTable()
+    {
+        $bookings = BookingSunworld::get();
+        return response()->json(['data' => $bookings]);
     }
 }

@@ -86,6 +86,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::post('/update/{id}', [AdminBookingController::class, 'update'])->name('admin.booking.update');
         Route::post('/cancel', [AdminBookingController::class, 'cancel'])->name('admin.booking.cancel');
         Route::get('/train', [AdminBookingController::class, 'showTrainIndex'])->name('admin.booking.train');
+        Route::get('/sunworld', [AdminBookingController::class, 'showSunworldIndex'])->name('admin.booking.sunworld');
+        Route::get('/get-data-sunworld-table', [AdminBookingController::class, 'showDataSunworldTable'])->name('admin.booking.dataSunworldTable');
         Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
         Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
         Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');
