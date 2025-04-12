@@ -184,8 +184,8 @@ class UserController extends Controller
         if (!$user) {
             return response()->json([
                 'success' => false,
-                'error' => 'Người dùng không tồn tại.'
-            ], 404);
+                'message' => 'Người dùng không tồn tại.'
+            ]);
         }
 
         $currentDate = now();
@@ -301,15 +301,24 @@ class UserController extends Controller
         if (!$user) {
             return response()->json([
                 'status' => false,
-                'error' => 'Tài khoản không tồn tại.'
-            ], 404);
+                'message' => 'Tài khoản không tồn tại.'
+            ]);
         }
 
         if (!Hash::check($validated['password'], $user->password)) {
             return response()->json([
                 'status' => false,
-                'error' => 'Mật khẩu không chính xác.'
-            ], 401);
+                'message' => 'Mật khẩu không chính xác.'
+            ]);
+        }
+
+        // Check if account has expired
+        if ($user->subscription_end_date && now()->greaterThan($user->subscription_end_date)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Tài khoản đã hết hạn sử dụng.',
+                'expired' => true
+            ]);
         }
 
         return response()->json([
@@ -332,15 +341,15 @@ class UserController extends Controller
         if (!$user) {
             return response()->json([
                 'status' => false,
-                'error' => 'Tài khoản không tồn tại.'
-            ], 404);
+                'message' => 'Tài khoản không tồn tại.'
+            ]);
         }
 
         if (!Hash::check($validated['old_password'], $user->password)) {
             return response()->json([
                 'status' => false,
-                'error' => 'Mật khẩu cũ không chính xác.'
-            ], 401);
+                'message' => 'Mật khẩu cũ không chính xác.'
+            ]);
         }
 
         $user->password = Hash::make($validated['new_password']);
