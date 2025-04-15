@@ -225,7 +225,7 @@ class SunworldSearchController extends Controller
     {
         $orderData = $request->all();
         // Generate a random 6-digit third party number
-        $thirdPartyNumber = 'SBAY' . str_pad(rand(0, 999999), 8, '0', STR_PAD_LEFT);
+        $thirdPartyNumber = 'SBAY' . str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
 
         // Get token for API authentication
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
@@ -254,6 +254,8 @@ class SunworldSearchController extends Controller
                 'mobile' => $orderData['customerPhone'] ?? '',
                 'fullname' => $orderData['customerName'] ?? '',
             ];
+
+            return response()->json($payload);
 
             $response = $this->client->post($this->base_url . '/ota/order/create-order', [
                 'headers' => [

@@ -162,7 +162,7 @@
                                                     </div>
                                                 @endif
                                             </div>
-                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['unitPrice'] }}"
+                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-site-code="{{ $item['site']['code'] }}" data-unit-price="{{ $item['unitPrice'] }}"
                                                 data-public-price="{{ $item['publicPrice'] ?? $item['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}">
                                                 Đặt vé
                                             </button>
@@ -476,6 +476,7 @@
                     unitPrice: $(this).data('unit-price'),
                     publicPrice: $(this).data('public-price'),
                     performances: $(this).data('performances'),
+                    siteCode: $(this).data('site-code'),
                     personType: $(this).data('person-type') || 'ALL',
                 };
 
@@ -490,7 +491,7 @@
                 console.log(data);
 
                 // Set basic data
-                const siteCode = data.performances?.length > 0 ? data.performances[0].siteCode || "SBD" : "SBD";
+                const siteCode = data.siteCode || "SBD";
 
                 // Set form values
                 $('#selectedProductId').val(data.id);
