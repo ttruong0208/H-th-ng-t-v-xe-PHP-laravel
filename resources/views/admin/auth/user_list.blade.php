@@ -13,7 +13,7 @@
                             Thêm người dùng
                         </button>
                     </div>
-                </div> 
+                </div>
                 <div class="relative">
                     <input type="text" placeholder="Tìm kiếm người dùng" class="peer form-input py-2 ltr:pr-11 rtl:pl-11">
                     <div class="absolute top-1/2 -translate-y-1/2 peer-focus:text-primary ltr:right-[11px] rtl:left-[11px]">
@@ -48,7 +48,7 @@
                                                     class="h-8 w-8 rounded-full object-cover"
                                                     src="{{ asset('/template/admin/assets/images/user-profile.jpeg') }}" />
                                             </div>
-                                        </div> 
+                                        </div>
                                         <div>
                                             {{ $user->name }}
                                         </div>
@@ -92,7 +92,7 @@
         <div class="flex items-center justify-center min-h-screen px-4" onclick="closeModalAdd(event)">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
                 <!-- Modal Header -->
-                <h3 class="text-lg font-medium text-center mb-4">Thêm người dùng</h3> 
+                <h3 class="text-lg font-medium text-center mb-4">Thêm người dùng</h3>
                 <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black"
                     onclick="closeModalAdd()">
                     <img src="{{ asset('/template/admin/assets/images/icons/ic_close.svg') }} " alt="Icon">
@@ -153,11 +153,11 @@
     <!-- Modal chỉnh sửa người dùng -->
     <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="editUserModal"
         onclick="closeModalEdit(event)">
-        <div class="flex items-center justify-center min-h-screen px-4"> 
+        <div class="flex items-center justify-center min-h-screen px-4">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
                 <h3 class="text-lg font-medium text-center mb-4">Chỉnh sửa người dùng
-                </h3> 
+                </h3>
                 <button type="button" class="absolute top-4 right-4 text-gray-600 hover:text-black"
                     onclick="closeModalEdit()">
                     <img src="{{ asset('/template/admin/assets/images/icons/ic_close.svg') }} " alt="Icon">
@@ -209,7 +209,7 @@
         onclick="closeDeleteModal(event)">
         <div class="flex min-h-screen items-center justify-center">
             <div class="panel my-8 w-[90%] max-w-lg overflow-hidden rounded-lg border-0 p-0 md:w-full"
-                onclick="event.stopPropagation()"> 
+                onclick="event.stopPropagation()">
                 <button type="button" class="absolute top-4 text-white-dark hover:text-dark ltr:right-4 rtl:left-4"
                     onclick="closeDeleteModal()">
                     <img src="{{ asset('/template/admin/assets/images/icons/ic_close.svg') }} " alt="Icon">
@@ -232,8 +232,8 @@
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
 @endsection
 @section('scripts')
-    <script src="{{ asset('/template/admin/ajax/userManagement.js') }}"></script>  
+    <script src="{{ asset('/template/admin/ajax/userManagement.js') }}"></script>
 @endsection

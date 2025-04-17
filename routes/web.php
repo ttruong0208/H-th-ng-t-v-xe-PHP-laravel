@@ -45,6 +45,18 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::get('/show/{id}', [UserController::class, 'show']);
     });
 
+    Route::prefix('/user-tool')->group(function () {
+        Route::get('/', [UserController::class, 'getListUser'])->name('admin.user.tool');
+        Route::get('/create', [UserController::class, 'createUserTool'])->name('admin.user.tool.create');
+        Route::post('/store', [UserController::class, 'storeUserTool'])->name('admin.user.tool.store');
+        Route::get('/edit/{id}', [UserController::class, 'editUserTool'])->name('admin.user.tool.edit');
+        Route::put('/update/{id}', [UserController::class, 'updateUserTool'])->name('admin.user.tool.update');
+        Route::delete('/delete/{id}', [UserController::class, 'deleteUserTool'])->name('admin.user.tool.delete');
+        Route::get('/show/{id}', [UserController::class, 'showUserTool']);
+        Route::post('/check-payment', [UserController::class, 'checkPaymentTool'])->name('admin.user.tool.checkPayment');
+        Route::get('/get-data-transaction-table', [UserController::class, 'showDataToolTransactionsTable'])->name('admin.user.tool.dataTransactionTable');
+    });
+
     Route::prefix('/blogs')->group(function () {
         Route::get('/', [BlogController::class, 'index'])->name('admin.blogs.index');
         Route::post('/', [BlogController::class, 'store'])->name('admin.blogs.store');
