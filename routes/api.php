@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RouteController;
 use App\Http\Controllers\AIController;
+use App\Http\Controllers\admin\UserController;
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
@@ -40,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/{fileId}/download', [AIController::class, 'downloadFile']);
         });
     });
+
 });
 // Route::get('/test', [AIController::class, 'test']);
 
@@ -56,5 +58,13 @@ Route::get('/images/xe-khach/{companyId}',  [RouteController::class, 'busImageCo
 Route::post('/info/tau-hoa/seat-map',  [RouteController::class, 'getSeatMap']);
 Route::post('/discount/tau-hoa',  [BookingController::class, 'getDiscountSeat']);
 
+// Zalo mkt api
+Route::prefix('/mkt/user')->name('mkt.user.')->group(function () {
+    Route::get('/register', [UserController::class, 'registerZaloMkt'])->name('register');
+    Route::get('/login', [UserController::class, 'loginZaloMkt'])->name('login');
+    Route::post('/change-password', [UserController::class, 'changePasswordZaloMkt'])->name('change-password');
+    Route::get('/', [UserController::class, 'getZaloMkt']);
 
+    Route::get('/check-expired', [UserController::class, 'checkDateExpired'])->name('check-expired');
+});
 

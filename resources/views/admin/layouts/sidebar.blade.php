@@ -96,6 +96,20 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link group {{ request()->segment(2) == 'user-tool' ? 'active' : '' }}" href="{{ route('admin.user.tool') }}">
+                        <div class="flex items-center">
+                            <svg class="shrink-0 group-hover:!text-primary" fill="none" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="15" cy="6" fill="currentColor" opacity="0.5" r="3">
+                                </circle>
+                                <ellipse cx="16" cy="17" fill="currentColor" opacity="0.5" rx="5" ry="3"></ellipse>
+                                <circle cx="9.00098" cy="6" fill="currentColor" r="4"></circle>
+                                <ellipse cx="9.00098" cy="17.001" fill="currentColor" rx="7" ry="4"></ellipse>
+                            </svg>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Users Tools</span>
+                        </div>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link group {{ request()->segment(2) == 'banner' ? 'active' : '' }}" href="{{ route('admin.banner') }}">
                         <div class="flex items-center">
                             <svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
