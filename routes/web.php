@@ -198,6 +198,6 @@ Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])
 Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('product.get');
     Route::get('/product', [SunworldSearchController::class, 'showProductList'])->name('product.list');
-    Route::post('/create-order', [SunworldSearchController::class, 'createOrder'])->name('order.create');
+    // Route::post('/create-order', [SunworldSearchController::class, 'createOrder'])->name('order.create');
     Route::get('/result-order/{order_code}', [SunworldSearchController::class, 'resultOrder'])->name('order.result');
 });

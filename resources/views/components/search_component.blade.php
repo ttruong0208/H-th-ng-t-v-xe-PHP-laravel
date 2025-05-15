@@ -26,9 +26,9 @@
     {{-- tab vé sunworld --}}
     <li class="nav-item" role="presentation">
         <button class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
-            role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}">
+            role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}" disabled>
             <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
-            <span class="badge text-bg-success position-absolute top-0 start-100 translate-middle blink-badge">New</span>
+            <span class="badge text-bg-warning position-absolute top-0 start-100 translate-middle">Bảo trì</span>
         </button>
     </li>
 
