@@ -409,13 +409,12 @@
                                     Trình mã QR để vào cổng<br>
                                     (Scan QR code for entry)
                                 </div>
-                                <div class="company">
+                                {{-- <div class="company">
                                     CÔNG TY CỔ PHẦN SBAY TRAVEL
-
-                                </div>
+                                </div> --}}
                                 <div class="hotline">
-                                    Vé tham quan Sunworld Bà Nà Hills uy tín, chất lượng <br>
-                                    Đặt ngay tại: sbaygroup.com | Hotline: 0967.041.900
+                                    {{-- Vé tham quan Sunworld Bà Nà Hills uy tín, chất lượng <br> --}}
+                                    Đặt ngay tại: sbaygroup.com | Hotline: 0968.141.400
                                 </div>
                             </div>
                         </td>

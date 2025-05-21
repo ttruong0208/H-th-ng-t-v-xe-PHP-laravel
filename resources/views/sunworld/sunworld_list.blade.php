@@ -584,6 +584,7 @@
                         <ul class="list-unstyled mb-0 small text-secondary">
                             <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ với quý khách để xác nhận đơn hàng trong thời gian sớm nhất.</li>
                             <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Quý khách sẽ nhận được vé qua email sau khi đơn hàng được xác nhận và thanh toán thành công.</li>
+                            <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
                         </ul>
                     </div>
                 </div>
