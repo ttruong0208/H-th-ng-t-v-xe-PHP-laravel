@@ -30,7 +30,7 @@
                                 <tr>
                                     <td>Trạng thái:</td>
                                     <td>
-                                        <span class="badge bg-success">{{ $result['orderStatus'] }}</span>
+                                        <span class="badge bg-success">{{ $order->order_status == 1 ? 'Đã xuất vé' : "Đã đặt" }}</span>
                                     </td>
                                 </tr>
                                 <tr>
@@ -49,6 +49,12 @@
                                     <td>Tổng số vé:</td>
                                     <td>{{ $result['totalTicket'] }}</td>
                                 </tr>
+                                @if($order->order_status == 1 && $order->is_send_email == 1)
+                                    <tr>
+                                        <td>Thông tin vé đã được gửi đến email:</td>
+                                        <td>{{ $order->booking->email }}</td>
+                                    </tr>
+                                @endif
                             </table>
                         </div>
                     </div>
@@ -67,7 +73,7 @@
                                             <div class="col-md-6">
                                                 <p><strong>Mã sản phẩm:</strong> {{ $item['productCode'] }}</p>
                                                 <p><strong>Số lượng:</strong> {{ $item['quantity'] }}</p>
-                                                <p><strong>Mã khu vực:</strong> {{ $item['siteCode'] }}</p>
+                                                <p><strong>Mã khu vực:</strong> {{ config('apps.common.sunworld_site_code.' . $item['siteCode']) }}</p>
                                             </div>
                                             <div class="col-md-6">
                                                 <p><strong>Giá đơn vị:</strong> {{ number_format($item['unitPrice'], 0, ',', '.') }}đ</p>

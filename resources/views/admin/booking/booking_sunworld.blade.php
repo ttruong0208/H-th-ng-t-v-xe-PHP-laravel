@@ -3,24 +3,158 @@
 @section('title', ' Booking Sunworld')
 @section('contents')
     <div class="container-fluid">
-        <div class="row">
+        <div class="row mb-4">
             <div class="col-lg-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">Danh sách đặt vé Sunworld</h3>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="flex justify-between items-center px-6 py-4 border-b">
+                        <h3 class="text-lg font-medium text-gray-800">Danh sách đặt vé Sunworld</h3>
+                        <div class="flex items-center gap-2">
+                            <button type="button" class="btn btn-primary" onclick="openDepositModal()">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 ltr:mr-1.5 rtl:ml-1.5">
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"></circle>
+                                    <path opacity="0.5" d="M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z" stroke="currentColor" stroke-width="1.5"></path>
+                                </svg>
+                                Nạp Quỹ
+                            </button>
+                            <button type="button" class="btn btn-primary" id="refreshTable">
+                                <i class="fas fa-sync-alt mr-1.5"></i> Làm mới
+                            </button>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
+                    <div class="panel h-full">
+                        <div class="mb-5 flex items-center dark:text-white-light">
+                            <h5 class="text-lg font-semibold">Số Dư Sunworld</h5>
+                            <div x-data="dropdown" @click.outside="open = false" class="dropdown ltr:ml-auto rtl:mr-auto">
+                                <a href="javascript:;" @click="toggle">
+                                    <svg class="h-5 w-5 text-black/70 hover:!text-primary dark:text-white/70" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="5" cy="12" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+                                        <circle opacity="0.5" cx="12" cy="12" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+                                        <circle cx="19" cy="12" r="2" stroke="currentColor" stroke-width="1.5"></circle>
+                                    </svg>
+                                </a>
+                                <ul x-show="open" x-transition="" x-transition.duration.300ms="" class="ltr:right-0 rtl:left-0" style="display: none;">
+                                    <li><a href="javascript:;" @click="toggle">Làm mới</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-9">
+                            @if(isset($balance) && (!is_array($balance) || !empty($balance)))
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <!-- Hạn mức khả dụng -->
+                                <div class="border rounded-lg p-4 shadow-sm">
+                                    <div class="flex items-center">
+                                        <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
+                                            <div class="grid h-9 w-9 place-content-center rounded-full bg-secondary-light text-secondary dark:bg-secondary dark:text-secondary-light">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M3.74157 18.5545C4.94119 20 7.17389 20 11.6393 20H12.3605C16.8259 20 19.0586 20 20.2582 18.5545M3.74157 18.5545C2.54194 17.1091 2.9534 14.9146 3.77633 10.5257C4.36155 7.40452 4.65416 5.84393 5.76506 4.92196M3.74157 18.5545C3.74156 18.5545 3.74157 18.5545 3.74157 18.5545ZM20.2582 18.5545C21.4578 17.1091 21.0464 14.9146 20.2235 10.5257C19.6382 7.40452 19.3456 5.84393 18.2347 4.92196M20.2582 18.5545C20.2582 18.5545 20.2582 18.5545 20.2582 18.5545ZM18.2347 4.92196C17.1238 4 15.5361 4 12.3605 4H11.6393C8.46374 4 6.87596 4 5.76506 4.92196M18.2347 4.92196C18.2347 4.92196 18.2347 4.92196 18.2347 4.92196ZM5.76506 4.92196C5.76506 4.92196 5.76506 4.92196 5.76506 4.92196Z" stroke="currentColor" stroke-width="1.5"></path>
+                                                    <path opacity="0.5" d="M9.1709 8C9.58273 9.16519 10.694 10 12.0002 10C13.3064 10 14.4177 9.16519 14.8295 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="mb-2 flex font-semibold text-white-dark">
+                                                <h6>Hạn mức khả dụng</h6>
+                                                <p class="ltr:ml-auto rtl:mr-auto">{{ number_format(is_array($balance) ? $balance['availableCredit'] : $balance['availableCredit'], 0, ',', '.') }} VNĐ</p>
+                                            </div>
+                                            <div class="h-2 rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
+                                                <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-[#7579ff] to-[#b224ef]"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs text-gray-500">
+                                                Mã điểm: <span class="font-semibold">{{ $balance['siteCode'] }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Đã thanh toán -->
+                                <div class="border rounded-lg p-4 shadow-sm">
+                                    <div class="flex items-center">
+                                        <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
+                                            <div class="grid h-9 w-9 place-content-center rounded-full bg-success-light text-success dark:bg-success dark:text-success-light">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M4.72848 16.1369C3.18295 14.5914 2.41018 13.8186 2.12264 12.816C1.83509 11.8134 2.08083 10.7485 2.57231 8.61875L2.85574 7.39057C3.26922 5.59881 3.47597 4.70292 4.08944 4.08944C4.70292 3.47597 5.59881 3.26922 7.39057 2.85574L8.61875 2.57231C10.7485 2.08083 11.8134 1.83509 12.816 2.12264C13.8186 2.41018 14.5914 3.18295 16.1369 4.72848L17.9665 6.55812C20.6555 9.24711 22 10.5916 22 12.2623C22 13.933 20.6555 15.2775 17.9665 17.9665C15.2775 20.6555 13.933 22 12.2623 22C10.5916 22 9.24711 20.6555 6.55812 17.9665L4.72848 16.1369Z" stroke="currentColor" stroke-width="1.5"></path>
+                                                    <circle opacity="0.5" cx="8.60699" cy="8.87891" r="2" transform="rotate(-45 8.60699 8.87891)" stroke="currentColor" stroke-width="1.5"></circle>
+                                                    <path opacity="0.5" d="M11.5417 18.5L18.5208 11.5208" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="mb-2 flex font-semibold text-white-dark">
+                                                <h6>Đã thanh toán</h6>
+                                                <p class="ltr:ml-auto rtl:mr-auto">{{ number_format(is_array($balance) ? $balance['paid'] : $balance['paid'], 0, ',', '.') }} VNĐ</p>
+                                            </div>
+                                            @php
+                                                $paidPercent = 0;
+                                                $availableCredit = is_array($balance) ? $balance['availableCredit'] : $balance['availableCredit'];
+                                                $paid = is_array($balance) ? $balance['paid'] : $balance['paid'];
+                                                if ($availableCredit > 0) {
+                                                    $paidPercent = min(100, round(($paid / $availableCredit) * 100));
+                                                }
+                                            @endphp
+                                            <div class="h-2 w-full rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
+                                                <div class="h-full rounded-full bg-gradient-to-r from-[#3cba92] to-[#0ba360]" style="width: {{ $paidPercent }}%"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs text-gray-500">
+                                                Ngày tín dụng: <span class="font-semibold">{{ is_array($balance) ? $balance['creditDays'] : $balance['creditDays'] }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chưa thanh toán -->
+                                <div class="border rounded-lg p-4 shadow-sm">
+                                    <div class="flex items-center">
+                                        <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
+                                            <div class="grid h-9 w-9 place-content-center rounded-full bg-warning-light text-warning dark:bg-warning dark:text-warning-light">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12Z" stroke="currentColor" stroke-width="1.5"></path>
+                                                    <path opacity="0.5" d="M10 16H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                                    <path opacity="0.5" d="M14 16H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                                    <path opacity="0.5" d="M2 10L22 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="mb-2 flex font-semibold text-white-dark">
+                                                <h6>Chưa thanh toán</h6>
+                                                <p class="ltr:ml-auto rtl:mr-auto">{{ number_format(is_array($balance) ? $balance['unsettled'] : $balance['unsettled'], 0, ',', '.') }} VNĐ</p>
+                                            </div>
+                                            @php
+                                                $unsettledPercent = 0;
+                                                $unsettled = is_array($balance) ? $balance['unsettled'] : $balance['unsettled'];
+                                                if ($availableCredit > 0) {
+                                                    $unsettledPercent = min(100, round(($unsettled / $availableCredit) * 100));
+                                                }
+                                            @endphp
+                                            <div class="h-2 w-full rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
+                                                <div class="h-full rounded-full bg-gradient-to-r from-[#f09819] to-[#ff5858]" style="width: {{ $unsettledPercent }}%"></div>
+                                            </div>
+                                            <div class="mt-2 text-xs text-gray-500">
+                                                Hoạt động: <span class="font-semibold">{{ number_format(is_array($balance) ? $balance['activity'] : $balance['activity'], 0, ',', '.') }} VNĐ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @else
+                            <div class="text-center text-gray-500">
+                                Không có dữ liệu balance
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="overflow-x-auto">
                             <table class="table table-striped table-bordered table-hover" id="dataTables-example">
                                 <thead>
                                     <tr>
-                                        <th>Mã đơn hàng</th>
+                                        <th>Mã đặt vé</th>
                                         <th>Trạng thái</th>
+                                        <th>SL</th>
                                         <th>Tên khách hàng</th>
-                                        <th>Email</th>
-                                        <th>Số điện thoại</th>
+                                        <th>SDT</th>
                                         <th>Ngày tạo</th>
-                                        {{-- <th>Thao tác</th> --}}
+                                        <th>Thao tác</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -32,12 +166,280 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal nạp quỹ -->
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="depositModal" onclick="closeDepositModal(event)">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6 relative" onclick="event.stopPropagation()">
+                <!-- Modal Header -->
+                <h3 class="text-xl font-medium mb-4 flex items-center text-primary">
+                    <i class="fas fa-wallet text-primary mr-2"></i>Nạp Quỹ Sunworld
+                </h3>
+
+                <!-- Modal Content -->
+                <div class="space-y-5">
+                    <!-- Grid layout: Thông tin ngân hàng bên trái, QR code bên phải -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Thông tin ngân hàng - Bên trái -->
+                        <div class="border rounded-lg border-blue-200 p-4">
+                            <h4 class="font-medium text-primary text-lg border-b pb-2 mb-3">Bước 1: Nhập thông tin</h4>
+                            <div class="grid grid-cols-5 gap-y-3 text-sm">
+                                <div class="font-medium col-span-2">Tên ngân hàng:</div>
+                                <div class="col-span-3 font-medium">Ngân hàng Quốc Dân - NCB</div>
+
+                                <div class="font-medium col-span-2">Số tài khoản:</div>
+                                <div class="col-span-3 font-medium text-primary">100012987913</div>
+
+                                <div class="font-medium col-span-2">Chủ tài khoản:</div>
+                                <div class="col-span-3 font-medium">CÔNG TY TNHH TẬP ĐOÀN SUN WORLD</div>
+                            </div>
+                        </div>
+
+                        <!-- QR Code - Bên phải -->
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="font-medium text-lg mb-2">Quét mã QR để chuyển khoản</div>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <img src="{{ $qr_code }}" alt="Mã QR nạp quỹ" class="mx-auto w-48 h-48">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin đại lý -->
+                    <div class="border rounded-lg border-green-200 p-4 bg-green-50">
+                        <h4 class="font-medium text-green-700 text-lg border-b pb-2 mb-3">Thông tin đại lý</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                            <div class="flex items-center">
+                                <div class="font-medium w-28">Mã đại lý:</div>
+                                <div class="font-medium text-primary text-base">80056744</div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="font-medium w-28">Tên đại lý:</div>
+                                <div class="font-medium">SBAY TRAVEL</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nội dung chuyển khoản - Ở dưới -->
+                    <div class="border rounded-lg border-blue-200 p-4">
+                        <h4 class="font-medium text-primary text-lg border-b pb-2 mb-3">Bước 2: Nội dung</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="mb-2"><span class="font-medium">Đối với Deposit</span> sử dụng cú pháp như sau:</p>
+                                <p class="bg-gray-100 p-2 rounded">Tên viết tắt của Đại lý - Mã đại lý (mã đại lý trên B2B portal) - Deposit</p>
+                                <p class="text-sm text-gray-600 mt-1">Ví dụ: <span class="font-medium">SBAY TRAVEL - 80056744 - DEPOSIT</span></p>
+                            </div>
+
+                            <div>
+                                <p class="mb-2"><span class="font-medium">Đối với Credit</span> sử dụng cú pháp như sau:</p>
+                                <p class="bg-gray-100 p-2 rounded">Tên viết tắt của Đại lý - Mã đại lý (mã đại lý trên B2B portal) - Credit</p>
+                                <p class="text-sm text-gray-600 mt-1">Dành cho đối tác thanh toán cho công nợ</p>
+                                <p class="text-sm text-gray-600 mt-1">Ví dụ: <span class="font-medium">SBAY TRAVEL - 80056744 - CREDIT</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lưu ý quan trọng - Ở dưới cùng -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h4 class="font-medium text-yellow-700 mb-2">Lưu ý:</h4>
+                    <div class="text-gray-700">
+                        <p class="mb-2">※Nạp tiền thủ công, Quý đối tác vui lòng:</p>
+                        <ul class="list-disc list-inside pl-2 space-y-1">
+                            <li>Chờ kế toán Sun world nạp tiền trong vòng 30 phút đến 60 phút trong giờ hành chính các ngày trong tuần</li>
+                            <li>Nhập đúng Nội dung chuyển tiền. Trường hợp chuyển khoản không đúng cú pháp, vui lòng gửi email <a href="mailto:bookingb2b@sunworld.vn" class="text-blue-600 hover:underline">bookingb2b@sunworld.vn</a> để được hỗ trợ nạp tiền.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="mt-6 flex items-center justify-end space-x-3">
+                    <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeDepositModal()">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chi tiết đơn đặt vé - Tailwind CSS -->
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="bookingDetailModal" onclick="closeBookingModal(event)">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6 relative" onclick="event.stopPropagation()">
+                <!-- Modal Header -->
+                <h3 class="text-lg font-medium mb-4 flex items-center">
+                    <i class="fas fa-ticket-alt text-primary mr-2"></i>Chi tiết đơn đặt vé
+                </h3>
+                <!-- Modal Content -->
+                <div class="space-y-4">
+                    <!-- Thông tin cơ bản -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Thông tin đặt vé -->
+                        <div class="border rounded-md shadow-sm">
+                            <div class="bg-gray-100 p-3 rounded-t-md">
+                                <h6 class="font-medium flex items-center">
+                                    <i class="fas fa-info-circle text-primary mr-2"></i>Thông tin đặt vé
+                                </h6>
+                            </div>
+                            <div class="p-4">
+                                <table class="w-full">
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium">Mã đặt vé:</td>
+                                        <td class="py-2" id="detail-order-code"></td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium">Mã thứ 3:</td>
+                                        <td class="py-2" id="detail-third-party-number"></td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium">Ngày đặt:</td>
+                                        <td class="py-2" id="detail-created-at"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-medium">Trạng thái:</td>
+                                        <td class="py-2" id="detail-status"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Thông tin khách hàng -->
+                        <div class="border rounded-md shadow-sm">
+                            <div class="bg-gray-100 p-3 rounded-t-md">
+                                <h6 class="font-medium flex items-center">
+                                    <i class="fas fa-user text-primary mr-2"></i>Thông tin khách hàng
+                                </h6>
+                            </div>
+                            <div class="p-4">
+                                <table class="w-full">
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium">Họ tên:</td>
+                                        <td class="py-2" id="detail-customer-name"></td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-2 font-medium">Email:</td>
+                                        <td class="py-2" id="detail-customer-email"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2 font-medium">Số điện thoại:</td>
+                                        <td class="py-2" id="detail-customer-phone"></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin sản phẩm -->
+                    <div class="border rounded-md shadow-sm">
+                        <div class="bg-gray-100 p-3 rounded-t-md">
+                            <h6 class="font-medium flex items-center">
+                                <i class="fas fa-shopping-cart text-primary mr-2"></i>Thông tin sản phẩm
+                                <span id="product-count" class="ml-2 px-2 py-0.5 text-xs text-white bg-primary rounded-full">0</span>
+                            </h6>
+                        </div>
+                        <div class="p-4">
+                            <div id="detail-products" class="overflow-x-auto">
+                                <table class="w-full border">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th class="px-4 py-2 border">#</th>
+                                            <th class="px-4 py-2 border">Mã sản phẩm</th>
+                                            <th class="px-4 py-2 border">Mã site</th>
+                                            <th class="px-4 py-2 border">Số lượng</th>
+                                            <th class="px-4 py-2 border">Loại</th>
+                                            <th class="px-4 py-2 border">Đơn giá</th>
+                                            <th class="px-4 py-2 border">Thực giá</th>
+                                            <th class="px-4 py-2 border">Tổng giá</th>
+                                            <th class="px-4 py-2 border">Ngày sử dụng</th>
+                                            <th class="px-4 py-2 border">Ngày hết hạn</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dữ liệu sản phẩm sẽ được thêm vào đây bằng JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yêu cầu đặc biệt -->
+                    <div class="border rounded-md shadow-sm">
+                        <div class="bg-gray-100 p-3 rounded-t-md">
+                            <h6 class="font-medium flex items-center">
+                                <i class="fas fa-file-alt text-primary mr-2"></i>Yêu cầu đặc biệt
+                            </h6>
+                        </div>
+                        <div class="p-4">
+                            <p id="detail-special-request" class="italic text-gray-600">Không có yêu cầu đặc biệt</p>
+                        </div>
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="mt-6 flex items-center justify-end space-x-3">
+                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeBookingModal()">
+                            Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal xác nhận xuất vé -->
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmExportModal" onclick="closeConfirmModal(event)">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" onclick="event.stopPropagation()">
+                <!-- Modal Header -->
+                <h3 class="text-lg font-medium mb-4 flex items-center">
+                    <i class="fas fa-ticket-alt text-success mr-2"></i>Xác nhận xuất vé
+                </h3>
+
+                <!-- Modal Content -->
+                <div class="space-y-4">
+                    <p class="text-gray-700">Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?</p>
+
+                    <div class="border rounded p-4 bg-gray-50">
+                        <div class="flex items-center mb-2">
+                            <span class="font-medium w-24">Mã đặt vé:</span>
+                            <span id="confirm-booking-code" class="text-primary"></span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="font-medium w-24">Khách hàng:</span>
+                            <span id="confirm-customer-name"></span>
+                        </div>
+                    </div>
+
+                    <div id="export-message" class="hidden p-3 rounded"></div>
+
+                    <!-- Modal Footer -->
+                    <div class="mt-6 flex items-center justify-end space-x-3">
+                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeConfirmModal()">
+                            Hủy
+                        </button>
+                        <button type="button" id="confirm-export-btn" class="px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center" onclick="confirmExport()">
+                            <i class="fas fa-check mr-1.5"></i> Xác nhận
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('scripts')
     <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css">
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://cdn.datatables.net/2.1.8/js/dataTables.js"></script>
     <script>
+        // Mở modal nạp quỹ
+        function openDepositModal() {
+            document.getElementById('depositModal').classList.remove('hidden');
+        }
+
+        // Đóng modal nạp quỹ
+        function closeDepositModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('depositModal').classList.add('hidden');
+        }
+
         function formatCurrency(amount) {
             return new Intl.NumberFormat('vi-VN', {
                 style: 'currency',
@@ -48,76 +450,481 @@
         function formatDate(dateString) {
             if (!dateString) return 'N/A';
             const date = new Date(dateString);
-            return date.toLocaleDateString('vi-VN', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit'
+
+            // Định dạng ngày
+            const day = date.getDate().toString().padStart(2, '0');
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const year = date.getFullYear();
+
+            // Định dạng giờ
+            const hours = date.getHours().toString().padStart(2, '0');
+            const minutes = date.getMinutes().toString().padStart(2, '0');
+
+            // Trả về định dạng hai dòng
+            return `<div class="flex flex-col">
+                        <span class="text-sm">${hours}:${minutes}</span>
+                        <span class="text-sm">${day}/${month}/${year}</span>
+                    </div>`;
+        }
+
+        // Hiển thị trạng thái bằng badge
+        function renderStatus(status) {
+            status = parseInt(status);
+            switch (status) {
+                case 1:
+                    return '<span class="badge bg-success">Đã thanh toán</span>';
+                case 0:
+                    return '<span class="badge bg-warning">Đợi thanh toán</span>';
+                case 2:
+                    return '<span class="badge bg-secondary">Hoàn vé</span>';
+                default:
+                    return '<span class="badge bg-dark">Không xác định</span>';
+            }
+        }
+
+        // Mở modal và gọi API chi tiết
+        function openBookingModal(code, id) {
+            // Hiển thị loading hoặc placeholder trong modal trước khi có dữ liệu
+            document.getElementById('bookingDetailModal').classList.remove('hidden');
+            $('#detail-order-code').text('Đang tải...');
+            $('#detail-third-party-number').text('Đang tải...');
+            $('#detail-created-at').text('Đang tải...');
+            $('#detail-status').html('<span class="px-2 py-1 bg-gray-100 text-gray-800 rounded-full text-xs">Đang tải...</span>');
+            $('#detail-customer-name').text('Đang tải...');
+            $('#detail-customer-phone').text('Đang tải...');
+            $('#detail-special-request').text('Đang tải...');
+            $('#detail-products table tbody').html('<tr><td colspan="7" class="px-4 py-2 border text-center">Đang tải dữ liệu...</td></tr>');
+
+            // Gọi API lấy chi tiết
+            viewBookingDetail(code, id);
+        }
+
+        // Đóng modal
+        function closeBookingModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('bookingDetailModal').classList.add('hidden');
+        }
+
+        // Xem chi tiết đơn đặt vé - chỉ gọi API, không tự đổi trạng thái modal
+        function viewBookingDetail(code, id) {
+            $.ajax({
+                url: `/admin/booking/sunworld-detail/${code}?booking_id=${id}`,
+                type: 'GET',
+                success: function(response) {
+                    const data = response.data;
+
+                    // Cập nhật thông tin cơ bản
+                    $('#detail-order-code').text(data.booking_code || data.id);
+                    $('#detail-third-party-number').text(data.third_party_number || 'N/A');
+                    $('#detail-created-at').html(formatDate(data.created_at));
+                    $('#detail-status').html(renderStatus(data.booking_status || 0));
+
+                    // Cập nhật thông tin khách hàng
+                    $('#detail-customer-name').text(data.fullname || 'N/A');
+                    $('#detail-customer-email').text(data.email || 'N/A');
+                    $('#detail-customer-phone').text(data.mobile || 'N/A');
+
+                    // Cập nhật yêu cầu đặc biệt
+                    $('#detail-special-request').text(data.special_request || 'Không có yêu cầu đặc biệt');
+
+                    const productsTable = $('#detail-products table tbody');
+                    productsTable.html("");
+
+                    let products = [];
+                    try {
+                        if (typeof data.products === 'string') {
+                            products = JSON.parse(data.products);
+                        } else {
+                            products = data.products || [];
+                        }
+                    } catch (e) {
+                        console.error('Lỗi khi xử lý thông tin sản phẩm:', e);
+                        products = [];
+                    }
+
+                    // Cập nhật số lượng sản phẩm
+                    $('#product-count').text(products.length);
+
+                    if (products && products.length > 0) {
+                        products.forEach((product, index) => {
+                            productsTable.append(`
+                                <tr class="${index % 2 === 0 ? 'bg-gray-50' : ''}">
+                                    <td class="px-4 py-2 border">${index + 1}</td>
+                                    <td class="px-4 py-2 border">${product.productCode || 'N/A'}</td>
+                                    <td class="px-4 py-2 border">${product.siteCode || 'N/A'}</td>
+                                    <td class="px-4 py-2 border">${product.quantity || 1}</td>
+                                    <td class="px-4 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
+                                    <td class="px-4 py-2 border">${formatCurrency(product.unitPrice || 0)}</td>
+                                    <td class="px-4 py-2 border">${formatCurrency(product.publicPrice || 0)}</td>
+                                    <td class="px-4 py-2 border">${formatCurrency(product.totalPrice || 0)}</td>
+                                    <td class="px-4 py-2 border">${product.usageDate || 'N/A'}</td>
+                                    <td class="px-4 py-2 border">${product.usageDateTo || 'N/A'}</td>
+                                </tr>
+                            `);
+                        });
+                    } else {
+                        productsTable.append(`
+                            <tr>
+                                <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
+                            </tr>
+                        `);
+                    }
+                },
+                error: function(error) {
+                    console.error('Error fetching booking details:', error);
+                    alert('Không thể lấy thông tin chi tiết đơn hàng. Vui lòng thử lại sau.');
+                    closeBookingModal();
+                }
             });
         }
 
+        // Mở modal xác nhận xuất vé
+        function exportTicket(code, id) {
+            // Lấy thông tin đơn hàng từ DataTables để hiển thị trong modal xác nhận
+            let rowData = dataTables.rows().data().toArray().find(row => row.id.toString() === id.toString());
+
+            if (rowData) {
+                // Hiển thị modal xác nhận với thông tin đơn hàng
+                document.getElementById('confirmExportModal').classList.remove('hidden');
+                document.getElementById('confirm-booking-code').textContent = code;
+                document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
+
+                // Lưu mã đơn hàng vào nút xác nhận để sử dụng khi gọi API
+                document.getElementById('confirm-export-btn').setAttribute('data-code', code);
+                document.getElementById('confirm-export-btn').setAttribute('data-id', id);
+
+                // Ẩn thông báo kết quả (nếu có)
+                document.getElementById('export-message').classList.add('hidden');
+            } else {
+                alert('Không tìm thấy thông tin đơn hàng');
+            }
+        }
+
+        // Đóng modal xác nhận
+        function closeConfirmModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+
+            // Ẩn modal
+            document.getElementById('confirmExportModal').classList.add('hidden');
+
+            // Reset modal về trạng thái ban đầu
+            const confirmBtn = document.getElementById('confirm-export-btn');
+            const messageBox = document.getElementById('export-message');
+
+            // Hiển thị lại nút xác nhận
+            confirmBtn.classList.remove('hidden');
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+
+            // Ẩn thông báo kết quả
+            messageBox.classList.add('hidden');
+
+            // Xóa các nút tải PDF và gửi email nếu có
+            const downloadPdfBtn = document.getElementById('download-pdf-btn');
+            const sendEmailBtn = document.getElementById('send-email-btn');
+
+            if (downloadPdfBtn) {
+                downloadPdfBtn.remove();
+            }
+
+            if (sendEmailBtn) {
+                sendEmailBtn.remove();
+            }
+
+            // Xóa dữ liệu đã lưu trong các thuộc tính data
+            confirmBtn.removeAttribute('data-code');
+            confirmBtn.removeAttribute('data-id');
+        }
+
+        // Xử lý khi người dùng xác nhận xuất vé
+        function confirmExport() {
+            const code = document.getElementById('confirm-export-btn').getAttribute('data-code');
+            const id = document.getElementById('confirm-export-btn').getAttribute('data-id');
+            const messageBox = document.getElementById('export-message');
+            const confirmBtn = document.getElementById('confirm-export-btn');
+
+            // Hiển thị trạng thái đang xử lý
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1.5"></i> Đang xử lý...';
+
+            // Gọi API xuất vé
+            $.ajax({
+                url: `/admin/booking/sunworld-export-ticket/${code}?booking_id=${id}`,
+                type: 'POST',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<i class="fas fa-check mr-1"></i> Xác nhận';
+
+                    if (response.success) {
+                        // Hiển thị thông báo thành công
+                        messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                        messageBox.classList.add('bg-green-100', 'text-green-700');
+                        messageBox.innerHTML = '<i class="fas fa-check-circle mr-1"></i> ' + (response.message || 'Xuất vé thành công!');
+
+                        // Ẩn nút xác nhận và hiển thị các nút tải PDF và gửi email
+                        document.getElementById('confirm-export-btn').classList.add('hidden');
+
+                        // Thêm các nút mới vào footer của modal
+                        const modalFooter = document.querySelector('#confirmExportModal .mt-6');
+
+                        // Kiểm tra xem các nút đã tồn tại chưa
+                        if (!document.getElementById('download-pdf-btn') && !document.getElementById('send-email-btn')) {
+                            // Tạo nút tải PDF
+                            const downloadPdfBtn = document.createElement('button');
+                            downloadPdfBtn.id = 'download-pdf-btn';
+                            downloadPdfBtn.type = 'button';
+                            downloadPdfBtn.className = 'px-4 py-2 bg-primary text-white rounded hover:bg-blue-700 flex items-center';
+                            downloadPdfBtn.innerHTML = '<i class="fas fa-file-pdf mr-1"></i> Tải PDF';
+                            downloadPdfBtn.onclick = function() { downloadPdf(response.data.order_code); };
+
+                            // Tạo nút gửi email
+                            const sendEmailBtn = document.createElement('button');
+                            sendEmailBtn.id = 'send-email-btn';
+                            sendEmailBtn.type = 'button';
+                            sendEmailBtn.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
+                            sendEmailBtn.innerHTML = '<i class="fas fa-envelope mr-1"></i> Gửi mail';
+                            sendEmailBtn.onclick = function() { sendEmail(response.data.order_code); };
+
+                            // Thêm các nút vào footer
+                            modalFooter.insertBefore(downloadPdfBtn, modalFooter.firstChild);
+                            modalFooter.insertBefore(sendEmailBtn, modalFooter.firstChild);
+                        }
+
+                        // Lưu dữ liệu đơn hàng để sử dụng khi tải PDF hoặc gửi email
+                        localStorage.setItem('sunworld_order_' + code, JSON.stringify(response.data));
+
+                        // Làm mới bảng dữ liệu
+                        dataTables.ajax.reload();
+                    } else {
+                        // Hiển thị thông báo lỗi
+                        messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                        messageBox.classList.add('bg-red-100', 'text-red-700');
+                        messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || 'Có lỗi xảy ra khi xuất vé');
+                    }
+                },
+                error: function(xhr) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+
+                    // Hiển thị thông báo lỗi
+                    messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' +
+                        (xhr.responseJSON?.message || 'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.');
+                }
+            });
+        }
+
+        // Hàm tải PDF
+        function downloadPdf(orderCode) {
+            const messageBox = document.getElementById('export-message');
+
+            // Hiển thị thông báo đang xử lý
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+            messageBox.classList.add('bg-blue-100', 'text-blue-700');
+            messageBox.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Đang tạo file PDF...';
+
+            // Lấy mã đơn hàng và ID từ nút xác nhận
+            const code = document.getElementById('confirm-export-btn').getAttribute('data-code');
+            const id = document.getElementById('confirm-export-btn').getAttribute('data-id');
+
+            // Gọi API để tải PDF
+            $.ajax({
+                url: `/admin/booking/sunworld-download-pdf/${code}?booking_id=${id}`,
+                type: 'GET',
+                xhrFields: {
+                    responseType: 'blob' // Nhận dữ liệu dưới dạng blob
+                },
+                success: function(response) {
+                    // Tạo URL từ blob
+                    const url = window.URL.createObjectURL(new Blob([response]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', `ve-sunworld-${code}.pdf`);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    // Hiển thị thông báo thành công
+                    messageBox.classList.remove('bg-blue-100', 'text-blue-700');
+                    messageBox.classList.add('bg-green-100', 'text-green-700');
+                    messageBox.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Tải PDF thành công!';
+                },
+                error: function(xhr) {
+                    // Hiển thị thông báo lỗi
+                    messageBox.classList.remove('bg-blue-100', 'text-blue-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' +
+                        'Có lỗi xảy ra khi tạo file PDF. Vui lòng thử lại sau.';
+                }
+            });
+        }
+
+        // Hàm gửi email
+        function sendEmail(orderCode) {
+            const messageBox = document.getElementById('export-message');
+
+            // Hiển thị thông báo đang xử lý
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+            messageBox.classList.add('bg-blue-100', 'text-blue-700');
+            messageBox.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Đang gửi email...';
+
+            // Lấy mã đơn hàng và ID từ nút xác nhận
+            const code = document.getElementById('confirm-export-btn').getAttribute('data-code');
+            const id = document.getElementById('confirm-export-btn').getAttribute('data-id');
+
+            // Gọi API để gửi email
+            $.ajax({
+                url: `/admin/booking/sunworld-send-email/${code}?booking_id=${id}`,
+                type: 'POST',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Hiển thị thông báo thành công
+                        messageBox.classList.remove('bg-blue-100', 'text-blue-700');
+                        messageBox.classList.add('bg-green-100', 'text-green-700');
+                        messageBox.innerHTML = '<i class="fas fa-check-circle mr-1"></i> ' + (response.message || 'Gửi email thành công!');
+                    } else {
+                        // Hiển thị thông báo lỗi
+                        messageBox.classList.remove('bg-blue-100', 'text-blue-700');
+                        messageBox.classList.add('bg-red-100', 'text-red-700');
+                        messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || 'Có lỗi xảy ra khi gửi email');
+                    }
+                },
+                error: function(xhr) {
+                    // Hiển thị thông báo lỗi
+                    messageBox.classList.remove('bg-blue-100', 'text-blue-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' +
+                        (xhr.responseJSON?.message || 'Có lỗi xảy ra khi gửi email. Vui lòng thử lại sau.');
+                }
+            });
+        }
+
+        // Khởi tạo DataTable
         const dataTables = $('#dataTables-example').DataTable({
             ajax: {
                 url: `/admin/booking/get-data-sunworld-table`,
                 type: 'GET',
+                dataSrc: function(json) {
+                    return json.data.map(item => {
+                        // Parse products nếu là string
+                        if (typeof item.products === 'string') {
+                            try {
+                                item.products = JSON.parse(item.products);
+                            } catch (e) {
+                                console.error('Error parsing products', e);
+                                item.products = [];
+                            }
+                        }
+                        return item;
+                    });
+                }
             },
             columns: [{
-                    data: 'order_code'
-                },
-                {
-                    data: 'order_status',
+                    data: 'third_party_number',
                     render: function(data) {
-                        switch (data) {
-                            case "success":
-                                return '<span class="badge bg-success">Đã thanh toán</span>';
-                            case "pending":
-                                return '<span class="badge bg-warning">Đợi thanh toán</span>';
-                            case "refunded":
-                                return '<span class="badge bg-secondary">Hoàn vé</span>';
-                            default:
-                                return '<span class="badge bg-light text-secondary">Không xác định</span>';
-                        }
+                        return data || '<span class="text-muted">N/A</span>';
                     }
                 },
                 {
-                    data: 'customer_name'
+                    data: 'booking_status',
+                    render: function(data) {
+                        return renderStatus(data || 0);
+                    }
                 },
                 {
-                    data: 'customer_email'
+                    data: 'products',
+                    render: function(data) {
+                        if (Array.isArray(data) && data.length > 0) {
+                            return data[0].quantity || 1;
+                        }
+                        return '<span class="text-muted">0</span>';
+                    }
                 },
                 {
-                    data: 'customer_phone'
+                    data: 'fullname',
+                    render: function(data) {
+                        return data || '<span class="text-muted">N/A</span>';
+                    }
+                },
+                {
+                    data: 'mobile',
+                    render: function(data) {
+                        return data || '<span class="text-muted">N/A</span>';
+                    }
                 },
                 {
                     data: 'created_at',
                     render: function(data, type) {
-                        if (type === 'display' || type === 'filter') {
+                        if (type === 'display') {
                             return formatDate(data);
+                        } else if (type === 'filter') {
+                            const date = new Date(data);
+                            return `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()}`;
                         } else {
                             return new Date(data).getTime();
                         }
                     }
                 },
-                // {
-                //     data: null,
-                //     orderable: false,
-                //     render: function(data, type, row) {
-                //         return `<div class="flex items-center justify-center gap-2">
-                //                 <button class="btn btn-sm btn-outline-primary text-nowrap editSunworld"
-                //                     data-id="${data.id}">Chỉnh Sửa</button>
-                //                 <button class="btn btn-sm btn-outline-success text-nowrap" onclick="window.location.href='/admin/booking/sunworld-detail/${row.order_code}'"
-                //                     data-id="${data.id}">Chi tiết</button>
-                //             </div>`;
-                //     }
-                // },
+                {
+                    data: null,
+                    orderable: false,
+                    render: function(data, type, row) {
+                        return `<div class="flex flex-col justify-center items-center">
+                                    <button class="btn btn-outline-info px-3 py-1 w-24"
+                                        onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
+                                        data-id="${row.id}">
+                                        <i class="fas fa-eye mr-1"></i> Chi tiết
+                                    </button>
+                                    <button class="btn btn-outline-success px-3 py-1 w-24 mt-1"
+                                        data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')">
+                                        <i class="fas fa-ticket-alt mr-1"></i> Xuất vé
+                                    </button>
+                                </div>`;
+                    }
+                },
             ],
             order: [
                 [5, 'desc']
             ],
             language: {
-                url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Vietnamese.json'
-            }
+                "emptyTable": "Không có dữ liệu trong bảng",
+                "info": "Hiển thị _START_ đến _END_ của _TOTAL_ mục",
+                "infoEmpty": "Hiển thị 0 đến 0 của 0 mục",
+                "infoFiltered": "(lọc từ _MAX_ mục)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Hiển thị _MENU_ mục",
+                "loadingRecords": "Đang tải...",
+                "processing": "Đang xử lý...",
+                "search": "Tìm kiếm:",
+                "zeroRecords": "Không tìm thấy kết quả",
+                "paginate": {
+                    "first": "Đầu",
+                    "last": "Cuối",
+                    "next": "Sau",
+                    "previous": "Trước"
+                },
+                "aria": {
+                    "sortAscending": ": kích hoạt để sắp xếp cột tăng dần",
+                    "sortDescending": ": kích hoạt để sắp xếp cột giảm dần"
+                }
+            },
+            dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rt<"d-flex justify-content-between align-items-center mt-3"ip>',
+            responsive: true,
+            processing: true
+        });
+
+        // Làm mới bảng
+        $('#refreshTable').on('click', function() {
+            dataTables.ajax.reload();
         });
     </script>
 @endsection
+

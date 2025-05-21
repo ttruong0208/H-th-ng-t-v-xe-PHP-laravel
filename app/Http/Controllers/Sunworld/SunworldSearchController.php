@@ -8,6 +8,8 @@ use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use App\Models\OrderSunworld;
 
 class SunworldSearchController extends Controller
 {
@@ -60,16 +62,22 @@ class SunworldSearchController extends Controller
         }
 
         // Xử Lý Tìm kiếm
-        $order_code = $request->input('order_code');
+        $third_party_number = $request->input('order_code');
         $customer_email = $request->input('customer_email');
 
-        if ($order_code && $customer_email) {
-            $order = BookingSunworld::where('order_code', $order_code)->where('customer_email', $customer_email)->first();
+        if ($third_party_number && $customer_email) {
+            $booking = BookingSunworld::where([
+                'third_party_number' => $third_party_number,
+                'email' => $customer_email,
+                'booking_status' => config('apps.common.sunworld_booking_status.paid')
+            ])->first();
 
-            if ($order) {
-                return redirect()->route('sunworld.order.result', ['order_code' => $order->order_code]);
+            if (!$booking) {
+                return redirect()->back()->with('error', 'Đơn hàng của bạn chưa được xuất vé hoặc chưa thanh toán!');
             }
-            return redirect()->back()->with('error', 'Không tìm thấy đơn hàng! Kiểm tra lại mã đơn hàng hoặc email');
+
+            $order = $booking->order;
+            return redirect()->route('sunworld.booking.result', ['order_code' => $order->order_code]);
         }
 
         return view('sunworld.sunworld_search', compact('key', 'responseBody', 'result'));
@@ -88,7 +96,16 @@ class SunworldSearchController extends Controller
 
         // Tham số phân trang
         $page = (int)$request->page ?: 1;
-        $perPage = (int)$request->perPage ?: 5;
+        $perPage = (int)$request->perPage ?: 6;
+
+        // Check date and current date
+        if ($date = $request->date) {
+            $date = date('Y-m-d', strtotime($date));
+            // Nếu ngày nhập vào nhỏ hơn ngày hiện tại thì lấy ngày hiện tại
+            if (strtotime($date) < strtotime(date('Y-m-d'))) {
+                $date = date('Y-m-d');
+            }
+        }
 
         // Khởi tạo biến lưu trữ dữ liệu
         $allProducts = [];
@@ -221,18 +238,37 @@ class SunworldSearchController extends Controller
         }
     }
 
-    public function createOrder(Request $request)
+    public function createBooking(Request $request)
     {
-        $orderData = $request->all();
-        // Generate a random 6-digit third party number
-        $thirdPartyNumber = 'SBAY' . str_pad(rand(0, 999999), 8, '0', STR_PAD_LEFT);
+        // Validate input data
+        $validated = $request->validate([
+            'productId' => 'required|string',
+            'siteCode' => 'required|string',
+            'quantity' => 'required|integer|min:1',
+            'usageDate' => 'required|date_format:Y-m-d',
+            'usageDateTo' => 'nullable|date_format:Y-m-d',
+            'performanceId' => 'nullable|string',
+            'customerEmail' => 'required|email',
+            'customerPhone' => 'required|string',
+            'customerName' => 'required|string',
+            'specialRequest' => 'nullable|string',
+            'bookingStatus' => 'nullable|integer',
+            'unitPrice' => 'required|numeric',
+            'totalAmount' => 'required|numeric',
+            'publicPrice' => 'required|numeric',
+            'personType' => 'nullable|string',
+        ]);
+
+        // Generate a unique third party number with better randomization
+        $thirdPartyNumber = 'SBAY' . str_pad(rand(0, 99999999), 8, '0', STR_PAD_LEFT);
 
         // Get token for API authentication
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
 
         if (!$token) {
             return response()->json([
-                'error' => "Failed to retrieve token",
+                'success' => false,
+                'message' => 'Không thể xác thực với hệ thống',
             ], 500);
         }
 
@@ -241,68 +277,99 @@ class SunworldSearchController extends Controller
             $payload = [
                 'products' => [
                     [
-                        'productCode' => $orderData['productId'] ?? '',
-                        'siteCode' => $orderData['siteCode'] ?? '',
-                        'quantity' => $orderData['quantity'] ?? 1,
-                        'usageDate' => $orderData['usageDate'] ?? '',
-                        'usageDateTo' => $orderData['usageDateTo'] ?? null,
-                        'performanceId' => $orderData['performanceId'] ?? null
+                        'productCode' => $validated['productId'],
+                        'siteCode' => $validated['siteCode'],
+                        'quantity' => $validated['quantity'],
+                        'usageDate' => $validated['usageDate'],
+                        'usageDateTo' => $validated['usageDateTo'] ?? null,
+                        'performanceId' => $validated['performanceId'] ?? null,
+                        'personType' => $validated['personType'] ?? null,
+                        'unitPrice' => $validated['unitPrice'],
+                        'totalPrice' => $validated['totalAmount'],
+                        'publicPrice' => $validated['publicPrice'],
                     ]
                 ],
-                'thirdPartyNumber' => $thirdPartyNumber,
-                'email' => $orderData['customerEmail'] ?? '',
-                'mobile' => $orderData['customerPhone'] ?? '',
-                'fullname' => $orderData['customerName'] ?? '',
+                'special_request' => $validated['specialRequest'] ?? null,
+                'third_party_number' => $thirdPartyNumber,
+                'email' => $validated['customerEmail'],
+                'mobile' => $validated['customerPhone'],
+                'fullname' => $validated['customerName'],
+                'booking_status' => $validated['bookingStatus'] ?? 0,
             ];
 
-            $response = $this->client->post($this->base_url . '/ota/order/create-order', [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $token,
-                    'Content-Type' => 'application/json',
-                    'swg-subscription-key' => $this->sub_key,
-                ],
-                'json' => $payload,
-            ]);
-
-            $responseBody = json_decode($response->getBody(), true);
-            $result = $responseBody['result'];
-
             // Save to Booking Sunworld Table
-            if (!empty($result)) {
-                BookingSunworld::create([
-                    'order_code' => $result['orderCode'],
-                    'order_status' => $result['orderStatus'],
-                    'customer_name' => $orderData['customerName'],
-                    'customer_email' => $orderData['customerEmail'],
-                    'customer_phone' => $orderData['customerPhone']
+            $booking = BookingSunworld::create($payload);
 
-                ]);
-            }
-
-            // Check for errors in the response
-            if (isset($responseBody["errors"]) && count($responseBody['errors']) > 0) {
+            // Kiểm tra xem đã lưu thành công chưa
+            if (!$booking || !$booking->id) {
                 return response()->json([
-                    'code' => 500,
-                    'error' => 'Có lỗi xảy ra khi đặt vé!',
-                    'message' => $responseBody['errors']
+                    'success' => false,
+                    'message' => 'Không thể lưu thông tin đặt vé',
                 ], 500);
             }
 
+            //gửi tin nhắn zalo
+            $arrayNumber = ['0967813250'];
+
+            foreach ($arrayNumber as $phoneNumber) {
+                Helpers::sendMessageZalo($phoneNumber, '
+            Kính gửi Bộ phận Chăm sóc Khách hàng,
+Chúng tôi xin thông báo vừa có một đơn đặt vé Sunworld mới từ khách hàng. Dưới đây là thông tin chi tiết:
+
+Họ và tên khách hàng: ' . $payload['fullname'] . '
+Số điện thoại liên hệ: ' . $payload['mobile'] . '
+Email khách hàng: ' . $payload['email'] . '
+Mã sản phẩm: ' . $payload['products'][0]['productCode'] . '
+Mã điểm: ' . config('apps.common.sunworld_site_code')[$payload['products'][0]['siteCode']] . '
+Ngày sử dụng: ' . $payload['products'][0]['usageDate'] . '
+Số lượng: ' . $payload['products'][0]['quantity'] . '
+Số tiền: ' . number_format((int) $payload['products'][0]['totalPrice'], 0, ',', '.') . 'VNĐ' . '
+Mã đơn: ' . $thirdPartyNumber . '
+Trạng thái đơn hàng: Chờ thanh toán
+Yêu cầu thực hiện:
+
+Kiểm tra và xác nhận thông tin đặt vé với khách hàng trên hệ thống.
+Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất thanh toán.
+Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+Trân trọng,');
+            }
+
             return response()->json([
-                'code' => 200,
-                'success' => 'Đặt vé thành công!',
-                'data' => $responseBody['result']
-            ]);
+                'success' => true,
+                'message' => 'Đặt vé thành công!',
+                'data' => [
+                    'booking_id' => $booking->id,
+                    'booking_code' => $thirdPartyNumber,
+                    'product_info' => $payload['products'],
+                    'customer_info' => [
+                        'name' => $validated['customerName'],
+                        'email' => $validated['customerEmail'],
+                        'phone' => $validated['customerPhone']
+                    ],
+                    'special_request' => $validated['specialRequest'] ?? null,
+                    'booking_status' => $validated['bookingStatus'] ?? 0
+                ]
+            ], 200);
+        } catch (\Illuminate\Validation\ValidationException $ve) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Dữ liệu không hợp lệ',
+                'errors' => $ve->errors()
+            ], 422);
         } catch (\Throwable $th) {
+            // Log the error
+            Log::error('Sunworld booking error: ' . $th->getMessage());
+
             return response()->json([
-                'code' => 500,
-                'error' => 'Có lỗi xảy ra khi đặt vé!',
-                'message' => $th->getMessage()
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi đặt vé!',
+                'error_details' => app()->environment('production') ? null : $th->getMessage()
             ], 500);
         }
     }
 
-    public function resultOrder(Request $request, $order_code)
+    public function resultBooking(Request $request, $order_code)
     {
         $res = $this->getDetailOrder($order_code);
 
@@ -320,11 +387,12 @@ class SunworldSearchController extends Controller
 
         // Trường hợp thành công - hiển thị thông tin đơn hàng
         $result = $res['result'];
+        $order = OrderSunworld::where('order_code', $order_code)->first();
 
-        return view('sunworld.result_order', compact('result', 'order_code'));
+        return view('sunworld.result_order', compact('result', 'order_code', 'order'));
     }
 
-    private function getDetailOrder($order_code)
+    public function getDetailOrder($order_code)
     {
         $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
         try {
@@ -341,5 +409,40 @@ class SunworldSearchController extends Controller
         } catch (\Throwable $th) {
             return ['success' => false, 'error' => 'Error fetching order details', 'message' => ($th->getMessage())];
         }
+    }
+
+    public function createOrderSunworld($payload)
+    {
+        $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
+
+        $response = $this->client->post($this->base_url . '/ota/order/create-order', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token,
+                'Content-Type' => 'application/json',
+                'swg-subscription-key' => $this->sub_key,
+            ],
+            'json' => $payload,
+        ]);
+
+        $responseBody = json_decode($response->getBody(), true);
+
+        return $responseBody;
+    }
+
+    public function getBalanceAccount()
+    {
+        $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
+
+        $response = $this->client->get($this->base_url . '/ota/account/balance', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token,
+                'Content-Type' => 'application/json',
+                'swg-subscription-key' => $this->sub_key,
+            ],
+        ]);
+
+        $responseBody = json_decode($response->getBody(), true);
+
+        return $responseBody;
     }
 }

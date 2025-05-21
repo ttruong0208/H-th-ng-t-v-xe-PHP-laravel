@@ -6,12 +6,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Booking;
 use App\Models\BookingSunworld;
-use App\Repositories\Interface\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use GuzzleHttp\Client;
-
-
 use App\Helpers\helpers;
 use App\Http\Controllers\BookingController;
 use App\Mail\ExampleMail;
@@ -24,8 +21,11 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
-use function Ramsey\Uuid\v1;
 use Illuminate\Support\Facades\Artisan;
+use App\Http\Controllers\Sunworld\SunworldSearchController;
+use Illuminate\Support\Facades\Auth;
+use App\Models\OrderSunworld;
+use Barryvdh\DomPDF\Facade\PDF;
 
 class AdminBookingController extends Controller
 {
@@ -619,12 +619,674 @@ class AdminBookingController extends Controller
 
     function showSunworldIndex()
     {
-        return view('admin.booking.booking_sunworld');
+        $sunworldSearchController = new SunworldSearchController();
+        $balance = $sunworldSearchController->getBalanceAccount();
+        // Create QR Code
+        // Trả về view `payments.payment`
+        $response = Http::post('https://api.vietqr.io/v2/generate', [
+            'accountNo' => "100012987913",
+            'accountName' => 'CÔNG TY TNHH TẬP ĐOÀN SUN WORLD',
+            'acqId' => 970419,
+            'amount' => 0,
+            'addInfo' => 'SBAY TRAVEL - 80056744 - DEPOSIT',
+            'format' => 'text',
+            'template' => 'compact'
+        ]);
+        $qr_code = "";
+        if ($response->successful()) {
+            $qr_code = $response['data']['qrDataURL'];
+        } else {
+            $qr_code = "https://img.vietqr.io/image/VCB-0021000337309-compact.png?amount=" . session('train_booking')['order_price'] . "&addInfo=" . session('train_booking')['order_code'];
+        }
+
+        // Nếu có dữ liệu và là mảng, kiểm tra xem có giống nhau không
+        if (
+            isset($balance['success']) && $balance['success'] &&
+            isset($balance['result']) && is_array($balance['result']) && count($balance['result']) > 1
+        ) {
+            $isAllSame = $this->isBalanceDataSame($balance['result']);
+
+            if ($isAllSame) {
+                $firstItem = $balance['result'][0];
+
+                // Thay thế mảng result bằng một đối tượng duy nhất với siteCode là "ALL"
+                $firstItem['siteCode'] = "ALL";
+                $balance['result'] = $firstItem;
+            }
+        }
+
+        return view('admin.booking.booking_sunworld', [
+            'balance' => $balance['result'],
+            'qr_code' => $qr_code
+        ]);
+    }
+
+    private function isBalanceDataSame(array $balanceData)
+    {
+        if (empty($balanceData) || count($balanceData) <= 1) {
+            return true;
+        }
+
+        $firstItem = $balanceData[0];
+
+        // Duyệt qua từng phần tử trong mảng và so sánh với phần tử đầu tiên
+        foreach ($balanceData as $item) {
+            // So sánh tất cả các trường trừ siteCode
+            foreach ($item as $key => $value) {
+                if ($key !== 'siteCode' && $key !== 'siteName' && isset($firstItem[$key]) && $firstItem[$key] !== $value) {
+                    return false; // Có ít nhất một trường khác nhau
+                }
+            }
+        }
+
+        return true; // Tất cả các trường đều giống nhau
     }
 
     function showDataSunworldTable()
     {
         $bookings = BookingSunworld::get();
         return response()->json(['data' => $bookings]);
+    }
+
+    function showSunworldDetailByCode(Request $request, $id)
+    {
+        $bookingId = $request->query('booking_id');
+        if ($bookingId == null) {
+            return response()->json(['message' => 'Booking id is required.', 'data' => null], 400);
+        }
+        $booking = BookingSunworld::where([
+            ['third_party_number', $id],
+            ['id', $bookingId]
+        ])->first();
+        if (!$booking) {
+            return response()->json(['message' => 'Booking not found.', 'data' => null], 404);
+        }
+        return response()->json(['message' => 'success', 'data' => $booking]);
+    }
+
+    public function exportTicket(Request $request, $code)
+    {
+        $booking = BookingSunworld::where('third_party_number', $code)->first();
+        return response()->json(['message' => 'success', 'data' => $booking]);
+    }
+
+    function exportTicketSunworld(Request $request, $code)
+    {
+        try {
+            // Validate booking_id
+            $bookingId = $request->query('booking_id');
+            if (empty($bookingId)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Yêu cầu có mã đơn hàng',
+                ], 400);
+            }
+
+            // Tìm đơn đặt vé
+            $booking = BookingSunworld::where([
+                ['third_party_number', $code],
+                ['id', $bookingId]
+            ])->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy đơn đặt vé',
+                ], 404);
+            }
+
+            // Kiểm tra xem đơn hàng đã được xuất vé chưa
+            if ($booking->booking_status === config('apps.common.sunworld_booking_status.paid')) {
+                $orderSunworld = OrderSunworld::where('booking_id', $booking->id)->first();
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Vé đã được xuất trước đó',
+                    'data' => $orderSunworld
+                ]);
+            }
+
+            // Kiểm tra dữ liệu products
+            if (!isset($booking->products) || !is_array($booking->products) || empty($booking->products)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Dữ liệu sản phẩm không hợp lệ',
+                ], 400);
+            }
+
+            // Chuẩn bị dữ liệu sản phẩm
+            $productData = [
+                'productCode' => $booking->products[0]['productCode'] ?? '',
+                'siteCode' => $booking->products[0]['siteCode'] ?? '',
+                'quantity' => $booking->products[0]['quantity'] ?? 1,
+                'usageDate' => $booking->products[0]['usageDate'] ?? date('Y-m-d'),
+                'usageDateTo' => $booking->products[0]['usageDateTo'] ?? null,
+                'performanceId' => $booking->products[0]['performanceId'] ?? null,
+            ];
+
+            // Kiểm tra các trường bắt buộc
+            if (empty($productData['productCode']) || empty($productData['siteCode']) || empty($productData['usageDate'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Dữ liệu sản phẩm thiếu thông tin cần thiết',
+                ], 400);
+            }
+
+            // Gọi API xuất vé
+            $sunworldSearchController = new SunworldSearchController();
+            $response = $sunworldSearchController->createOrderSunworld([
+                'products' => [$productData],
+                'thirdPartyNumber' => $booking->third_party_number,
+                'email' => $booking->email,
+                'mobile' => $booking->mobile,
+                'fullname' => $booking->fullname,
+            ]);
+
+            // Kiểm tra kết quả API
+            if (!isset($response['success']) || $response['success'] !== true) {
+                Log::warning('Lỗi khi xuất vé Sunworld từ API', [
+                    'booking_id' => $booking->id,
+                    'code' => $code,
+                    'response' => $response
+                ]);
+
+                $errorMessage = isset($response['messages']) && is_array($response['messages']) && !empty($response['messages'])
+                    ? $response['messages'][0]
+                    : 'Có lỗi xảy ra khi xuất vé từ hệ thống Sunworld';
+
+                return response()->json([
+                    'success' => false,
+                    'message' => $errorMessage,
+                    'errors' => $response['errors'] ?? null
+                ], 500);
+            }
+
+            // Kiểm tra orderCode có tồn tại không
+            if (!isset($response['result']) || !isset($response['result']['orderCode'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không nhận được mã đơn hàng từ hệ thống Sunworld',
+                ], 500);
+            }
+
+            // Cập nhật trạng thái đã xuất vé
+            $booking->booking_status = config('apps.common.sunworld_booking_status.paid');
+            $booking->updated_at = now();
+            $booking->save();
+
+            // Tạo order sunworld
+            $orderSunworld = new OrderSunworld();
+            $orderSunworld->user_id = Auth::user()->id;
+            $orderSunworld->booking_id = $booking->id;
+            $orderSunworld->order_code = $response['result']['orderCode'];
+            $orderSunworld->order_status = config('apps.common.sunworld_booking_status.paid');
+            $orderSunworld->order_date = now();
+            $orderSunworld->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Xuất vé thành công!',
+                'data' => $orderSunworld
+            ]);
+        } catch (\Exception $e) {
+            // Ghi log lỗi
+            Log::error('Lỗi khi xuất vé Sunworld', [
+                'code' => $code,
+                'booking_id' => $request->query('booking_id'),
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi xuất vé: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    function downloadPdfSunworld(Request $request, $code)
+    {
+        try {
+            // Validate booking_id
+            $bookingId = $request->query('booking_id');
+            if (empty($bookingId)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Yêu cầu có mã đơn hàng',
+                ], 400);
+            }
+
+            // Tìm đơn đặt vé
+            $booking = BookingSunworld::where([
+                ['third_party_number', $code],
+                ['id', $bookingId]
+            ])->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy đơn đặt vé',
+                ], 404);
+            }
+
+            // Tìm order sunworld
+            $orderSunworld = OrderSunworld::where('booking_id', $booking->id)->first();
+            if (!$orderSunworld) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy thông tin xuất vé',
+                ], 404);
+            }
+
+            // Gọi API để lấy thông tin chi tiết từ Sunworld
+            $sunworldSearchController = new SunworldSearchController();
+            $orderDetails = $sunworldSearchController->getDetailOrder($orderSunworld->order_code);
+
+            if (!isset($orderDetails['success']) || !$orderDetails['success']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không thể lấy thông tin chi tiết từ Sunworld',
+                    'errors' => $orderDetails['errors'] ?? null
+                ], 500);
+            }
+
+            $orderData = $orderDetails['result'];
+
+            // Tạo mảng chứa tất cả các ticket từ tất cả các sản phẩm
+            $allTickets = [];
+
+            foreach ($orderData['items'] as $item) {
+                if (isset($item['tickets']) && is_array($item['tickets'])) {
+                    $totalTicket = count($item['tickets']);
+                    foreach ($item['tickets'] as $i => $ticket) {
+                        // Chỉ xử lý ticket có mã vé
+                        if (!empty($ticket['ticketNumber'])) {
+                            $ticket['booking_code'] = $booking->third_party_number;
+                            // Thêm thông tin sản phẩm vào mỗi ticket
+                            $ticket['productName'] = $item['productName'];
+                            $ticket['ticketNo'] = (int)$i + 1;
+                            $ticket['totalTicket'] = $totalTicket;
+                            $ticket['productCode'] = $item['productCode'];
+                            $ticket['unitPrice'] = $item['unitPrice'];
+                            $ticket['siteCode'] = $this->getSunworldSiteCode($item['siteCode']);
+                            $ticket['usageDate'] = $item['usageDate'];
+                            $ticket['usageTime'] = $item['usageTime'] ?? '';
+                            $ticket['productGroup'] = $item['productGroup'] ?? '';
+                            $ticket['isFaceIdRequired'] = $item['isFaceIdRequired'] ?? '';
+
+                            // Xử lý thông tin isFaceIdRequired
+                            $faceIdValue = $item['isFaceIdRequired'] ?? '';
+                            $ticket['faceIdInfo'] = $this->getFaceIdRequiredInfo($faceIdValue, $item['productGroup'] ?? '');
+
+                            // Xác định loại vé (người lớn/trẻ em) dựa trên thông tin sản phẩm
+                            if (
+                                strpos(strtolower($item['productName']), 'trẻ em') !== false ||
+                                strpos(strtolower($item['productName']), 'child') !== false
+                            ) {
+                                $ticket['ticketType'] = 'Trẻ em';
+                            } else {
+                                $ticket['ticketType'] = 'Người lớn';
+                            }
+
+                            // Xác định loại package/dịch vụ dựa trên product group (giữ nguyên tên tiếng Anh)
+                            $productGroup = $item['productGroup'] ?? '';
+                            if ($productGroup == '30999005') {
+                                $ticket['packageType'] = 'Combo';
+                            } elseif ($productGroup == '30999006') {
+                                $ticket['packageType'] = 'Buffet Ticket';
+                            } elseif ($productGroup == '30999002') {
+                                $ticket['packageType'] = 'Park Ticket';
+                            } elseif ($productGroup == '30999001') {
+                                $ticket['packageType'] = 'Show Ticket';
+                            } elseif ($productGroup == '30999003') {
+                                $ticket['packageType'] = 'E-voucher';
+                            } elseif ($productGroup == '30999004') {
+                                $ticket['packageType'] = 'Paper Voucher';
+                            } elseif ($productGroup == '30999007') {
+                                $ticket['packageType'] = 'FoC Ticket';
+                            } elseif ($productGroup == '30999008') {
+                                $ticket['packageType'] = 'Bus Ticket';
+                            } elseif ($productGroup == '30999009') {
+                                $ticket['packageType'] = 'Monthly/Yearly Ticket';
+                            } elseif ($productGroup == '30999010') {
+                                $ticket['packageType'] = 'Entrance Ticket without E-Invoice';
+                            } else {
+                                // Fallback dựa trên tên sản phẩm nếu không có product group
+                                if (strpos(strtolower($item['productName']), 'combo') !== false) {
+                                    $ticket['packageType'] = 'Combo';
+                                } elseif (strpos(strtolower($item['productName']), 'buffet') !== false) {
+                                    $ticket['packageType'] = 'Buffet Ticket';
+                                } else {
+                                    $ticket['packageType'] = 'Cable Car Ticket';
+                                }
+                            }
+
+                            // Tạo mã QR code base64 cho từng vé
+                            try {
+                                // Tạo QR code lớn hơn cho PDF (500px) với viền rộng hơn để dễ quét
+                                $qrCode = $this->generateQRCode(
+                                    $ticket['ticketNumber'],
+                                    500, // kích thước lớn hơn
+                                    4,   // margin lớn hơn
+                                    '000000', // màu đen
+                                    'ffffff'  // màu trắng
+                                );
+                                $ticket['qrCode'] = $qrCode;
+                            } catch (\Exception $e) {
+                                Log::error('Lỗi khi tạo QR code cho vé: ' . $ticket['ticketNumber'], [
+                                    'error' => $e->getMessage()
+                                ]);
+                                $ticket['qrCode'] = '';
+                            }
+
+                            $allTickets[] = $ticket;
+                        }
+                    }
+                }
+            }
+
+            // Nếu không có ticket nào có mã, trả về lỗi
+            if (empty($allTickets)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy thông tin vé hợp lệ',
+                ], 404);
+            }
+
+            // Tạo PDF với mỗi ticket một trang
+            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+                'booking' => $booking,
+                'order' => $orderData,
+                'tickets' => $allTickets
+            ]);
+
+            // Trả về PDF để tải xuống
+            return $pdf->download('ve-sunworld-' . $orderData['orderCode'] . '.pdf');
+            // return $pdf->stream('ve-sunworld-' . $orderData['orderCode'] . '.pdf');
+        } catch (\Exception $e) {
+            // Ghi log lỗi
+            Log::error('Lỗi khi tạo PDF vé Sunworld', [
+                'code' => $code,
+                'booking_id' => $request->query('booking_id'),
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi tạo PDF: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+
+    private function getFaceIdRequiredInfo($faceIdValue, $productGroup)
+    {
+        if ($faceIdValue === '2') {
+            return 'Không được phép vào cổng trực tiếp. Vui lòng đến quầy vé để chụp ảnh khuôn mặt và xuất trình giấy tờ tùy thân';
+        } elseif ($faceIdValue === '1') {
+            return 'Được phép vào cổng nhưng bắt buộc phải chụp ảnh khuôn mặt';
+        } elseif ($faceIdValue === '0') {
+            return ''; // Không hiển thị gì khi giá trị bằng 0
+        } elseif ($faceIdValue === '' || $faceIdValue === null) {
+            // Kiểm tra nếu là vé combo
+            if ($productGroup === '30999005') {
+                return 'Hỏi khách có muốn chụp ảnh khuôn mặt không';
+            } else {
+                return 'Cho phép vào cổng mà không cần chụp ảnh khuôn mặt';
+            }
+        } else {
+            return 'Thông tin không xác định: ' . $faceIdValue;
+        }
+    }
+
+    private function generateQRCode($text, $size = 400, $margin = 4, $dark = '000000', $light = 'ffffff')
+    {
+        try {
+            // Tạo URL với các tham số tùy chỉnh
+            $queryParams = [
+                'text' => $text,
+                'size' => $size,
+                'margin' => $margin,
+                'dark' => $dark,
+                'light' => $light,
+                'ecLevel' => 'M' // M là mức độ sửa lỗi trung bình, phù hợp cho hầu hết trường hợp
+            ];
+
+            $queryString = http_build_query($queryParams);
+            $qrURL = "https://quickchart.io/qr?" . $queryString;
+
+            // Lấy dữ liệu hình ảnh từ URL
+            $qrCode = @file_get_contents($qrURL);
+
+            if ($qrCode === false) {
+                Log::warning('Không thể tạo QR code từ QuickChart API cho mã: ' . $text);
+                return '';
+            }
+
+            // Chuyển đổi thành base64
+            $base64 = base64_encode($qrCode);
+
+            return $base64;
+        } catch (\Exception $e) {
+            Log::error('Lỗi khi tạo QR code: ' . $e->getMessage());
+            return '';
+        }
+    }
+
+    /**
+     * Gửi email vé Sunworld
+     */
+    function sendEmailSunworld(Request $request, $code)
+    {
+        try {
+            // Validate booking_id
+            $bookingId = $request->query('booking_id');
+            if (empty($bookingId)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Yêu cầu có mã đơn hàng',
+                ], 400);
+            }
+
+            // Tìm đơn đặt vé
+            $booking = BookingSunworld::where([
+                ['third_party_number', $code],
+                ['id', $bookingId]
+            ])->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy đơn đặt vé',
+                ], 404);
+            }
+
+            // Tìm order sunworld
+            $orderSunworld = OrderSunworld::where([
+                ['booking_id', $booking->id],
+                ['is_send_email', false]
+            ])->first();
+            if (!$orderSunworld) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy thông tin xuất vé hoặc đã gửi email',
+                ], 404);
+            }
+
+            // Kiểm tra email khách hàng
+            if (empty($booking->email)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Khách hàng không có địa chỉ email',
+                ], 400);
+            }
+
+            // Gọi API để lấy thông tin chi tiết từ Sunworld
+            $sunworldSearchController = new SunworldSearchController();
+            $orderDetails = $sunworldSearchController->getDetailOrder($orderSunworld->order_code);
+
+            if (!isset($orderDetails['success']) || !$orderDetails['success']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không thể lấy thông tin chi tiết từ Sunworld',
+                    'errors' => $orderDetails['errors'] ?? null
+                ], 500);
+            }
+
+            $orderData = $orderDetails['result'];
+
+            // Tạo mảng chứa tất cả các ticket từ tất cả các sản phẩm
+            $allTickets = [];
+
+            foreach ($orderData['items'] as $item) {
+                if (isset($item['tickets']) && is_array($item['tickets'])) {
+                    $totalTicket = count($item['tickets']);
+                    foreach ($item['tickets'] as $i => $ticket) {
+                        if (!empty($ticket['ticketNumber'])) {
+                            // Thêm thông tin sản phẩm vào mỗi ticket
+                            $ticket['booking_code'] = $booking->third_party_number;
+                            $ticket['productName'] = $item['productName'];
+                            $ticket['ticketNo'] = (int)$i + 1;
+                            $ticket['totalTicket'] = $totalTicket;
+                            $ticket['productCode'] = $item['productCode'];
+                            $ticket['unitPrice'] = $item['unitPrice'];
+                            $ticket['siteCode'] = $this->getSunworldSiteCode($item['siteCode']);
+                            $ticket['usageDate'] = $item['usageDate'];
+                            $ticket['usageTime'] = $item['usageTime'] ?? '';
+                            $ticket['productGroup'] = $item['productGroup'] ?? '';
+                            $ticket['isFaceIdRequired'] = $item['isFaceIdRequired'] ?? '';
+
+                            // Xử lý thông tin isFaceIdRequired
+                            $faceIdValue = $item['isFaceIdRequired'] ?? '';
+                            $ticket['faceIdInfo'] = $this->getFaceIdRequiredInfo($faceIdValue, $item['productGroup'] ?? '');
+
+                            // Xác định loại vé (người lớn/trẻ em) dựa trên thông tin sản phẩm
+                            if (
+                                strpos(strtolower($item['productName']), 'trẻ em') !== false ||
+                                strpos(strtolower($item['productName']), 'child') !== false
+                            ) {
+                                $ticket['ticketType'] = 'Trẻ em';
+                            } else {
+                                $ticket['ticketType'] = 'Người lớn';
+                            }
+
+                            // Xác định loại package/dịch vụ dựa trên product group (giữ nguyên tên tiếng Anh)
+                            $productGroup = $item['productGroup'] ?? '';
+                            if ($productGroup == '30999005') {
+                                $ticket['packageType'] = 'Combo';
+                            } elseif ($productGroup == '30999006') {
+                                $ticket['packageType'] = 'Buffet Ticket';
+                            } elseif ($productGroup == '30999002') {
+                                $ticket['packageType'] = 'Park Ticket';
+                            } elseif ($productGroup == '30999001') {
+                                $ticket['packageType'] = 'Show Ticket';
+                            } elseif ($productGroup == '30999003') {
+                                $ticket['packageType'] = 'E-voucher';
+                            } elseif ($productGroup == '30999004') {
+                                $ticket['packageType'] = 'Paper Voucher';
+                            } elseif ($productGroup == '30999007') {
+                                $ticket['packageType'] = 'FoC Ticket';
+                            } elseif ($productGroup == '30999008') {
+                                $ticket['packageType'] = 'Bus Ticket';
+                            } elseif ($productGroup == '30999009') {
+                                $ticket['packageType'] = 'Monthly/Yearly Ticket';
+                            } elseif ($productGroup == '30999010') {
+                                $ticket['packageType'] = 'Entrance Ticket without E-Invoice';
+                            } else {
+                                // Fallback dựa trên tên sản phẩm nếu không có product group
+                                if (strpos(strtolower($item['productName']), 'combo') !== false) {
+                                    $ticket['packageType'] = 'Combo';
+                                } elseif (strpos(strtolower($item['productName']), 'buffet') !== false) {
+                                    $ticket['packageType'] = 'Buffet Ticket';
+                                } else {
+                                    $ticket['packageType'] = 'Cable Car Ticket';
+                                }
+                            }
+
+                            // Tạo mã QR code base64 cho từng vé
+                            try {
+                                // Tạo QR code lớn hơn cho email (500px) với viền rộng hơn để dễ quét
+                                $qrCode = $this->generateQRCode(
+                                    $ticket['ticketNumber'],
+                                    500, // kích thước lớn hơn
+                                    6,   // margin lớn hơn
+                                    '000000', // màu đen
+                                    'ffffff'  // màu trắng
+                                );
+                                $ticket['qrCode'] = $qrCode;
+                            } catch (\Exception $e) {
+                                Log::error('Lỗi khi tạo QR code cho vé: ' . $ticket['ticketNumber'], [
+                                    'error' => $e->getMessage()
+                                ]);
+                                $ticket['qrCode'] = '';
+                            }
+
+                            $allTickets[] = $ticket;
+                        }
+                    }
+                }
+            }
+
+            // Nếu không có ticket nào có mã, trả về lỗi
+            if (empty($allTickets)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy thông tin vé hợp lệ',
+                ], 404);
+            }
+
+            // Tạo PDF đính kèm
+            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+                'booking' => $booking,
+                'order' => $orderData,
+                'tickets' => $allTickets
+            ]);
+
+            // Gửi email với tệp đính kèm
+            Mail::send('emails.sunworld_ticket', [
+                'booking' => $booking,
+                'order' => $orderData,
+                'tickets' => $allTickets
+            ], function ($message) use ($booking, $pdf, $orderData) {
+                $message->to($booking->email, $booking->fullname)
+                    ->subject('[SBayTravel] Vé tham quan Sunworld của bạn #' . $orderData['orderCode'])
+                    ->attachData($pdf->output(), 've-sunworld-' . $orderData['orderCode'] . '.pdf');
+            });
+
+            // Đánh dấu đã gửi email
+            $orderSunworld->is_send_email = true;
+            $orderSunworld->save();
+
+            // Ghi log thành công
+            Log::info('Gửi email vé Sunworld thành công', [
+                'booking_id' => $booking->id,
+                'order_code' => $orderData['orderCode'],
+                'email' => $booking->email
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Gửi email thành công đến ' . $booking->email,
+            ]);
+        } catch (\Exception $e) {
+            // Ghi log lỗi
+            Log::error('Lỗi khi gửi email vé Sunworld', [
+                'code' => $code,
+                'booking_id' => $request->query('booking_id'),
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi gửi email: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    public function getSunworldSiteCode($siteCode)
+    {
+        $siteCodes = config('apps.common.sunworld_site_code');
+        return $siteCodes[$siteCode] ?? "Sun World";
     }
 }
