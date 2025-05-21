@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Http\Controllers\FqaController;
 use App\Http\Controllers\Sunworld\SunworldSearchController;
+use App\Http\Controllers\admin\AdminSettingController;
 
 # Admin page
 Route::post('/admin/auth/login', [AuthAdminController::class, 'doLogin'])->name('admin.auth.login');
@@ -84,8 +85,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
 
     // Settings page
     Route::prefix('/settings')->group(function () {
-        Route::get('/', [AdminBookingController::class, 'configSettings'])->name('admin.settings.index');
-        Route::post('/save', [AdminBookingController::class, 'saveConfigSettings'])->name('admin.settings.save');
+        Route::get('/', [AdminSettingController::class, 'index'])->name('admin.settings.index');
+        Route::post('/save', [AdminSettingController::class, 'save'])->name('admin.settings.save');
     });
 
     Route::prefix('/booking')->group(function () {

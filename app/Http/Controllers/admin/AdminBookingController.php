@@ -306,91 +306,6 @@ class AdminBookingController extends Controller
         }
     }
 
-    public function configSettings(Request $request)
-    {
-
-        return view('admin.setting.index');
-    }
-
-    public function saveConfigSettings(Request $request)
-    {
-        $commission = $request->commission;
-
-        if ($commission) {
-            try {
-                // Lấy cấu hình hiện tại
-                $config = config('apps.common.commission');
-                $config['bus'] = $commission;
-                config(['apps.common.commission' => $config]);
-
-                // Lưu cấu hình vào file config/apps/common.php
-                $this->updateConfigFile('commission.bus', (int) $commission);
-
-                // Redirect về trang setting với thông báo thành công
-                return redirect()->route('admin.settings.index')
-                    ->with('success', 'Cập nhật chênh giá thành công');
-            } catch (\Exception $e) {
-                // Xử lý lỗi nếu có
-                return redirect()->route('admin.settings.index')
-                    ->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
-            }
-        }
-
-        // Trường hợp không có giá trị commission
-        return redirect()->route('admin.settings.index')
-            ->with('error', 'Không có giá trị chênh giá được cung cấp');
-    }
-
-    private function updateConfigFile($key, $value)
-    {
-        $configPath = config_path('apps/common.php');
-        $config = include($configPath);
-
-        // Phân tích khóa thành mảng (ví dụ: 'commission.bus' => ['commission', 'bus'])
-        $keys = explode('.', $key);
-
-        // Cập nhật giá trị trong mảng cấu hình
-        $temp = &$config;
-        foreach ($keys as $i => $k) {
-            if ($i < count($keys) - 1) {
-                $temp = &$temp[$k];
-            } else {
-                $temp[$k] = (int) $value;
-            }
-        }
-
-        $content = "<?php\n\nreturn " . $this->varExport($config) . ";\n";
-
-        // Ghi nội dung mới vào file
-        file_put_contents($configPath, $content);
-        Artisan::call('config:clear');
-    }
-
-    private function varExport($var, $indent = "")
-    {
-        switch (gettype($var)) {
-            case 'string':
-                return '\'' . addcslashes($var, "\\\$\'\r\n\t\v\f") . '\'';
-            case 'array':
-                $indexed = array_keys($var) === range(0, count($var) - 1);
-                $r = [];
-                foreach ($var as $key => $value) {
-                    $r[] = "$indent    "
-                        . ($indexed ? "" : $this->varExport($key) . " => ")
-                        . $this->varExport($value, "$indent    ");
-                }
-                return "[\n" . implode(",\n", $r) . "\n" . $indent . "]";
-            case 'boolean':
-                return $var ? 'true' : 'false';
-            case 'NULL':
-                return 'null';
-            case 'integer':
-            case 'double':
-            default:
-                return (string) $var;
-        }
-    }
-
     public function updateTrain(Request $request, $id)
     {
         // Xác thực dữ liệu đầu vào
@@ -1289,4 +1204,5 @@ class AdminBookingController extends Controller
         $siteCodes = config('apps.common.sunworld_site_code');
         return $siteCodes[$siteCode] ?? "Sun World";
     }
+
 }
