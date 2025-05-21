@@ -745,7 +745,7 @@ class AdminBookingController extends Controller
                 ]);
             }
 
-            // Kiểm tra dữ liệu products trước khi sử dụng
+            // Kiểm tra dữ liệu products
             if (!isset($booking->products) || !is_array($booking->products) || empty($booking->products)) {
                 return response()->json([
                     'success' => false,
@@ -753,10 +753,7 @@ class AdminBookingController extends Controller
                 ], 400);
             }
 
-            // Khởi tạo controller và gọi API xuất vé
-            $sunworldSearchController = new SunworldSearchController();
-
-            // Tạo dữ liệu sản phẩm an toàn để tránh lỗi null
+            // Chuẩn bị dữ liệu sản phẩm
             $productData = [
                 'productCode' => $booking->products[0]['productCode'] ?? '',
                 'siteCode' => $booking->products[0]['siteCode'] ?? '',
@@ -774,74 +771,62 @@ class AdminBookingController extends Controller
                 ], 400);
             }
 
-            // Thêm timeout cho API call để tránh chờ đợi vô thời hạn
-            try {
-                $response = $sunworldSearchController->createOrderSunworld([
-                    'products' => [
-                        $productData
-                    ],
-                    'thirdPartyNumber' => $booking->third_party_number,
-                    'email' => $booking->email,
-                    'mobile' => $booking->mobile,
-                    'fullname' => $booking->fullname,
-                ]);
-            } catch (\Exception $apiException) {
-                Log::error('Timeout hoặc lỗi kết nối API Sunworld', [
-                    'booking_id' => $booking->id,
-                    'error' => $apiException->getMessage()
-                ]);
+            // Gọi API xuất vé
+            $sunworldSearchController = new SunworldSearchController();
+            $response = $sunworldSearchController->createOrderSunworld([
+                'products' => [$productData],
+                'thirdPartyNumber' => $booking->third_party_number,
+                'email' => $booking->email,
+                'mobile' => $booking->mobile,
+                'fullname' => $booking->fullname,
+            ]);
 
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Kết nối đến hệ thống Sunworld bị gián đoạn. Vui lòng thử lại sau.',
-                ], 503);
-            }
-
-            // Xử lý kết quả từ API
-            if (isset($response['success']) && $response['success'] === true) {
-                // Kiểm tra result và orderCode tồn tại
-                if (!isset($response['result']) || !isset($response['result']['orderCode'])) {
-                    return response()->json([
-                        'success' => false,
-                        'message' => 'Không nhận được mã đơn hàng từ hệ thống Sunworld',
-                    ], 500);
-                }
-
-                // Cập nhật trạng thái đã xuất vé
-                $booking->booking_status = config('apps.common.sunworld_booking_status.paid');
-                $booking->updated_at = now();
-                $booking->save();
-
-                // Tạo order sunworld
-                $orderSunworld = new OrderSunworld();
-                $orderSunworld->user_id = Auth::user()->id;
-                $orderSunworld->booking_id = $booking->id;
-                $orderSunworld->order_code = $response['result']['orderCode'];
-                $orderSunworld->order_status = config('apps.common.sunworld_booking_status.paid');
-                $orderSunworld->order_date = now();
-                $orderSunworld->save();
-
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Xuất vé thành công!',
-                    'data' => $orderSunworld
-                ]);
-            } else {
-                // Ghi log lỗi từ API
+            // Kiểm tra kết quả API
+            if (!isset($response['success']) || $response['success'] !== true) {
                 Log::warning('Lỗi khi xuất vé Sunworld từ API', [
                     'booking_id' => $booking->id,
                     'code' => $code,
                     'response' => $response
                 ]);
 
+                $errorMessage = isset($response['messages']) && is_array($response['messages']) && !empty($response['messages'])
+                    ? $response['messages'][0]
+                    : 'Có lỗi xảy ra khi xuất vé từ hệ thống Sunworld';
+
                 return response()->json([
                     'success' => false,
-                    'message' => isset($response['messages']) && is_array($response['messages'])
-                        ? $response['messages'][0] ?? 'Có lỗi xảy ra khi xuất vé từ hệ thống Sunworld'
-                        : 'Có lỗi xảy ra khi xuất vé từ hệ thống Sunworld',
+                    'message' => $errorMessage,
                     'errors' => $response['errors'] ?? null
                 ], 500);
             }
+
+            // Kiểm tra orderCode có tồn tại không
+            if (!isset($response['result']) || !isset($response['result']['orderCode'])) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không nhận được mã đơn hàng từ hệ thống Sunworld',
+                ], 500);
+            }
+
+            // Cập nhật trạng thái đã xuất vé
+            $booking->booking_status = config('apps.common.sunworld_booking_status.paid');
+            $booking->updated_at = now();
+            $booking->save();
+
+            // Tạo order sunworld
+            $orderSunworld = new OrderSunworld();
+            $orderSunworld->user_id = Auth::user()->id;
+            $orderSunworld->booking_id = $booking->id;
+            $orderSunworld->order_code = $response['result']['orderCode'];
+            $orderSunworld->order_status = config('apps.common.sunworld_booking_status.paid');
+            $orderSunworld->order_date = now();
+            $orderSunworld->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Xuất vé thành công!',
+                'data' => $orderSunworld
+            ]);
         } catch (\Exception $e) {
             // Ghi log lỗi
             Log::error('Lỗi khi xuất vé Sunworld', [
@@ -857,7 +842,6 @@ class AdminBookingController extends Controller
             ], 500);
         }
     }
-
 
     function downloadPdfSunworld(Request $request, $code)
     {
