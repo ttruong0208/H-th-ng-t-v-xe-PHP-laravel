@@ -2,18 +2,13 @@
 
     {{-- tab vé máy bay --}}
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button"
-            role="tab" aria-controls="pills-plane" aria-selected="{{ $key == 2 ? 'true' : 'false' }}"><i class="fa fa-plane"
-                aria-hidden="true"></i> <span>Máy
-                bay</span></button>
+        <button class="nav-link {{ $key == 2 ? 'active' : '' }}" id="pills-plane-tab" data-bs-toggle="pill" data-bs-target="#pills-plane" type="button" role="tab" aria-controls="pills-plane" aria-selected="{{ $key == 2 ? 'true' : 'false' }}"><i class="fa fa-plane" aria-hidden="true"></i> <span>Máy bay</span></button>
     </li>
 
     {{-- tab vé xe khách --}}
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 1 ? 'active' : '' }}" id="pills-bus-tab" data-bs-toggle="pill" data-bs-target="#pills-bus" type="button"
-            role="tab" aria-controls="pills-bus" aria-selected="{{ $key == 1 ? 'true' : 'false' }}"><i class="fa-solid fa-bus-simple"></i>
-            <span>Xe
-                khách</span></button>
+        <button class="nav-link {{ $key == 1 ? 'active' : '' }}" id="pills-bus-tab" data-bs-toggle="pill" data-bs-target="#pills-bus" type="button" role="tab" aria-controls="pills-bus" aria-selected="{{ $key == 1 ? 'true' : 'false' }}"><i class="fa-solid fa-bus-simple"></i>
+            <span>Xe khách</span></button>
     </li>
 
     {{-- tab vé tàu --}}
@@ -25,8 +20,7 @@
 
     {{-- tab vé sunworld --}}
     <li class="nav-item" role="presentation">
-        <button class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button"
-            role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}" disabled>
+        <button class="nav-link {{ $key == 4 ? 'active' : '' }} position-relative" id="pills-sunworld-tab" data-bs-target="#pills-sunworld" type="button" role="tab" aria-controls="pills-sunworld" aria-selected="{{ $key == 4 ? 'true' : 'false' }}" disabled>
             <i class="fa-solid fa-mountain-sun"></i> <span>Sun World</span>
             <span class="badge text-bg-warning position-absolute top-0 start-100 translate-middle">Bảo trì</span>
         </button>
@@ -44,8 +38,7 @@
 
     {{-- tab vé xe khách --}}
     @if (Route::currentRouteName() != 'home' && $key == 1)
-        <div class="tab-pane fade p-3 {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel" aria-labelledby="pills-bus-tab"
-            tabindex="0">
+        <div class="tab-pane fade p-3 {{ $key == 1 ? 'show active' : '' }}" id="pills-bus" role="tabpanel" aria-labelledby="pills-bus-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
                 <div class="left-ant-row-flex">
                     <div class="wrap-left-ant-row-flex" style="position: relative;">
@@ -55,9 +48,7 @@
                                     <div class="custom-select-container custom-bus-from-select w-100">
                                         <div class="custom-input-container select-slim select-from-input">
                                             <div class="custom-icon-container">
-                                                <img class="custom-pickup-icon"
-                                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg" alt="pickup-icon"
-                                                    width="24" height="24">
+                                                <img class="custom-pickup-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg" alt="pickup-icon" width="24" height="24">
                                             </div>
                                             <div class="custom-input-section">
                                                 <input type="text" id="bus_from" hidden value="{!! $params->busFrom->id ?? '' !!}" />
@@ -115,12 +106,10 @@
                             </div>
                         </div>
                         <div class="departure-bus-date flex-sum-left">
-                            <i class="fa fa-calendar" aria-hidden="true"></i> <input type="text" class="date-input date-default-input"
-                                id="bus_date_to" placeholder="Chọn ngày bắt đầu" autocomplete="off">
+                            <i class="fa fa-calendar" aria-hidden="true"></i> <input type="text" class="date-input date-default-input" id="bus_date_to" placeholder="Chọn ngày bắt đầu" autocomplete="off">
                         </div>
                         <div class="departure-bus-date-right flex-sum-left">
-                            <i class="fa fa-plus" aria-hidden="true"></i> <input type="text" class="date-input data-add-input"
-                                id="bus_date_from" placeholder="Thêm ngày về" autocomplete="off">
+                            <i class="fa fa-plus" aria-hidden="true"></i> <input type="text" class="date-input data-add-input" id="bus_date_from" placeholder="Thêm ngày về" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -133,8 +122,7 @@
 
     {{-- tab vé tàu --}}
     @if (Route::currentRouteName() != 'home' && $key == 3)
-        <div class="tab-pane fade p-3 {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel" aria-labelledby="pills-train-tab"
-            tabindex="0">
+        <div class="tab-pane fade p-3 {{ $key == 3 ? 'show active' : '' }}" id="pills-train" role="tabpanel" aria-labelledby="pills-train-tab" tabindex="0">
             <div class="ant-row-flex search-widget-inner-content">
                 <div class="left-ant-row-flex">
                     <div class="wrap-left-ant-row-flex" style="position: relative;">
@@ -144,9 +132,7 @@
                                     <div class="custom-select-container custom-train-from-select">
                                         <div class="custom-input-container select-slim select-from-input">
                                             <div class="custom-icon-container">
-                                                <img class="custom-pickup-icon"
-                                                    src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg" alt="pickup-icon"
-                                                    width="24" height="24">
+                                                <img class="custom-pickup-icon" src="https://229a2c9fe669f7b.cmccloud.com.vn/svgIcon/pickup_vex_blue_24dp.svg" alt="pickup-icon" width="24" height="24">
                                             </div>
                                             <div class="custom-input-section">
                                                 <input type="text" id="train_from" hidden value="{!! $params->trainFrom->station_code ?? '' !!}" />
@@ -208,8 +194,7 @@
 
                         <div class="departure-train-date flex-sum-left">
                             <i class="fa fa-calendar" aria-hidden="true"></i>
-                            <input type="text" id="train_date_to" {{-- value="{!! $params->dateToTrain ?? '' !!}" --}} class="date-input date-default-train"
-                                placeholder="Chọn ngày bắt đầu">
+                            <input type="text" id="train_date_to" {{-- value="{!! $params->dateToTrain ?? '' !!}" --}} class="date-input date-default-train" placeholder="Chọn ngày bắt đầu">
                         </div>
                         {{-- <div class="departure-train-date-right flex-sum-left">
                             <i class="fa fa-plus" aria-hidden="true"></i>
@@ -227,10 +212,7 @@
                 <div class="user-component">
                     <div class="select-user">
                         <div class="icon-user-train">
-                            <img class="passenger-icon lazyloaded"
-                                data-src="https://storage.googleapis.com/goyolo-uat/images/SeoVexImprove/people.svg"
-                                src="https://storage.googleapis.com/goyolo-uat/images/SeoVexImprove/people.svg" alt="passenger-icon" width="24"
-                                height="24">
+                            <img class="passenger-icon lazyloaded" data-src="https://storage.googleapis.com/goyolo-uat/images/SeoVexImprove/people.svg" src="https://storage.googleapis.com/goyolo-uat/images/SeoVexImprove/people.svg" alt="passenger-icon" width="24" height="24">
                         </div>
                         <div class="block-user me-1 ms-2">
                             <div id="total-user" class="me-1">1</div> Hành khách
@@ -254,22 +236,19 @@
     @endif
 
     {{-- tab vé sunworld --}}
-    <div class="banner-sunworld tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel"
-        aria-labelledby="pills-sunworld-tab" tabindex="0">
+    <div class="banner-sunworld tab-pane fade p-3 {{ $key == 4 ? 'show active' : '' }}" id="pills-sunworld" role="tabpanel" aria-labelledby="pills-sunworld-tab" tabindex="0">
         <div class="container search-widget-inner-content mb-5">
             <div class="card shadow-orange border-0 rounded-4 overflow-hidden">
                 <!-- Tab điều hướng -->
                 <div class="card-header bg-orange p-0">
                     <ul class="nav nav-pills nav-fill" id="sunworld-tab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link text-white active py-3" id="search-ticket-tab" data-bs-toggle="pill"
-                                data-bs-target="#search-ticket" type="button" role="tab">
+                            <button class="nav-link text-white active py-3" id="search-ticket-tab" data-bs-toggle="pill" data-bs-target="#search-ticket" type="button" role="tab">
                                 <i class="fa-solid fa-ticket-alt me-2"></i>Tìm kiếm vé
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link text-white py-3" id="search-order-tab" data-bs-toggle="pill"
-                                data-bs-target="#search-order" type="button" role="tab">
+                            <button class="nav-link text-white py-3" id="search-order-tab" data-bs-toggle="pill" data-bs-target="#search-order" type="button" role="tab">
                                 <i class="fa-solid fa-magnifying-glass me-2"></i>Tra cứu đơn hàng
                             </button>
                         </li>
@@ -303,8 +282,7 @@
                                         <label class="form-label fw-semibold mb-2 fs-6">
                                             <i class="fa-solid fa-calendar-alt text-orange me-2"></i>Ngày đi
                                         </label>
-                                        <input type="text" class="form-control date-input sw-data-input border-orange shadow-sm"
-                                            id="sw_date" placeholder="Chọn ngày đi" autocomplete="off">
+                                        <input type="text" class="form-control date-input sw-data-input border-orange shadow-sm" id="sw_date" placeholder="Chọn ngày đi" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -445,8 +423,17 @@
 
 <style>
     @keyframes blinkVisible {
-        0%, 100% { opacity: 1; visibility: visible; }
-        50% { opacity: 0; visibility: hidden; }
+
+        0%,
+        100% {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        50% {
+            opacity: 0;
+            visibility: hidden;
+        }
     }
 
     .blink-badge {

@@ -99,7 +99,11 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::post('/cancel', [AdminBookingController::class, 'cancel'])->name('admin.booking.cancel');
         Route::get('/train', [AdminBookingController::class, 'showTrainIndex'])->name('admin.booking.train');
         Route::get('/sunworld', [AdminBookingController::class, 'showSunworldIndex'])->name('admin.booking.sunworld');
+        Route::get('/sunworld-detail/{id}', [AdminBookingController::class, 'showSunworldDetailByCode'])->name('admin.booking.sunworld.detail');
         Route::get('/get-data-sunworld-table', [AdminBookingController::class, 'showDataSunworldTable'])->name('admin.booking.dataSunworldTable');
+        Route::post('/sunworld-export-ticket/{code}', [AdminBookingController::class, 'exportTicketSunworld'])->name('admin.booking.exportTicket');
+        Route::get('/sunworld-download-pdf/{code}', [AdminBookingController::class, 'downloadPdfSunworld'])->name('admin.booking.downloadPdf');
+        Route::post('/sunworld-send-email/{code}', [AdminBookingController::class, 'sendEmailSunworld'])->name('admin.booking.sendEmail');
         Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
         Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
         Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');
@@ -198,6 +202,6 @@ Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])
 Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('product.get');
     Route::get('/product', [SunworldSearchController::class, 'showProductList'])->name('product.list');
-    // Route::post('/create-order', [SunworldSearchController::class, 'createOrder'])->name('order.create');
-    Route::get('/result-order/{order_code}', [SunworldSearchController::class, 'resultOrder'])->name('order.result');
+    Route::post('/create-booking', [SunworldSearchController::class, 'createBooking'])->name('booking.create');
+    Route::get('/result-booking/{order_code}', [SunworldSearchController::class, 'resultBooking'])->name('booking.result');
 });
