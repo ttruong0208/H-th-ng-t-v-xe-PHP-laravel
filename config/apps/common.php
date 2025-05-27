@@ -62,5 +62,27 @@ return [
         'trial' => 0,
         'plus' => 1,
         'pro' => 2
+    ],
+    'zalo_mkt_plan_name' => [
+        '6' => ['name' => 'Trial', 'duration' => 1, 'amount' => 0],
+        '1' => ['name' => '1 Month', 'duration' => 30, 'amount' => 50000],
+        '2' => ['name' => '3 Month', 'duration' => 90, 'amount' => 100000],
+        '3' => ['name' => '6 Month', 'duration' => 180, 'amount' => 150000],
+        '4' => ['name' => '1 Year', 'duration' => 365, 'amount' => 300000],
+        '5' => ['name' => 'Lifetime', 'duration' => 0, 'amount' => 500000]
+    ],
+    "sunworld_booking_status" => [
+        "pending" => 0,
+        "paid" => 1,
+        "refund" => 2,
+        "cancel" => 3,
+    ],
+    "sunworld_site_code" => [
+        "HTI" => "Sun World Hòn Thơm",
+        "SBD" => "Sun World Bà Đen Mountain",
+        "BNC" => "Sun World Bà Nà Hills",
+        "SWS" => "Sun World Sầm Sơn",
+        "SWN" => "Sun World Hà Nam",
+        "SCB" => "Sun world Cát Bà"
     ]
 ];

@@ -4,7 +4,69 @@
     <link href="{{ asset_ver('css/styles-sunworld.css') }}" rel="stylesheet">
     <link href="{{ asset_ver('css/mobile-sunworld.css') }}" rel="stylesheet">
     <style>
-
+        .success-icon-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+        }
+        .success-icon-circle i {
+            font-size: 40px;
+        }
+        .process-timeline {
+            position: relative;
+        }
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            border-top: 2px dashed #dee2e6;
+            z-index: 0;
+        }
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+        .step-icon-wrapper {
+            margin-bottom: 10px;
+        }
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: #6c757d;
+        }
+        .process-step.active .step-icon {
+            background-color: #d1e7dd;
+            border-color: #198754;
+            color: #198754;
+        }
+        .step-text {
+            font-size: 12px;
+            color: #6c757d;
+        }
+        .process-step.active .step-text {
+            color: #198754;
+            font-weight: bold;
+        }
+        #bookingCodeSuccess {
+            font-family: monospace;
+            letter-spacing: 1px;
+            font-size: 28px;
+        }
+        .order-code-box {
+            box-shadow: 0 0 15px rgba(25, 135, 84, 0.1);
+        }
     </style>
 @endsection
 
@@ -152,6 +214,12 @@
                                         <i class="fas fa-shopping-cart me-1"></i> Đã bán: {{ rand(10, 20) }} vé
                                     </div>
 
+                                    @if(isset($item['restaurantCode']) && $item['restaurantCode'] != '')
+                                        <div class="text-muted small">
+                                            <i class="fas fa-utensils me-1"></i> {{$item['restaurantName']}}
+                                        </div>
+                                    @endif
+
                                     <div class="mt-auto">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <div>
@@ -279,7 +347,7 @@
                         </div>
                     </div>
 
-                    <form id="ticketBookingForm" action="{{ route('sunworld.order.create') }}" method="POST">
+                    <form id="ticketBookingForm" action="{{ route('sunworld.booking.create') }}" method="POST">
                         @csrf
                         <input type="hidden" id="selectedProductId" name="productId">
                         <input type="hidden" id="selectedPerformanceId" name="performanceId">
@@ -309,7 +377,7 @@
                                         <div class="ms-3">
                                             <small class="text-muted d-block"><i class="fas fa-tag text-orange"></i> Giá vé:</small>
                                             <div class="mt-1">
-                                                <span class="text-decoration-line-through text-muted me-2" id="originalPrice">₫0</span>
+                                                <span class="text-decoration-line-through text-muted me-2" id="originalPrice" hiden>₫0</span>
                                                 <span class="fw-bold text-orange fs-5" id="salePrice">₫0</span>
                                             </div>
                                         </div>
@@ -459,6 +527,79 @@
         </div>
     </div>
 
+    <!-- Thêm modal thông báo đặt vé thành công -->
+    <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white py-3">
+                    <h5 class="modal-title" id="successModalLabel"><i class="fas fa-check-double me-2"></i>Đặt hàng thành công</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="success-icon-circle mb-3 mx-auto bg-success-subtle d-flex align-items-center justify-content-center">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        <h4 class="fw-bold text-success mb-2">Cảm ơn quý khách!</h4>
+                        <p class="text-dark">Đơn hàng của quý khách đã được tiếp nhận thành công</p>
+                    </div>
+
+                    <div class="order-code-box bg-light rounded-3 p-3 text-center mb-4 border border-success">
+                        <p class="mb-1 small text-muted">Mã đơn hàng của quý khách:</p>
+                        <h3 id="bookingCodeSuccess" class="fw-bold text-success mb-0"></h3>
+                    </div>
+
+                    <div class="process-steps mb-4">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2 text-success"></i>Quy trình xử lý đơn hàng:</h6>
+                        <div class="d-flex process-timeline position-relative">
+                            <div class="process-step active">
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-file-invoice"></i>
+                                    </div>
+                                </div>
+                                <div class="step-text">Tiếp nhận đơn hàng</div>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="step-text">Xác nhận & thanh toán</div>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-icon-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-ticket-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="step-text">Xuất vé</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="customer-notice p-3 bg-light rounded border mb-0">
+                        <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle me-2 text-info"></i>Lưu ý quan trọng:</h6>
+                        <ul class="list-unstyled mb-0 small text-secondary">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ với quý khách để xác nhận đơn hàng trong thời gian sớm nhất.</li>
+                            <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Quý khách sẽ nhận được vé qua email sau khi đơn hàng được xác nhận và thanh toán thành công.</li>
+                            <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light py-3">
+                    <a href="{{ route('sunworld.index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-search me-1"></i>Tìm kiếm vé khác
+                    </a>
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-1"></i>Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @push('page-scripts')
@@ -500,7 +641,12 @@
                 // Update display
                 $('#ticketName').text(data.name);
                 $('#personType').text(data.personType);
-                $('#originalPrice').text('₫' + parseFloat(data.publicPrice).toLocaleString('vi-VN'));
+                if (data.publicPrice != 0) {
+                    $('#originalPrice').show();
+                    $('#originalPrice').text('₫' + parseFloat(data.publicPrice).toLocaleString('vi-VN'));
+                } else {
+                    $('#originalPrice').hide();
+                }
                 $('#salePrice').text('₫' + parseFloat(data.unitPrice).toLocaleString('vi-VN'));
 
                 // Reset UI
@@ -656,6 +802,24 @@
                 return true;
             }
 
+            function clearBookingForm() {
+                // Xóa các thông tin người dùng đã nhập
+                $('#customerName').val("");
+                $('#customerEmail').val("");
+                $('#customerPhone').val("");
+                $('#specialRequest').val("");
+
+                // Reset số lượng về 1
+                $('#ticketQuantity').val("1");
+                updateTotal();
+
+                // Xóa thông báo lỗi nếu có
+                $('#bookingErrorMessage').addClass('d-none');
+
+                // Reset về bước 1 nếu có nhiều bước
+                showStep(1);
+            }
+
             function submitBooking() {
                 // Get all required data
                 const activePerformance = $('.performance-date.active');
@@ -671,6 +835,7 @@
                     unitPrice: cleanPrice($('#originalPrice').text()),
                     publicPrice: cleanPrice($('#salePrice').text()),
                     totalAmount: cleanPrice($('#totalAmount').text()),
+                    personType: $('#personType').text(),
                     customerName: $('#customerName').val(),
                     customerEmail: $('#customerEmail').val(),
                     customerPhone: $('#customerPhone').val(),
@@ -693,12 +858,26 @@
             function handleResponse(response) {
                 console.log(response);
 
-                if (response.code === 200) {
+                if (response.code === 200 || response.success === true) {
                     if (response.data) {
-                        window.location.href = "/sunworld/result-order/" + response.data.orderCode;
-                    } else {
-                        alert(response.success || 'Đặt vé thành công!');
+                        // Hiển thị mã đặt vé trong modal thành công
+                        $('#bookingCodeSuccess').text(response.data.booking_code || response.data.order_id || '');
+
+                        // Ẩn modal đặt vé
                         $('#bookingModal').modal('hide');
+
+                        // Xóa thông tin đã nhập trong form
+                        clearBookingForm();
+
+                        // Hiển thị modal thông báo thành công
+                        setTimeout(function() {
+                            $('#successModal').modal('show');
+                        }, 500);
+                    } else {
+                        // Trường hợp không có data nhưng vẫn thành công
+                        $('#bookingModal').modal('hide');
+                        clearBookingForm();
+                        alert(response.message || 'Đặt vé thành công!');
                     }
                 } else {
                     $('#bookingErrorMessage').text(response.message || 'Đã có lỗi xảy ra').removeClass('d-none');

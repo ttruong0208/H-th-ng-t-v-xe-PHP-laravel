@@ -19,7 +19,7 @@ class AuthMiddleware
         if (Auth::check()) {
             $user = Auth::user();
 
-            if ($user->role == '2') {
+            if ($user->role == '2' || $user->role == '3') {
                 return $next($request);
             } else {
                 Auth::logout();

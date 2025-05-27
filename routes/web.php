@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use App\Http\Controllers\FqaController;
 use App\Http\Controllers\Sunworld\SunworldSearchController;
+use App\Http\Controllers\admin\AdminSettingController;
 
 # Admin page
 Route::post('/admin/auth/login', [AuthAdminController::class, 'doLogin'])->name('admin.auth.login');
@@ -43,6 +44,18 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::put('/update/{id}', [UserController::class, 'update'])->name('admin.user.update');
         Route::delete('/delete/{id}', [UserController::class, 'delete'])->name('admin.user.delete');
         Route::get('/show/{id}', [UserController::class, 'show']);
+    });
+
+    Route::prefix('/user-tool')->group(function () {
+        Route::get('/', [UserController::class, 'getListUser'])->name('admin.user.tool');
+        Route::get('/create', [UserController::class, 'createUserTool'])->name('admin.user.tool.create');
+        Route::post('/store', [UserController::class, 'storeUserTool'])->name('admin.user.tool.store');
+        Route::get('/edit/{id}', [UserController::class, 'editUserTool'])->name('admin.user.tool.edit');
+        Route::put('/update/{id}', [UserController::class, 'updateUserTool'])->name('admin.user.tool.update');
+        Route::delete('/delete/{id}', [UserController::class, 'deleteUserTool'])->name('admin.user.tool.delete');
+        Route::get('/show/{id}', [UserController::class, 'showUserTool']);
+        Route::post('/check-payment', [UserController::class, 'checkPaymentTool'])->name('admin.user.tool.checkPayment');
+        Route::get('/get-data-transaction-table', [UserController::class, 'showDataToolTransactionsTable'])->name('admin.user.tool.dataTransactionTable');
     });
 
     Route::prefix('/blogs')->group(function () {
@@ -72,8 +85,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
 
     // Settings page
     Route::prefix('/settings')->group(function () {
-        Route::get('/', [AdminBookingController::class, 'configSettings'])->name('admin.settings.index');
-        Route::post('/save', [AdminBookingController::class, 'saveConfigSettings'])->name('admin.settings.save');
+        Route::get('/', [AdminSettingController::class, 'index'])->name('admin.settings.index');
+        Route::post('/save', [AdminSettingController::class, 'save'])->name('admin.settings.save');
     });
 
     Route::prefix('/booking')->group(function () {
@@ -87,7 +100,11 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::post('/cancel', [AdminBookingController::class, 'cancel'])->name('admin.booking.cancel');
         Route::get('/train', [AdminBookingController::class, 'showTrainIndex'])->name('admin.booking.train');
         Route::get('/sunworld', [AdminBookingController::class, 'showSunworldIndex'])->name('admin.booking.sunworld');
+        Route::get('/sunworld-detail/{id}', [AdminBookingController::class, 'showSunworldDetailByCode'])->name('admin.booking.sunworld.detail');
         Route::get('/get-data-sunworld-table', [AdminBookingController::class, 'showDataSunworldTable'])->name('admin.booking.dataSunworldTable');
+        Route::post('/sunworld-export-ticket/{code}', [AdminBookingController::class, 'exportTicketSunworld'])->name('admin.booking.exportTicket');
+        Route::get('/sunworld-download-pdf/{code}', [AdminBookingController::class, 'downloadPdfSunworld'])->name('admin.booking.downloadPdf');
+        Route::post('/sunworld-send-email/{code}', [AdminBookingController::class, 'sendEmailSunworld'])->name('admin.booking.sendEmail');
         Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
         Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
         Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');
@@ -186,6 +203,6 @@ Route::get('/route-search/sunworld', [SunworldSearchController::class, 'index'])
 Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/get-product-list', [SunworldSearchController::class, 'getProductList'])->name('product.get');
     Route::get('/product', [SunworldSearchController::class, 'showProductList'])->name('product.list');
-    Route::post('/create-order', [SunworldSearchController::class, 'createOrder'])->name('order.create');
-    Route::get('/result-order/{order_code}', [SunworldSearchController::class, 'resultOrder'])->name('order.result');
+    Route::post('/create-booking', [SunworldSearchController::class, 'createBooking'])->name('booking.create');
+    Route::get('/result-booking/{order_code}', [SunworldSearchController::class, 'resultBooking'])->name('booking.result');
 });

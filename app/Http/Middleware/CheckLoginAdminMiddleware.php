@@ -17,11 +17,11 @@ class CheckLoginAdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::check() ){ //Không có admin nào đăng nhập
+        if (!Auth::check()) { //Không có admin nào đăng nhập
             return $next($request);
-        }else if(Auth::check() && Auth::user()->role == "2" ) {
+        } else if (Auth::check() && (Auth::user()->role == "2" || Auth::user()->role == "3")) {
             return redirect()->route('admin');
-        }else {
+        } else {
             Auth::logout();
             return redirect()->route('admin.login.index');
         }

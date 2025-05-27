@@ -97,4 +97,40 @@ class Helpers
 
         return $tokenData['token'];
     }
+
+
+    public static function sendMessageZalo($phoneNumber, $message)
+    {
+        // Dữ liệu cần gửi
+        $data = [
+            "api_key" => "fb5cb7fa-5a65-4104-b9e8-798cd8a7b92e",
+            "phone" => $phoneNumber,
+            "message" => $message,
+        ];
+
+        try {
+            // Gửi yêu cầu POST tới API
+            $response = Http::withHeaders([
+            ])->post('https://autozalo.sanwp.com/public-api/zalo/ZaloSendMessageToPhone', $data);
+
+            // Xử lý phản hồi
+            if ($response->successful()) {
+                return response()->json([
+                    'success' => true,
+                    'data' => $response->json()
+                ]);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'error' => $response->json()
+                ], $response->status());
+            }
+        } catch (\Exception $e) {
+            // Bắt lỗi nếu xảy ra vấn đề khi gửi request
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }
