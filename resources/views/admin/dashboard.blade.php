@@ -13,7 +13,10 @@
             </li>
         </ul>
         <div class="pt-5">
-            <div class="mb-6 grid grid-cols-1 gap-6 text-white sm:grid-cols-2 xl:grid-cols-4">
+            <div>
+                Đang bảo trì
+            </div>
+            {{-- <div class="mb-6 grid grid-cols-1 gap-6 text-white sm:grid-cols-2 xl:grid-cols-4">
                 <!-- Users Visit -->
                 <div class="panel bg-gradient-to-r from-cyan-500 to-cyan-400">
                     <div class="flex justify-between">
@@ -496,8 +499,8 @@
                         </table>
                     </div>
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
-</div> 
+</div>
 @endsection

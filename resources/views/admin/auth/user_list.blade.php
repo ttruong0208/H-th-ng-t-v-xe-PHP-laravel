@@ -60,7 +60,9 @@
                                     @if ($user->role == 2)
                                         <p class="text-nowrap">Quản trị viên</p>
                                     @elseif($user->role == 1)
-                                    <p class="text-nowrap">Người dùng</p>
+                                        <p class="text-nowrap">Người dùng</p>
+                                    @elseif($user->role == 3)
+                                        <p class="text-nowrap">Quản trị Sunworld</p>
                                     @endif
                                 </td>
                                 <td>
@@ -137,6 +139,7 @@
                                 <option value="">chọn quyền hạn </option>
                                 <option value="1">Người dùng</option>
                                 <option value="2">Quản trị</option>
+                                <option value="3">Sunworld Admin</option>
                             </select>
                         </div>
                         <!-- Action Buttons -->
@@ -191,6 +194,7 @@
                             <select id="role_edit" class="form-input">
                                 <option value="1">Người dùng</option>
                                 <option value="2">Quản trị</option>
+                                <option value="3">Quản trị Sunworld</option>
                             </select>
                         </div>
                         <!-- Action Buttons -->
