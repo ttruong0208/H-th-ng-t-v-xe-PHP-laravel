@@ -423,6 +423,46 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal xác nhận xóa -->
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmDeleteModal" onclick="closeDeleteModal(event)">
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" onclick="event.stopPropagation()">
+                <!-- Modal Header -->
+                <h3 class="text-lg font-medium mb-4 flex items-center text-red-600">
+                    <i class="fas fa-trash-alt text-red-600 mr-2"></i>Xác nhận xóa
+                </h3>
+
+                <!-- Modal Content -->
+                <div class="space-y-4">
+                    <p class="text-gray-700">Bạn có chắc chắn muốn xóa đơn hàng này không?</p>
+
+                    <div class="border rounded p-4 bg-gray-50">
+                        <div class="flex items-center mb-2">
+                            <span class="font-medium w-24">Mã đặt vé:</span>
+                            <span id="delete-booking-code" class="text-red-600"></span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="font-medium w-24">Khách hàng:</span>
+                            <span id="delete-customer-name"></span>
+                        </div>
+                    </div>
+
+                    <div id="delete-message" class="hidden p-3 rounded"></div>
+
+                    <!-- Modal Footer -->
+                    <div class="mt-6 flex items-center justify-end space-x-3">
+                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeDeleteModal()">
+                            Hủy
+                        </button>
+                        <button type="button" id="confirm-delete-btn" class="btn btn-danger px-4 py-2" onclick="confirmDelete()">
+                            <i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('scripts')
     <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.css">
@@ -806,6 +846,85 @@
             });
         }
 
+        // Mở modal xác nhận xóa
+        function deleteBooking(code) {
+            // Hiển thị modal xác nhận với thông tin đơn hàng
+            document.getElementById('confirmDeleteModal').classList.remove('hidden');
+            document.getElementById('delete-booking-code').textContent = code;
+
+            // Lưu mã đơn hàng vào nút xác nhận để sử dụng khi gọi API
+            document.getElementById('confirm-delete-btn').setAttribute('data-code', code);
+
+            // Ẩn thông báo kết quả (nếu có)
+            document.getElementById('delete-message').classList.add('hidden');
+        }
+
+        // Đóng modal xác nhận xóa
+        function closeDeleteModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('confirmDeleteModal').classList.add('hidden');
+
+            // Reset modal về trạng thái ban đầu
+            const confirmBtn = document.getElementById('confirm-delete-btn');
+            const messageBox = document.getElementById('delete-message');
+
+            confirmBtn.disabled = false;
+            confirmBtn.innerHTML = '<i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa';
+            messageBox.classList.add('hidden');
+
+            // Xóa dữ liệu đã lưu
+            confirmBtn.removeAttribute('data-code');
+        }
+
+        // Xử lý khi người dùng xác nhận xóa
+        function confirmDelete() {
+            const code = document.getElementById('confirm-delete-btn').getAttribute('data-code');
+            const messageBox = document.getElementById('delete-message');
+            const confirmBtn = document.getElementById('confirm-delete-btn');
+
+            // Hiển thị trạng thái đang xử lý
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1.5"></i> Đang xử lý...';
+
+            // Gọi API xóa booking sử dụng jQuery
+            $.ajax({
+                url: `/admin/booking/sunworld-delete/${code}`,
+                type: 'DELETE',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    if (response.success) {
+                        // Làm mới DataTable
+                        dataTables.ajax.reload();
+
+                        // Reset và đóng modal
+                        closeDeleteModal();
+                    } else {
+                        // Hiển thị thông báo lỗi
+                        messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                        messageBox.classList.add('bg-red-100', 'text-red-700');
+                        messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || 'Có lỗi xảy ra khi xóa đơn hàng');
+
+                        // Reset nút xác nhận
+                        confirmBtn.disabled = false;
+                        confirmBtn.innerHTML = '<i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa';
+                    }
+                },
+                error: function(xhr) {
+                    // Hiển thị thông báo lỗi
+                    messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' +
+                        (xhr.responseJSON?.message || 'Có lỗi xảy ra khi xóa đơn hàng. Vui lòng thử lại sau.');
+
+                    // Reset nút xác nhận
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = '<i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa';
+                }
+            });
+        }
+
         // Khởi tạo DataTable
         const dataTables = $('#dataTables-example').DataTable({
             ajax: {
@@ -876,17 +995,32 @@
                     data: null,
                     orderable: false,
                     render: function(data, type, row) {
-                        return `<div class="flex flex-col justify-center items-center">
-                                    <button class="btn btn-outline-info px-3 py-1 w-24"
-                                        onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
-                                        data-id="${row.id}">
-                                        <i class="fas fa-eye mr-1"></i> Chi tiết
-                                    </button>
-                                    <button class="btn btn-outline-success px-3 py-1 w-24 mt-1"
-                                        data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')">
-                                        <i class="fas fa-ticket-alt mr-1"></i> Xuất vé
-                                    </button>
-                                </div>`;
+                        // Kiểm tra trạng thái booking
+                        const isPaid = parseInt(row.booking_status) === 1;
+
+                        // Tạo các nút cơ bản (Chi tiết và Xuất vé)
+                        let buttons = `<div class="flex flex-col justify-center items-center">
+                            <button class="btn btn-outline-info px-3 py-1 w-24"
+                                onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
+                                data-id="${row.id}">
+                                <i class="fas fa-eye mr-1"></i> Chi tiết
+                            </button>
+                            <button class="btn btn-outline-success px-3 py-1 w-24 mt-1"
+                                data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')">
+                                <i class="fas fa-ticket-alt mr-1"></i> Xuất vé
+                            </button>`;
+
+                        // Chỉ thêm nút xóa nếu booking chưa thanh toán
+                        if (!isPaid) {
+                            buttons += `<button class="btn btn-outline-danger px-3 py-1 w-24 mt-1"
+                                onclick="deleteBooking('${row.third_party_number}')"
+                                data-id="${row.id}">
+                                <i class="fas fa-trash-alt mr-1"></i> Xóa
+                            </button>`;
+                        }
+
+                        buttons += '</div>';
+                        return buttons;
                     }
                 },
             ],

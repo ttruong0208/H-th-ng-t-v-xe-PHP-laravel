@@ -1205,4 +1205,57 @@ class AdminBookingController extends Controller
         return $siteCodes[$siteCode] ?? "Sun World";
     }
 
+    /**
+     * Xóa booking Sunworld
+     */
+    public function deleteBookingSunworld(Request $request, $code)
+    {
+        try {
+            // Tìm đơn đặt vé
+            $booking = BookingSunworld::where('third_party_number', $code)->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy đơn đặt vé',
+                ], 404);
+            }
+
+            // Kiểm tra trạng thái booking
+            if ($booking->booking_status == config('apps.common.sunworld_booking_status.paid')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không thể xóa đơn hàng đã xuất vé',
+                ], 400);
+            }
+
+            // Xóa booking
+            $booking->delete();
+
+            // Ghi log
+            Log::info('Xóa booking Sunworld thành công', [
+                'booking_id' => $booking->id,
+                'third_party_number' => $code,
+                'user_id' => Auth::id()
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Xóa đơn hàng thành công',
+            ]);
+
+        } catch (\Exception $e) {
+            // Ghi log lỗi
+            Log::error('Lỗi khi xóa booking Sunworld', [
+                'code' => $code,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi xóa đơn hàng: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 }
