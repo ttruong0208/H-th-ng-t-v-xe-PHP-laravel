@@ -264,7 +264,7 @@
     <!-- Modal Chi tiết đơn đặt vé - Tailwind CSS -->
     <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="bookingDetailModal" onclick="closeBookingModal(event)">
         <div class="flex items-center justify-center min-h-screen px-4">
-            <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6 relative" onclick="event.stopPropagation()">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-5xl p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
                 <h3 class="text-lg font-medium mb-4 flex items-center">
                     <i class="fas fa-ticket-alt text-primary mr-2"></i>Chi tiết đơn đặt vé
@@ -283,11 +283,11 @@
                             <div class="p-4">
                                 <table class="w-full">
                                     <tr class="border-b">
-                                        <td class="py-2 font-medium">Mã đặt vé:</td>
+                                        <td class="py-2 font-medium">No.:</td>
                                         <td class="py-2" id="detail-order-code"></td>
                                     </tr>
                                     <tr class="border-b">
-                                        <td class="py-2 font-medium">Mã thứ 3:</td>
+                                        <td class="py-2 font-medium">Mã đặt vé:</td>
                                         <td class="py-2" id="detail-third-party-number"></td>
                                     </tr>
                                     <tr class="border-b">
@@ -342,14 +342,11 @@
                                     <thead class="bg-gray-50">
                                         <tr>
                                             <th class="px-4 py-2 border">#</th>
-                                            <th class="px-4 py-2 border">Mã sản phẩm</th>
-                                            <th class="px-4 py-2 border">Mã site</th>
-                                            <th class="px-4 py-2 border">Số lượng</th>
+                                            <th class="px-4 py-2 border">Tên vé</th>
+                                            <th class="px-4 py-2 border">Khu vực</th>
+                                            <th class="px-4 py-2 border">S.Lượng</th>
                                             <th class="px-4 py-2 border">Loại</th>
-                                            <th class="px-4 py-2 border">Đơn giá</th>
-                                            <th class="px-4 py-2 border">Thực giá</th>
-                                            <th class="px-4 py-2 border">Tổng giá</th>
-                                            <th class="px-4 py-2 border">Ngày sử dụng</th>
+                                            <th class="px-4 py-2 border">Thông tin giá</th>
                                             <th class="px-4 py-2 border">Ngày hết hạn</th>
                                         </tr>
                                     </thead>
@@ -416,7 +413,7 @@
                             Hủy
                         </button>
                         <button type="button" id="confirm-export-btn" class="px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center" onclick="confirmExport()">
-                            <i class="fas fa-check mr-1.5"></i> Xác nhận
+                            <i class="fas fa-check "></i> Xác nhận
                         </button>
                     </div>
                 </div>
@@ -590,15 +587,29 @@
                             productsTable.append(`
                                 <tr class="${index % 2 === 0 ? 'bg-gray-50' : ''}">
                                     <td class="px-4 py-2 border">${index + 1}</td>
-                                    <td class="px-4 py-2 border">${product.productCode || 'N/A'}</td>
+                                    <td class="px-4 py-2 border" data-product-code="${product.productCode}">
+                                        ${product.productName || 'N/A'}
+                                    </td>
                                     <td class="px-4 py-2 border">${product.siteCode || 'N/A'}</td>
                                     <td class="px-4 py-2 border">${product.quantity || 1}</td>
                                     <td class="px-4 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
-                                    <td class="px-4 py-2 border">${formatCurrency(product.unitPrice || 0)}</td>
-                                    <td class="px-4 py-2 border">${formatCurrency(product.publicPrice || 0)}</td>
-                                    <td class="px-4 py-2 border">${formatCurrency(product.totalPrice || 0)}</td>
+                                    <td class="px-4 py-2 border">
+                                        <div class="space-y-1 text-sm">
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-gray-600">Đơn giá:</span>
+                                                <span class="font-medium">${formatCurrency(product.unitPrice || 0)}</span>
+                                            </div>
+                                            <div class="flex justify-between items-center">
+                                                <span class="text-gray-600">Thực giá:</span>
+                                                <span class="font-medium text-green-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                            </div>
+                                            <div class="flex justify-between items-center border-t pt-1">
+                                                <span class="text-gray-600 font-medium">Tổng:</span>
+                                                <span class="font-bold text-primary">${formatCurrency(product.totalPrice || 0)}</span>
+                                            </div>
+                                        </div>
+                                    </td>
                                     <td class="px-4 py-2 border">${product.usageDate || 'N/A'}</td>
-                                    <td class="px-4 py-2 border">${product.usageDateTo || 'N/A'}</td>
                                 </tr>
                             `);
                         });
@@ -624,14 +635,35 @@
             let rowData = dataTables.rows().data().toArray().find(row => row.id.toString() === id.toString());
 
             if (rowData) {
+                const isPaid = parseInt(rowData.booking_status) === 1;
+
                 // Hiển thị modal xác nhận với thông tin đơn hàng
                 document.getElementById('confirmExportModal').classList.remove('hidden');
+
+                // Thay đổi title và nội dung dựa trên trạng thái thanh toán
+                const modalTitle = document.querySelector('#confirmExportModal h3');
+                const modalContent = document.querySelector('#confirmExportModal .space-y-4 p');
+                const confirmButton = document.getElementById('confirm-export-btn');
+
+                if (isPaid) {
+                    modalTitle.innerHTML = '<i class="fas fa-redo text-info mr-2"></i>Xuất lại vé';
+                    modalContent.textContent = 'Vé này đã được xuất trước đó. Bạn có muốn xuất lại vé không?';
+                    confirmButton.innerHTML = '<i class="fas fa-redo mr-1.5"></i> Xuất lại vé';
+                    confirmButton.className = 'px-4 py-2 bg-info text-white rounded hover:bg-blue-600 flex items-center';
+                } else {
+                    modalTitle.innerHTML = '<i class="fas fa-ticket-alt text-success mr-2"></i>Xác nhận xuất vé';
+                    modalContent.textContent = 'Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?';
+                    confirmButton.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+                    confirmButton.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
+                }
+
                 document.getElementById('confirm-booking-code').textContent = code;
                 document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
 
-                // Lưu mã đơn hàng vào nút xác nhận để sử dụng khi gọi API
+                // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
                 document.getElementById('confirm-export-btn').setAttribute('data-code', code);
                 document.getElementById('confirm-export-btn').setAttribute('data-id', id);
+                document.getElementById('confirm-export-btn').setAttribute('data-is-paid', isPaid);
 
                 // Ẩn thông báo kết quả (nếu có)
                 document.getElementById('export-message').classList.add('hidden');
@@ -650,11 +682,18 @@
             // Reset modal về trạng thái ban đầu
             const confirmBtn = document.getElementById('confirm-export-btn');
             const messageBox = document.getElementById('export-message');
+            const modalTitle = document.querySelector('#confirmExportModal h3');
+            const modalContent = document.querySelector('#confirmExportModal .space-y-4 p');
 
-            // Hiển thị lại nút xác nhận
+            // Reset title và content về mặc định
+            modalTitle.innerHTML = '<i class="fas fa-ticket-alt text-success mr-2"></i>Xác nhận xuất vé';
+            modalContent.textContent = 'Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?';
+
+            // Hiển thị lại nút xác nhận và reset về trạng thái mặc định
             confirmBtn.classList.remove('hidden');
             confirmBtn.disabled = false;
             confirmBtn.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+            confirmBtn.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
 
             // Ẩn thông báo kết quả
             messageBox.classList.add('hidden');
@@ -674,12 +713,14 @@
             // Xóa dữ liệu đã lưu trong các thuộc tính data
             confirmBtn.removeAttribute('data-code');
             confirmBtn.removeAttribute('data-id');
+            confirmBtn.removeAttribute('data-is-paid');
         }
 
         // Xử lý khi người dùng xác nhận xuất vé
         function confirmExport() {
             const code = document.getElementById('confirm-export-btn').getAttribute('data-code');
             const id = document.getElementById('confirm-export-btn').getAttribute('data-id');
+            const isPaid = document.getElementById('confirm-export-btn').getAttribute('data-is-paid') === 'true';
             const messageBox = document.getElementById('export-message');
             const confirmBtn = document.getElementById('confirm-export-btn');
 
@@ -696,13 +737,21 @@
                 },
                 success: function(response) {
                     confirmBtn.disabled = false;
-                    confirmBtn.innerHTML = '<i class="fas fa-check mr-1"></i> Xác nhận';
+
+                    // Reset button text dựa trên trạng thái
+                    if (isPaid) {
+                        confirmBtn.innerHTML = '<i class="fas fa-redo mr-1.5"></i> Xuất lại vé';
+                    } else {
+                        confirmBtn.innerHTML = '<i class="fas fa-check mr-1"></i> Xác nhận';
+                    }
 
                     if (response.success) {
                         // Hiển thị thông báo thành công
                         messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
                         messageBox.classList.add('bg-green-100', 'text-green-700');
-                        messageBox.innerHTML = '<i class="fas fa-check-circle mr-1"></i> ' + (response.message || 'Xuất vé thành công!');
+
+                        const successMessage = isPaid ? 'Xuất lại vé thành công!' : 'Xuất vé thành công!';
+                        messageBox.innerHTML = '<i class="fas fa-check-circle mr-1"></i> ' + (response.message || successMessage);
 
                         // Ẩn nút xác nhận và hiển thị các nút tải PDF và gửi email
                         document.getElementById('confirm-export-btn').classList.add('hidden');
@@ -742,18 +791,27 @@
                         // Hiển thị thông báo lỗi
                         messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
                         messageBox.classList.add('bg-red-100', 'text-red-700');
-                        messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || 'Có lỗi xảy ra khi xuất vé');
+
+                        const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé' : 'Có lỗi xảy ra khi xuất vé';
+                        messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || errorMessage);
                     }
                 },
                 error: function(xhr) {
                     confirmBtn.disabled = false;
-                    confirmBtn.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+
+                    // Reset button text dựa trên trạng thái
+                    if (isPaid) {
+                        confirmBtn.innerHTML = '<i class="fas fa-redo mr-1.5"></i> Xuất lại vé';
+                    } else {
+                        confirmBtn.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
+                    }
 
                     // Hiển thị thông báo lỗi
                     messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
                     messageBox.classList.add('bg-red-100', 'text-red-700');
-                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' +
-                        (xhr.responseJSON?.message || 'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.');
+
+                    const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé. Vui lòng thử lại sau.' : 'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.';
+                    messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (xhr.responseJSON?.message || errorMessage);
                 }
             });
         }
@@ -1006,7 +1064,7 @@
                                 <i class="fas fa-eye mr-1"></i> Chi tiết
                             </button>
                             <button class="btn btn-outline-success px-3 py-1 w-24 mt-1"
-                                data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')">
+                                data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')" data-is-paid="${isPaid}">
                                 <i class="fas fa-ticket-alt mr-1"></i> Xuất vé
                             </button>`;
 
