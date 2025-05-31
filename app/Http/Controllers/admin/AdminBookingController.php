@@ -25,8 +25,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\Sunworld\SunworldSearchController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\OrderSunworld;
-use Barryvdh\DomPDF\Facade\PDF;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -835,7 +834,9 @@ class AdminBookingController extends Controller
                             // Xác định loại vé (người lớn/trẻ em) dựa trên thông tin sản phẩm
                             if (
                                 strpos(strtolower($item['productName']), 'trẻ em') !== false ||
-                                strpos(strtolower($item['productName']), 'child') !== false
+                                strpos(strtolower($item['productName']), 'child') !== false ||
+                                strpos(strtoupper($item['productName']), 'TRẺ EM') !== false ||
+                                strpos(strtoupper($item['productName']), 'TE') !== false
                             ) {
                                 $ticket['ticketType'] = 'Trẻ em';
                             } else {
@@ -908,7 +909,7 @@ class AdminBookingController extends Controller
             }
 
             // Tạo PDF với mỗi ticket một trang
-            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+            $pdf = Pdf::loadView('pdf.sunworld_ticket', [
                 'booking' => $booking,
                 'order' => $orderData,
                 'tickets' => $allTickets
@@ -1151,7 +1152,7 @@ class AdminBookingController extends Controller
             }
 
             // Tạo PDF đính kèm
-            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+            $pdf = Pdf::loadView('pdf.sunworld_ticket', [
                 'booking' => $booking,
                 'order' => $orderData,
                 'tickets' => $allTickets

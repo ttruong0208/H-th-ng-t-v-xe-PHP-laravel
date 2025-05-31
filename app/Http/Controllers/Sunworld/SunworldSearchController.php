@@ -157,6 +157,23 @@ class SunworldSearchController extends Controller
                         return $priceB - $priceA;
                     }
                 });
+
+                // Lọc sản phẩm theo loại khách hàng
+                if ($adult > 0 && $child > 0) {
+                    $filteredProducts = $allProducts;
+                } elseif ($adult > 0) {
+                    $filteredProducts = array_filter($allProducts, function ($product) {
+                        return $product['personType'] == 'ADULT';
+                    });
+                } elseif ($child > 0) {
+                    $filteredProducts = array_filter($allProducts, function ($product) {
+                        return $product['personType'] == 'CHILD';
+                    });
+                } else {
+                    $filteredProducts = $allProducts;
+                }
+                // Cập nhật lại danh sách sản phẩm sau khi lọc
+                $allProducts = array_values($filteredProducts);
             }
 
             $paginationData = $responseBody['paginationData'] ?? [
@@ -253,6 +270,10 @@ class SunworldSearchController extends Controller
             'customerName' => 'required|string',
             'specialRequest' => 'nullable|string',
             'bookingStatus' => 'nullable|integer',
+            'showtime' => 'nullable|string',
+            'restaurantCode' => 'nullable|string',
+            'restaurantName' => 'nullable|string',
+            'productName' => 'nullable|string',
             'unitPrice' => 'required|numeric',
             'totalAmount' => 'required|numeric',
             'publicPrice' => 'required|numeric',
@@ -287,6 +308,10 @@ class SunworldSearchController extends Controller
                         'unitPrice' => $validated['unitPrice'],
                         'totalPrice' => $validated['totalAmount'],
                         'publicPrice' => $validated['publicPrice'],
+                        'showtime' => $validated['showtime'] ?? null,
+                        'restaurantCode' => $validated['restaurantCode'] ?? null,
+                        'restaurantName' => $validated['restaurantName'] ?? null,
+                        'productName' => $validated['productName'] ?? null,
                     ]
                 ],
                 'special_request' => $validated['specialRequest'] ?? null,

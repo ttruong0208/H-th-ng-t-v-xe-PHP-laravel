@@ -431,3 +431,33 @@ function getSunworldProductImage($siteCode, $productNameCode)
     // Trả về ảnh phù hợp nhất hoặc ảnh mặc định
     return $bestMatch ? asset("images/sunworld/{$bestMatch}") : asset('images/sunworld/default.webp');
 }
+
+function isContainText($orignText, $keyword = [], $caseSensitive = false) {
+    // Kiểm tra input rỗng
+    if (empty($orignText) || empty($keyword)) {
+        return false;
+    }
+
+    // Chuẩn hóa text tùy theo caseSensitive
+    $text = $caseSensitive ? $orignText : mb_strtolower($orignText, 'UTF-8');
+
+    // Nếu keyword là string thì chuyển thành array
+    if (!is_array($keyword)) {
+        $keyword = [$keyword];
+    }
+
+    // Kiểm tra từng keyword
+    foreach ($keyword as $key) {
+        if (empty($key)) continue;
+
+        $searchKey = $caseSensitive ? $key : mb_strtolower($key, 'UTF-8');
+
+        // Sử dụng mb_strpos để hỗ trợ Unicode tốt (tiếng Việt)
+        if (mb_strpos($text, $searchKey, 0, 'UTF-8') !== false) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
