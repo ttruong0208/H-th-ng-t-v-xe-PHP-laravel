@@ -46,10 +46,10 @@
                                                         <div class="seat-name">{{ $seat['seat_group'] }}</div>
                                                         <div class="seat-original">
                                                             @if ($seat['fares']['operator_discount'] != null && $seat['fares']['operator_discount'] != 0)
-                                                                <strong>{{ formatCurrency($seat['fare'] + config('apps.common.commission.bus')) }}</strong>
-                                                                <span class="seat-fare-original">{{ formatCurrency($seat['fares']['original'] + config('apps.common.commission.bus')) }}</span>
+                                                                <strong>{{ formatCurrency($seat['fare'] + getCommission('bus')) }}</strong>
+                                                                <span class="seat-fare-original">{{ formatCurrency($seat['fares']['original'] + getCommission('bus')) }}</span>
                                                             @else
-                                                                <strong>{{ formatCurrency($seat['fare'] + config('apps.common.commission.bus')) }}</strong>
+                                                                <strong>{{ formatCurrency($seat['fare'] + getCommission('bus')) }}</strong>
                                                             @endif
                                                         </div>
                                                     @endforeach
@@ -57,10 +57,10 @@
                                                     <div class="seat-name">{{ $seatFare['seat_group'] }}</div>
                                                     <div class="seat-original">
                                                         @if ($seatFare['fares']['operator_discount'] != null && $seatFare['fares']['operator_discount'] != 0)
-                                                            <strong>{{ formatCurrency($seatFare['fare'] + config('apps.common.commission.bus')) }}</strong>
-                                                            <span class="seat-fare-original">{{ formatCurrency($seatFare['fares']['original'] + config('apps.common.commission.bus')) }}</span>
+                                                            <strong>{{ formatCurrency($seatFare['fare'] + getCommission('bus')) }}</strong>
+                                                            <span class="seat-fare-original">{{ formatCurrency($seatFare['fares']['original'] + getCommission('bus')) }}</span>
                                                         @else
-                                                            <strong>{{ formatCurrency($seatFare['fare'] + config('apps.common.commission.bus')) }}</strong>
+                                                            <strong>{{ formatCurrency($seatFare['fare'] + getCommission('bus')) }}</strong>
                                                         @endif
                                                     </div>
                                                 @endif
@@ -114,8 +114,8 @@
                                                             @elseif (isset($seat['is_available']) && $seat['is_available'] == true && $seat && $seat['seat_code'] != 'nhà vs')
                                                                 <td @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }}" @endif class="seat">
                                                                     <div @if (isset($seat['seat_groups']) && is_array($seat['seat_groups'])) data-bs-target="#seat-group-{{ $seat['seat_code'] }}" data-bs-toggle="modal"
-                                                                        @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency(($seat['fare'] + config('apps.common.commission.bus')) ?? ((int)$seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + config('apps.common.commission.bus')) }}" @endif
-                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}" data-fare-seat="{{ $seat['fare'] + config('apps.common.commission.bus') ?? ((int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + config('apps.common.commission.bus') }}" data-full-code="{{ $seat['full_code'] }}" data-seat-code="{{ $seat['seat_code'] }}"
+                                                                        @else data-bs-toggle="tooltip" data-bs-title="Ghế {{ $seat['seat_code'] }} - {{ formatCurrency(($seat['fare'] + getCommission('bus')) ?? ((int)$seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + getCommission('bus')) }}" @endif
+                                                                        class="seat-choose-item seat-container" data-disabled="{{ $seat['is_available'] ? 'false' : 'true' }}" data-fare-seat="{{ $seat['fare'] + getCommission('bus') ?? ((int) $seat['fares']['original'] - (int) $seat['fares']['operator_discount']) + getCommission('bus') }}" data-full-code="{{ $seat['full_code'] }}" data-seat-code="{{ $seat['seat_code'] }}"
                                                                         data-seat-groups='@json($seat['seat_groups'] ?? [])'>
                                                                         {!! renderSeat($seatMap['vehicle']['seat_type'], $seat['seat_code'], 'default', $seat['seat_color'] ?? '') !!}
                                                                     </div>
@@ -134,7 +134,7 @@
                                                                                     <div class="group-chosen mb-2">
                                                                                         <ul class="list-group list-group-horizontal border-0 w-100">
                                                                                             @foreach ($seat['seat_groups'] as $i => $val)
-                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}" data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] + config('apps.common.commission.bus') ?? ((int) $val['fares']['original'] - (int) $val['fares']['operator_discount'])+ config('apps.common.commission.bus') }}">
+                                                                                                <li class="list-group-item right-group-chosen p-4 {{ $i == 0 ? 'active' : '' }}" data-code="{{ $val['seat_group_id'] }}" data-fare="{{ $val['fare'] + getCommission('bus') ?? ((int) $val['fares']['original'] - (int) $val['fares']['operator_discount'])+ getCommission('bus') }}">
                                                                                                     <p class="text-chosen-t">{{ $val['seat_group'] }}</p>
                                                                                                     <p class="text-chosen-b">{{ formatCurrency($val['fare']) }}</p>
                                                                                                 </li>
@@ -177,9 +177,9 @@
                                             <div class="d-flex w-100 justify-content-between pt-1 pb-1">
                                                 <div class="d-flex flex-row align-items-center">
                                                     {!! renderSeat($seats[0]['seat_type'], '', '', $seats[0]['seat_color']) !!}
-                                                    <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare + config('apps.common.commission.bus')) }}</div>
+                                                    <div style="color: rgb(184, 184, 184);"> · {{ formatCurrency($fare + getCommission('bus')) }}</div>
                                                 </div>
-                                                <div class="seat-quantity-input" data-fare="{{ $fare + config('apps.common.commission.bus') }}" data-key="{{ $keyId }}" data-seats="{{ json_encode($seats) }}" data-unchoosable="{{ $unchoosable }}">
+                                                <div class="seat-quantity-input" data-fare="{{ $fare + getCommission('bus') }}" data-key="{{ $keyId }}" data-seats="{{ json_encode($seats) }}" data-unchoosable="{{ $unchoosable }}">
                                                     <i class="fas fa-minus-circle qty-sub-icon"></i>
                                                     <span class="qty-value" data-max-value={{ count($seats) }}>0</span>
                                                     <i class="fas fa-plus-circle qty-plus-icon"></i>

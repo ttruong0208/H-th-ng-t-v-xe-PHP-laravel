@@ -695,6 +695,14 @@ class AdminBookingController extends Controller
                 'fullname' => $booking->fullname,
             ]);
 
+            return response()->json(['message' => 'success', 'data' => [
+                'products' => [$productData],
+                'thirdPartyNumber' => $booking->third_party_number,
+                'email' => $booking->email,
+                'mobile' => $booking->mobile,
+                'fullname' => $booking->fullname,
+            ] ,'response' => $response]);
+
             // Kiểm tra kết quả API
             if (!isset($response['success']) || $response['success'] !== true) {
                 Log::warning('Lỗi khi xuất vé Sunworld từ API', [

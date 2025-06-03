@@ -134,10 +134,10 @@ class SettingsSeeder extends Seeder
             ],
             [
                 'key' => 'commission_sunworld',
-                'value' => '5',
+                'value' => '10000',
                 'group' => 'commission',
                 'type' => 'number',
-                'description' => 'Phí hoa hồng cho vé SunWorld (%)',
+                'description' => 'Phí hoa hồng cho vé SunWorld',
                 'is_public' => false,
                 'is_active' => true,
                 'sort_order' => 2,

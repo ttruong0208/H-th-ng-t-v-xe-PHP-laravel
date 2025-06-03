@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
+use App\Helpers\SettingsHelper;
 
 class SunworldSearchController extends Controller
 {
@@ -144,6 +145,24 @@ class SunworldSearchController extends Controller
 
             $responseBody = json_decode($response->getBody(), true);
             $allProducts = $responseBody['result'] ?? [];
+
+            // Lấy commission Sunworld từ settings
+            $commissionSunworld = (int) SettingsHelper::get('commission_sunworld', 0);
+
+            // Cộng commission vào giá của từng sản phẩm
+            if (!empty($allProducts) && $commissionSunworld > 0) {
+                foreach ($allProducts as &$product) {
+                    if (isset($product['pricePolicy']['unitPrice'])) {
+                        $originalPrice = $product['pricePolicy']['unitPrice'];
+                        $product['pricePolicy']['unitPrice'] = $originalPrice + $commissionSunworld;
+
+                        // Lưu giá gốc để tham khảo nếu cần
+                        $product['pricePolicy']['originalPrice'] = $originalPrice;
+                        $product['pricePolicy']['commission'] = $commissionSunworld;
+                    }
+                }
+                unset($product); // Unset reference để tránh lỗi
+            }
 
             // Sort the products by price
             if (!empty($allProducts)) {

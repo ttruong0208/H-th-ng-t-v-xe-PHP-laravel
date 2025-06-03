@@ -433,31 +433,54 @@ function getSunworldProductImage($siteCode, $productNameCode)
 }
 
 function isContainText($orignText, $keyword = [], $caseSensitive = false) {
-    // Kiểm tra input rỗng
-    if (empty($orignText) || empty($keyword)) {
+    if (empty($keyword)) {
         return false;
     }
 
-    // Chuẩn hóa text tùy theo caseSensitive
-    $text = $caseSensitive ? $orignText : mb_strtolower($orignText, 'UTF-8');
-
-    // Nếu keyword là string thì chuyển thành array
-    if (!is_array($keyword)) {
-        $keyword = [$keyword];
+    if (!$caseSensitive) {
+        $orignText = strtolower($orignText);
+        $keyword = array_map('strtolower', $keyword);
     }
 
-    // Kiểm tra từng keyword
-    foreach ($keyword as $key) {
-        if (empty($key)) continue;
-
-        $searchKey = $caseSensitive ? $key : mb_strtolower($key, 'UTF-8');
-
-        // Sử dụng mb_strpos để hỗ trợ Unicode tốt (tiếng Việt)
-        if (mb_strpos($text, $searchKey, 0, 'UTF-8') !== false) {
+    foreach ($keyword as $word) {
+        if (strpos($orignText, $word) !== false) {
             return true;
         }
     }
 
     return false;
+}
+
+/**
+ * Helper function để truy cập settings từ database
+ */
+function setting(string $key, $default = null)
+{
+    return \App\Helpers\SettingsHelper::get($key, $default);
+}
+
+/**
+ * Helper function để lấy settings theo nhóm
+ */
+function settingsByGroup(string $group): array
+{
+    return \App\Helpers\SettingsHelper::getByGroup($group);
+}
+
+/**
+ * Helper function để lấy commission
+ */
+function getCommission(string $type): int
+{
+    switch ($type) {
+        case 'bus':
+            return \App\Helpers\SettingsHelper::getCommissionBus();
+        case 'train':
+            return \App\Helpers\SettingsHelper::getCommissionTrain();
+        case 'sunworld':
+            return \App\Helpers\SettingsHelper::getCommissionSunworld();
+        default:
+            return 0;
+    }
 }
 

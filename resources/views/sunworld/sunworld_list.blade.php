@@ -245,15 +245,15 @@
                                     <div class="mt-auto">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <div>
-                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['unitPrice']) }}</div>
-                                                @if (isset($item['publicPrice']) && $item['publicPrice'] !== 0 && $item['publicPrice'] != $item['unitPrice'])
+                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['pricePolicy']['unitPrice']) }}</div>
+                                                @if (isset($item['pricePolicy']['publicPrice']) && $item['pricePolicy']['publicPrice'] !== 0 && $item['pricePolicy']['publicPrice'] != $item['pricePolicy']['unitPrice'])
                                                     <div class="text-decoration-line-through text-muted small">
-                                                        {{ formatCurrency($item['publicPrice']) }}
+                                                        {{ formatCurrency($item['pricePolicy']['publicPrice']) }}
                                                     </div>
                                                 @endif
                                             </div>
-                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['unitPrice'] }}"
-                                                data-public-price="{{ $item['publicPrice'] ?? $item['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}" data-showtime="{{ $item['showTime'] ?? '' }}" data-restaurant-code="{{ $item['restaurantCode'] ?? '' }}" data-restaurant-name="{{ $item['restaurantName'] ?? '' }}">
+                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['pricePolicy']['unitPrice'] }}"
+                                                data-public-price="{{ $item['pricePolicy']['publicPrice'] ?? $item['pricePolicy']['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}" data-showtime="{{ $item['showTime'] ?? '' }}" data-restaurant-code="{{ $item['restaurantCode'] ?? '' }}" data-restaurant-name="{{ $item['restaurantName'] ?? '' }}">
                                                 Đặt vé
                                             </button>
                                         </div>
