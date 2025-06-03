@@ -5,8 +5,6 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Cache;
 
 class AdminSettingController extends Controller
 {
@@ -15,14 +13,32 @@ class AdminSettingController extends Controller
      */
     public function index()
     {
-        // Lấy cài đặt theo nhóm
-        $generalSettings = Setting::where('group', 'general')->orderBy('sort_order')->get();
-        $contactSettings = Setting::where('group', 'contact')->orderBy('sort_order')->get();
-        $socialSettings = Setting::where('group', 'social')->orderBy('sort_order')->get();
-        $commissionSettings = Setting::where('group', 'commission')->orderBy('sort_order')->get();
-        $paymentSettings = Setting::where('group', 'payment')->orderBy('sort_order')->get();
+        // Lấy cài đặt theo nhóm và sắp xếp theo thứ tự
+        $generalSettings = Setting::where('group', 'general')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
 
-        // Trả về view với dữ liệu
+        $contactSettings = Setting::where('group', 'contact')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $socialSettings = Setting::where('group', 'social')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $commissionSettings = Setting::where('group', 'commission')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
+        $paymentSettings = Setting::where('group', 'payment')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get();
+
         return view('admin.setting.index', compact(
             'generalSettings',
             'contactSettings',
@@ -39,139 +55,86 @@ class AdminSettingController extends Controller
     {
         try {
             // Lấy tất cả dữ liệu từ form trừ token
-            $settings = $request->except('_token');
+            $settingsData = $request->except('_token');
+
+            // Validate dữ liệu đầu vào
+            $validatedData = $this->validateSettingsData($settingsData);
 
             // Cập nhật từng cài đặt
-            foreach ($settings as $key => $value) {
-                Setting::updateValue($key, $value);
+            foreach ($validatedData as $key => $value) {
+                $this->updateSettingValue($key, $value);
             }
 
-            // Xóa tất cả cache
+            // Xóa cache để áp dụng thay đổi mới
             Setting::clearCache();
 
-            // Nếu có thay đổi về commission, cập nhật file config
-            if (isset($settings['commission_bus'])) {
-                $this->updateConfigFile('commission.bus', (int) $settings['commission_bus']);
-            }
-
-            if (isset($settings['commission_train'])) {
-                $this->updateConfigFile('commission.train', (int) $settings['commission_train']);
-            }
-
-            if (isset($settings['commission_sunworld'])) {
-                $this->updateConfigFile('commission.sunworld', (int) $settings['commission_sunworld']);
-            }
-
             return redirect()->route('admin.settings.index')
-                ->with('success', 'Cập nhật cài đặt thành công');
+                ->with('success', 'Cập nhật cài đặt thành công!');
+
         } catch (\Exception $e) {
+            error_log('Lỗi khi lưu cài đặt: ' . $e->getMessage());
+
             return redirect()->route('admin.settings.index')
-                ->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
+                ->with('error', 'Có lỗi xảy ra khi lưu cài đặt. Vui lòng thử lại!');
         }
     }
 
     /**
-     * Phương thức được chuyển từ AdminBookingController
-     * Cập nhật file cấu hình
+     * Validate dữ liệu cài đặt
      */
-    private function updateConfigFile($key, $value)
+    private function validateSettingsData(array $data): array
     {
-        $configPath = config_path('apps/common.php');
-        $config = include($configPath);
+        $validatedData = [];
 
-        // Phân tích khóa thành mảng (ví dụ: 'commission.bus' => ['commission', 'bus'])
-        $keys = explode('.', $key);
+        foreach ($data as $key => $value) {
+            $setting = Setting::where('key', $key)->where('is_active', true)->first();
 
-        // Cập nhật giá trị trong mảng cấu hình
-        $temp = &$config;
-        foreach ($keys as $i => $k) {
-            if ($i < count($keys) - 1) {
-                $temp = &$temp[$k];
-            } else {
-                $temp[$k] = (int) $value;
+            if (!$setting) {
+                continue; // Bỏ qua nếu setting không tồn tại hoặc không active
+            }
+
+            // Validate theo type
+            switch ($setting->type) {
+                case 'number':
+                    $validatedData[$key] = is_numeric($value) ? $value : 0;
+                    break;
+                case 'boolean':
+                    $validatedData[$key] = $value ? 1 : 0;
+                    break;
+                case 'text':
+                default:
+                    $validatedData[$key] = is_string($value) ? trim($value) : '';
+                    break;
             }
         }
 
-        $content = "<?php\n\nreturn " . $this->varExport($config) . ";\n";
-
-        // Ghi nội dung mới vào file
-        file_put_contents($configPath, $content);
-        Artisan::call('config:clear');
+        return $validatedData;
     }
 
     /**
-     * Phương thức được chuyển từ AdminBookingController
-     * Xuất biến thành chuỗi PHP
+     * Cập nhật giá trị setting
      */
-    private function varExport($var, $indent = "")
+    private function updateSettingValue(string $key, $value): bool
     {
-        switch (gettype($var)) {
-            case 'string':
-                return '\'' . addcslashes($var, "\\\$\'\r\n\t\v\f") . '\'';
-            case 'array':
-                $indexed = array_keys($var) === range(0, count($var) - 1);
-                $r = [];
-                foreach ($var as $key => $value) {
-                    $r[] = "$indent    "
-                        . ($indexed ? "" : $this->varExport($key) . " => ")
-                        . $this->varExport($value, "$indent    ");
-                }
-                return "[\n" . implode(",\n", $r) . "\n" . $indent . "]";
+        $setting = Setting::where('key', $key)->where('is_active', true)->first();
+
+        if (!$setting) {
+            return false;
+        }
+
+        // Xử lý giá trị theo type
+        switch ($setting->type) {
             case 'boolean':
-                return $var ? 'true' : 'false';
-            case 'NULL':
-                return 'null';
-            case 'integer':
-            case 'double':
+                $setting->value = $value ? '1' : '0';
+                break;
+            case 'number':
+                $setting->value = (string) $value;
+                break;
             default:
-                return (string) $var;
-        }
-    }
-
-    /**
-     * Phương thức cũ từ AdminBookingController - được giữ lại để tương thích
-     */
-    public function configSettings(Request $request)
-    {
-        // Chuyển hướng đến phương thức index mới
-        return $this->index();
-    }
-
-    /**
-     * Phương thức cũ từ AdminBookingController - được giữ lại để tương thích
-     */
-    public function saveConfigSettings(Request $request)
-    {
-        $commission = $request->commission;
-
-        if ($commission) {
-            try {
-                // Cập nhật vào database (mới)
-                Setting::updateValue('commission_bus', $commission);
-
-                // Lấy cấu hình hiện tại và cập nhật (cũ)
-                $config = config('apps.common.commission');
-                $config['bus'] = $commission;
-                config(['apps.common.commission' => $config]);
-
-                // Lưu cấu hình vào file config/apps/common.php
-                $this->updateConfigFile('commission.bus', (int) $commission);
-
-                // Xóa cache
-                Setting::clearCache();
-
-                // Redirect về trang setting với thông báo thành công
-                return redirect()->route('admin.settings.index')
-                    ->with('success', 'Cập nhật chênh giá thành công');
-            } catch (\Exception $e) {
-                // Xử lý lỗi nếu có
-                return redirect()->route('admin.settings.index')
-                    ->with('error', 'Đã xảy ra lỗi: ' . $e->getMessage());
-            }
+                $setting->value = (string) $value;
+                break;
         }
 
-        // Trường hợp không có giá trị commission
-        return redirect()->route('admin.settings.index')
-            ->with('error', 'Không có giá trị chênh giá được cung cấp');
+        return $setting->save();
     }
 }

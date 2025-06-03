@@ -107,12 +107,12 @@
                     <div class="fare-info-l">
                         <div class="fare-l">
                             {{ isset($route['available_seat_info']) && count($route['available_seat_info']['seat_group']) > 1 ? 'Từ ' : '' }}
-                            {{ $dataRoute['schedules'][0]['fare']['discount'] != -1 ? formatCurrency($dataRoute['schedules'][0]['fare']['discount'] + config('apps.common.commission.bus')) : formatCurrency($dataRoute['schedules'][0]['fare']['original'] + config('apps.common.commission.bus')) }}
+                            {{ $dataRoute['schedules'][0]['fare']['discount'] != -1 ? formatCurrency($dataRoute['schedules'][0]['fare']['discount'] + getCommission('bus')) : formatCurrency($dataRoute['schedules'][0]['fare']['original'] + getCommission('bus')) }}
                         </div>
                         @if ($route['discount_score'] > 0)
                             <div class="fareSmall">
                                 <div class="small">
-                                    {{ formatCurrency($dataRoute['schedules'][0]['fare']['original'] + config('apps.common.commission.bus')) }}
+                                    {{ formatCurrency($dataRoute['schedules'][0]['fare']['original'] + getCommission('bus')) }}
                                 </div>
                             </div>
                         @endif
