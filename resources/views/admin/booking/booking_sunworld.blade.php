@@ -814,7 +814,7 @@
                 document.getElementById('confirmExportModal').classList.remove('hidden');
 
                 // Thay đổi title và nội dung dựa trên trạng thái thanh toán
-                const modalTitle = document.querySelector('#confirmExportModal .flex .items-center .justify-center .font-semibold');
+                const modalTitle = document.querySelector('#confirmExportModal .flex.items-center.justify-center.font-semibold p.font-semibold');
                 const modalContent = document.querySelector('#confirmExportModal .space-y-6 p');
                 const confirmButton = document.getElementById('confirm-export-btn');
 
@@ -859,7 +859,7 @@
             // Reset modal về trạng thái ban đầu
             const confirmBtn = document.getElementById('confirm-export-btn');
             const messageBox = document.getElementById('export-message');
-            const modalTitle = document.querySelector('#confirmExportModal .flex .items-center .justify-center .font-semibold');
+            const modalTitle = document.querySelector('#confirmExportModal .flex.items-center.justify-center.font-semibold p.font-semibold');
             const modalContent = document.querySelector('#confirmExportModal .space-y-6 p');
 
             // Reset title và content về mặc định
