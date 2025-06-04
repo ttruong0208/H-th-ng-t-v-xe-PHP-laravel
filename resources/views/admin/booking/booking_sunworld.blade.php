@@ -472,50 +472,28 @@
                             </svg>
                             <div class="flex items-center">
                                 <h2 class="text-lg font-semibold text-gray-800">Thông tin sản phẩm</h2>
-                                <span class="ml-2 text-white text-xs font-medium px-2 py-0.5 rounded-full flex items-center justify-center w-5 h-5"
-                                    style="background-color: green; color: white">1</span>
+                                <span id="product-count"
+                                    class="ml-2 text-white text-xs font-medium px-2 py-0.5 rounded-full flex items-center justify-center w-5 h-5"
+                                    style="background-color: green; color: white">0</span>
                             </div>
 
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
-                                <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+                            <table id="product-info" class="min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                                <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
                                     <tr>
-                                        <th class="px-3 py-2 text-left border font-semibold" style="width: 32px">#</th>
-                                        <th class="px-3 py-2 text-left border font-semibold">Tên vé</th>
-                                        <th class="px-3 py-2 text-left border font-semibold">Khu vực</th>
-                                        <th class="px-3 py-2 text-left border font-semibold" style="width: 64px">S.Lượng</th>
-                                        <th class="px-3 py-2 text-left border font-semibold">Loại</th>
-                                        <th class="px-3 py-2 text-left border font-semibold" style="min-width: 180px">Thông tin giá</th>
-                                        <th class="px-3 py-2 text-left border font-semibold">Ngày hết hạn</th>
+                                        <th class="px-3 py-2 text-left border font-bold" style="width: 32px">#</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Tên vé</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Khu vực</th>
+                                        <th class="px-3 py-2 text-left border font-bold" style="width: 64px">S.Lượng</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Loại</th>
+                                        <th class="px-3 py-2 text-left border font-bold" style="min-width: 180px">Thông tin giá</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Ngày hết hạn</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="bg-white hover:bg-gray-50">
-                                        <td class="px-3 py-2 border">1</td>
-                                        <td class="px-3 py-2 border">NGƯỜI LỚN_CB CẤP 1 CHIỀU&amp;BUFFET MANGO</td>
-                                        <td class="px-3 py-2 border">SBD</td>
-                                        <td class="px-3 py-2 border">1</td>
-                                        <td class="px-3 py-2 border">Người lớn</td>
-                                        <td class="px-3 py-2 border">
-                                            <div class="text-sm space-y-1">
-                                                <div class="flex items-center justify-between gap-x-3">
-                                                    <p class="font-semibold min-w-[80px]">Đơn giá:</p>
-                                                    <span class="line-through text-gray-400 ml-auto">970.000 ₫</span>
-                                                </div>
-                                                <div class="flex justify-between items-center gap-x-3">
-                                                    <p class="font-semibold min-w-[80px]">Thực giá:</p>
-                                                    <span class="text-gray-600 ml-auto">820.000 ₫</span>
-                                                </div>
-                                                <div class="flex items-center justify-between gap-x-3 border-t border-gray-300 pt-2">
-                                                    <p class="font-semibold min-w-[80px]">Tổng:</p>
-                                                    <span class="font-semibold ml-auto" style="color: blue">820.000 ₫</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-3 py-2 border">2025-05-31</td>
-                                    </tr>
+                                    {{-- Hiển thị thông tin vé tại đây --}}
                                 </tbody>
                             </table>
                         </div>
@@ -750,6 +728,77 @@
             });
         }
 
+
+        function displayProductInfor(code, id) {
+            $.ajax({
+                url: `/admin/booking/sunworld-detail/${code}?booking_id=${id}`,
+                type: 'GET',
+                success: function(response) {
+                    const data = response.data;
+
+                    const productsTable = $('#product-info table tbody');
+                    productsTable.html("");
+
+                    let products = [];
+                    try {
+                        if (typeof data.products === 'string') {
+                            products = JSON.parse(data.products);
+                        } else {
+                            products = data.products || [];
+                        }
+                    } catch (e) {
+                        console.error('Lỗi khi xử lý thông tin sản phẩm:', e);
+                        products = [];
+                    }
+
+                    // Cập nhật số lượng sản phẩm
+                    $('#product-count').text(products.length);
+
+                    if (products && products.length > 0) {
+                        products.forEach((product, index) => {
+                            productsTable.append(`
+                                <tr class="${index % 2 === 0 ? 'bg-gray-100' : ''}">
+                                        <td class="px-3 py-2 border ">${index + 1}</td>
+                                        <td class="px-3 py-2 border" data-product-code ="${product.productCode}">${product.productName || 'N/A'}</td>
+                                        <td class="px-3 py-2 border">${product.siteCode || 'N/A'}</td>
+                                        <td class="px-3 py-2 border">${product.quantity || 1}</td>
+                                        <td class="px-3 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
+                                        <td class="px-3 py-2 border">
+                                            <div class="text-sm space-y-1">
+                                                <div class="flex items-center justify-between gap-x-3">
+                                                    <p class="font-semibold min-w-[80px]">Đơn giá:</p>
+                                                    <span class="line-through text-gray-400 ml-auto">${formatCurrency(product.unitPrice || 0)}</span>
+                                                </div>
+                                                <div class="flex justify-between items-center gap-x-3">
+                                                    <p class="font-semibold min-w-[80px]">Thực giá:</p>
+                                                    <span class="text-gray-600 ml-auto">${formatCurrency(product.publicPrice || 0)}</span>
+                                                </div>
+                                                <div class="flex items-center justify-between gap-x-3 border-t border-gray-300 pt-2">
+                                                    <p class="font-semibold min-w-[80px]">Tổng:</p>
+                                                    <span class="font-semibold ml-auto" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-3 py-2 border">${product.usageDate || 'N/A'}</td>
+                                    </tr>
+                            `);
+                        });
+                    } else {
+                        productsTable.append(`
+                            <tr>
+                                <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
+                            </tr>
+                        `);
+                    }
+                },
+                error: function(error) {
+                    console.error('Error fetching booking details:', error);
+                    alert('Không thể lấy thông tin chi tiết đơn hàng. Vui lòng thử lại sau.');
+                }
+            });
+        }
+
+
         // Mở modal xác nhận xuất vé
         function exportTicket(code, id) {
             // Lấy thông tin đơn hàng từ DataTables để hiển thị trong modal xác nhận
@@ -758,28 +807,32 @@
             if (rowData) {
                 const isPaid = parseInt(rowData.booking_status) === 1;
 
+                // Gọi API lấy chi tiết đơn hàng
+                displayProductInfor(code, id);
+
                 // Hiển thị modal xác nhận với thông tin đơn hàng
                 document.getElementById('confirmExportModal').classList.remove('hidden');
 
                 // Thay đổi title và nội dung dựa trên trạng thái thanh toán
-                const modalTitle = document.querySelector('#confirmExportModal h3');
-                const modalContent = document.querySelector('#confirmExportModal .space-y-4 p');
+                const modalTitle = document.querySelector('#confirmExportModal .flex .items-center .justify-center .font-semibold');
+                const modalContent = document.querySelector('#confirmExportModal .space-y-6 p');
                 const confirmButton = document.getElementById('confirm-export-btn');
 
                 if (isPaid) {
-                    modalTitle.innerHTML = '<i class="fas fa-redo text-info mr-2"></i>Xuất lại vé';
+                    modalTitle.innerHTML = '<p class="text-3xl font-semibold">Xuất lại vé</p>';
                     modalContent.textContent = 'Vé này đã được xuất trước đó. Bạn có muốn xuất lại vé không?';
                     confirmButton.innerHTML = '<i class="fas fa-redo mr-1.5"></i> Xuất lại vé';
                     confirmButton.className = 'px-4 py-2 bg-info text-white rounded hover:bg-blue-600 flex items-center';
                 } else {
-                    modalTitle.innerHTML = '<i class="fas fa-ticket-alt text-success mr-2"></i>Xác nhận xuất vé';
+                    modalTitle.innerHTML = '<p class="text-3xl font-semibold">Xác nhận xuất vé</p>';
                     modalContent.textContent = 'Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?';
                     confirmButton.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
                     confirmButton.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
                 }
 
-                document.getElementById('confirm-booking-code').textContent = code;
+                document.getElementById('confirm-booking-code').textContent = code || 'N/A';
                 document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
+                document.getElementById('confirm-customer-phone').textContent = rowData.mobile || 'N/A';
 
                 // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
                 document.getElementById('confirm-export-btn').setAttribute('data-code', code);
@@ -789,12 +842,15 @@
                 // Ẩn thông báo kết quả (nếu có)
                 document.getElementById('export-message').classList.add('hidden');
             } else {
-                alert('Không tìm thấy thông tin đơn hàng');
+                console.error("Error fetching booking");
+                alert('Không tìm thấy thông tin đơn hàng. Hãy thử lại sau!');
+                closeConfirmModal();
             }
         }
 
         // Đóng modal xác nhận
-        function closeConfirmModal(event) {
+        function closeConfirmModal(event = null) {
+            console.log('closeConfirmModal được gọi');
             if (event && event.target !== event.currentTarget) return;
 
             // Ẩn modal
@@ -803,11 +859,11 @@
             // Reset modal về trạng thái ban đầu
             const confirmBtn = document.getElementById('confirm-export-btn');
             const messageBox = document.getElementById('export-message');
-            const modalTitle = document.querySelector('#confirmExportModal h3');
-            const modalContent = document.querySelector('#confirmExportModal .space-y-4 p');
+            const modalTitle = document.querySelector('#confirmExportModal .flex .items-center .justify-center .font-semibold');
+            const modalContent = document.querySelector('#confirmExportModal .space-y-6 p');
 
             // Reset title và content về mặc định
-            modalTitle.innerHTML = '<i class="fas fa-ticket-alt text-success mr-2"></i>Xác nhận xuất vé';
+            modalTitle.innerHTML = '<p class="text-3xl font-semibold">Xác nhận xuất vé</p>';
             modalContent.textContent = 'Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?';
 
             // Hiển thị lại nút xác nhận và reset về trạng thái mặc định
