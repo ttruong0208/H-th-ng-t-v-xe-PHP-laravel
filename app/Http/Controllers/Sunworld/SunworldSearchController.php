@@ -176,23 +176,6 @@ class SunworldSearchController extends Controller
                         return $priceB - $priceA;
                     }
                 });
-
-                // Lọc sản phẩm theo loại khách hàng
-                if ($adult > 0 && $child > 0) {
-                    $filteredProducts = $allProducts;
-                } elseif ($adult > 0) {
-                    $filteredProducts = array_filter($allProducts, function ($product) {
-                        return $product['personType'] == 'ADULT';
-                    });
-                } elseif ($child > 0) {
-                    $filteredProducts = array_filter($allProducts, function ($product) {
-                        return $product['personType'] == 'CHILD';
-                    });
-                } else {
-                    $filteredProducts = $allProducts;
-                }
-                // Cập nhật lại danh sách sản phẩm sau khi lọc
-                $allProducts = array_values($filteredProducts);
             }
 
             $paginationData = $responseBody['paginationData'] ?? [
