@@ -428,22 +428,39 @@
 
                 <!-- Modal Content -->
                 <div class="space-y-6">
-                    <p class="text-[#95a5a6] text-right">Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?</p>
+                    <p class="text-[#95a5a6] text-right mb-2">Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?</p>
 
-                    <!-- Thông tin đặt vé -->
-                    <div class="border rounded-xl p-4 bg-gray-50 flex flex-col gap-3 text-sm sm:text-base shadow-lg">
-                        <div class="flex flex-wrap sm:flex-nowrap sm:items-center gap-x-4 gap-y-2">
-                            <span class="min-w-[120px] sm:min-w-[144px] text-gray-700 font-bold">Mã đặt vé:</span>
-                            <span id="confirm-booking-code" class="text-blue-600"></span>
+                    <div class="border rounded-xl bg-white p-4 shadow-lg">
+                        <div class="flex items-center gap-3 mb-4">
+                            <svg width="30px" height="30px" viewBox="0 0 1024 1024" class="icon" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <path d="M841.2 841.1H182.9V182.9h292.5v-73.2H109.7v804.6h804.6V621.7h-73.1z" fill="#616365"></path>
+                                    <path
+                                        d="M402.3 585.1h73.1c0-100.8 82-182.9 182.9-182.9s182.9 82 182.9 182.9h73.1c0-102.2-60.2-190.6-147-231.6 23.2-25.9 37.3-60.1 37.3-97.5 0-80.8-65.5-146.3-146.3-146.3-80.8 0-146.3 65.5-146.3 146.3 0 37.5 14.1 71.7 37.3 97.5-86.8 41.1-147 129.4-147 231.6z m256-402.2c40.3 0 73.1 32.8 73.1 73.1s-32.8 73.1-73.1 73.1-73.1-32.8-73.1-73.1 32.8-73.1 73.1-73.1zM219.4 256h219.4v73.1H219.4zM219.4 658.3h585.1v73.1H219.4zM219.4 402.3h146.3v73.1H219.4z"
+                                        fill="#616365"></path>
+                                </g>
+                            </svg>
+                            <h2 class="text-lg font-semibold text-gray-800">Thông tin khách hàng</h2>
                         </div>
-                        <div class="flex flex-wrap sm:flex-nowrap sm:items-center gap-x-4 gap-y-2">
-                            <span class="font-bold min-w-[120px] sm:min-w-[144px] text-gray-700">Khách hàng:</span>
-                            <span id="confirm-customer-name"></span>
-                        </div>
-                        <div class="flex flex-wrap sm:flex-nowrap sm:items-center gap-x-4 gap-y-2">
-                            <span class="font-bold min-w-[120px] sm:min-w-[144px] text-gray-700">SĐT:</span>
-                            <span id="confirm-customer-phone"></span>
-                        </div>
+
+                        <!-- Thông tin khách hàng -->
+                        <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                            <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
+                                <tr>
+                                    <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Email</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{-- Hiển thị thông tin vé tại đây --}}
+                            </tbody>
+                        </table>
                     </div>
 
                     <!-- Thông tin sản phẩm -->
@@ -480,7 +497,7 @@
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table id="product-info" class="min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                            <table id="product-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
                                 <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
                                     <tr>
                                         <th class="px-3 py-2 text-left border font-bold" style="width: 32px">#</th>
@@ -509,8 +526,7 @@
                             Hủy
                         </button>
                         <button type="button" id="confirm-export-btn"
-                            class="px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center gap-2 transition"
-                            onclick="confirmExport()">
+                            class="px-4 py-2 btn btn-outline-success text-white rounded flex items-center gap-2 transition" onclick="confirmExport()">
                             <i class="fas fa-check"></i>
                             Xác nhận
                         </button>
@@ -827,12 +843,28 @@
                     modalTitle.innerHTML = '<p class="text-3xl font-semibold">Xác nhận xuất vé</p>';
                     modalContent.textContent = 'Bạn có chắc chắn muốn xuất vé cho đơn hàng này không?';
                     confirmButton.innerHTML = '<i class="fas fa-check mr-1.5"></i> Xác nhận';
-                    confirmButton.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
+                    confirmButton.className = 'px-4 py-2 btn text-success btn-outline-success  rounded flex items-center gap-2 transition';
                 }
 
-                document.getElementById('confirm-booking-code').textContent = code || 'N/A';
-                document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
-                document.getElementById('confirm-customer-phone').textContent = rowData.mobile || 'N/A';
+                const customerTable = $('#customer-info tbody');
+                customerTable.html("");
+
+                const customerRow = `
+                    <tr>
+                        <td class="px-3 py-2 border">${code || 'N/A'}</td>
+                        <td class="px-3 py-2 border">${rowData.fullname || 'N/A'}</td>
+                        <td class="px-3 py-2 border">${rowData.email || 'N/A'}</td>
+                        <td class="px-3 py-2 border">${rowData.mobile || 'N/A' }</td>
+                    </tr>
+                    `;
+
+                customerTable.append(customerRow);
+
+
+
+                // document.getElementById('confirm-booking-code').textContent = code || 'N/A';
+                // document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
+                // document.getElementById('confirm-customer-phone').textContent = rowData.mobile || 'N/A';
 
                 // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
                 document.getElementById('confirm-export-btn').setAttribute('data-code', code);
@@ -944,9 +976,7 @@
                             downloadPdfBtn.type = 'button';
                             downloadPdfBtn.className = 'px-4 py-2 bg-primary text-white rounded hover:bg-blue-700 flex items-center';
                             downloadPdfBtn.innerHTML = '<i class="fas fa-file-pdf mr-1"></i> Tải PDF';
-                            downloadPdfBtn.onclick = function() {
-                                downloadPdf(response.data.order_code);
-                            };
+                            downloadPdfBtn.onclick = function() { downloadPdf(response.data.order_code); };
 
                             // Tạo nút gửi email
                             const sendEmailBtn = document.createElement('button');
@@ -954,9 +984,7 @@
                             sendEmailBtn.type = 'button';
                             sendEmailBtn.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
                             sendEmailBtn.innerHTML = '<i class="fas fa-envelope mr-1"></i> Gửi mail';
-                            sendEmailBtn.onclick = function() {
-                                sendEmail(response.data.order_code);
-                            };
+                            sendEmailBtn.onclick = function() { sendEmail(response.data.order_code); };
 
                             // Thêm các nút vào footer
                             modalFooter.insertBefore(downloadPdfBtn, modalFooter.firstChild);
@@ -991,8 +1019,7 @@
                     messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
                     messageBox.classList.add('bg-red-100', 'text-red-700');
 
-                    const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé. Vui lòng thử lại sau.' :
-                        'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.';
+                    const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé. Vui lòng thử lại sau.' : 'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.';
                     messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (xhr.responseJSON?.message || errorMessage);
                 }
             });
