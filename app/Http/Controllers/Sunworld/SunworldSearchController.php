@@ -29,7 +29,7 @@ class SunworldSearchController extends Controller
         $this->client = new Client();
         $this->base_url = env('SUNWORLD_BASE_URL');
         $this->token_url = env('SUNWORLD_TOKEN_URL');
-        $this->scope = env('SUNWOLRD_SCOPE');
+        $this->scope = env('SUNWORLD_SCOPE');
         $this->sub_key = env('SUNWORLD_SUBSCRIPTION_KEY');
         $this->client_id = env('SUNWORLD_CLIENT_ID');
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
@@ -341,25 +341,25 @@ class SunworldSearchController extends Controller
             foreach ($arrayNumber as $phoneNumber) {
                 Helpers::sendMessageZalo($phoneNumber, '
             Kính gửi Bộ phận Chăm sóc Khách hàng,
-Chúng tôi xin thông báo vừa có một đơn đặt vé Sunworld mới từ khách hàng. Dưới đây là thông tin chi tiết:
+            Chúng tôi xin thông báo vừa có một đơn đặt vé Sunworld mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-Họ và tên khách hàng: ' . $payload['fullname'] . '
-Số điện thoại liên hệ: ' . $payload['mobile'] . '
-Email khách hàng: ' . $payload['email'] . '
-Mã sản phẩm: ' . $payload['products'][0]['productCode'] . '
-Mã điểm: ' . config('apps.common.sunworld_site_code')[$payload['products'][0]['siteCode']] . '
-Ngày sử dụng: ' . $payload['products'][0]['usageDate'] . '
-Số lượng: ' . $payload['products'][0]['quantity'] . '
-Số tiền: ' . number_format((int) $payload['products'][0]['totalPrice'], 0, ',', '.') . 'VNĐ' . '
-Mã đơn: ' . $thirdPartyNumber . '
-Trạng thái đơn hàng: Chờ thanh toán
-Yêu cầu thực hiện:
+            Họ và tên khách hàng: ' . $payload['fullname'] . '
+            Số điện thoại liên hệ: ' . $payload['mobile'] . '
+            Email khách hàng: ' . $payload['email'] . '
+            Mã sản phẩm: ' . $payload['products'][0]['productCode'] . '
+            Mã điểm: ' . config('apps.common.sunworld_site_code')[$payload['products'][0]['siteCode']] . '
+            Ngày sử dụng: ' . $payload['products'][0]['usageDate'] . '
+            Số lượng: ' . $payload['products'][0]['quantity'] . '
+            Số tiền: ' . number_format((int) $payload['products'][0]['totalPrice'], 0, ',', '.') . 'VNĐ' . '
+            Mã đơn: ' . $thirdPartyNumber . '
+            Trạng thái đơn hàng: Chờ thanh toán
+            Yêu cầu thực hiện:
 
-Kiểm tra và xác nhận thông tin đặt vé với khách hàng trên hệ thống.
-Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
-Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất thanh toán.
-Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
-Trân trọng,');
+            Kiểm tra và xác nhận thông tin đặt vé với khách hàng trên hệ thống.
+            Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+            Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất thanh toán.
+            Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+            Trân trọng,');
             }
 
             return response()->json([
