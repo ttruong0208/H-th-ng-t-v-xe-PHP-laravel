@@ -472,7 +472,7 @@
                             </svg>
                             <div class="flex items-center">
                                 <h2 class="text-lg font-semibold text-gray-800">Thông tin sản phẩm</h2>
-                                <span id="product-count"
+                                <span id="product-count-export"
                                     class="ml-2 text-white text-xs font-medium px-2 py-0.5 rounded-full flex items-center justify-center w-5 h-5"
                                     style="background-color: green; color: white">0</span>
                             </div>
@@ -752,7 +752,7 @@
                     }
 
                     // Cập nhật số lượng sản phẩm
-                    $('#product-count').text(products.length);
+                    $('#product-count-export').text(products.length);
 
                     if (products && products.length > 0) {
                         products.forEach((product, index) => {
