@@ -736,7 +736,7 @@
                 success: function(response) {
                     const data = response.data;
 
-                    const productsTable = $('#product-info table tbody');
+                    const productsTable = $('#product-info tbody');
                     productsTable.html("");
 
                     let products = [];
