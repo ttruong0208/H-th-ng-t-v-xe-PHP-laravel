@@ -30,6 +30,28 @@
         .fl-wrapper {
             z-index: 8888 !important;
         }
+
+        #sunWorldtable th.dt-orderable-asc,
+        #sunWorldTable th.dt-orderable-desc,
+        #sunWorldTable th.dt-orderable-none {
+            text-align: center;
+            
+        }
+
+        #sunWorldTable td {
+            text-align: center;
+        }
+        input.dt-input {
+            border-radius: 6px; 
+        }
+        input.dt-input:focus {
+            outline: 2px solid #3498db !important;
+        }
+        select.dt-input {
+            outline: none;
+            margin: 0px 3px;
+        }
+
     </style>
     @yield('styles')
 </head>

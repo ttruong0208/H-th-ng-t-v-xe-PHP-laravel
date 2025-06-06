@@ -178,7 +178,7 @@
                     </div>
                     <div class="p-6">
                         <div class="overflow-x-auto">
-                            <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <table class="table table-striped table-bordered table-hover" id="sunWorldTable">
                                 <thead>
                                     <tr>
                                         <th>Mã đặt vé</th>
@@ -1195,7 +1195,7 @@
         }
 
         // Khởi tạo DataTable
-        const dataTables = $('#dataTables-example').DataTable({
+        const dataTables = $('#sunWorldTable').DataTable({
             ajax: {
                 url: `/admin/booking/get-data-sunworld-table`,
                 type: 'GET',
