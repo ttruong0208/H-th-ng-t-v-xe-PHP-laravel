@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="{{ asset('template/admin/assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/animate.css') }}">
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/sidebar-custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/sunworld-tab.css') }}">
 
     <script src="{{ asset('/template/admin/assets/js/perfect-scrollbar.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/popper.min.js') }}"></script>
@@ -30,6 +31,28 @@
         .fl-wrapper {
             z-index: 8888 !important;
         }
+
+        #sunWorldtable th.dt-orderable-asc,
+        #sunWorldTable th.dt-orderable-desc,
+        #sunWorldTable th.dt-orderable-none {
+            text-align: center;
+            
+        }
+
+        #sunWorldTable td {
+            text-align: center;
+        }
+        input.dt-input {
+            border-radius: 6px; 
+        }
+        input.dt-input:focus {
+            outline: 2px solid #3498db !important;
+        }
+        select.dt-input {
+            outline: none;
+            margin: 0px 3px;
+        }
+
     </style>
     @yield('styles')
 </head>
