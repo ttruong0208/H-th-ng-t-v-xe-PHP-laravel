@@ -44,7 +44,7 @@
                         </div>
                         <div class="space-y-9">
                             @if (isset($balance) && (!is_array($balance) || !empty($balance)))
-                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                                     <!-- Hạn mức khả dụng -->
                                     <div class="border rounded-lg p-4 shadow-sm">
                                         <div class="flex items-center">
