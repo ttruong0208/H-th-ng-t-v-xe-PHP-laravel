@@ -28,6 +28,14 @@
     <!-- Toastr CSS -->
     <link rel="stylesheet" href="{{ asset('/vendor/flasher/toastr.min.css') }}">
     <style>
+        .collapse-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .collapse-icon.rotated {
+            transform: rotate(180deg); /* Xoay 180 độ khi có class rotated */
+        }
+
         .fl-wrapper {
             z-index: 8888 !important;
         }
@@ -36,37 +44,41 @@
         #sunWorldTable th.dt-orderable-desc,
         #sunWorldTable th.dt-orderable-none {
             text-align: center;
-            
         }
 
         #sunWorldTable td {
             text-align: center;
         }
+
         input.dt-input {
-            border-radius: 6px; 
+            border-radius: 6px;
         }
+
         input.dt-input:focus {
             outline: 2px solid #3498db !important;
         }
+
         select.dt-input {
             outline: none;
             margin: 0px 3px;
         }
-
     </style>
     @yield('styles')
 </head>
 
-<body x-data="main" class="relative overflow-x-hidden font-nunito text-sm font-normal antialiased" :class="[$store.app.sidebar ? 'toggle-sidebar' : '', $store.app.theme === 'dark' || $store.app.isDarkMode ? 'dark' : '',
-    $store.app.menu, $store.app.layout, $store.app.rtlClass
-]">
+<body x-data="main" class="relative overflow-x-hidden font-nunito text-sm font-normal antialiased"
+    :class="[$store.app.sidebar ? 'toggle-sidebar' : '', $store.app.theme === 'dark' || $store.app.isDarkMode ? 'dark' : '',
+        $store.app.menu, $store.app.layout, $store.app.rtlClass
+    ]">
     <!-- sidebar menu overlay -->
-    <div x-cloak="" class="fixed inset-0 z-50 bg-[black]/60 lg:hidden" :class="{ 'hidden': !$store.app.sidebar }" @click="$store.app.toggleSidebar()"></div>
+    <div x-cloak="" class="fixed inset-0 z-50 bg-[black]/60 lg:hidden" :class="{ 'hidden': !$store.app.sidebar }"
+        @click="$store.app.toggleSidebar()"></div>
     </div>
     <!-- scroll to top button -->
     <div class="fixed bottom-6 z-50 ltr:right-6 rtl:left-6" x-data="scrollToTop">
         <template x-if="showTopButton">
-            <button type="button" class="btn btn-outline-primary animate-pulse rounded-full bg-[#fafafa] p-2 dark:bg-[#060818] dark:hover:bg-primary" @click="goToTop">
+            <button type="button" class="btn btn-outline-primary animate-pulse rounded-full bg-[#fafafa] p-2 dark:bg-[#060818] dark:hover:bg-primary"
+                @click="goToTop">
                 <img src="{{ asset('/template/admin/assets/images/icons/ic_gototop.svg') }}" alt="Icon">
             </button>
         </template>
