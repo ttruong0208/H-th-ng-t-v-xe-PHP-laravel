@@ -422,11 +422,11 @@ div.dt-container select.dt-input {
     }
 
     div.mb-2.flex.font-semibold.text-white-dark {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     div.mt-2.text-xs.text-gray-500 {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     div.grid.h-9.w-9.place-content-center {
@@ -638,6 +638,10 @@ div.dt-container select.dt-input {
 @media (max-width: 640px) {
     div.main-content.flex.flex-col.min-h-screen {
         margin-left: 0px;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark {
+        font-size: 14px;
     }
 
     .collapse-icon {
@@ -857,6 +861,14 @@ div.dt-container select.dt-input {
         margin-left: 0px;
     }
 
+    div.mb-2.flex.font-semibold.text-white-dark {
+        font-size: 14px;
+    }
+
+    div.mt-2.text-xs.text-gray-500 {
+        font-size: 13px;
+    }
+
     .collapse-icon {
         display: block;
     }
@@ -1058,5 +1070,85 @@ div.dt-container select.dt-input {
         color: #fff;
         padding: 4px 8px;
         border-radius: 4px;
+    }
+}
+
+/* Reponsive modal */
+@media (max-width: 768px) {
+    p.text-3xl.font-semibold {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 641px) {
+    /* Hiển thị bảng, ẩn danh sách trên desktop */
+    #customer-info {
+        display: table;
+    }
+    .list-responsive-customer {
+        display: none;
+    }
+    #product-info {
+        display: table;
+    }
+    .list-responsive-product {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    p.text-3xl.font-semibold {
+        font-size: 23px;
+    }
+
+    p.text-right.mb-2 {
+        text-align: justify;
+    }
+
+    div.flex.items-center.gap-3.mb-4 svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #customer-info {
+        display: none;
+    }
+
+    #product-info {
+        display: none;
+    }
+
+    .list-responsive-customer {
+        display: block;
+    }
+
+    .list-responsive-product {
+        display: block;
+    }
+
+    div.flex.items-center.gap-3.mb-4 {
+        margin-bottom: 0.4rem;
+    }
+    .ticket-name  {
+        font-size: 11.3px;
+    }
+}
+
+@media (max-width: 425px) {
+    h2.text-lg.font-semibold.text-gray-800 {
+        font-size: 15px;
+    }
+
+    div.flex.items-center.gap-3.mb-4 svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .list-responsive-customer .flex.justify-between {
+        font-size: 12px;
+    }
+
+    .list-responsive-product .flex.justify-between {
+        font-size: 12px;
     }
 }

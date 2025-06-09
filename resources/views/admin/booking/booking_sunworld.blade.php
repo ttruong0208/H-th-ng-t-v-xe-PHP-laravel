@@ -20,7 +20,7 @@
                                 <p>Nạp Quỹ</p>
                             </button>
                             <button type="button" class="btn btn-primary" id="refreshTable">
-                                <i class="fas fa-sync-alt"></i> 
+                                <i class="fas fa-sync-alt"></i>
                                 <p style="margin-left: 5px">Làm mới</p>
                             </button>
                         </div>
@@ -448,20 +448,24 @@
                         </div>
 
                         <!-- Thông tin khách hàng -->
-                        <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
-                            <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
-                                <tr>
-                                    <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Email</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
+                            <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                                <thead class="bg-gray-100 text-gray-800 uppercase text-[10px] md:text-xs">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Email</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
 
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {{-- Hiển thị thông tin vé tại đây --}}
-                            </tbody>
-                        </table>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{-- Hiển thị thông tin khách hàng tại đây --}}
+                                </tbody>
+                            </table>
+                            
+                            {{-- Thông tin khách hàng dưới dạng list khi responsive --}}
+                            <div class="list-responsive-customer hidden"></div>
+
                     </div>
 
                     <!-- Thông tin sản phẩm -->
@@ -497,7 +501,6 @@
 
                         </div>
 
-                        <div class="overflow-x-auto">
                             <table id="product-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
                                 <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
                                     <tr>
@@ -514,7 +517,9 @@
                                     {{-- Hiển thị thông tin vé tại đây --}}
                                 </tbody>
                             </table>
-                        </div>
+
+                            {{-- Thông tin vé dưới dạng list khi responsive --}}
+                            <div class="list-responsive-product hidden"></div>
                     </div>
 
                     <!-- Thông báo -->
@@ -799,7 +804,64 @@
                                         <td class="px-3 py-2 border">${product.usageDate || 'N/A'}</td>
                                     </tr>
                             `);
+
+                            const productResponsive = $('.list-responsive-product');
+                        productResponsive.html("");
+                        // Cấu trúc list thông tin vé dưới thiết bị nhỏ
+                        const productResRow = `
+                                <div class="space-y-4">
+                                    <div class="border rounded-lg p-4 bg-white shadow-md">
+                                        <div class="flex flex-col space-y-2">
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
+                                                <span class="ticket-name text-gray-900" style="font-size: 10.3px !important">${product.productName || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Khu vực:</span>
+                                                <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">S.Lượng:</span>
+                                                <span class="text-gray-900">${product.quantity || 1}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Loại:</span>
+                                                <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
+                                            </div>
+                                            <div class="flex justify-between" style="flex-direction: column">
+                                                <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
+                                                <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
+                                                    <div class="flex align-items-center" style="gap: 4px">
+                                                        <p class="font-semibold">Đơn giá:</p>
+                                                        <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Thực giá:</p>
+                                                        <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Tổng:</p>
+                                                        <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Ngày hết hạn:</span>
+                                                <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                `
+                                productResponsive.append(productResRow);
+
+
                         });
+
+
+                        
                     } else {
                         productsTable.append(`
                             <tr>
@@ -862,10 +924,33 @@
                 customerTable.append(customerRow);
 
 
-
-                // document.getElementById('confirm-booking-code').textContent = code || 'N/A';
-                // document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
-                // document.getElementById('confirm-customer-phone').textContent = rowData.mobile || 'N/A';
+                const customerResponsive = $('.list-responsive-customer');
+                customerResponsive.html("");
+                const customerResRow = `
+                    <div class="space-y-4">
+                        <div class="border rounded p-4 bg-white shadow-md">
+                            <div class="flex flex-col space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Mã đặt vé:</span>
+                                    <span class="text-gray-900">${code || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Khách hàng:</span>
+                                    <span class="text-gray-900">${rowData.fullName || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Email:</span>
+                                    <span class="text-gray-900">${rowData.email || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Số điện thoại:</span>
+                                    <span class="text-gray-900">${rowData.mobile || 'N/A'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+                customerResponsive.append(customerResRow);
 
                 // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
                 document.getElementById('confirm-export-btn').setAttribute('data-code', code);
@@ -977,7 +1062,9 @@
                             downloadPdfBtn.type = 'button';
                             downloadPdfBtn.className = 'px-4 py-2 bg-primary text-white rounded hover:bg-blue-700 flex items-center';
                             downloadPdfBtn.innerHTML = '<i class="fas fa-file-pdf mr-1"></i> Tải PDF';
-                            downloadPdfBtn.onclick = function() { downloadPdf(response.data.order_code); };
+                            downloadPdfBtn.onclick = function() {
+                                downloadPdf(response.data.order_code);
+                            };
 
                             // Tạo nút gửi email
                             const sendEmailBtn = document.createElement('button');
@@ -985,7 +1072,9 @@
                             sendEmailBtn.type = 'button';
                             sendEmailBtn.className = 'px-4 py-2 bg-success text-white rounded hover:bg-green-700 flex items-center';
                             sendEmailBtn.innerHTML = '<i class="fas fa-envelope mr-1"></i> Gửi mail';
-                            sendEmailBtn.onclick = function() { sendEmail(response.data.order_code); };
+                            sendEmailBtn.onclick = function() {
+                                sendEmail(response.data.order_code);
+                            };
 
                             // Thêm các nút vào footer
                             modalFooter.insertBefore(downloadPdfBtn, modalFooter.firstChild);
@@ -1020,7 +1109,8 @@
                     messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
                     messageBox.classList.add('bg-red-100', 'text-red-700');
 
-                    const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé. Vui lòng thử lại sau.' : 'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.';
+                    const errorMessage = isPaid ? 'Có lỗi xảy ra khi xuất lại vé. Vui lòng thử lại sau.' :
+                        'Có lỗi xảy ra khi xuất vé. Vui lòng thử lại sau.';
                     messageBox.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i> ' + (xhr.responseJSON?.message || errorMessage);
                 }
             });
