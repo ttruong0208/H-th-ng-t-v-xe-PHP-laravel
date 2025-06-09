@@ -936,7 +936,7 @@
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="font-bold text-gray-700">Khách hàng:</span>
-                                    <span class="text-gray-900">${rowData.fullName || 'N/A'}</span>
+                                    <span class="text-gray-900">${rowData.fullname || 'N/A'}</span>
                                 </div>
                                 <div class="flex justify-between">
                                     <span class="font-bold text-gray-700">Email:</span>
