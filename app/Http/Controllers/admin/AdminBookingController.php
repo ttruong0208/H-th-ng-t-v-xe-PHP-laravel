@@ -655,7 +655,18 @@ class AdminBookingController extends Controller
                 return response()->json([
                     'success' => true,
                     'message' => 'Vé đã được xuất trước đó',
-                    'data' => $orderSunworld
+                    'data' => [
+                        'order_code' => $orderSunworld ? $orderSunworld->order_code : null,
+                        'booking_id' => $booking->id,
+                        'order_status' => $orderSunworld ? $orderSunworld->order_status : null,
+                        'order_date' => $orderSunworld ? $orderSunworld->order_date : null,
+                        'booking' => [
+                            'third_party_number' => $booking->third_party_number,
+                            'email' => $booking->email,
+                            'mobile' => $booking->mobile,
+                            'fullname' => $booking->fullname,
+                        ]
+                    ]
                 ]);
             }
 
@@ -694,14 +705,6 @@ class AdminBookingController extends Controller
                 'mobile' => $booking->mobile,
                 'fullname' => $booking->fullname,
             ]);
-
-            return response()->json(['message' => 'success', 'data' => [
-                'products' => [$productData],
-                'thirdPartyNumber' => $booking->third_party_number,
-                'email' => $booking->email,
-                'mobile' => $booking->mobile,
-                'fullname' => $booking->fullname,
-            ] ,'response' => $response]);
 
             // Kiểm tra kết quả API
             if (!isset($response['success']) || $response['success'] !== true) {
@@ -747,7 +750,18 @@ class AdminBookingController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Xuất vé thành công!',
-                'data' => $orderSunworld
+                'data' => [
+                    'order_code' => $orderSunworld->order_code,
+                    'booking_id' => $orderSunworld->booking_id,
+                    'order_status' => $orderSunworld->order_status,
+                    'order_date' => $orderSunworld->order_date,
+                    'booking' => [
+                        'third_party_number' => $booking->third_party_number,
+                        'email' => $booking->email,
+                        'mobile' => $booking->mobile,
+                        'fullname' => $booking->fullname,
+                    ]
+                ]
             ]);
         } catch (\Exception $e) {
             // Ghi log lỗi
@@ -1252,7 +1266,6 @@ class AdminBookingController extends Controller
                 'success' => true,
                 'message' => 'Xóa đơn hàng thành công',
             ]);
-
         } catch (\Exception $e) {
             // Ghi log lỗi
             Log::error('Lỗi khi xóa booking Sunworld', [

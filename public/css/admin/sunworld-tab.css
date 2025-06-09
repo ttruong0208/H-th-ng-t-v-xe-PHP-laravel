@@ -139,10 +139,17 @@ div.dt-container select.dt-input {
         align-items: flex-end;
         font-size: 0.9rem;
     }
+    .table-actions .btn {
+        padding: 0.25rem 0.5rem !important;
+    }
 }
 
 /* Tablet ngang */
 @media (max-width: 1024px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
     div.main-content.flex.flex-col.min-h-screen {
         margin-left: 0px;
     }
@@ -153,18 +160,24 @@ div.dt-container select.dt-input {
 
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
+        padding: 12px 6px;
         gap: 12px 0px;
     }
     .top-bar h3 {
-        font-size: 1.6rem !important;
+        font-size: 1.4rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 14px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
-        gap: 15px;
+        gap: 14px;
     }
 
     .top-action-bar button {
@@ -326,8 +339,8 @@ div.dt-container select.dt-input {
     }
 
     #sunWorldTable tbody td:nth-child(7) .btn {
-        padding: 8px 35px;
-        font-size: 1.1rem;
+        padding: 8px 20px;
+        font-size: 1rem;
         border-radius: 4px;
         display: flex;
         align-items: center;
@@ -422,6 +435,10 @@ div.dt-container select.dt-input {
 
 /* Tablet dọc */
 @media (max-width: 768px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
     div.main-content.flex.flex-col.min-h-screen {
         margin-left: 0px;
     }
@@ -432,18 +449,24 @@ div.dt-container select.dt-input {
 
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
+        padding: 8px 2px;
         gap: 10px 0px;
     }
     .top-bar h3 {
-        font-size: 1.5rem !important;
+        font-size: 1.3rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 13px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
-        gap: 15px;
+        gap: 12px;
     }
 
     .top-action-bar button {
@@ -649,6 +672,7 @@ div.dt-container select.dt-input {
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 16px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -666,10 +690,36 @@ div.dt-container select.dt-input {
         align-items: flex-end;
         font-size: 1rem;
     }
+
+    p.text-3xl.font-semibold {
+        font-size: 25px;
+    }
+    #customer-info thead {
+        font-size: 11px;
+    }
+    #customer-info tbody {
+        font-size: 13px;
+    }
+    #product-info thead {
+        font-size: 11px;
+    }
+    #product-info tbody {
+        font-size: 13px;
+    }
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 16px;
+    }
+    div.text-sm.space-y-1 {
+        font-size: 13px;
+    }
 }
 
 /* Mobile lớn */
 @media (max-width: 640px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
     div.main-content.flex.flex-col.min-h-screen {
         margin-left: 0px;
     }
@@ -684,17 +734,24 @@ div.dt-container select.dt-input {
 
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
+        padding: 6px 2px;
         gap: 14px 0px;
     }
     .top-bar h3 {
-        font-size: 1.3rem !important;
+        font-size: 1.25rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 13px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
+        gap: 10px;
     }
 
     .top-action-bar button {
@@ -871,6 +928,7 @@ div.dt-container select.dt-input {
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 15px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -886,6 +944,7 @@ div.dt-container select.dt-input {
         flex-direction: column;
         gap: 4px 0px;
         align-items: flex-end;
+        font-size: 14px;
     }
 
     p.text-3xl.font-semibold {
@@ -944,11 +1003,14 @@ div.dt-container select.dt-input {
     #confirm-export-btn {
         padding: 0.5rem 0.5rem;
     }
-
 }
 
 /* Mobile nhỏ */
 @media (max-width: 425px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
     div.main-content.flex.flex-col.min-h-screen {
         margin-left: 0px;
     }
@@ -967,17 +1029,24 @@ div.dt-container select.dt-input {
 
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
-        gap: 10px 0px;
+        padding: 6px 0px;
+        gap: 15px 0px;
     }
     .top-bar h3 {
         font-size: 1.2rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 12px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
+        gap: 10px;
     }
 
     .top-action-bar button {
@@ -1154,6 +1223,7 @@ div.dt-container select.dt-input {
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 15px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -1194,31 +1264,6 @@ div.dt-container select.dt-input {
     }
 }
 
-/* Reponsive modal */
-@media (max-width: 768px) {
-    p.text-3xl.font-semibold {
-        font-size: 25px;
-    }
-    #customer-info thead {
-        font-size: 11px;
-    }
-    #customer-info tbody {
-        font-size: 13px;
-    }
-    #product-info thead {
-        font-size: 11px;
-    }
-    #product-info tbody {
-        font-size: 13px;
-    }
-    div.flex.items-center.gap-3.mb-4 h2 {
-        font-size: 16px;
-    }
-    div.text-sm.space-y-1 {
-        font-size: 13px;
-    }
-}
-
 @media (min-width: 641px) {
     /* Hiển thị bảng, ẩn danh sách trên desktop */
     #customer-info {
@@ -1237,6 +1282,3 @@ div.dt-container select.dt-input {
         display: none;
     }
 }
-
-
-
