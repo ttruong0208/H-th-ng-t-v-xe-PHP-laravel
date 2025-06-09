@@ -90,16 +90,16 @@
         }
 
         .left-column {
-            width: 60%;
-            padding: 20px 25px 20px 20px;
+            width: 70%;
+            padding: 12px 18px 12px 12px;
             border-right: 1px dashed #d90000;
             background: linear-gradient(to bottom right, #fcfcfc, #fff);
             border-radius: 8px 0 0 8px;
         }
 
         .right-column {
-            width: 40%;
-            padding: 20px;
+            width: 30%;
+            padding: 12px;
             text-align: center;
             background: linear-gradient(to bottom, #fff, #fafafa);
             position: relative;
@@ -162,19 +162,19 @@
         }
 
         .qr-code {
-            margin: 20px auto;
+            margin: 16px auto;
             text-align: center;
             background-color: white;
-            padding: 10px;
+            padding: 8px;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(248, 90, 12, 0.2);
-            width: 320px;
+            width: 280px;
             display: inline-block;
             border: 1px solid rgba(248, 90, 12, 0.2);
         }
 
         .qr-code img {
-            max-width: 300px;
+            max-width: 280px;
             height: auto;
             display: block;
             margin: 0 auto;
@@ -195,11 +195,11 @@
         }
 
         .instruction-title {
-            font-size: 11px;
+            font-size: 13px;
             font-weight: bold;
-            color: #333;
-            margin-bottom: 3px;
-            margin-top: 8px;
+            color: rgb(0 0 0);
+            margin-bottom: 2px;
+            margin-top: 2px;
             border-bottom: 1px solid #f0f0f0;
             padding-bottom: 2px;
         }
@@ -211,8 +211,8 @@
         }
 
         .instruction-list li {
-            font-size: 10px;
-            margin-bottom: 2px;
+            font-size: 13px;
+            margin-bottom: 0px;
         }
 
         .ticket-number-text {
@@ -227,8 +227,8 @@
         }
 
         .qr-caption {
-            width: 320px;
-            font-size: 10px;
+            width: 300px;
+            font-size: 13px;
             text-align: center;
             margin-top: 5px;
             margin-right: 10px;
@@ -263,7 +263,7 @@
         .notice-area {
             margin-top: 10px;
             font-size: 10px;
-            color: #666;
+            color: rgb(0 0 0);
             border-top: 1px solid #eee;
             padding-top: 8px;
             background-color: rgba(0, 0, 0, 0.02);
@@ -369,9 +369,10 @@
                             </div>
 
                             <div class="notice-area">
-                                <div class="instruction-title">Cách thức sử dụng/ Usage</div>
-                                <div style="font-weight: bold; margin: 5px 0; color: #d90000; font-size: 11px;">Trình mã QR để vào cổng</div>
-
+                                <div class="instruction-title">
+                                    Cách thức sử dụng/ Usage:
+                                    <span style="font-weight: bold; color: #d90000; font-size: 12px;">Trình mã QR để vào cổng</span>
+                                </div>
                                 <div class="instruction-title">Thông tin vé/ Guide</div>
                                 <ul class="instruction-list">
                                     <li>Vé đã mua không hoàn trả hay /Purchased ticket(s) is non-refundable</li>
@@ -381,9 +382,9 @@
                                     <li>Một số khu vực sẽ đóng cửa do thời tiết hoặc sự kiện đặc biệt mà không cần thông báo trước / Some areas will be closed due to weather or special events without prior notice</li>
                                 </ul>
 
-                                <div style="margin-top: 5px; font-size: 10px;">Giờ vận hành Cáp treo / Cable car operating hours:</div>
-                                <div style="font-size: 10px;">Thứ 2 đến Thứ 6: 6h00-20h00 / From Monday to Friday: 6 a.m-8 p.m</div>
-                                <div style="font-size: 10px;">Thứ 7, CN: 5h30-21h00 / Weekend: 5:30 a.m-9 p.m</div>
+                                <div style="margin-top: 5px; font-size: 12px;">Giờ vận hành Cáp treo / Cable car operating hours:</div>
+                                <div style="font-size: 12px;">Thứ 2 đến Thứ 6: 6h00-20h00 / From Monday to Friday: 6 a.m-8 p.m</div>
+                                <div style="font-size: 12px;">Thứ 7, CN: 5h30-21h00 / Weekend: 5:30 a.m-9 p.m</div>
 
                                 {{-- @if (strpos(strtolower($ticket['packageType'] ?? ''), 'buffet') !== false)
                                     <div class="special-note">
@@ -398,7 +399,7 @@
                                     @if (!empty($ticket['qrCode']))
                                         <img src="data:image/png;base64, {!! $ticket['qrCode'] !!} " alt="QR Code">
                                     @else
-                                        <div style="border: 2px dashed #ccc; padding: 10px; width: 140px; height: 140px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                        <div style="border: 2px dashed #ccc; padding: 10px; width: 100px; height: 100px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
                                             <span style="font-size: 13px; text-align: center;">{{ $ticket['ticketNumber'] }}</span>
                                         </div>
                                     @endif
