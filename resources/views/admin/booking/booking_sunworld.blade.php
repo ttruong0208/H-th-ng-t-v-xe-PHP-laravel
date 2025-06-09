@@ -814,7 +814,7 @@
                                         <div class="flex flex-col space-y-2">
                                             <div class="flex justify-between">
                                                 <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
-                                                <span class="ticket-name text-gray-900" style="font-size: 10.3px !important">${product.productName || 'N/A'}</span>
+                                                <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
                                             </div>
                                             <div class="flex justify-between">
                                                 <span class="font-bold text-gray-700">Khu vực:</span>

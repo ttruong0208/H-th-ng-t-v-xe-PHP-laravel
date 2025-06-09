@@ -57,6 +57,10 @@ div.dt-container select.dt-input {
     font-weight: 600;
 }
 
+#customer-info thead {
+    font-size: 13px;
+}
+
 /* Laptop */
 @media (max-width: 1280px) {
     .top-bar h3 {
@@ -383,6 +387,36 @@ div.dt-container select.dt-input {
         gap: 4px 0px;
         align-items: flex-end;
         font-size: 0.9rem;
+    }
+    p.text-3xl.font-semibold {
+        font-size: 27px;
+    }
+
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 18px;
+    }
+
+    #customer-info thead {
+        font-size: 13px;
+    }
+
+    #product-info thead {
+        font-size: 13px;
+    }
+
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 1rem;
+    }
+
+    #customer-info thead {
+        font-size: 13px;
+    }
+    #customer-info tbody {
+        font-size: 13.5px;
+    }
+
+    #product-info thead {
+        font-size: 13px;
     }
 }
 
@@ -853,6 +887,64 @@ div.dt-container select.dt-input {
         gap: 4px 0px;
         align-items: flex-end;
     }
+
+    p.text-3xl.font-semibold {
+        font-size: 23px;
+    }
+
+    p.text-right.mb-2 {
+        text-align: right;
+    }
+
+    div.flex.items-center.gap-3.mb-4 svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #customer-info {
+        display: none;
+    }
+
+    #product-info {
+        display: none;
+    }
+
+    .list-responsive-customer {
+        display: block;
+    }
+
+    .list-responsive-product {
+        display: block;
+    }
+
+    div.flex.items-center.gap-3.mb-4 {
+        margin-bottom: 0.4rem;
+    }
+
+    span.ticket-name.text-gray-900 {
+        font-size: 11.3px;
+    }
+
+    h2.text-lg.font-semibold.text-gray-800 {
+        font-size: 16px;
+    }
+
+    .list-responsive-customer .flex.justify-between {
+        font-size: 13px;
+    }
+
+    .list-responsive-product .flex.justify-between {
+        font-size: 13px;
+    }
+
+    div.border.rounded-lg.p-4.bg-white.shadow-md {
+        border-radius: 4px;
+    }
+
+    #confirm-export-btn {
+        padding: 0.5rem 0.5rem;
+    }
+
 }
 
 /* Mobile nhỏ */
@@ -1071,72 +1163,12 @@ div.dt-container select.dt-input {
         padding: 4px 8px;
         border-radius: 4px;
     }
-}
 
-/* Reponsive modal */
-@media (max-width: 768px) {
-    p.text-3xl.font-semibold {
-        font-size: 16px;
-    }
-}
-
-@media (min-width: 641px) {
-    /* Hiển thị bảng, ẩn danh sách trên desktop */
-    #customer-info {
-        display: table;
-    }
-    .list-responsive-customer {
-        display: none;
-    }
-    #product-info {
-        display: table;
-    }
-    .list-responsive-product {
-        display: none;
-    }
-}
-
-@media (max-width: 640px) {
-    p.text-3xl.font-semibold {
-        font-size: 23px;
-    }
-
-    p.text-right.mb-2 {
-        text-align: justify;
-    }
-
-    div.flex.items-center.gap-3.mb-4 svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    #customer-info {
-        display: none;
-    }
-
-    #product-info {
-        display: none;
-    }
-
-    .list-responsive-customer {
-        display: block;
-    }
-
-    .list-responsive-product {
-        display: block;
-    }
-
-    div.flex.items-center.gap-3.mb-4 {
-        margin-bottom: 0.4rem;
-    }
-    .ticket-name  {
-        font-size: 11.3px;
-    }
-}
-
-@media (max-width: 425px) {
     h2.text-lg.font-semibold.text-gray-800 {
         font-size: 15px;
+    }
+    p.text-right.mb-2 {
+        text-align: justify;
     }
 
     div.flex.items-center.gap-3.mb-4 svg {
@@ -1151,4 +1183,60 @@ div.dt-container select.dt-input {
     .list-responsive-product .flex.justify-between {
         font-size: 12px;
     }
+
+    span.ticket-name.text-gray-900 {
+        font-size: 11.2px;
+        text-align: right;
+    }
+
+    #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
+        font-size: 14px;
+    }
 }
+
+/* Reponsive modal */
+@media (max-width: 768px) {
+    p.text-3xl.font-semibold {
+        font-size: 25px;
+    }
+    #customer-info thead {
+        font-size: 11px;
+    }
+    #customer-info tbody {
+        font-size: 13px;
+    }
+    #product-info thead {
+        font-size: 11px;
+    }
+    #product-info tbody {
+        font-size: 13px;
+    }
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 16px;
+    }
+    div.text-sm.space-y-1 {
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 641px) {
+    /* Hiển thị bảng, ẩn danh sách trên desktop */
+    #customer-info {
+        display: table;
+    }
+
+    #product-info {
+        display: table;
+    }
+
+    .list-responsive-customer {
+        display: none;
+    }
+
+    .list-responsive-product {
+        display: none;
+    }
+}
+
+
+
