@@ -710,7 +710,7 @@ div.dt-container select.dt-input {
         font-size: 13px;
     }
 
-     #product-info-modal thead {
+    #product-info-modal thead {
         font-size: 13px;
     }
     #product-info-modal tbody {
@@ -1300,6 +1300,41 @@ div.dt-container select.dt-input {
 }
 
 @media (max-width: 1024px) {
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 0.6rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 0.2rem;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
 }
 
 @media (max-width: 768px) {
