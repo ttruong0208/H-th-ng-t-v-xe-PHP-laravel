@@ -709,6 +709,14 @@ div.dt-container select.dt-input {
     #product-info tbody {
         font-size: 13px;
     }
+
+     #product-info-modal thead {
+        font-size: 13px;
+    }
+    #product-info-modal tbody {
+        font-size: 14px;
+    }
+
     div.flex.items-center.gap-3.mb-4 h2 {
         font-size: 16px;
     }
@@ -1295,6 +1303,58 @@ div.dt-container select.dt-input {
 }
 
 @media (max-width: 768px) {
+    #detail-products {
+        overflow-x: unset;
+    }
+    div.infor-product-padding {
+        padding: 1rem 0.7rem;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+        font-size: 20px;
+    }
+
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 1.4rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 1rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.infor-product-padding {
+        padding: 1rem 0.7rem;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
 }
 
 @media (max-width: 640px) {

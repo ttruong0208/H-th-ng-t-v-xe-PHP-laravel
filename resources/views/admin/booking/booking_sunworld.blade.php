@@ -347,7 +347,7 @@
                         </div>
                         <div class="p-4 infor-product-padding">
                             <div id="detail-products" class="overflow-x-auto">
-                                <table class="w-full border">
+                                <table id="product-info-modal" class="w-full border">
                                     <thead class="bg-gray-50">
                                         <tr>
                                             <th class="px-4 py-2 border">#</th>
