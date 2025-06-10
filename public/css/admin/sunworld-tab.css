@@ -104,7 +104,7 @@ div.p-4 table.w-full tbody tr {
 /*  */
 
 /* Laptop */
-@media (max-width: 1280px) {
+@media (max-width: 1279.98px) {
     .top-bar h3 {
         font-size: 1.2rem !important;
         font-weight: bold;
@@ -223,7 +223,7 @@ div.p-4 table.w-full tbody tr {
 }
 
 /* Tablet ngang */
-@media (max-width: 1024px) {
+@media (max-width: 1023.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -548,7 +548,7 @@ div.p-4 table.w-full tbody tr {
 }
 
 /* Tablet dọc */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -818,10 +818,14 @@ div.p-4 table.w-full tbody tr {
         font-size: 13px;
     }
     #product-info thead {
-        font-size: 11px;
+        font-size: 10px;
     }
     #product-info tbody {
-        font-size: 13px;
+        font-size: 11px;
+    }
+
+    #product-info tbody td {
+        padding: 6px 7.5px;
     }
 
     #product-info-modal tbody {
@@ -897,7 +901,7 @@ div.p-4 table.w-full tbody tr {
 }
 
 /* Mobile lớn */
-@media (max-width: 640px) {
+@media (max-width: 639.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -1240,7 +1244,7 @@ div.p-4 table.w-full tbody tr {
 }
 
 /* Mobile nhỏ */
-@media (max-width: 425px) {
+@media (max-width: 424.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
