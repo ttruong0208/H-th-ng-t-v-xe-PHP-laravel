@@ -318,7 +318,7 @@
                                     <i class="fas fa-user text-primary mr-2"></i>Thông tin khách hàng
                                 </h6>
                             </div>
-                            <div class="p-4">
+                            <div class="p-4 customer-infor-modal">
                                 <table class="w-full">
                                     <tr class="border-b">
                                         <td class="py-2 font-medium">Họ tên:</td>
@@ -345,7 +345,7 @@
                                 <span id="product-count" class="ml-2 px-2 py-0.5 text-xs text-white bg-primary rounded-full">0</span>
                             </h6>
                         </div>
-                        <div class="p-4">
+                        <div class="p-4 infor-product-padding">
                             <div id="detail-products" class="overflow-x-auto">
                                 <table class="w-full border">
                                     <thead class="bg-gray-50">
@@ -364,6 +364,9 @@
                                     </tbody>
                                 </table>
                             </div>
+
+                            <div class="list-responsive-product hidden"></div>
+
                         </div>
                     </div>
 
@@ -935,6 +938,60 @@
                                     <td class="px-4 py-2 border">${product.usageDate || 'N/A'}</td>
                                 </tr>
                             `);
+
+
+                            const productResponsive = $('.list-responsive-product');
+                            productResponsive.html("");
+                            // Cấu trúc list thông tin vé dưới thiết bị nhỏ
+                            const productResRow = `
+                                <div class="space-y-4">
+                                    <div class="border rounded-lg p-4 bg-white shadow-md">
+                                        <div class="flex flex-col space-y-2">
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
+                                                <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Khu vực:</span>
+                                                <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">S.Lượng:</span>
+                                                <span class="text-gray-900">${product.quantity || 1}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Loại:</span>
+                                                <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
+                                            </div>
+                                            <div class="flex justify-between" style="flex-direction: column">
+                                                <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
+                                                <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
+                                                    <div class="flex align-items-center" style="gap: 4px">
+                                                        <p class="font-semibold">Đơn giá:</p>
+                                                        <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Thực giá:</p>
+                                                        <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Tổng:</p>
+                                                        <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Ngày hết hạn:</span>
+                                                <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                `
+
+                                productResponsive.html(productResRow);
                         });
                     } else {
                         productsTable.append(`
@@ -1007,7 +1064,7 @@
                                     </tr>
                             `);
 
-                            const productResponsive = $('.list-responsive-product');
+                        const productResponsive = $('.list-responsive-product');
                         productResponsive.html("");
                         // Cấu trúc list thông tin vé dưới thiết bị nhỏ
                         const productResRow = `
