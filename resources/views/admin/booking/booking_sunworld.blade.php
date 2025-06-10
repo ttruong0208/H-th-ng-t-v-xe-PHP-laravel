@@ -16,12 +16,12 @@
 
     <!-- page header -->
     <div class="panel mb-2">
-        <div class="flex items-center justify-between">
-            <div>
-                <h2 class="text-xl font-semibold text-white-dark">Danh sách đặt vé Sunworld</h2>
+        <div class="flex items-center justify-between top-bar">
+            <div class="">
+                <h3 class="text-xl font-semibold text-white-dark">Danh sách đặt vé Sunworld</h3>
                 <p class="text-white-dark text-sm mt-1">Quản lý và theo dõi các đơn đặt vé Sunworld</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 top-action-bar">
                 <button type="button" class="btn btn-primary btn-fund" onclick="openDepositModal()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-2 rtl:ml-2">
                         <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"></circle>
@@ -29,7 +29,7 @@
                             d="M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z"
                             stroke="currentColor" stroke-width="1.5"></path>
                     </svg>
-                    Nạp Quỹ
+                    <p>Nạp Quỹ</p>
                 </button>
                 <button type="button" class="btn btn-primary restart_table">
                     <svg width="24" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +37,7 @@
                             d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM5.46056 11.0833C5.83331 7.79988 8.62404 5.25 12.0096 5.25C14.148 5.25 16.0489 6.26793 17.2521 7.84246C17.5036 8.17158 17.4406 8.64227 17.1115 8.89376C16.7824 9.14526 16.3117 9.08233 16.0602 8.7532C15.1289 7.53445 13.6613 6.75 12.0096 6.75C9.45213 6.75 7.33639 8.63219 6.9733 11.0833H7.33652C7.63996 11.0833 7.9135 11.2662 8.02953 11.5466C8.14556 11.8269 8.0812 12.1496 7.86649 12.364L6.69823 13.5307C6.40542 13.8231 5.9311 13.8231 5.63829 13.5307L4.47003 12.364C4.25532 12.1496 4.19097 11.8269 4.30699 11.5466C4.42302 11.2662 4.69656 11.0833 5 11.0833H5.46056ZM18.3617 10.4693C18.0689 10.1769 17.5946 10.1769 17.3018 10.4693L16.1335 11.636C15.9188 11.8504 15.8545 12.1731 15.9705 12.4534C16.0865 12.7338 16.3601 12.9167 16.6635 12.9167H17.0267C16.6636 15.3678 14.5479 17.25 11.9905 17.25C10.3464 17.25 8.88484 16.4729 7.9529 15.2638C7.70002 14.9358 7.22908 14.8748 6.90101 15.1277C6.57295 15.3806 6.512 15.8515 6.76487 16.1796C7.96886 17.7416 9.86205 18.75 11.9905 18.75C15.376 18.75 18.1667 16.2001 18.5395 12.9167H19C19.3035 12.9167 19.577 12.7338 19.693 12.4534C19.8091 12.1731 19.7447 11.8504 19.53 11.636L18.3617 10.4693Z"
                             fill="currentColor"></path>
                     </svg>
+                    <p>Làm mới</p>
                 </button>
             </div>
         </div>
@@ -419,20 +420,24 @@
                         </div>
 
                         <!-- Thông tin khách hàng -->
-                        <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
-                            <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
-                                <tr>
-                                    <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Email</th>
-                                    <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
+                            <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                                <thead class="bg-gray-100 text-gray-800 uppercase text-[10px] md:text-xs">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Email</th>
+                                        <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
 
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {{-- Hiển thị thông tin vé tại đây --}}
-                            </tbody>
-                        </table>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {{-- Hiển thị thông tin khách hàng tại đây --}}
+                                </tbody>
+                            </table>
+                            
+                            {{-- Thông tin khách hàng dưới dạng list khi responsive --}}
+                            <div class="list-responsive-customer hidden"></div>
+
                     </div>
 
                     <!-- Thông tin sản phẩm -->
@@ -466,7 +471,6 @@
 
                         </div>
 
-                        <div class="overflow-x-auto">
                             <table id="product-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
                                 <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
                                     <tr>
@@ -483,7 +487,9 @@
                                     {{-- Hiển thị thông tin vé tại đây --}}
                                 </tbody>
                             </table>
-                        </div>
+
+                            {{-- Thông tin vé dưới dạng list khi responsive --}}
+                            <div class="list-responsive-product hidden"></div>
                     </div>
 
                     <!-- Thông báo -->
@@ -1000,7 +1006,64 @@
                                         <td class="px-3 py-2 border">${product.usageDate || 'N/A'}</td>
                                     </tr>
                             `);
+
+                            const productResponsive = $('.list-responsive-product');
+                        productResponsive.html("");
+                        // Cấu trúc list thông tin vé dưới thiết bị nhỏ
+                        const productResRow = `
+                                <div class="space-y-4">
+                                    <div class="border rounded-lg p-4 bg-white shadow-md">
+                                        <div class="flex flex-col space-y-2">
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
+                                                <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Khu vực:</span>
+                                                <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">S.Lượng:</span>
+                                                <span class="text-gray-900">${product.quantity || 1}</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Loại:</span>
+                                                <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
+                                            </div>
+                                            <div class="flex justify-between" style="flex-direction: column">
+                                                <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
+                                                <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
+                                                    <div class="flex align-items-center" style="gap: 4px">
+                                                        <p class="font-semibold">Đơn giá:</p>
+                                                        <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Thực giá:</p>
+                                                        <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                    </div>
+
+                                                     <div class="flex align-items-center" style="gap: 2px">
+                                                        <p class="font-semibold">Tổng:</p>
+                                                        <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span class="font-bold text-gray-700">Ngày hết hạn:</span>
+                                                <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                `
+                                productResponsive.append(productResRow);
+
+
                         });
+
+
+                        
                     } else {
                         productsTable.append(`
                             <tr>
@@ -1063,10 +1126,33 @@
                 customerTable.append(customerRow);
 
 
-
-                // document.getElementById('confirm-booking-code').textContent = code || 'N/A';
-                // document.getElementById('confirm-customer-name').textContent = rowData.fullname || 'N/A';
-                // document.getElementById('confirm-customer-phone').textContent = rowData.mobile || 'N/A';
+                const customerResponsive = $('.list-responsive-customer');
+                customerResponsive.html("");
+                const customerResRow = `
+                    <div class="space-y-4">
+                        <div class="border rounded p-4 bg-white shadow-md">
+                            <div class="flex flex-col space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Mã đặt vé:</span>
+                                    <span class="text-gray-900">${code || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Khách hàng:</span>
+                                    <span class="text-gray-900">${rowData.fullname || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Email:</span>
+                                    <span class="text-gray-900">${rowData.email || 'N/A'}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="font-bold text-gray-700">Số điện thoại:</span>
+                                    <span class="text-gray-900">${rowData.mobile || 'N/A'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+                customerResponsive.append(customerResRow);
 
                 // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
                 document.getElementById('confirm-export-btn').setAttribute('data-code', code);
@@ -1454,7 +1540,7 @@
                         const isPaid = parseInt(row.booking_status) === 1;
 
                         // Tạo các nút với style tương tự như trang khác
-                        let buttons = `<div class="table-actions">
+                        let buttons = `<div class="table-actions flex flex-col justify-center items-center">
                             <button class="btn btn-outline-primary btn-sm"
                                 onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
                                 data-id="${row.id}">

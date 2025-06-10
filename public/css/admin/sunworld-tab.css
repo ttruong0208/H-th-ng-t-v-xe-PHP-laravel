@@ -1,3 +1,27 @@
+div.d-flex.justify-content-between.align-items-center.mb-3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.dt-search {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+div.dt-container .dt-search input {
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 5px 20px;
+    background-color: transparent;
+    color: inherit;
+    margin-left: 3px;
+}
+
+div.dt-container select.dt-input {
+    padding: 5px 20px !important;
+}
+
 #sunWorldTable {
     width: 100%;
     border-collapse: collapse;
@@ -28,30 +52,421 @@
     font-size: 0.8rem;
 }
 
+.top-bar h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#customer-info thead {
+    font-size: 13px;
+}
+
 /* Laptop */
 @media (max-width: 1280px) {
+    .top-bar h3 {
+        font-size: 1.2rem !important;
+        font-weight: bold;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        justify-content: center;
+        font-size: 13.5px;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark p {
+        margin-left: 0px;
+    }
+
+    div.mt-2.text-xs.text-gray-500 {
+        font-size: 12.5px;
+    }
+
+    .d-flex.justify-content-between.align-items-center.mb-3 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0px 8px;
+    }
+    .dt-length label select {
+        min-width: 80px;
+    }
+
+    .dt-search {
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+    }
+
+    .dt-search input {
+        min-width: 200px;
+    }
+
+    #sunWorldTable thead th {
+        font-size: 13px;
+    }
+    #sunWorldTable tbody td {
+        font-size: 13px;
+    }
+    .sidebar {
+        max-width: 220px;
+    }
+    .collapse-icon {
+        display: none;
+    }
+    div.animate__animated.p-6 {
+        padding: 24px 0px;
+    }
+
+    div.main-content.flex.flex-col.min-h-screen {
+        margin-left: 238px;
+    }
+
+    #sunWorldTable .badge {
+        padding: 4px 3px;
+        font-size: 12px;
+    }
+    #sunWorldTable tbody td span.text-sm {
+        font-size: 13px;
+    }
+
+    #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
+        display: flex;
+        flex-direction: column;
+        gap: 4px 0px;
+        align-items: flex-end;
+        font-size: 0.9rem;
+    }
+    .table-actions .btn {
+        padding: 0.25rem 0.5rem !important;
+    }
 }
 
 /* Tablet ngang */
 @media (max-width: 1024px) {
-}
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
 
-/* Tablet dọc */
-@media (max-width: 768px) {
+    div.main-content.flex.flex-col.min-h-screen {
+        margin-left: 0px;
+    }
+
+    .collapse-icon {
+        display: block;
+    }
+
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
-        gap: 10px 0px;
+        padding: 12px 6px;
+        gap: 12px 0px;
     }
     .top-bar h3 {
-        font-size: 1.5rem !important;
+        font-size: 1.4rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 14px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
-        gap: 15px;
+        gap: 14px;
+    }
+
+    .top-action-bar button {
+        min-width: 100px;
+        padding: 8px 24px;
+    }
+
+    h5.text-lg.font-semibold {
+        font-size: 18px;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark {
+        font-size: 15px;
+    }
+
+    div.mt-2.text-xs.text-gray-500 {
+        font-size: 13px;
+    }
+
+    div.grid.h-9.w-9.place-content-center {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+
+    div.grid.h-9.w-9.place-content-center svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    div.h-9.w-9 {
+        margin-right: 1.2rem;
+    }
+
+    .top-action-bar button svg {
+        width: 16px;
+        height: 16px;
+    }
+    .top-action-bar button p {
+        font-size: 0.8rem;
+    }
+
+    .panel h5 {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .d-flex.justify-content-between.align-items-center.mb-3 {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        border: 1px solid #dfe6e9;
+        border-radius: 6px;
+        padding: 10px 15px;
+        gap: 5px;
+        margin-bottom: 32px;
+    }
+
+    .dt-length {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0px 3px;
+        align-items: center;
+    }
+
+    .dt-length label {
+        font-size: 0.9rem;
+        display: flex; /* Biến label thành flex container */
+        flex-wrap: nowrap; /* Ngăn xuống hàng */
+        align-items: center;
+        width: 100%; /* Đảm bảo label chiếm toàn bộ chiều rộng của dt-length */
+        gap: 3px; /* Khoảng cách giữa các phần tử trong label */
+    }
+
+    .dt-length select {
+        flex-grow: 1;
+        padding: 8px 6px;
+        border-radius: 6px;
+        margin-bottom: 5px;
+    }
+    #dt-length-0 {
+        margin-left: 23px;
+    }
+
+    .dt-search {
+        display: flex;
+        align-items: baseline;
+        gap: 0px 5px;
+        width: 100%;
+    }
+
+    .dt-search label {
+        font-size: 0.9rem;
+        width: 70px;
+    }
+    .dt-search input {
+        flex-grow: 1;
+        padding: 5px;
+    }
+
+    #sunWorldTable {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto !important;
+    }
+
+    #sunWorldTable thead {
+        display: none; /* Ẩn tiêu đề cột */
+    }
+
+    #sunWorldTable tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 45px;
+        width: 100%;
+    }
+
+    #sunWorldTable tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background-color: #fff;
+        position: relative;
+        width: 100% !important;
+        margin: 0 auto;
+    }
+
+    #sunWorldTable tbody td {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: row !important;
+        align-items: center !important;
+        border: none;
+        width: 100%;
+        font-size: 1rem;
+        border: 1px solid #dfe6e9 !important;
+        padding: 13px 40px;
+        border-radius: 4px;
+    }
+
+    #sunWorldTable tbody td span {
+        font-size: 1rem;
+    }
+
+    #sunWorldTable tbody td:nth-child(7) {
+        display: flex;
+        flex-direction: column !important;
+        gap: 10px;
+    }
+
+    #sunWorldTable tbody td .flex.flex-col {
+        display: flex;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 0px 20px;
+    }
+
+    #sunWorldTable tbody td:nth-child(7) .btn {
+        padding: 8px 20px;
+        font-size: 1rem;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        margin-top: 0px;
+    }
+
+    #sunWorldTable tbody td:nth-child(1)::before {
+        content: "Mã đặt vé: ";
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    #sunWorldTable tbody td:nth-child(2)::before {
+        content: "Trạng thái: ";
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    #sunWorldTable tbody td:nth-child(3)::before {
+        content: "SL: ";
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    #sunWorldTable tbody td:nth-child(4)::before {
+        content: "Tên khách hàng: ";
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    #sunWorldTable tbody td:nth-child(5)::before {
+        content: "SDT: ";
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    #sunWorldTable tbody td:nth-child(6)::before {
+        content: "Ngày tạo: ";
+        font-weight: bold;
+        margin-right: 6px;
+    }
+    #sunWorldTable tbody td:nth-child(7)::before {
+        content: "Thao tác: ";
+        font-weight: bold;
+        margin-right: 2px;
+        font-size: 17px;
+    }
+
+    /* Điều chỉnh màu sắc badge */
+    #sunWorldTable tbody td:nth-child(2) .badge {
+        background-color: #f59e0b;
+        color: #fff;
+        padding: 4px 8px;
+        border-radius: 4px;
+    }
+
+    #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
+        display: flex;
+        flex-direction: column;
+        gap: 4px 0px;
+        align-items: flex-end;
+        font-size: 0.9rem;
+    }
+    p.text-3xl.font-semibold {
+        font-size: 27px;
+    }
+
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 18px;
+    }
+
+    #customer-info thead {
+        font-size: 13px;
+    }
+
+    #product-info thead {
+        font-size: 13px;
+    }
+
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 1rem;
+    }
+
+    #customer-info thead {
+        font-size: 13px;
+    }
+    #customer-info tbody {
+        font-size: 13.5px;
+    }
+
+    #product-info thead {
+        font-size: 13px;
+    }
+}
+
+/* Tablet dọc */
+@media (max-width: 768px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
+    div.main-content.flex.flex-col.min-h-screen {
+        margin-left: 0px;
+    }
+
+    .collapse-icon {
+        display: block;
+    }
+
+    .top-bar {
+        flex-direction: column-reverse;
+        padding: 8px 2px;
+        gap: 10px 0px;
+    }
+    .top-bar h3 {
+        font-size: 1.3rem !important;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .top-action-bar {
+        justify-content: flex-end;
+        width: 100%;
+        gap: 12px;
     }
 
     .top-action-bar button {
@@ -139,7 +554,7 @@
 
     .dt-search {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 0px 5px;
         width: 100%;
     }
@@ -191,8 +606,8 @@
         width: 100%;
         font-size: 1rem;
         border: 1px solid #dfe6e9 !important;
-        padding: 13px 40px;
-        border-radius: 4px;
+        padding: 14px 50px;
+        border-radius: 6px;
     }
 
     #sunWorldTable tbody td span {
@@ -257,6 +672,7 @@
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 16px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -270,27 +686,72 @@
     #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
         display: flex;
         flex-direction: column;
-        gap: 4px 0px;
+        gap: 8px;
         align-items: flex-end;
-        font-size: 0.9rem;
+        font-size: 1rem;
+    }
+
+    p.text-3xl.font-semibold {
+        font-size: 25px;
+    }
+    #customer-info thead {
+        font-size: 11px;
+    }
+    #customer-info tbody {
+        font-size: 13px;
+    }
+    #product-info thead {
+        font-size: 11px;
+    }
+    #product-info tbody {
+        font-size: 13px;
+    }
+    div.flex.items-center.gap-3.mb-4 h2 {
+        font-size: 16px;
+    }
+    div.text-sm.space-y-1 {
+        font-size: 13px;
     }
 }
 
 /* Mobile lớn */
 @media (max-width: 640px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
+    div.main-content.flex.flex-col.min-h-screen {
+        margin-left: 0px;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark {
+        font-size: 14px;
+    }
+
+    .collapse-icon {
+        display: block;
+    }
+
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
+        padding: 6px 2px;
         gap: 14px 0px;
     }
     .top-bar h3 {
-        font-size: 1.3rem !important;
+        font-size: 1.25rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 13px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
+        gap: 10px;
     }
 
     .top-action-bar button {
@@ -349,7 +810,7 @@
 
     .dt-search {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 0px 5px;
         width: 100%;
     }
@@ -467,6 +928,7 @@
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 15px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -482,24 +944,109 @@
         flex-direction: column;
         gap: 4px 0px;
         align-items: flex-end;
+        font-size: 14px;
+    }
+
+    p.text-3xl.font-semibold {
+        font-size: 23px;
+    }
+
+    p.text-right.mb-2 {
+        text-align: right;
+    }
+
+    div.flex.items-center.gap-3.mb-4 svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #customer-info {
+        display: none;
+    }
+
+    #product-info {
+        display: none;
+    }
+
+    .list-responsive-customer {
+        display: block;
+    }
+
+    .list-responsive-product {
+        display: block;
+    }
+
+    div.flex.items-center.gap-3.mb-4 {
+        margin-bottom: 0.4rem;
+    }
+
+    span.ticket-name.text-gray-900 {
+        font-size: 11.3px;
+    }
+
+    h2.text-lg.font-semibold.text-gray-800 {
+        font-size: 16px;
+    }
+
+    .list-responsive-customer .flex.justify-between {
+        font-size: 13px;
+    }
+
+    .list-responsive-product .flex.justify-between {
+        font-size: 13px;
+    }
+
+    div.border.rounded-lg.p-4.bg-white.shadow-md {
+        border-radius: 4px;
+    }
+
+    #confirm-export-btn {
+        padding: 0.5rem 0.5rem;
     }
 }
 
 /* Mobile nhỏ */
 @media (max-width: 425px) {
+    ul.flex.space-x-2 {
+        justify-content: center;
+    }
+
+    div.main-content.flex.flex-col.min-h-screen {
+        margin-left: 0px;
+    }
+
+    div.mb-2.flex.font-semibold.text-white-dark {
+        font-size: 14px;
+    }
+
+    div.mt-2.text-xs.text-gray-500 {
+        font-size: 13px;
+    }
+
+    .collapse-icon {
+        display: block;
+    }
+
     .top-bar {
         flex-direction: column-reverse;
-        padding: 16px 8px;
-        gap: 10px 0px;
+        padding: 6px 0px;
+        gap: 15px 0px;
     }
     .top-bar h3 {
         font-size: 1.2rem !important;
         font-weight: bold;
+        text-align: center;
+    }
+
+    p.text-white-dark.text-sm.mt-1 {
+        font-size: 12px;
+        text-align: center;
     }
 
     .top-action-bar {
         justify-content: flex-end;
         width: 100%;
+        gap: 10px;
     }
 
     .top-action-bar button {
@@ -558,7 +1105,7 @@
 
     .dt-search {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 0px 5px;
         width: 100%;
     }
@@ -676,6 +1223,7 @@
         content: "Thao tác: ";
         font-weight: bold;
         margin-right: 2px;
+        font-size: 15px;
     }
 
     /* Điều chỉnh màu sắc badge */
@@ -684,5 +1232,53 @@
         color: #fff;
         padding: 4px 8px;
         border-radius: 4px;
+    }
+
+    h2.text-lg.font-semibold.text-gray-800 {
+        font-size: 15px;
+    }
+    p.text-right.mb-2 {
+        text-align: justify;
+    }
+
+    div.flex.items-center.gap-3.mb-4 svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .list-responsive-customer .flex.justify-between {
+        font-size: 12px;
+    }
+
+    .list-responsive-product .flex.justify-between {
+        font-size: 12px;
+    }
+
+    span.ticket-name.text-gray-900 {
+        font-size: 11.2px;
+        text-align: right;
+    }
+
+    #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 641px) {
+    /* Hiển thị bảng, ẩn danh sách trên desktop */
+    #customer-info {
+        display: table;
+    }
+
+    #product-info {
+        display: table;
+    }
+
+    .list-responsive-customer {
+        display: none;
+    }
+
+    .list-responsive-product {
+        display: none;
     }
 }
