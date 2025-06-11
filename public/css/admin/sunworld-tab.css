@@ -61,8 +61,50 @@ div.dt-container select.dt-input {
     font-size: 13px;
 }
 
+/*  */
+div.border.rounded-md.shadow-sm div.p-4 {
+    padding: 1rem;
+}
+
+#detail-order-code,
+#detail-third-party-number,
+#detail-created-at,
+#detail-status {
+    text-align: right;
+}
+
+div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+td#detail-customer-phone,
+td#detail-customer-email {
+    text-align: right;
+}
+
+div.customer-infor-modal table.w-full tbody tr td {
+    flex: 1 1 50%;
+}
+
+div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+    text-align: left;
+}
+
+h3.text-lg.font-medium.mb-4.flex.items-center {
+    font-size: 24px;
+    margin-bottom: 23px;
+}
+
+div.p-4 table.w-full tbody tr {
+    border-bottom: 1px solid #dfe6e9 !important;
+}
+
+.list-responsive-product .flex.justify-between {
+    border-bottom: 1px solid #dfe6e9;
+    padding: 4px;
+}
+
+/*  */
+
 /* Laptop */
-@media (max-width: 1280px) {
+@media (max-width: 1279.98px) {
     .top-bar h3 {
         font-size: 1.2rem !important;
         font-weight: bold;
@@ -73,7 +115,7 @@ div.dt-container select.dt-input {
         flex-direction: column;
         gap: 3px;
         justify-content: center;
-        font-size: 13.5px;
+        font-size: 14px;
     }
 
     div.mb-2.flex.font-semibold.text-white-dark p {
@@ -81,7 +123,7 @@ div.dt-container select.dt-input {
     }
 
     div.mt-2.text-xs.text-gray-500 {
-        font-size: 12.5px;
+        font-size: 12.8px;
     }
 
     .d-flex.justify-content-between.align-items-center.mb-3 {
@@ -142,10 +184,46 @@ div.dt-container select.dt-input {
     .table-actions .btn {
         padding: 0.25rem 0.5rem !important;
     }
+
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 0.8rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 0.8rem;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
 }
 
 /* Tablet ngang */
-@media (max-width: 1024px) {
+@media (max-width: 1023.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -190,7 +268,7 @@ div.dt-container select.dt-input {
     }
 
     div.mb-2.flex.font-semibold.text-white-dark {
-        font-size: 15px;
+        font-size: 14.5px;
     }
 
     div.mt-2.text-xs.text-gray-500 {
@@ -431,10 +509,46 @@ div.dt-container select.dt-input {
     #product-info thead {
         font-size: 13px;
     }
+
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 0.6rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 0.2rem;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
 }
 
 /* Tablet dọc */
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -479,7 +593,10 @@ div.dt-container select.dt-input {
     }
 
     div.mb-2.flex.font-semibold.text-white-dark {
-        font-size: 15px;
+        font-size: 14.5px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
     }
 
     div.mt-2.text-xs.text-gray-500 {
@@ -701,21 +818,90 @@ div.dt-container select.dt-input {
         font-size: 13px;
     }
     #product-info thead {
-        font-size: 11px;
+        font-size: 10px;
     }
     #product-info tbody {
-        font-size: 13px;
+        font-size: 11px;
     }
+
+    #product-info tbody td {
+        padding: 6px 7.5px;
+    }
+
+    #product-info-modal tbody {
+        font-size: 12px;
+    }
+
     div.flex.items-center.gap-3.mb-4 h2 {
         font-size: 16px;
     }
     div.text-sm.space-y-1 {
         font-size: 13px;
     }
+
+    #detail-products {
+        overflow-x: unset;
+    }
+    div.infor-product-padding {
+        padding: 1rem 0.7rem;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+        font-size: 20px;
+    }
+
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 1.4rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 1rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.infor-product-padding {
+        padding: 1rem 0.7rem;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
+
+    #product-info-modal thead th {
+        padding: 6px 3px;
+    }
+    #product-info-modal thead {
+        font-size: 12px;
+    }
 }
 
 /* Mobile lớn */
-@media (max-width: 640px) {
+@media (max-width: 639.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -1003,10 +1189,62 @@ div.dt-container select.dt-input {
     #confirm-export-btn {
         padding: 0.5rem 0.5rem;
     }
+
+    /* Ẩn detail products và hiển thị list-responsive-product trên thiết bị nhỏ */
+    #detail-products {
+        display: none;
+    }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+    }
+
+    div.p-4 table.w-full tbody tr {
+        font-size: 0.8rem;
+    }
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 1.1rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 0.4rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.infor-product-padding {
+        padding: 1rem 0.5rem;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr {
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
 }
 
 /* Mobile nhỏ */
-@media (max-width: 425px) {
+@media (max-width: 424.98px) {
     ul.flex.space-x-2 {
         justify-content: center;
     }
@@ -1262,6 +1500,53 @@ div.dt-container select.dt-input {
     #sunWorldTable_wrapper .d-flex.justify-content-between.align-items-center.mt-3 {
         font-size: 14px;
     }
+
+    h3.text-lg.font-medium.mb-4.flex.items-center {
+        display: block !important;
+        text-align: center !important;
+    }
+
+    div.p-4 table.w-full tbody tr {
+        font-size: 0.8rem;
+    }
+    #detail-order-code,
+    #detail-third-party-number,
+    #detail-created-at,
+    #detail-status {
+        text-align: right;
+    }
+    div.border.rounded-md.shadow-sm div.p-4 {
+        padding: 1rem 1.1rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.p-4.customer-infor-modal {
+        padding: 1rem 0.4rem;
+    }
+
+    div.border.rounded-md.shadow-sm div.infor-product-padding {
+        padding: 1rem 0.5rem;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr {
+        font-size: 0.78rem;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td {
+        flex: 1 1 50%;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td.py-2.font-medium {
+        text-align: left;
+    }
+
+    div.customer-infor-modal table.w-full tbody tr td#detail-customer-name,
+    td#detail-customer-phone,
+    td#detail-customer-email {
+        text-align: right;
+    }
 }
 
 @media (min-width: 641px) {
@@ -1280,5 +1565,10 @@ div.dt-container select.dt-input {
 
     .list-responsive-product {
         display: none;
+    }
+
+    /* Hiển thị detail products trong modal chi tiết vé */
+    #detail-products {
+        display: block;
     }
 }
