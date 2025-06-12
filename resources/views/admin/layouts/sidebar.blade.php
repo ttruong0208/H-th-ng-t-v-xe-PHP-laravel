@@ -228,9 +228,11 @@
         const toggleBtn = document.getElementById('booking-toggle');
         const menu = document.getElementById('booking-menu');
         const arrow = document.getElementById('booking-arrow');
+        const colorOptions = document.querySelectorAll('.color-option');
 
         // Kiểm tra nếu trang hiện tại thuộc phần booking
-        const isBookingPage = window.location.pathname.includes('/admin/booking') && !window.location.pathname.includes('/admin/booking/sunworld');
+        const isBookingPage = window.location.pathname.includes('/admin/booking') && !window.location.pathname.includes(
+            '/admin/booking/sunworld');
 
         // Đặt trạng thái ban đầu dựa trên trang hiện tại hoặc localStorage
         const shouldOpenMenu = isBookingPage || localStorage.getItem('bookingMenuOpen') === 'true';
@@ -300,5 +302,39 @@
                 localStorage.setItem('bookingMenuOpen', 'true');
             });
         });
+
+
+        // Hàm áp dụng màu cho sidebar và text
+        function applySidebarColor(color, textColor) {
+            const sidebarInner = document.querySelector('.h-full.bg-white');
+            const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
+            if (sidebarInner) {
+                sidebarInner.style.backgroundColor = color;
+            }
+            if (textSideBarInner) {
+                textSideBarInner.forEach(element => {
+                    element.style.color = textColor;
+                })
+            }
+        }
+
+        // Thêm sự kiện click cho các ô màu
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const color = this.style.backgroundColor;
+                const textColor = this.style.color;
+                applySidebarColor(color, textColor);
+                localStorage.setItem('sidebarColor', color);
+                localStorage.setItem('textColor', textColor);
+            });
+        });
+
+        // Áp dụng màu đã lưu từ localStorage khi tải trang
+        const savedColor = localStorage.getItem('sidebarColor');
+        const savedTextColor = localStorage.getItem('textColor');
+        if (savedColor && savedTextColor) {
+            applySidebarColor(savedColor, savedTextColor);
+        }
+
     });
 </script>
