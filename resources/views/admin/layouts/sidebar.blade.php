@@ -25,7 +25,7 @@
                                     d="M9 17.25C8.58579 17.25 8.25 17.5858 8.25 18C8.25 18.4142 8.58579 18.75 9 18.75H15C15.4142 18.75 15.75 18.4142 15.75 18C15.75 17.5858 15.4142 17.25 15 17.25H9Z"
                                     fill="currentColor"></path>
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Tổng quan</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Tổng quan</span>
                         </div>
                     </a>
                 </li>
@@ -44,7 +44,7 @@
                                     <path d="M7.5 12H16.5" stroke="#1C274C" stroke-linecap="round" stroke-width="1.5" />
                                     <path d="M7.5 8.5H16.5" stroke="#1C274C" stroke-linecap="round" stroke-width="1.5" />
                                 </svg>
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Quản lý đặt vé</span>
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Quản lý đặt vé</span>
                             </div>
                             <svg class="transition-transform duration-200" id="booking-arrow" width="12" height="12" viewBox="0 0 24 24"
                                 fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,14 +57,14 @@
                                 <a class="nav-link group flex items-center py-2 px-3 rounded-md text-sm hover:bg-primary/5 transition-all duration-200 {{ request()->is('admin/booking') ? 'active text-primary bg-primary/10' : '' }}"
                                     href="/admin/booking/bus-train/bus">
                                     <div class="w-2 h-2 rounded-full bg-gray-400 group-hover:bg-primary mr-3 transition-colors duration-200"></div>
-                                    <span class="text-gray-600 dark:text-[#506690] group-hover:text-primary">Đặt vé xe buýt</span>
+                                    <span class="text-gray-600 dark:text-white group-hover:text-primary">Đặt vé xe buýt</span>
                                 </a>
                             </li>
                             <li>
                                 <a class="nav-link group flex items-center py-2 px-3 rounded-md text-sm hover:bg-primary/5 transition-all duration-200 {{ request()->is('admin/booking-overview') ? 'active text-primary bg-primary/10' : '' }}"
                                     href="/admin/booking/train">
                                     <div class="w-2 h-2 rounded-full bg-gray-400 group-hover:bg-primary mr-3 transition-colors duration-200"></div>
-                                    <span class="text-gray-600 dark:text-[#506690] group-hover:text-primary">Đặt vé tàu hỏa</span>
+                                    <span class="text-gray-600 dark:text-white group-hover:text-primary">Đặt vé tàu hỏa</span>
                                 </a>
                             </li>
                         </ul>
@@ -91,7 +91,7 @@
                                             fill="currentColor" />
                                     </g>
                                 </svg>
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">SunWorld</span>
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">SunWorld</span>
                             </div>
                         </a>
                     </li>
@@ -108,7 +108,7 @@
                                     d="M15.486 1C16.7529 0.999992 17.7603 0.999986 18.5683 1.07681C19.3967 1.15558 20.0972 1.32069 20.7212 1.70307C21.3632 2.09648 21.9029 2.63623 22.2963 3.27821C22.6787 3.90219 22.8438 4.60265 22.9226 5.43112C22.9994 6.23907 22.9994 7.24658 22.9994 8.51343V9.37869C22.9994 10.2803 22.9994 10.9975 22.9597 11.579C22.9191 12.174 22.8344 12.6848 22.6362 13.1632C22.152 14.3323 21.2232 15.2611 20.0541 15.7453C20.0249 15.7574 19.9955 15.7691 19.966 15.7804C19.8249 15.8343 19.7039 15.8806 19.5978 15.915H17.9477C17.9639 15.416 17.9639 14.8217 17.9639 14.093V13.2448C17.9639 10.4683 17.9639 9.08006 17.3389 8.06023C16.9892 7.48958 16.5094 7.0098 15.9388 6.66011C14.919 6.03516 13.5307 6.03516 10.7542 6.03516H8.20964C7.22423 6.03516 6.41369 6.03516 5.73242 6.06309V4.4127C5.76513 4.29934 5.80995 4.16941 5.86255 4.0169C5.95202 3.75751 6.06509 3.51219 6.20848 3.27821C6.60188 2.63623 7.14163 2.09648 7.78361 1.70307C8.40759 1.32069 9.10805 1.15558 9.93651 1.07681C10.7445 0.999986 11.7519 0.999992 13.0188 1H15.486Z"
                                     fill="currentColor" opacity="0.5" />
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Tin tức</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Tin tức</span>
                         </div>
                     </a>
                 </li>
@@ -123,7 +123,7 @@
                                     <circle cx="9.00098" cy="6" fill="currentColor" r="4" />
                                     <ellipse cx="9.00098" cy="17.001" fill="currentColor" rx="7" ry="4" />
                                 </svg>
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Người dùng</span>
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Người dùng</span>
                             </div>
                         </a>
                     </li>
@@ -144,7 +144,7 @@
                                         d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12Z"
                                         stroke="currentColor" stroke-width="1.5" />
                                 </svg>
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Công cụ người
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Công cụ người
                                     dùng</span>
                             </div>
                         </a>
@@ -162,7 +162,7 @@
                                     d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z"
                                     opacity="0.5" stroke="currentColor" stroke-width="1.5" />
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Quảng cáo</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Quảng cáo</span>
                         </div>
                     </a>
                 </li>
@@ -177,7 +177,7 @@
                                     d="M20 12C20 10.1144 20 9.17157 19.4142 8.58579C18.8284 8 17.8856 8 16 8L8 8C6.11438 8 5.17157 8 4.58579 8.58579C4 9.17157 4 10.1144 4 12C4 13.8856 4 14.8284 4.58579 15.4142C5.17157 16 6.11438 16 8 16H16C17.8856 16 18.8284 16 19.4142 15.4142C20 14.8284 20 13.8856 20 12Z"
                                     stroke="currentColor" stroke-width="1.5" />
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Slide show</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Slide show</span>
                         </div>
                     </a>
                 </li>
@@ -196,7 +196,7 @@
                                     d="M3 10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H13C16.7712 2 18.6569 2 19.8284 3.17157C21 4.34315 21 6.22876 21 10V14C21 17.7712 21 19.6569 19.8284 20.8284C18.6569 22 16.7712 22 13 22H11C7.22876 22 5.34315 22 4.17157 20.8284C3 19.6569 3 17.7712 3 14V10Z"
                                     stroke="currentColor" stroke-width="1.5" />
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">FAQ</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">FAQ</span>
                         </div>
                     </a>
                 </li>
@@ -210,7 +210,7 @@
                                     <path
                                         d="M51.22,21h-5.052c-0.812,0-1.481-0.447-1.792-1.197s-0.153-1.54,0.42-2.114l3.572-3.571 c0.525-0.525,0.814-1.224,0.814-1.966c0-0.743-0.289-1.441-0.814-1.967l-4.553-4.553c-1.05-1.05-2.881-1.052-3.933,0l-3.571,3.571 c-0.574,0.573-1.366,0.733-2.114,0.421C33.447,9.313,33,8.644,33,7.832V2.78C33,1.247,31.753,0,30.22,0H23.78 C22.247,0,21,1.247,21,2.78v5.052c0,0.812-0.447,1.481-1.197,1.792c-0.748,0.313-1.54,0.152-2.114-0.421l-3.571-3.571 c-1.052-1.052-2.883-1.05-3.933,0l-4.553,4.553c-0.525,0.525-0.814,1.224-0.814,1.967c0,0.742,0.289,1.44,0.814,1.966l3.572,3.571 c0.573,0.574,0.73,1.364,0.42,2.114S8.644,21,7.832,21H2.78C1.247,21,0,22.247,0,23.78v6.439C0,31.753,1.247,33,2.78,33h5.052 c0.812,0,1.481,0.447,1.792,1.197s0.153,1.54-0.42,2.114l-3.572,3.571c-0.525,0.525-0.814,1.224-0.814,1.966 c0,0.743,0.289,1.441,0.814,1.967l4.553,4.553c1.051,1.051,2.881,1.053,3.933,0l3.571-3.572c0.574-0.573,1.363-0.731,2.114-0.42 c0.75,0.311,1.197,0.98,1.197,1.792v5.052c0,1.533,1.247,2.78,2.78,2.78h6.439c1.533,0,2.78-1.247,2.78-2.78v-5.052 c0-0.812,0.447-1.481,1.197-1.792c0.751-0.312,1.54-0.153,2.114,0.42l3.571,3.572c1.052,1.052,2.883,1.05,3.933,0l4.553-4.553 c0.525-0.525,0.814-1.224,0.814-1.967c0-0.742-0.289-1.44-0.814-1.966l-3.572-3.571c-0.573-0.574-0.73-1.364-0.42-2.114 S45.356,33,46.168,33h5.052c1.533,0,2.78-1.247,2.78-2.78V23.78C54,22.247,52.753,21,51.22,21z M52,30.22 C52,30.65,51.65,31,51.22,31h-5.052c-1.624,0-3.019,0.932-3.64,2.432c-0.622,1.5-0.295,3.146,0.854,4.294l3.572,3.571 c0.305,0.305,0.305,0.8,0,1.104l-4.553,4.553c-0.304,0.304-0.799,0.306-1.104,0l-3.571-3.572c-1.149-1.149-2.794-1.474-4.294-0.854 c-1.5,0.621-2.432,2.016-2.432,3.64v5.052C31,51.65,30.65,52,30.22,52H23.78C23.35,52,23,51.65,23,51.22v-5.052 c0-1.624-0.932-3.019-2.432-3.64c-0.503-0.209-1.021-0.311-1.533-0.311c-1.014,0-1.997,0.4-2.761,1.164l-3.571,3.572 c-0.306,0.306-0.801,0.304-1.104,0l-4.553-4.553c-0.305-0.305-0.305-0.8,0-1.104l3.572-3.571c1.148-1.148,1.476-2.794,0.854-4.294 C10.851,31.932,9.456,31,7.832,31H2.78C2.35,31,2,30.65,2,30.22V23.78C2,23.35,2.35,23,2.78,23h5.052 c1.624,0,3.019-0.932,3.64-2.432c0.622-1.5,0.295-3.146-0.854-4.294l-3.572-3.571c-0.305-0.305-0.305-0.8,0-1.104l4.553-4.553 c0.304-0.305,0.799-0.305,1.104,0l3.571,3.571c1.147,1.147,2.792,1.476,4.294,0.854C22.068,10.851,23,9.456,23,7.832V2.78 C23,2.35,23.35,2,23.78,2h6.439C30.65,2,31,2.35,31,2.78v5.052c0,1.624,0.932,3.019,2.432,3.64 c1.502,0.622,3.146,0.294,4.294-0.854l3.571-3.571c0.306-0.305,0.801-0.305,1.104,0l4.553,4.553c0.305,0.305,0.305,0.8,0,1.104 l-3.572,3.571c-1.148,1.148-1.476,2.794-0.854,4.294c0.621,1.5,2.016,2.432,3.64,2.432h5.052C51.65,23,52,23.35,52,23.78V30.22z">
                                 </svg>
-                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Cài đặt hệ
+                                <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Cài đặt hệ
                                     thống</span>
                             </div>
                         </a>

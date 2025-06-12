@@ -20,7 +20,6 @@
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/animate.css') }}">
     <link rel="stylesheet" href="{{ asset('/template/admin/assets/css/sidebar-custom.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin/sunworld-tab.css') }}">
-
     <script src="{{ asset('/template/admin/assets/js/perfect-scrollbar.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/popper.min.js') }}"></script>
     <script src="{{ asset('/template/admin/assets/js/tippy-bundle.umd.min.js') }}"></script>
@@ -61,6 +60,9 @@
         select.dt-input {
             outline: none;
             margin: 0px 3px;
+        }
+        body.dark {
+            background-color: #15202B;
         }
     </style>
     @yield('styles')
