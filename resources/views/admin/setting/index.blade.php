@@ -143,7 +143,8 @@
                         <div class="flex flex-col gap-2">
                             <h3 class="font-bold text-xl">Logo Công ty</h3>
                             <div class="border border-dashed border-gray-300 flex flex-col gap-2" style="padding: 40px 25px">
-                                <input type="file" />
+                                <input type="file" id="logoUpload" accept="image/*" />
+                                <p id="uploadMessage" class="text-sm text-gray-600"></p>
                             </div>
                         </div>
 

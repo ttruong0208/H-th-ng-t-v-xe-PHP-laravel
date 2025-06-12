@@ -87,6 +87,7 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     Route::prefix('/settings')->group(function () {
         Route::get('/', [AdminSettingController::class, 'index'])->name('admin.settings.index');
         Route::post('/save', [AdminSettingController::class, 'save'])->name('admin.settings.save');
+        Route::post('/upload-logo', [AdminSettingController::class, 'uploadLogo'])->name('admin.logo.upload');
     });
 
     Route::prefix('/booking')->group(function () {

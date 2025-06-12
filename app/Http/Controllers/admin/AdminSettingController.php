@@ -5,6 +5,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 
 class AdminSettingController extends Controller
 {
@@ -70,7 +71,6 @@ class AdminSettingController extends Controller
 
             return redirect()->route('admin.settings.index')
                 ->with('success', 'Cập nhật cài đặt thành công!');
-
         } catch (\Exception $e) {
             error_log('Lỗi khi lưu cài đặt: ' . $e->getMessage());
 
@@ -78,6 +78,47 @@ class AdminSettingController extends Controller
                 ->with('error', 'Có lỗi xảy ra khi lưu cài đặt. Vui lòng thử lại!');
         }
     }
+
+    public function uploadLogo(Request $request)
+    {
+        try {
+            if ($request->hasFile('logo')) {
+                $file = $request->file('logo');
+
+                // Kiểm tra loại tệp
+                $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                if (!in_array($file->getMimeType(), $allowedTypes)) {
+                    return response()->json(['success' => false, 'message' => 'Chỉ chấp nhận hình ảnh (JPEG, PNG, GIF)'], 400);
+                }
+
+                $originalName = $file->getClientOriginalName();
+                $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\._-]/', '', $originalName); // Làm sạch tên tệp
+                $targetDir = public_path('images/logo/');
+
+                // Đảm bảo thư mục tồn tại với quyền rõ ràng
+                if (!File::isDirectory($targetDir)) {
+                    File::makeDirectory($targetDir, 0755, true);
+                }
+
+                // Di chuyển tệp và kiểm tra
+                if ($file->move($targetDir, $filename)) { // Sử dụng $targetDir và $filename riêng biệt
+                    $fullPath = $targetDir . $filename;
+                    if (File::exists($fullPath) && getimagesize($fullPath)) {
+                        $url = asset('images/logo/' . $filename); // URL không cần /public
+                        return response()->json(['success' => true, 'url' => $url, 'message' => 'Cập nhật logo thành công'], 200);
+                    } else {
+                        return response()->json(['success' => false, 'message' => 'Tệp không phải là hình ảnh hợp lệ'], 500);
+                    }
+                } else {
+                    return response()->json(['success' => false, 'message' => 'Lỗi khi di chuyển tệp: ' . json_encode(error_get_last())], 500);
+                }
+            }
+            return response()->json(['success' => false, 'message' => 'Không có tệp nào được tải lên'], 400);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Lỗi hệ thống: ' . $e->getMessage()], 500);
+        }
+    }
+
 
     /**
      * Validate dữ liệu cài đặt

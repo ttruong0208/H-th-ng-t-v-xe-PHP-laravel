@@ -3,7 +3,7 @@
         <div class="h-full bg-white dark:bg-[#0e1726]">
             <div class="flex items-center justify-between px-4 py-3">
                 <a class="main-logo flex shrink-0 items-center" href="{{ route('admin') }}">
-                    <span class="align-middle text-2xl font-semibold ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light lg:inline">
+                    <span id="companyLogo" class="align-middle text-2xl font-semibold ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light lg:inline">
                         Sbaygroup
                     </span>
                 </a>
@@ -334,6 +334,70 @@
         const savedTextColor = localStorage.getItem('textColor');
         if (savedColor && savedTextColor) {
             applySidebarColor(savedColor, savedTextColor);
+        }
+
+
+
+        // Thay đổi logo
+        const logoUpload = document.getElementById('logoUpload');
+        const companyLogo = document.getElementById('companyLogo');
+        const uploadMessage = document.getElementById('uploadMessage');
+
+        logoUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadMessage.textContent = `Đang tải lên: ${file.name}...`;
+
+                // Tạo FormData để gửi tệp
+                const formData = new FormData();
+                formData.append('logo', file);
+
+                // Gửi tệp lên API
+                fetch('/admin/settings/upload-logo', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            uploadMessage.textContent = `Tải lên thành công: ${file.name}`;
+                            const imageUrl = data.url; // Đường dẫn trả về từ server
+                            const imgElement = document.createElement('img');
+                            imgElement.src = imageUrl;
+                            imgElement.style.maxWidth = '100px';
+                            imgElement.style.maxHeight = '50px';
+                            companyLogo.innerHTML = '';
+                            companyLogo.appendChild(imgElement);
+
+                            // Lưu URL vào localStorage (tạm thời)
+                            localStorage.setItem('companyLogoUrl', imageUrl);
+                        } else {
+                            uploadMessage.textContent = `Lỗi: ${data.message || 'Tải lên thất bại'}`;
+                            companyLogo.textContent = 'Sbaygroup';
+                        }
+                    })
+                    .catch(error => {
+                        uploadMessage.textContent = `Lỗi: ${error.message}`;
+                        companyLogo.textContent = 'Sbaygroup';
+                    });
+            } else {
+                uploadMessage.textContent = 'Không có tệp nào được chọn.';
+                companyLogo.textContent = 'Sbaygroup';
+            }
+        });
+
+        // Khởi tạo logo từ localStorage khi tải trang
+        const savedLogoUrl = localStorage.getItem('companyLogoUrl');
+        if (savedLogoUrl) {
+            const imgElement = document.createElement('img');
+            imgElement.src = savedLogoUrl;
+            imgElement.style.maxWidth = '100px';
+            imgElement.style.maxHeight = '50px';
+            companyLogo.innerHTML = '';
+            companyLogo.appendChild(imgElement);
         }
 
     });
