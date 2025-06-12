@@ -108,6 +108,29 @@
                         <span class="dark:text-white text-white-dark font-semibold text-md">CÀI ĐẶT CHUNG</span>
                     </div>
 
+                    {{-- --}}
+                    <div class="flex justify-around">
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-bold text-xl">Logo Công ty</h3>
+                            <div class="border border-dashed border-gray-300 flex flex-col gap-2" style="padding: 40px 25px">
+                                <input type="file"/>
+                            </div>
+                        </div>     
+                        
+                        <div class="flex flex-col gap-2">
+                            <h3 class="font-bold text-xl">Chọn màu chính</h3>
+                            <div class="grid grid-cols-4" style="gap: 15px 18px">
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #3498db"></div>
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #e74c3c"></div>
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #e67e22"></div>
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #2980b9"></div>
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #1abc9c"></div>
+                                <div class="rounded-full w-9 h-9 cursor-pointer" style="background-color: #2ecc71"></div>
+                            </div>
+                        </div>
+                        
+                    </div>
+
                     <div class="space-y-3">
                         @foreach($generalSettings as $setting)
                             <div class="flex items-center justify-between py-2 px-0">
