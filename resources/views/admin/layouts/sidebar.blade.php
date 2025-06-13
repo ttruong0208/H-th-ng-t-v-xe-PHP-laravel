@@ -228,7 +228,6 @@
         const toggleBtn = document.getElementById('booking-toggle');
         const menu = document.getElementById('booking-menu');
         const arrow = document.getElementById('booking-arrow');
-        const colorOptions = document.querySelectorAll('.color-option');
 
         // Kiểm tra nếu trang hiện tại thuộc phần booking
         const isBookingPage = window.location.pathname.includes('/admin/booking') && !window.location.pathname.includes(
@@ -304,10 +303,12 @@
         });
 
 
-        // Hàm áp dụng màu cho sidebar và text
+        // Thay đổi màu cho sidebar và text
+        const colorOptions = document.querySelectorAll('.color-option');
+        const sidebarInner = document.querySelector('.h-full.bg-white');
+        const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
+
         function applySidebarColor(color, textColor) {
-            const sidebarInner = document.querySelector('.h-full.bg-white');
-            const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
             if (sidebarInner) {
                 sidebarInner.style.backgroundColor = color;
             }
@@ -323,6 +324,10 @@
             option.addEventListener('click', function() {
                 const color = this.style.backgroundColor;
                 const textColor = this.style.color;
+
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+
                 applySidebarColor(color, textColor);
                 localStorage.setItem('sidebarColor', color);
                 localStorage.setItem('textColor', textColor);
@@ -333,9 +338,14 @@
         const savedColor = localStorage.getItem('sidebarColor');
         const savedTextColor = localStorage.getItem('textColor');
         if (savedColor && savedTextColor) {
+            colorOptions.forEach(option => {
+                const optionColor = option.style.backgroundColor;
+                if (optionColor === savedColor || (savedColor.toLowerCase() === '#ffffff' && optionColor.toLowerCase() === 'rgb(255, 255, 255)')) {
+                    option.classList.add('selected');
+                }
+            });
             applySidebarColor(savedColor, savedTextColor);
         }
-
 
 
         // Thay đổi logo

@@ -151,8 +151,7 @@
                         <div class="flex flex-col gap-2">
                             <h3 class="font-bold text-xl">Chọn màu chính</h3>
                             <div class="grid grid-cols-4" style="gap: 15px 18px">
-                                <div class="rounded-full color-option w-9 h-9 cursor-pointer border border-gray-900" style="background-color: #ffff">
-                                </div>
+                                <div class="rounded-full color-option w-9 h-9 cursor-pointer border border-gray-900" style="background-color: #ffffff"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #3498db; color: white;"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #e74c3c; color: white;"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #e67e22; color: white;"></div>
