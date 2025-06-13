@@ -151,7 +151,8 @@
                         <div class="flex flex-col gap-2">
                             <h3 class="font-bold text-xl">Chọn màu chính</h3>
                             <div class="grid grid-cols-4" style="gap: 15px 18px">
-                                <div class="rounded-full color-option w-9 h-9 cursor-pointer border border-gray-900" style="background-color: #ffffff"></div>
+                                <div class="rounded-full color-option w-9 h-9 cursor-pointer border border-gray-600" style="background-color: #ffffff;  color:
+                                black;"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #3498db; color: white;"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #e74c3c; color: white;"></div>
                                 <div class="rounded-full color-option w-9 h-9 cursor-pointer" style="background-color: #e67e22; color: white;"></div>
@@ -313,7 +314,7 @@
                     </svg>
                     Đặt lại
                 </button>
-                <button type="submit" class="btn btn-primary shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]">
+                <button id="applySetting" type="submit" class="btn btn-primary shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
                         class="ltr:mr-2 rtl:ml-2">
                         <path d="M5 12L9.5 16.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

@@ -307,6 +307,9 @@
         const colorOptions = document.querySelectorAll('.color-option');
         const sidebarInner = document.querySelector('.h-full.bg-white');
         const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
+        const applyButton = document.getElementById('applySetting');
+        let selectedColor = null;
+        let selectedTextColor = null;
 
         function applySidebarColor(color, textColor) {
             if (sidebarInner) {
@@ -328,23 +331,42 @@
                 colorOptions.forEach(opt => opt.classList.remove('selected'));
                 this.classList.add('selected');
 
-                applySidebarColor(color, textColor);
-                localStorage.setItem('sidebarColor', color);
-                localStorage.setItem('textColor', textColor);
+                // Lưu màu tạm thời
+                selectedColor = color;
+                selectedTextColor = textColor;
+                
             });
+        });
+
+        // Xử lý click nút Lưu & Áp dụng
+        applyButton.addEventListener('click', function() {
+            if (selectedColor && selectedTextColor) {
+                applySidebarColor(selectedColor, selectedTextColor);
+                localStorage.setItem('sidebarColor', selectedColor);
+                localStorage.setItem('textColor', selectedTextColor);
+
+                // Áp dụng lại trạng thái selected dựa trên màu đã lưu
+                colorOptions.forEach(option => {
+                    const optionColor = option.style.backgroundColor;
+                    if (optionColor === selectedColor || (selectedColor.toLowerCase() === '#ffffff' && optionColor.toLowerCase() === 'rgb(255, 255, 255)')) {
+                        option.classList.add('selected');
+                    }
+                });
+            }
         });
 
         // Áp dụng màu đã lưu từ localStorage khi tải trang
         const savedColor = localStorage.getItem('sidebarColor');
         const savedTextColor = localStorage.getItem('textColor');
         if (savedColor && savedTextColor) {
+            applySidebarColor(savedColor, savedTextColor);
             colorOptions.forEach(option => {
                 const optionColor = option.style.backgroundColor;
-                if (optionColor === savedColor || (savedColor.toLowerCase() === '#ffffff' && optionColor.toLowerCase() === 'rgb(255, 255, 255)')) {
+                if (optionColor === savedColor || (savedColor.toLowerCase() === '#ffffff' && optionColor.toLowerCase() ===
+                        'rgb(255, 255, 255)')) {
                     option.classList.add('selected');
                 }
             });
-            applySidebarColor(savedColor, savedTextColor);
         }
 
 
