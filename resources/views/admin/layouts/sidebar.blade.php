@@ -424,9 +424,14 @@
                         },
                         body: JSON.stringify(payload)
                     });
-                    const result = await response.json();
 
                     if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    if (result.status !== 'success') {
                         console.error('API lỗi:', result);
                         alert('Không thể cập nhật giao diện: ' + (result.message || 'Lỗi không xác định'));
                         return;
@@ -508,6 +513,8 @@
             console.error("Lỗi khi tải logo từ API", error.message);
         }
 
+
+        // Thêm logo vào db
         if (logoUpload && companyLogo && uploadMessage) {
             logoUpload.addEventListener('change', function(e) {
                 const file = e.target.files[0];
@@ -521,7 +528,7 @@
                     // Tạo một delay cho hiển thị text
                     setTimeout(() => {
                         uploadMessage.textContent = `Nhấn vào lưu và áp dụng để cập nhật: ${file.name}`;
-                    }, 1500);
+                    }, 1000);
 
                     if (applyButton) {
                         applyButton.addEventListener('click', async () => {
@@ -535,9 +542,13 @@
                                     body: formData
                                 });
 
+                                if (!response.ok) {
+                                    throw new Error(`HTTP error! status: ${response.status}`);
+                                }
+
                                 const result = await response.json();
 
-                                if (!result.success !== true) {
+                                if (result.status !== 'success') {
                                     console.error('API lỗi:', result);
                                     alert('Không thể thay đổi logo: ' + (result.message || 'Lỗi không xác định'));
                                     return;

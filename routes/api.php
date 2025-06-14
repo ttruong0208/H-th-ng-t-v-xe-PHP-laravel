@@ -44,7 +44,6 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
 });
-// Route::get('/test', [AIController::class, 'test']);
 
 
 // Bus view api
