@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 
 class AdminSettingController extends Controller
 {
@@ -79,7 +80,7 @@ class AdminSettingController extends Controller
         }
     }
 
-    public function uploadLogo(Request $request)
+    public function updateLogo(Request $request)
     {
         try {
             if ($request->hasFile('logo')) {
@@ -104,19 +105,33 @@ class AdminSettingController extends Controller
                 if ($file->move($targetDir, $filename)) { // Sử dụng $targetDir và $filename riêng biệt
                     $fullPath = $targetDir . $filename;
                     if (File::exists($fullPath) && getimagesize($fullPath)) {
-                        $url = asset('images/logo/' . $filename); // URL không cần /public
-                        return response()->json(['success' => true, 'url' => $url, 'message' => 'Cập nhật logo thành công'], 200);
+                        $url = 'images/logo/' . $filename; // URL không cần /public
+
+                        Setting::updateOrCreate(['key' => 'admin_logo'], ['value' => $url, 'type' => 'text']);
+
+                        return response()->json(['status' => 'success', 'data' => asset($url), 'message' => 'Cập nhật logo thành công'], 200);
                     } else {
-                        return response()->json(['success' => false, 'message' => 'Tệp không phải là hình ảnh hợp lệ'], 500);
+                        return response()->json(['status' => 'error', 'message' => 'Tệp không phải là hình ảnh hợp lệ'], 500);
                     }
                 } else {
-                    return response()->json(['success' => false, 'message' => 'Lỗi khi di chuyển tệp: ' . json_encode(error_get_last())], 500);
+                    return response()->json(['status' => 'error', 'message' => 'Lỗi khi di chuyển tệp: ' . json_encode(error_get_last())], 500);
                 }
             }
-            return response()->json(['success' => false, 'message' => 'Không có tệp nào được tải lên'], 400);
+            return response()->json(['status' => 'error', 'message' => 'Không có tệp nào được tải lên'], 400);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Lỗi hệ thống: ' . $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => 'Lỗi hệ thống: ' . $e->getMessage()], 500);
         }
+    }
+
+    public function indexLogo()
+    {
+        $logo =  Setting::where('key', 'admin_logo')->value('value') ?? 'Sbaygroup';
+            
+        return response()->json([
+            'status' => 'success',
+            'message' => "Fetch logo admin successfully",
+            'data' => asset($logo)
+        ], 200);
     }
 
 
@@ -177,5 +192,53 @@ class AdminSettingController extends Controller
         }
 
         return $setting->save();
+    }
+
+
+    public function indexTheme()
+    {
+        $settings = [
+            'sidebarColor' => Setting::where('key', 'admin_sidebar_color')->value('value') ?? '#ffffff',
+            'textColor' => Setting::where('key', 'admin_text_color')->value('value') ?? 'black',
+            'hoverColor' => Setting::where('key', 'admin_hover_color')->value('value') ?? '#0E1726',
+        ];
+
+        return response()->json([
+            'status' => 'success',
+            'message' => "Fetch theme settings successfully",
+            'data' => $settings
+        ], 200);
+    }
+
+    public function updateTheme(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'selectedColor' => ['nullable', 'string'],
+            'selectedTextColor' => ['nullable', 'string'],
+            'selectedHoverColor' => ['nullable', 'string'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Invalid color format.',
+                'errors' => $validator->errors(),
+            ], 422);
+        }
+        if ($request->has('selectedColor') && $request->has('selectedTextColor') && $request->has('selectedHoverColor')) {
+            Setting::updateOrCreate(['key' => 'admin_sidebar_color'], ['value' => $request->selectedColor, 'type' => 'text']);
+            Setting::updateOrCreate(['key' => 'admin_text_color'],    ['value' => $request->selectedTextColor, 'type' => 'text']);
+            Setting::updateOrCreate(['key' => 'admin_hover_color'],   ['value' => $request->selectedHoverColor, 'type' => 'text']);
+        }
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Theme settings updated successfully.',
+            'data' => [
+                'selectedColor' => $request->selectedColor,
+                'selectedTextColor' => $request->selectedTextColor,
+                'selectedHoverColor' => $request->selectedHoverColor,
+            ],
+        ], 200);
     }
 }

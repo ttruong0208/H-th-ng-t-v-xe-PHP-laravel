@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\admin\AdminSettingController;
 use App\Http\Controllers\BookingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -68,3 +69,16 @@ Route::prefix('/mkt/user')->name('mkt.user.')->group(function () {
     Route::get('/check-expired', [UserController::class, 'checkDateExpired'])->name('check-expired');
 });
 
+
+// Admin sidebar setting API
+Route::prefix('/admin')->name('theme.settings')->group(function () {
+    Route::get('/theme-settings', [AdminSettingController::class, 'indexTheme'])->name('index');
+    Route::put('/theme-settings', [AdminSettingController::class, 'updateTheme'])->name('update');
+});
+
+
+// Admin logo setting API
+Route::prefix('/admin')->name('logo.settings')->group(function () {
+    Route::get('/logo-settings', [AdminSettingController::class, 'indexLogo'])->name('index');
+    Route::post('/logo-settings', [AdminSettingController::class, 'updateLogo'])->name('update');
+});

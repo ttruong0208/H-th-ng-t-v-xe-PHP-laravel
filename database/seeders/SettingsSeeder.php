@@ -46,6 +46,19 @@ class SettingsSeeder extends Seeder
                 'is_active' => true,
                 'sort_order' => 2,
             ],
+
+            // Logo admin
+            [
+                'key' => 'admin_logo',
+                'value' => 'Sbaygroup',
+                'group' => 'general',
+                'type' => 'text',
+                'description' => 'Logo trang admin',
+                'is_public' => true,
+                'is_active' => true,
+                'sort_order' => 5
+            ],
+
             [
                 'key' => 'site_favicon',
                 'value' => '/favicon.ico',
@@ -174,6 +187,44 @@ class SettingsSeeder extends Seeder
                 'is_active' => true,
                 'sort_order' => 2,
             ],
+
+            // Nhóm theme sidebar
+            [
+                'key' => 'admin_sidebar_color',
+                'value' => '#ffffff',
+                'group' => 'general',
+                'type' => 'text',
+                'description' => 'Màu cho sidebar',
+                'is_public' => true,
+                'is_active' => true,
+                'sort_order' => 4
+            ],
+
+            [
+                'key' => 'admin_text_color',
+                'value' => 'black',
+                'group' => 'general',
+                'type' => 'text',
+                'description' => 'Màu cho text sidebar',
+                'is_public' => true,
+                'is_active' => true,
+                'sort_order' => 4
+            ],
+
+            [
+                'key' => 'admin_hover_color',
+                'value' => '#0E1726',
+                'group' => 'general',
+                'type' => 'text',
+                'description' => 'Màu cho text sidebar khi hover',
+                'is_public' => true,
+                'is_active' => true,
+                'sort_order' => 4
+            ],
+
+
+            
+
         ];
 
         // Thêm timestamp vào mỗi dòng dữ liệu và tiến hành insert
