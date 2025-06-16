@@ -1,6 +1,6 @@
 <div :class="{ 'dark text-white-dark': $store.app.semidark }">
     <nav class="sidebar fixed top-0 bottom-0 z-50 h-full min-h-screen w-[260px] shadow-[5px_0_25px_0_rgba(94,92,154,0.1)] transition-all duration-300">
-        <div class="h-full bg-white dark:bg-[#0e1726]">
+        <div id="sidebar-main" class="h-full bg-white dark:bg-[#0e1726]">
             <div class="flex items-center justify-between px-4 py-3">
                 <a class="main-logo flex shrink-0 items-center" href="{{ route('admin') }}">
                     <span id="companyLogo" class="align-middle text-2xl font-semibold ltr:ml-1.5 rtl:mr-1.5 dark:text-white-light lg:inline">
@@ -14,7 +14,7 @@
             </div>
             <ul class="pt-3 perfect-scrollbar relative h-[calc(100vh-80px)] space-y-1 overflow-y-auto overflow-x-hidden p-4 py-0 font-semibold">
                 <li class="nav-item">
-                    <a class="nav-link group {{ request()->is('admin') ? 'active' : '' }}" href="{{ route('admin') }}" type="button">
+                    <a class="item-sidebar nav-link group {{ request()->is('admin') ? 'active' : '' }}" href="{{ route('admin') }}" type="button">
                         <div class="flex items-center">
                             <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewbox="0 0 24 24" width="18"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -25,14 +25,14 @@
                                     d="M9 17.25C8.58579 17.25 8.25 17.5858 8.25 18C8.25 18.4142 8.58579 18.75 9 18.75H15C15.4142 18.75 15.75 18.4142 15.75 18C15.75 17.5858 15.4142 17.25 15 17.25H9Z"
                                     fill="currentColor"></path>
                             </svg>
-                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white dark:group-hover:text-white">Tổng quan</span>
+                            <span class="text-black ltr:pl-3 rtl:pr-3 dark:text-white hover:text-black dark:group-hover:text-white">Tổng quan</span>
                         </div>
                     </a>
                 </li>
                 @if (auth()->user()->role == 2)
                     <!-- Mục Đặt vé với xổ lên/xuống -->
                     <li class="nav-item">
-                        <a class="nav-link group flex items-center justify-between py-2 px-4 rounded-md hover:bg-primary/5 transition-all duration-200"
+                        <a class="item-sidebar nav-link group flex items-center justify-between py-2 px-4 rounded-md hover:bg-primary/5 transition-all duration-200"
                             href="javascript:;" id="booking-toggle">
                             <div class="flex items-center">
                                 <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewBox="0 0 24 24" width="18"
@@ -72,7 +72,8 @@
                 @endif
                 @if (auth()->user()->role == 3 || auth()->user()->role == 2)
                     <li class="nav-item">
-                        <a class="nav-link group {{ request()->segment(3) == 'sunworld' ? 'active' : '' }}" href="/admin/booking/sunworld">
+                        <a class="item-sidebar nav-link group {{ request()->segment(3) == 'sunworld' ? 'active' : '' }}"
+                            href="/admin/booking/sunworld">
                             <div class="flex items-center">
                                 <svg class="shrink-0 group-hover:!text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -97,7 +98,8 @@
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a class="nav-link group {{ request()->segment(2) == 'blogs' ? 'active' : '' }}" href="{{ route('admin.blogs.index') }}">
+                    <a class="item-sidebar nav-link group {{ request()->segment(2) == 'blogs' ? 'active' : '' }}"
+                        href="{{ route('admin.blogs.index') }}">
                         <div class="flex items-center">
                             <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewbox="0 0 24 24" width="18"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -114,7 +116,8 @@
                 </li>
                 @if (auth()->user()->role == 2)
                     <li class="nav-item">
-                        <a class="nav-link group {{ request()->segment(2) == 'users' ? 'active' : '' }}" href="{{ route('admin.user') }}">
+                        <a class="item-sidebar nav-link group {{ request()->segment(2) == 'users' ? 'active' : '' }}"
+                            href="{{ route('admin.user') }}">
                             <div class="flex items-center">
                                 <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewbox="0 0 24 24" width="18"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -128,7 +131,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link group {{ request()->segment(2) == 'user-tool' ? 'active' : '' }}"
+                        <a class="item-sidebar nav-link group {{ request()->segment(2) == 'user-tool' ? 'active' : '' }}"
                             href="{{ route('admin.user.tool') }}">
                             <div class="flex items-center">
                                 <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewbox="0 0 24 24" width="18"
@@ -151,7 +154,8 @@
                     </li>
                 @endif
                 <li class="nav-item">
-                    <a class="nav-link group {{ request()->segment(2) == 'banner' ? 'active' : '' }}" href="{{ route('admin.banner') }}">
+                    <a class="item-sidebar nav-link group {{ request()->segment(2) == 'banner' ? 'active' : '' }}"
+                        href="{{ route('admin.banner') }}">
                         <div class="flex items-center">
                             <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewBox="0 0 24 24" width="18"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -167,7 +171,8 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link group {{ request()->segment(2) == 'slider' ? 'active' : '' }}" href="{{ route('admin.slider') }}">
+                    <a class="item-sidebar nav-link group {{ request()->segment(2) == 'slider' ? 'active' : '' }}"
+                        href="{{ route('admin.slider') }}">
                         <div class="flex items-center">
                             <svg class="shrink-0 group-hover:!text-primary" fill="none" height="18" viewBox="0 0 24 24" width="18"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -182,7 +187,8 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link group {{ request()->segment(2) == 'qas' ? 'active' : '' }}" href="{{ route('admin.qas.index') }}">
+                    <a class="item-sidebar nav-link group {{ request()->segment(2) == 'qas' ? 'active' : '' }}"
+                        href="{{ route('admin.qas.index') }}">
                         <div class="flex items-center">
                             <svg class="shrink-0 group-hover:!text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -202,7 +208,7 @@
                 </li>
                 @if (auth()->user()->role == 2)
                     <li class="nav-item">
-                        <a class="nav-link group {{ request()->segment(2) == 'settings' ? 'active' : '' }}"
+                        <a class="item-sidebar nav-link group {{ request()->segment(2) == 'settings' ? 'active' : '' }}"
                             href="{{ route('admin.settings.index') }}">
                             <div class="flex items-center">
                                 <svg class="shrink-0 group-hover:!text-primary" fill="currentColor" height="18" width="18"
@@ -222,13 +228,12 @@
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener("DOMContentLoaded", async () => {
         const collapseIcon = document.querySelector('.collapse-icon');
         const sidebar = document.querySelector('.sidebar');
         const toggleBtn = document.getElementById('booking-toggle');
         const menu = document.getElementById('booking-menu');
         const arrow = document.getElementById('booking-arrow');
-        const colorOptions = document.querySelectorAll('.color-option');
 
         // Kiểm tra nếu trang hiện tại thuộc phần booking
         const isBookingPage = window.location.pathname.includes('/admin/booking') && !window.location.pathname.includes(
@@ -304,38 +309,158 @@
         });
 
 
-        // Hàm áp dụng màu cho sidebar và text
-        function applySidebarColor(color, textColor) {
-            const sidebarInner = document.querySelector('.h-full.bg-white');
-            const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
-            if (sidebarInner) {
-                sidebarInner.style.backgroundColor = color;
-            }
-            if (textSideBarInner) {
-                textSideBarInner.forEach(element => {
-                    element.style.color = textColor;
-                })
-            }
-        }
+
+        // Thay đổi màu cho sidebar và text
+        const colorOptions = document.querySelectorAll('.color-option');
+        const sidebarInner = document.getElementById('sidebar-main');
+        const textSideBarInner = document.querySelectorAll('.sidebar span.text-black');
+        const applyButton = document.getElementById('applySetting');
+        const itemSidebar = document.querySelectorAll('.item-sidebar');
+        let selectedColor = null;
+        let selectedTextColor = null;
+        let selectedHoverColor = null;
 
         // Thêm sự kiện click cho các ô màu
         colorOptions.forEach(option => {
             option.addEventListener('click', function() {
                 const color = this.style.backgroundColor;
                 const textColor = this.style.color;
-                applySidebarColor(color, textColor);
-                localStorage.setItem('sidebarColor', color);
-                localStorage.setItem('textColor', textColor);
+                const hoverColor = '#3498db';
+
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+
+                this.classList.add('selected');
+
+                // Lưu màu tạm thời
+                selectedColor = color;
+                selectedTextColor = textColor;
+                selectedHoverColor = hoverColor;
             });
         });
 
-        // Áp dụng màu đã lưu từ localStorage khi tải trang
-        const savedColor = localStorage.getItem('sidebarColor');
-        const savedTextColor = localStorage.getItem('textColor');
-        if (savedColor && savedTextColor) {
-            applySidebarColor(savedColor, savedTextColor);
+        function applySidebarColor(color, textColor, hoverColor) {
+            if (sidebarInner) {
+                //  Xóa các class màu cũ (nếu có)
+                sidebarInner.classList.remove('bg-white', 'dark:bg-[#0e1726]');
+
+                sidebarInner.style.setProperty('background-color', color, 'important');
+            } else {
+                console.warn('Không tìm thấy phần tử sidebar (ID: sidebar-main) để áp dụng màu.');
+            }
+            if (textSideBarInner) {
+                textSideBarInner.forEach(element => {
+                    element.style.color = textColor;
+
+                    itemSidebar.forEach(item => {
+                        const span = item.querySelector('span');
+                        if (span) {
+                            span.style.color = textColor;
+                            item.addEventListener('mouseover', function() {
+                                span.style.color = hoverColor; // màu khi hover
+                            });
+
+                            item.addEventListener('mouseout', function() {
+                                span.style.color = textColor; // màu trở lại sau khi hover
+                            });
+
+                        }
+                    })
+                })
+            }
         }
 
+        // Gọi API lấy màu cho sidebar
+        try {
+            const response = await fetch('/api/admin/theme-settings', {
+                headers: {
+                    'Accept': 'application/json'
+                },
+            });
+            if (!response.ok) {
+                throw new Error(`Http error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            const {
+                sidebarColor,
+                textColor,
+                hoverColor
+            } = result.data;
+
+
+            // Áp dụng màu đã lưu từ api trả về hoặc từ localStorage khi tải trang
+            const savedColor = sidebarColor || localStorage.getItem('sidebarColor');
+            const savedTextColor = textColor || localStorage.getItem('textColor');
+            const savedHoverColor = hoverColor || localStorage.getItem('hoverColor');
+            if (savedColor && savedTextColor && savedHoverColor) {
+                applySidebarColor(savedColor, savedTextColor, savedHoverColor);
+                colorOptions.forEach(option => {
+                    const optionColor = option.style.backgroundColor;
+                    if (optionColor === savedColor || (savedColor.toLowerCase() === '#ffffff' && optionColor.toLowerCase() ===
+                            'rgb(255, 255, 255)')) {
+                        option.classList.add('selected');
+                    }
+                });
+            }
+
+        } catch (err) {
+            console.error("Lỗi khi tải theme từ API", error.message);
+        }
+
+        if (applyButton) {
+            applyButton.addEventListener('click', async () => {
+                try {
+                    const payload = {};
+                    if (selectedColor) payload.selectedColor = selectedColor;
+                    if (selectedTextColor) payload.selectedTextColor = selectedTextColor;
+                    if (selectedHoverColor) payload.selectedHoverColor = selectedHoverColor;
+
+                    const response = await fetch('/api/admin/theme-settings', {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    if (result.status !== 'success') {
+                        console.error('API lỗi:', result);
+                        alert('Không thể cập nhật giao diện: ' + (result.message || 'Lỗi không xác định'));
+                        return;
+                    }
+
+                    // Thực hiện chạy khi thành công
+                    if (selectedColor && selectedTextColor && selectedHoverColor) {
+                        applySidebarColor(selectedColor, selectedTextColor, selectedHoverColor);
+                        localStorage.setItem('sidebarColor', selectedColor);
+                        localStorage.setItem('textColor', selectedTextColor);
+                        localStorage.setItem('hoverColor', selectedHoverColor);
+
+                        // Áp dụng lại trạng thái selected dựa trên màu đã lưu
+                        colorOptions.forEach(option => {
+                            const optionColor = option.style.backgroundColor;
+                            if (optionColor === selectedColor || (selectedColor.toLowerCase() === '#ffffff' &&
+                                    optionColor
+                                    .toLowerCase() === 'rgb(255, 255, 255)')) {
+                                option.classList.add('selected');
+                            }
+                        });
+                    }
+
+                } catch (error) {
+                    alert("Lỗi khi gửi yêu cầu cập nhật");
+                    console.error('Lỗi khi gửi yêu cầu cập nhật:', error);
+                }
+            })
+        }
 
 
         // Thay đổi logo
@@ -343,51 +468,114 @@
         const companyLogo = document.getElementById('companyLogo');
         const uploadMessage = document.getElementById('uploadMessage');
 
-        logoUpload.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                uploadMessage.textContent = `Đang tải lên: ${file.name}...`;
+        // API lấy logo từ db
+        try {
+            const response = await fetch('/api/admin/logo-settings', {
+                headers: {
+                    'Accept': 'application/json'
+                },
+            });
 
-                // Tạo FormData để gửi tệp
-                const formData = new FormData();
-                formData.append('logo', file);
-
-                // Gửi tệp lên API
-                fetch('/admin/settings/upload-logo', {
-                        method: 'POST',
-                        body: formData,
-                        headers: {
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                        },
-                    })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            uploadMessage.textContent = `Tải lên thành công: ${file.name}`;
-                            const imageUrl = data.url; // Đường dẫn trả về từ server
-                            const imgElement = document.createElement('img');
-                            imgElement.src = imageUrl;
-                            imgElement.style.maxWidth = '100px';
-                            imgElement.style.maxHeight = '50px';
-                            companyLogo.innerHTML = '';
-                            companyLogo.appendChild(imgElement);
-
-                            // Lưu URL vào localStorage (tạm thời)
-                            localStorage.setItem('companyLogoUrl', imageUrl);
-                        } else {
-                            uploadMessage.textContent = `Lỗi: ${data.message || 'Tải lên thất bại'}`;
-                            companyLogo.textContent = 'Sbaygroup';
-                        }
-                    })
-                    .catch(error => {
-                        uploadMessage.textContent = `Lỗi: ${error.message}`;
-                        companyLogo.textContent = 'Sbaygroup';
-                    });
-            } else {
-                uploadMessage.textContent = 'Không có tệp nào được chọn.';
-                companyLogo.textContent = 'Sbaygroup';
+            if (!response.ok) {
+                throw new Error(`Http error! status: ${response.status}`);
             }
-        });
+
+            const result = await response.json();
+
+            if (!result.success !== true) {
+                console.error('API lỗi:', result);
+                alert('Không thể thay đổi logo: ' + (result.message || 'Lỗi không xác định'));
+                return;
+            }
+
+            if (result.status === 'success' && result.data) {
+                const imgElement = document.createElement('img');
+                const imageUrl = result.data; // đường dẫn trả về từ server
+                imgElement.src = imageUrl;
+                imgElement.style.maxWidth = '100px';
+                imgElement.style.maxHeight = '50px';
+
+                imgElement.onerror = function() {
+                    companyLogo.innerHTML = 'Sbaygroup';
+                }
+
+                imgElement.onload = function() {
+                    companyLogo.innerHTML = '';
+                    companyLogo.appendChild(imgElement);
+                }
+
+                // Lưu URL vào localStorage (tạm thời)
+                localStorage.setItem('companyLogoUrl', imageUrl);
+
+            }
+
+        } catch (error) {
+            console.error("Lỗi khi tải logo từ API", error.message);
+        }
+
+
+        // Thêm logo vào db
+        if (logoUpload && companyLogo && uploadMessage) {
+            logoUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    uploadMessage.textContent = `Đang tải lên: ${file.name}...`;
+
+                    // Tạo FormData để gửi tệp
+                    const formData = new FormData();
+                    formData.append('logo', file);
+
+                    // Tạo một delay cho hiển thị text
+                    setTimeout(() => {
+                        uploadMessage.textContent = `Nhấn vào lưu và áp dụng để cập nhật: ${file.name}`;
+                    }, 1000);
+
+                    if (applyButton) {
+                        applyButton.addEventListener('click', async () => {
+                            try {
+                                // Gửi tệp lên API
+                                const response = await fetch('/api/admin/logo-settings', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Accept': 'application/json'
+                                    },
+                                    body: formData
+                                });
+
+                                if (!response.ok) {
+                                    throw new Error(`HTTP error! status: ${response.status}`);
+                                }
+
+                                const result = await response.json();
+
+                                if (result.status !== 'success') {
+                                    console.error('API lỗi:', result);
+                                    alert('Không thể thay đổi logo: ' + (result.message || 'Lỗi không xác định'));
+                                    return;
+                                }
+
+                                // Khi gọi thành công
+                                if (result.status === 'success' && result.data) {
+                                    uploadMessage.textContent = `Cập nhật thành công: ${file.name}`;
+                                } else {
+                                    uploadMessage.textContent = `Lỗi: ${result.message || 'Tải lên thất bại'}`;
+                                    companyLogo.textContent = 'Sbaygroup';
+                                }
+
+                            } catch (error) {
+                                alert("Lỗi khi gửi yêu cầu cập nhật 1");
+                                console.error('Lỗi khi gửi yêu cầu cập nhật:', error);
+                            }
+                        });
+                    }
+                } else {
+                    uploadMessage.textContent = 'Không có tệp nào được chọn.';
+                    companyLogo.textContent = 'Sbaygroup';
+                }
+            });
+        }
+
+
 
         // Khởi tạo logo từ localStorage khi tải trang
         const savedLogoUrl = localStorage.getItem('companyLogoUrl');
@@ -396,9 +584,18 @@
             imgElement.src = savedLogoUrl;
             imgElement.style.maxWidth = '100px';
             imgElement.style.maxHeight = '50px';
-            companyLogo.innerHTML = '';
-            companyLogo.appendChild(imgElement);
-        }
 
+            imgElement.onerror = function() {
+                companyLogo.textContent = 'Sbaygroup';
+            };
+
+            imgElement.onload = function() {
+                companyLogo.innerHTML = '';
+                companyLogo.appendChild(imgElement);
+            }
+
+        } else {
+            companyLogo.textContent = 'Sbaygroup';
+        }
     });
 </script>
