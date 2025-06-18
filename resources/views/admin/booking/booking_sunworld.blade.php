@@ -23,7 +23,8 @@
             </div>
             <div class="flex items-center gap-2 top-action-bar">
                 <button type="button" class="btn btn-primary btn-fund" onclick="openDepositModal()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-2 rtl:ml-2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="ltr:mr-2 rtl:ml-2">
                         <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"></circle>
                         <path opacity="0.5"
                             d="M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73564 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.2189 18.549C8.70224 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9612 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6837 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z"
@@ -52,13 +53,16 @@
                     <div class="border rounded-lg p-4 shadow-sm">
                         <div class="flex items-center">
                             <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
-                                <div class="grid h-9 w-9 place-content-center rounded-full bg-secondary-light text-secondary dark:bg-secondary dark:text-secondary-light">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div
+                                    class="grid h-9 w-9 place-content-center rounded-full bg-secondary-light text-secondary dark:bg-secondary dark:text-secondary-light">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
                                         <path
                                             d="M3.74157 18.5545C4.94119 20 7.17389 20 11.6393 20H12.3605C16.8259 20 19.0586 20 20.2582 18.5545M3.74157 18.5545C2.54194 17.1091 2.9534 14.9146 3.77633 10.5257C4.36155 7.40452 4.65416 5.84393 5.76506 4.92196M3.74157 18.5545C3.74156 18.5545 3.74157 18.5545 3.74157 18.5545ZM20.2582 18.5545C21.4578 17.1091 21.0464 14.9146 20.2235 10.5257C19.6382 7.40452 19.3456 5.84393 18.2347 4.92196M20.2582 18.5545C20.2582 18.5545 20.2582 18.5545 20.2582 18.5545ZM18.2347 4.92196C17.1238 4 15.5361 4 12.3605 4H11.6393C8.46374 4 6.87596 4 5.76506 4.92196M18.2347 4.92196C18.2347 4.92196 18.2347 4.92196 18.2347 4.92196ZM5.76506 4.92196C5.76506 4.92196 5.76506 4.92196 5.76506 4.92196Z"
                                             stroke="currentColor" stroke-width="1.5"></path>
-                                        <path opacity="0.5" d="M9.1709 8C9.58273 9.16519 10.694 10 12.0002 10C13.3064 10 14.4177 9.16519 14.8295 8" stroke="currentColor" stroke-width="1.5"
-                                            stroke-linecap="round"></path>
+                                        <path opacity="0.5"
+                                            d="M9.1709 8C9.58273 9.16519 10.694 10 12.0002 10C13.3064 10 14.4177 9.16519 14.8295 8"
+                                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
                                     </svg>
                                 </div>
                             </div>
@@ -67,7 +71,8 @@
                                     <h6>Hạn mức khả dụng</h6>
                                     <p class="ltr:ml-auto rtl:mr-auto">
                                         {{ number_format(is_array($balance) ? $balance['availableCredit'] : $balance['availableCredit'], 0, ',', '.') }}
-                                        VNĐ</p>
+                                        VNĐ
+                                    </p>
                                 </div>
                                 <div class="h-2 rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
                                     <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-[#7579ff] to-[#b224ef]"></div>
@@ -83,13 +88,18 @@
                     <div class="border rounded-lg p-4 shadow-sm">
                         <div class="flex items-center">
                             <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
-                                <div class="grid h-9 w-9 place-content-center rounded-full bg-success-light text-success dark:bg-success dark:text-success-light">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div
+                                    class="grid h-9 w-9 place-content-center rounded-full bg-success-light text-success dark:bg-success dark:text-success-light">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
                                         <path
                                             d="M4.72848 16.1369C3.18295 14.5914 2.41018 13.8186 2.12264 12.816C1.83509 11.8134 2.08083 10.7485 2.57231 8.61875L2.85574 7.39057C3.26922 5.59881 3.47597 4.70292 4.08944 4.08944C4.70292 3.47597 5.59881 3.26922 7.39057 2.85574L8.61875 2.57231C10.7485 2.08083 11.8134 1.83509 12.816 2.12264C13.8186 2.41018 14.5914 3.18295 16.1369 4.72848L17.9665 6.55812C20.6555 9.24711 22 10.5916 22 12.2623C22 13.933 20.6555 15.2775 17.9665 17.9665C15.2775 20.6555 13.933 22 12.2623 22C10.5916 22 9.24711 20.6555 6.55812 17.9665L4.72848 16.1369Z"
                                             stroke="currentColor" stroke-width="1.5"></path>
-                                        <circle opacity="0.5" cx="8.60699" cy="8.87891" r="2" transform="rotate(-45 8.60699 8.87891)" stroke="currentColor" stroke-width="1.5"></circle>
-                                        <path opacity="0.5" d="M11.5417 18.5L18.5208 11.5208" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                        <circle opacity="0.5" cx="8.60699" cy="8.87891" r="2"
+                                            transform="rotate(-45 8.60699 8.87891)" stroke="currentColor" stroke-width="1.5">
+                                        </circle>
+                                        <path opacity="0.5" d="M11.5417 18.5L18.5208 11.5208" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round"></path>
                                     </svg>
                                 </div>
                             </div>
@@ -97,7 +107,9 @@
                                 <div class="mb-2 flex font-semibold text-white-dark">
                                     <h6>Đã thanh toán</h6>
                                     <p class="ltr:ml-auto rtl:mr-auto">
-                                        {{ number_format(is_array($balance) ? $balance['paid'] : $balance['paid'], 0, ',', '.') }} VNĐ</p>
+                                        {{ number_format(is_array($balance) ? $balance['paid'] : $balance['paid'], 0, ',', '.') }}
+                                        VNĐ
+                                    </p>
                                 </div>
                                 @php
                                     $paidPercent = 0;
@@ -108,10 +120,12 @@
                                     }
                                 @endphp
                                 <div class="h-2 w-full rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
-                                    <div class="h-full rounded-full bg-gradient-to-r from-[#3cba92] to-[#0ba360]" style="width: {{ $paidPercent }}%"></div>
+                                    <div class="h-full rounded-full bg-gradient-to-r from-[#3cba92] to-[#0ba360]"
+                                        style="width: {{ $paidPercent }}%"></div>
                                 </div>
                                 <div class="mt-2 text-xs text-gray-500">
-                                    Ngày tín dụng: <span class="font-semibold">{{ is_array($balance) ? $balance['creditDays'] : $balance['creditDays'] }}</span>
+                                    Ngày tín dụng: <span
+                                        class="font-semibold">{{ is_array($balance) ? $balance['creditDays'] : $balance['creditDays'] }}</span>
                                 </div>
                             </div>
                         </div>
@@ -121,14 +135,19 @@
                     <div class="border rounded-lg p-4 shadow-sm">
                         <div class="flex items-center">
                             <div class="h-9 w-9 ltr:mr-3 rtl:ml-3">
-                                <div class="grid h-9 w-9 place-content-center rounded-full bg-warning-light text-warning dark:bg-warning dark:text-warning-light">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div
+                                    class="grid h-9 w-9 place-content-center rounded-full bg-warning-light text-warning dark:bg-warning dark:text-warning-light">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
                                         <path
                                             d="M2 12C2 8.22876 2 6.34315 3.17157 5.17157C4.34315 4 6.22876 4 10 4H14C17.7712 4 19.6569 4 20.8284 5.17157C22 6.34315 22 8.22876 22 12C22 15.7712 22 17.6569 20.8284 18.8284C19.6569 20 17.7712 20 14 20H10C6.22876 20 4.34315 20 3.17157 18.8284C2 17.6569 2 15.7712 2 12Z"
                                             stroke="currentColor" stroke-width="1.5"></path>
-                                        <path opacity="0.5" d="M10 16H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-                                        <path opacity="0.5" d="M14 16H12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-                                        <path opacity="0.5" d="M2 10L22 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                                        <path opacity="0.5" d="M10 16H6" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round"></path>
+                                        <path opacity="0.5" d="M14 16H12.5" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round"></path>
+                                        <path opacity="0.5" d="M2 10L22 10" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round"></path>
                                     </svg>
                                 </div>
                             </div>
@@ -137,7 +156,8 @@
                                     <h6>Chưa thanh toán</h6>
                                     <p class="ltr:ml-auto rtl:mr-auto">
                                         {{ number_format(is_array($balance) ? $balance['unsettled'] : $balance['unsettled'], 0, ',', '.') }}
-                                        VNĐ</p>
+                                        VNĐ
+                                    </p>
                                 </div>
                                 @php
                                     $unsettledPercent = 0;
@@ -147,10 +167,12 @@
                                     }
                                 @endphp
                                 <div class="h-2 w-full rounded-full bg-dark-light shadow dark:bg-[#1b2e4b]">
-                                    <div class="h-full rounded-full bg-gradient-to-r from-[#f09819] to-[#ff5858]" style="width: {{ $unsettledPercent }}%"></div>
+                                    <div class="h-full rounded-full bg-gradient-to-r from-[#f09819] to-[#ff5858]"
+                                        style="width: {{ $unsettledPercent }}%"></div>
                                 </div>
                                 <div class="mt-2 text-xs text-gray-500">
-                                    Hoạt động: <span class="font-semibold">{{ number_format(is_array($balance) ? $balance['activity'] : $balance['activity'], 0, ',', '.') }}
+                                    Hoạt động: <span
+                                        class="font-semibold">{{ number_format(is_array($balance) ? $balance['activity'] : $balance['activity'], 0, ',', '.') }}
                                         VNĐ</span>
                                 </div>
                             </div>
@@ -170,7 +192,8 @@
         <div class="mb-5">
             <div
                 class="flex items-center py-2 text-[#e0e6ed] before:w-1 before:h-5 before:bg-primary before:inline-block before:relative before:opacity-[0.15] before:rounded before:ltr:mr-2 before:rtl:ml-2">
-                <span class="text-black dark:text-[#506690] dark:text-white-dark font-semibold text-md">DANH SÁCH ĐẶT VÉ SUNWORLD</span>
+                <span class="text-black dark:text-[#506690] dark:text-white-dark font-semibold text-md">DANH SÁCH ĐẶT VÉ
+                    SUNWORLD</span>
             </div>
         </div>
 
@@ -204,7 +227,8 @@
                     <h3 class="text-xl font-semibold text-gray-800">Nạp tiền tự động</h3>
                     <button type="button" class="text-gray-400 hover:text-gray-600" onclick="closeDepositModal()">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                            </path>
                         </svg>
                     </button>
                 </div>
@@ -216,12 +240,9 @@
                         <label for="deposit_amount" class="block text-sm font-medium text-gray-700 mb-2">
                             Nhập số tiền cần nạp
                         </label>
-                        <input type="text"
-                               id="deposit_amount"
-                               name="deposit_amount"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
-                               placeholder="Nhập số tiền"
-                               autocomplete="off">
+                        <input type="text" id="deposit_amount" name="deposit_amount"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors"
+                            placeholder="Nhập số tiền" autocomplete="off">
                         <div id="amount_error" class="text-red-500 text-sm mt-1 hidden"></div>
                     </div>
 
@@ -229,11 +250,13 @@
                     <div class="bg-orange-50 border border-orange-200 rounded-lg p-3">
                         <div class="text-sm text-gray-600">
                             <p class="mb-1"><strong>Ghi chú:</strong></p>
-                            <p class="mb-1">1. Khi thực hiện nạp tiền tự động, hệ thống sẽ tự động ghi nhận thông tin giao dịch của khách hàng vào hệ thống.</p>
+                            <p class="mb-1">1. Khi thực hiện nạp tiền tự động, hệ thống sẽ tự động ghi nhận thông tin giao
+                                dịch của khách hàng vào hệ thống.</p>
                             <p class="mb-1">2. Chỉ hỗ trợ giao dịch chuyển tiền nhanh 24/7.</p>
                             <div class="mt-2 p-2 bg-white rounded border">
                                 <p class="text-center">
-                                    <span class="text-orange-600 font-semibold">Giá trị giao dịch tối đa trên 1 lần nạp tiền tự động nhỏ hơn </span>
+                                    <span class="text-orange-600 font-semibold">Giá trị giao dịch tối đa trên 1 lần nạp tiền
+                                        tự động nhỏ hơn </span>
                                     <span class="text-orange-600 font-bold">500.000.000đ</span>
                                     <span class="text-orange-600 font-semibold">, tối thiểu là </span>
                                     <span class="text-orange-600 font-bold">2.000đ</span>
@@ -252,14 +275,13 @@
                 <!-- Modal Footer -->
                 <div class="mt-6 flex items-center justify-end space-x-3">
                     <button type="button"
-                            class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
-                            onclick="closeDepositModal()">
+                        class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
+                        onclick="closeDepositModal()">
                         Hủy
                     </button>
-                    <button type="button"
-                            id="confirm_deposit_btn"
-                            class="px-6 py-2 bg-primary text-white rounded-lg transition-colors flex items-center"
-                            onclick="processAutoDeposit()">
+                    <button type="button" id="confirm_deposit_btn"
+                        class="px-6 py-2 bg-primary text-white rounded-lg transition-colors flex items-center"
+                        onclick="processAutoDeposit()">
                         <span class="mr-2">Xác nhận</span>
                         <div id="deposit_loading" class="hidden">
                             <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
@@ -271,7 +293,8 @@
     </div>
 
     <!-- Modal Chi tiết đơn đặt vé - Tailwind CSS -->
-    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="bookingDetailModal" onclick="closeBookingModal(event)">
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="bookingDetailModal"
+        onclick="closeBookingModal(event)">
         <div class="flex items-center justify-center min-h-screen px-4">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-5xl p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
@@ -342,7 +365,8 @@
                         <div class="bg-gray-100 p-3 rounded-t-md">
                             <h6 class="font-medium flex items-center">
                                 <i class="fas fa-shopping-cart text-primary mr-2"></i>Thông tin sản phẩm
-                                <span id="product-count" class="ml-2 px-2 py-0.5 text-xs text-white bg-primary rounded-full">0</span>
+                                <span id="product-count"
+                                    class="ml-2 px-2 py-0.5 text-xs text-white bg-primary rounded-full">0</span>
                             </h6>
                         </div>
                         <div class="p-4 infor-product-padding">
@@ -384,7 +408,8 @@
 
                     <!-- Modal Footer -->
                     <div class="mt-6 flex items-center justify-end space-x-3">
-                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeBookingModal()">
+                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300"
+                            onclick="closeBookingModal()">
                             Đóng
                         </button>
                     </div>
@@ -394,7 +419,8 @@
     </div>
 
     <!-- Modal xác nhận xuất vé -->
-    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmExportModal" onclick="closeConfirmModal(event)">
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmExportModal"
+        onclick="closeConfirmModal(event)">
         <div class="flex items-center justify-center min-h-screen px-4 py-10">
             <div class="bg-white rounded-xl shadow-xl w-full max-w-3xl p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
@@ -409,11 +435,13 @@
 
                     <div class="border rounded-xl bg-white p-4 shadow-lg">
                         <div class="flex items-center gap-3 mb-4">
-                            <svg width="30px" height="30px" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                            <svg width="30px" height="30px" viewBox="0 0 1024 1024" class="icon" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" fill="#000000">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                                 <g id="SVGRepo_iconCarrier">
-                                    <path d="M841.2 841.1H182.9V182.9h292.5v-73.2H109.7v804.6h804.6V621.7h-73.1z" fill="#616365"></path>
+                                    <path d="M841.2 841.1H182.9V182.9h292.5v-73.2H109.7v804.6h804.6V621.7h-73.1z"
+                                        fill="#616365"></path>
                                     <path
                                         d="M402.3 585.1h73.1c0-100.8 82-182.9 182.9-182.9s182.9 82 182.9 182.9h73.1c0-102.2-60.2-190.6-147-231.6 23.2-25.9 37.3-60.1 37.3-97.5 0-80.8-65.5-146.3-146.3-146.3-80.8 0-146.3 65.5-146.3 146.3 0 37.5 14.1 71.7 37.3 97.5-86.8 41.1-147 129.4-147 231.6z m256-402.2c40.3 0 73.1 32.8 73.1 73.1s-32.8 73.1-73.1 73.1-73.1-32.8-73.1-73.1 32.8-73.1 73.1-73.1zM219.4 256h219.4v73.1H219.4zM219.4 658.3h585.1v73.1H219.4zM219.4 402.3h146.3v73.1H219.4z"
                                         fill="#616365"></path>
@@ -423,30 +451,32 @@
                         </div>
 
                         <!-- Thông tin khách hàng -->
-                            <table id="customer-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
-                                <thead class="bg-gray-100 text-gray-800 uppercase text-[10px] md:text-xs">
-                                    <tr>
-                                        <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Email</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
+                        <table id="customer-info"
+                            class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                            <thead class="bg-gray-100 text-gray-800 uppercase text-[10px] md:text-xs">
+                                <tr>
+                                    <th class="px-3 py-2 text-left border font-bold">Mã đặt vé</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Khách hàng</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Email</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Số điện thoại</th>
 
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {{-- Hiển thị thông tin khách hàng tại đây --}}
-                                </tbody>
-                            </table>
-                            
-                            {{-- Thông tin khách hàng dưới dạng list khi responsive --}}
-                            <div class="list-responsive-customer hidden"></div>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{-- Hiển thị thông tin khách hàng tại đây --}}
+                            </tbody>
+                        </table>
+
+                        {{-- Thông tin khách hàng dưới dạng list khi responsive --}}
+                        <div class="list-responsive-customer hidden"></div>
 
                     </div>
 
                     <!-- Thông tin sản phẩm -->
                     <div class="border rounded-xl bg-white p-4 shadow-lg">
                         <div class="flex items-center gap-3 mb-4">
-                            <svg width="30px" height="30px" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                            <svg width="30px" height="30px" viewBox="0 0 1024 1024" class="icon" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" fill="#000000">
                                 <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                 <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
                                 <g id="SVGRepo_iconCarrier">
@@ -468,31 +498,34 @@
                             </svg>
                             <div class="flex items-center">
                                 <h2 class="text-lg font-semibold text-gray-800">Thông tin sản phẩm</h2>
-                                <span id="product-count-export" class="ml-2 text-white text-xs font-medium px-2 py-0.5 rounded-full flex items-center justify-center w-5 h-5"
+                                <span id="product-count-export"
+                                    class="ml-2 text-white text-xs font-medium px-2 py-0.5 rounded-full flex items-center justify-center w-5 h-5"
                                     style="background-color: green; color: white">0</span>
                             </div>
 
                         </div>
 
-                            <table id="product-info" class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
-                                <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
-                                    <tr>
-                                        <th class="px-3 py-2 text-left border font-bold" style="width: 32px">#</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Tên vé</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Khu vực</th>
-                                        <th class="px-3 py-2 text-left border font-bold" style="width: 64px">S.Lượng</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Loại</th>
-                                        <th class="px-3 py-2 text-left border font-bold" style="min-width: 180px">Thông tin giá</th>
-                                        <th class="px-3 py-2 text-left border font-bold">Ngày hết hạn</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {{-- Hiển thị thông tin vé tại đây --}}
-                                </tbody>
-                            </table>
+                        <table id="product-info"
+                            class="table table-hover min-w-full text-sm text-gray-700 border border-gray-200 rounded-lg">
+                            <thead class="bg-gray-100 text-gray-800 uppercase text-xs">
+                                <tr>
+                                    <th class="px-3 py-2 text-left border font-bold" style="width: 32px">#</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Tên vé</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Khu vực</th>
+                                    <th class="px-3 py-2 text-left border font-bold" style="width: 64px">S.Lượng</th>
+                                    <th class="px-3 py-2 text-left border font-bold">Loại</th>
+                                    <th class="px-3 py-2 text-left border font-bold" style="min-width: 180px">Thông tin giá
+                                    </th>
+                                    <th class="px-3 py-2 text-left border font-bold">Ngày hết hạn</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{-- Hiển thị thông tin vé tại đây --}}
+                            </tbody>
+                        </table>
 
-                            {{-- Thông tin vé dưới dạng list khi responsive --}}
-                            <div class="list-responsive-product hidden"></div>
+                        {{-- Thông tin vé dưới dạng list khi responsive --}}
+                        <div class="list-responsive-product hidden"></div>
                     </div>
 
                     <!-- Thông báo -->
@@ -500,10 +533,14 @@
 
                     <!-- Modal Footer -->
                     <div class="flex items-center justify-end space-x-3">
-                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition" onclick="closeConfirmModal()">
+                        <button type="button"
+                            class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition"
+                            onclick="closeConfirmModal()">
                             Hủy
                         </button>
-                        <button type="button" id="confirm-export-btn" class="px-4 py-2 btn btn-outline-success text-white rounded flex items-center gap-2 transition" onclick="confirmExport()">
+                        <button type="button" id="confirm-export-btn"
+                            class="px-4 py-2 btn btn-outline-success text-white rounded flex items-center gap-2 transition"
+                            onclick="confirmExport()">
                             <i class="fas fa-check"></i>
                             Xác nhận
                         </button>
@@ -514,7 +551,8 @@
     </div>
 
     <!-- Modal xác nhận xóa -->
-    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmDeleteModal" onclick="closeDeleteModal(event)">
+    <div class="fixed inset-0 z-50 hidden bg-black/60 overflow-y-auto" id="confirmDeleteModal"
+        onclick="closeDeleteModal(event)">
         <div class="flex items-center justify-center min-h-screen px-4">
             <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative" onclick="event.stopPropagation()">
                 <!-- Modal Header -->
@@ -541,10 +579,12 @@
 
                     <!-- Modal Footer -->
                     <div class="mt-6 flex items-center justify-end space-x-3">
-                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300" onclick="closeDeleteModal()">
+                        <button type="button" class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300"
+                            onclick="closeDeleteModal()">
                             Hủy
                         </button>
-                        <button type="button" id="confirm-delete-btn" class="btn btn-danger px-4 py-2" onclick="confirmDelete()">
+                        <button type="button" id="confirm-delete-btn" class="btn btn-danger px-4 py-2"
+                            onclick="confirmDelete()">
                             <i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa
                         </button>
                     </div>
@@ -653,48 +693,48 @@
             color: white;
         }
 
-                 .bg-light {
-             background-color: #f3f4f6;
-             color: #374151;
-         }
+        .bg-light {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
 
-         /* Modal auto deposit styles */
-         #depositModal input:focus {
-             border-color: #3b82f6;
-             ring-color: #3b82f6;
-         }
+        /* Modal auto deposit styles */
+        #depositModal input:focus {
+            border-color: #3b82f6;
+            ring-color: #3b82f6;
+        }
 
-         #depositModal .transition-colors {
-             transition: all 0.2s ease-in-out;
-         }
+        #depositModal .transition-colors {
+            transition: all 0.2s ease-in-out;
+        }
 
-         /* Sunworld form modal styles */
-         #sunworldFormModal .sunworld-form-content {
-             max-height: 60vh;
-             overflow-y: auto;
-         }
+        /* Sunworld form modal styles */
+        #sunworldFormModal .sunworld-form-content {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
 
-         #sunworldFormModal .sunworld-deposit-form input,
-         #sunworldFormModal .sunworld-deposit-form select,
-         #sunworldFormModal .sunworld-deposit-form textarea {
-             width: 100%;
-             max-width: 100%;
-         }
+        #sunworldFormModal .sunworld-deposit-form input,
+        #sunworldFormModal .sunworld-deposit-form select,
+        #sunworldFormModal .sunworld-deposit-form textarea {
+            width: 100%;
+            max-width: 100%;
+        }
 
-         #sunworldFormModal .sunworld-deposit-form .form-group {
-             margin-bottom: 1rem;
-         }
+        #sunworldFormModal .sunworld-deposit-form .form-group {
+            margin-bottom: 1rem;
+        }
 
-         #sunworldFormModal .sunworld-deposit-form table {
-             width: 100%;
-             border-collapse: collapse;
-         }
+        #sunworldFormModal .sunworld-deposit-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-         #sunworldFormModal .sunworld-deposit-form td,
-         #sunworldFormModal .sunworld-deposit-form th {
-             padding: 8px;
-             border: 1px solid #ddd;
-         }
+        #sunworldFormModal .sunworld-deposit-form td,
+        #sunworldFormModal .sunworld-deposit-form th {
+            padding: 8px;
+            border: 1px solid #ddd;
+        }
 
         /* Table action buttons */
         .table-actions {
@@ -740,14 +780,14 @@
 
         // Thêm loading overlay với style admin template
         $('body').append(`
-        <div id="ajax-loading-overlay" style="display:none;">
-            <div class="loading-content">
-                <div class="loading-spinner"></div>
-                <div class="loading-text">Đang xử lý</div>
-                <div class="loading-subtext">Vui lòng chờ trong giây lát...</div>
+            <div id="ajax-loading-overlay" style="display:none;">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Đang xử lý</div>
+                    <div class="loading-subtext">Vui lòng chờ trong giây lát...</div>
+                </div>
             </div>
-        </div>
-        `);
+            `);
 
         // Hàm hiển thị và ẩn loading
         function showLoading() {
@@ -766,10 +806,10 @@
 
         // Đăng ký sự kiện Ajax
         $(document)
-            .ajaxSend(function() {
+            .ajaxSend(function () {
                 showLoading();
                 // Set timeout 15 giây để tránh treo
-                loadingTimeout = setTimeout(function() {
+                loadingTimeout = setTimeout(function () {
                     if ($('#ajax-loading-overlay').is(':visible')) {
                         console.log('Force hide loading overlay after timeout');
                         ajaxCount = 0;
@@ -781,8 +821,8 @@
             .ajaxError(hideLoading);
 
         // Đảm bảo ẩn loading khi tải trang xong
-        $(window).on('load', function() {
-            setTimeout(function() {
+        $(window).on('load', function () {
+            setTimeout(function () {
                 if ($('#ajax-loading-overlay').is(':visible')) {
                     ajaxCount = 0;
                     $('#ajax-loading-overlay').fadeOut(300);
@@ -825,9 +865,9 @@
 
             // Trả về định dạng hai dòng
             return `<div class="flex flex-col">
-                        <span class="text-sm">${hours}:${minutes}</span>
-                        <span class="text-sm">${day}/${month}/${year}</span>
-                    </div>`;
+                            <span class="text-sm">${hours}:${minutes}</span>
+                            <span class="text-sm">${day}/${month}/${year}</span>
+                        </div>`;
         }
 
         // Hiển thị trạng thái bằng badge
@@ -873,7 +913,7 @@
             $.ajax({
                 url: `/admin/booking/sunworld-detail/${code}?booking_id=${id}`,
                 type: 'GET',
-                success: function(response) {
+                success: function (response) {
                     const data = response.data;
 
                     // Cập nhật thông tin cơ bản
@@ -911,97 +951,97 @@
                     if (products && products.length > 0) {
                         products.forEach((product, index) => {
                             productsTable.append(`
-                                <tr class="${index % 2 === 0 ? 'bg-gray-50' : ''}">
-                                    <td class="px-4 py-2 border">${index + 1}</td>
-                                    <td class="px-4 py-2 border" data-product-code="${product.productCode}">
-                                        ${product.productName || 'N/A'}
-                                    </td>
-                                    <td class="px-4 py-2 border">${product.siteCode || 'N/A'}</td>
-                                    <td class="px-4 py-2 border">${product.quantity || 1}</td>
-                                    <td class="px-4 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
-                                    <td class="px-4 py-2 border">
-                                        <div class="space-y-1 text-sm">
-                                            <div class="flex justify-between items-center">
-                                                <span class="text-gray-600">Đơn giá:</span>
-                                                <span class="font-medium">${formatCurrency(product.unitPrice || 0)}</span>
+                                    <tr class="${index % 2 === 0 ? 'bg-gray-50' : ''}">
+                                        <td class="px-4 py-2 border">${index + 1}</td>
+                                        <td class="px-4 py-2 border" data-product-code="${product.productCode}">
+                                            ${product.productName || 'N/A'}
+                                        </td>
+                                        <td class="px-4 py-2 border">${product.siteCode || 'N/A'}</td>
+                                        <td class="px-4 py-2 border">${product.quantity || 1}</td>
+                                        <td class="px-4 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
+                                        <td class="px-4 py-2 border">
+                                            <div class="space-y-1 text-sm">
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-gray-600">Đơn giá:</span>
+                                                    <span class="font-medium">${formatCurrency(product.unitPrice || 0)}</span>
+                                                </div>
+                                                <div class="flex justify-between items-center">
+                                                    <span class="text-gray-600">Thực giá:</span>
+                                                    <span class="font-medium text-green-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                </div>
+                                                <div class="flex justify-between items-center border-t pt-1">
+                                                    <span class="text-gray-600 font-medium">Tổng:</span>
+                                                    <span class="font-bold text-primary">${formatCurrency(product.totalPrice || 0)}</span>
+                                                </div>
                                             </div>
-                                            <div class="flex justify-between items-center">
-                                                <span class="text-gray-600">Thực giá:</span>
-                                                <span class="font-medium text-green-600">${formatCurrency(product.publicPrice || 0)}</span>
-                                            </div>
-                                            <div class="flex justify-between items-center border-t pt-1">
-                                                <span class="text-gray-600 font-medium">Tổng:</span>
-                                                <span class="font-bold text-primary">${formatCurrency(product.totalPrice || 0)}</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-2 border">${product.usageDate || 'N/A'}</td>
-                                </tr>
-                            `);
+                                        </td>
+                                        <td class="px-4 py-2 border">${product.usageDate || 'N/A'}</td>
+                                    </tr>
+                                `);
 
 
                             const productResponsive = $('.list-responsive-product');
                             productResponsive.html("");
                             // Cấu trúc list thông tin vé dưới thiết bị nhỏ
                             const productResRow = `
-                                <div class="space-y-4">
-                                    <div class="border rounded-lg p-4 bg-white shadow-md">
-                                        <div class="flex flex-col space-y-2">
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
-                                                <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Khu vực:</span>
-                                                <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">S.Lượng:</span>
-                                                <span class="text-gray-900">${product.quantity || 1}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Loại:</span>
-                                                <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
-                                            </div>
-                                            <div class="flex justify-between" style="flex-direction: column">
-                                                <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
-                                                <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
-                                                    <div class="flex align-items-center" style="gap: 4px">
-                                                        <p class="font-semibold">Đơn giá:</p>
-                                                        <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
-                                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="border rounded-lg p-4 bg-white shadow-md">
+                                            <div class="flex flex-col space-y-2">
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
+                                                    <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Khu vực:</span>
+                                                    <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">S.Lượng:</span>
+                                                    <span class="text-gray-900">${product.quantity || 1}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Loại:</span>
+                                                    <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
+                                                </div>
+                                                <div class="flex justify-between" style="flex-direction: column">
+                                                    <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
+                                                    <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
+                                                        <div class="flex align-items-center" style="gap: 4px">
+                                                            <p class="font-semibold">Đơn giá:</p>
+                                                            <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                                        </div>
 
-                                                     <div class="flex align-items-center" style="gap: 2px">
-                                                        <p class="font-semibold">Thực giá:</p>
-                                                        <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
-                                                    </div>
+                                                         <div class="flex align-items-center" style="gap: 2px">
+                                                            <p class="font-semibold">Thực giá:</p>
+                                                            <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                        </div>
 
-                                                     <div class="flex align-items-center" style="gap: 2px">
-                                                        <p class="font-semibold">Tổng:</p>
-                                                        <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                         <div class="flex align-items-center" style="gap: 2px">
+                                                            <p class="font-semibold">Tổng:</p>
+                                                            <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Ngày hết hạn:</span>
-                                                <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Ngày hết hạn:</span>
+                                                    <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                `
+                                    `
 
-                                productResponsive.html(productResRow);
+                            productResponsive.html(productResRow);
                         });
                     } else {
                         productsTable.append(`
-                            <tr>
-                                <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
-                            </tr>
-                        `);
+                                <tr>
+                                    <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
+                                </tr>
+                            `);
                     }
                 },
-                error: function(error) {
+                error: function (error) {
                     console.error('Error fetching booking details:', error);
                     alert('Không thể lấy thông tin chi tiết đơn hàng. Vui lòng thử lại sau.');
                     closeBookingModal();
@@ -1014,7 +1054,7 @@
             $.ajax({
                 url: `/admin/booking/sunworld-detail/${code}?booking_id=${id}`,
                 type: 'GET',
-                success: function(response) {
+                success: function (response) {
                     const data = response.data;
 
                     const productsTable = $('#product-info tbody');
@@ -1038,98 +1078,98 @@
                     if (products && products.length > 0) {
                         products.forEach((product, index) => {
                             productsTable.append(`
-                                <tr class="${index % 2 === 0 ? 'bg-gray-100' : ''}">
-                                        <td class="px-3 py-2 border ">${index + 1}</td>
-                                        <td class="px-3 py-2 border" data-product-code ="${product.productCode}">${product.productName || 'N/A'}</td>
-                                        <td class="px-3 py-2 border">${product.siteCode || 'N/A'}</td>
-                                        <td class="px-3 py-2 border">${product.quantity || 1}</td>
-                                        <td class="px-3 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
-                                        <td class="px-3 py-2 border">
-                                            <div class="text-sm space-y-1">
-                                                <div class="flex items-center justify-between gap-x-3">
-                                                    <p class="font-semibold min-w-[80px]">Đơn giá:</p>
-                                                    <span class="line-through text-gray-400 ml-auto">${formatCurrency(product.unitPrice || 0)}</span>
-                                                </div>
-                                                <div class="flex justify-between items-center gap-x-3">
-                                                    <p class="font-semibold min-w-[80px]">Thực giá:</p>
-                                                    <span class="text-gray-600 ml-auto">${formatCurrency(product.publicPrice || 0)}</span>
-                                                </div>
-                                                <div class="flex items-center justify-between gap-x-3 border-t border-gray-300 pt-2">
-                                                    <p class="font-semibold min-w-[80px]">Tổng:</p>
-                                                    <span class="font-semibold ml-auto" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-3 py-2 border">${product.usageDate || 'N/A'}</td>
-                                    </tr>
-                            `);
-
-                        const productResponsive = $('.list-responsive-product');
-                        productResponsive.html("");
-                        // Cấu trúc list thông tin vé dưới thiết bị nhỏ
-                        const productResRow = `
-                                <div class="space-y-4">
-                                    <div class="border rounded-lg p-4 bg-white shadow-md">
-                                        <div class="flex flex-col space-y-2">
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
-                                                <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Khu vực:</span>
-                                                <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">S.Lượng:</span>
-                                                <span class="text-gray-900">${product.quantity || 1}</span>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Loại:</span>
-                                                <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
-                                            </div>
-                                            <div class="flex justify-between" style="flex-direction: column">
-                                                <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
-                                                <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
-                                                    <div class="flex align-items-center" style="gap: 4px">
-                                                        <p class="font-semibold">Đơn giá:</p>
-                                                        <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                    <tr class="${index % 2 === 0 ? 'bg-gray-100' : ''}">
+                                            <td class="px-3 py-2 border ">${index + 1}</td>
+                                            <td class="px-3 py-2 border" data-product-code ="${product.productCode}">${product.productName || 'N/A'}</td>
+                                            <td class="px-3 py-2 border">${product.siteCode || 'N/A'}</td>
+                                            <td class="px-3 py-2 border">${product.quantity || 1}</td>
+                                            <td class="px-3 py-2 border">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</td>
+                                            <td class="px-3 py-2 border">
+                                                <div class="text-sm space-y-1">
+                                                    <div class="flex items-center justify-between gap-x-3">
+                                                        <p class="font-semibold min-w-[80px]">Đơn giá:</p>
+                                                        <span class="line-through text-gray-400 ml-auto">${formatCurrency(product.unitPrice || 0)}</span>
                                                     </div>
-
-                                                     <div class="flex align-items-center" style="gap: 2px">
-                                                        <p class="font-semibold">Thực giá:</p>
-                                                        <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                    <div class="flex justify-between items-center gap-x-3">
+                                                        <p class="font-semibold min-w-[80px]">Thực giá:</p>
+                                                        <span class="text-gray-600 ml-auto">${formatCurrency(product.publicPrice || 0)}</span>
                                                     </div>
-
-                                                     <div class="flex align-items-center" style="gap: 2px">
-                                                        <p class="font-semibold">Tổng:</p>
-                                                        <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                    <div class="flex items-center justify-between gap-x-3 border-t border-gray-300 pt-2">
+                                                        <p class="font-semibold min-w-[80px]">Tổng:</p>
+                                                        <span class="font-semibold ml-auto" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
                                                     </div>
                                                 </div>
-                                            </div>
-                                            <div class="flex justify-between">
-                                                <span class="font-bold text-gray-700">Ngày hết hạn:</span>
-                                                <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                            </td>
+                                            <td class="px-3 py-2 border">${product.usageDate || 'N/A'}</td>
+                                        </tr>
+                                `);
+
+                            const productResponsive = $('.list-responsive-product');
+                            productResponsive.html("");
+                            // Cấu trúc list thông tin vé dưới thiết bị nhỏ
+                            const productResRow = `
+                                    <div class="space-y-4">
+                                        <div class="border rounded-lg p-4 bg-white shadow-md">
+                                            <div class="flex flex-col space-y-2">
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700" data-product-code ="${product.productCode}">Tên vé:</span>
+                                                    <span class="ticket-name text-gray-900">${product.productName || 'N/A'}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Khu vực:</span>
+                                                    <span class="text-gray-900">${product.siteCode || 'N/A'}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">S.Lượng:</span>
+                                                    <span class="text-gray-900">${product.quantity || 1}</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Loại:</span>
+                                                    <span class="text-gray-900">${(product.personType == "ALL" ? "Tất cả" : product.personType == "ADULT" ? "Người lớn" : "Trẻ em")}</span>
+                                                </div>
+                                                <div class="flex justify-between" style="flex-direction: column">
+                                                    <span class="font-bold text-gray-700 mb-1">Thông tin giá:</span>
+                                                    <div class="flex align-items-center flex-wrap" style="gap: 4px; font-size: 13px; justify-content: space-around"> 
+                                                        <div class="flex align-items-center" style="gap: 4px">
+                                                            <p class="font-semibold">Đơn giá:</p>
+                                                            <span class="line-through text-gray-400">${formatCurrency(product.unitPrice || 0)}</span>
+                                                        </div>
+
+                                                         <div class="flex align-items-center" style="gap: 2px">
+                                                            <p class="font-semibold">Thực giá:</p>
+                                                            <span class="text-gray-600">${formatCurrency(product.publicPrice || 0)}</span>
+                                                        </div>
+
+                                                         <div class="flex align-items-center" style="gap: 2px">
+                                                            <p class="font-semibold">Tổng:</p>
+                                                            <span class="font-semibold" style="color: blue">${formatCurrency(product.totalPrice || 0)}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="font-bold text-gray-700">Ngày hết hạn:</span>
+                                                    <span class="text-gray-900">${product.usageDate || 'N/A'}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                `
-                                productResponsive.append(productResRow);
+                                    `
+                            productResponsive.append(productResRow);
 
 
                         });
 
 
-                        
+
                     } else {
                         productsTable.append(`
-                            <tr>
-                                <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
-                            </tr>
-                        `);
+                                <tr>
+                                    <td colspan="7" class="px-4 py-2 border text-center text-gray-500">Không có thông tin sản phẩm</td>
+                                </tr>
+                            `);
                     }
                 },
-                error: function(error) {
+                error: function (error) {
                     console.error('Error fetching booking details:', error);
                     alert('Không thể lấy thông tin chi tiết đơn hàng. Vui lòng thử lại sau.');
                 }
@@ -1172,13 +1212,13 @@
                 customerTable.html("");
 
                 const customerRow = `
-                    <tr>
-                        <td class="px-3 py-2 border">${code || 'N/A'}</td>
-                        <td class="px-3 py-2 border">${rowData.fullname || 'N/A'}</td>
-                        <td class="px-3 py-2 border">${rowData.email || 'N/A'}</td>
-                        <td class="px-3 py-2 border">${rowData.mobile || 'N/A' }</td>
-                    </tr>
-                    `;
+                        <tr>
+                            <td class="px-3 py-2 border">${code || 'N/A'}</td>
+                            <td class="px-3 py-2 border">${rowData.fullname || 'N/A'}</td>
+                            <td class="px-3 py-2 border">${rowData.email || 'N/A'}</td>
+                            <td class="px-3 py-2 border">${rowData.mobile || 'N/A'}</td>
+                        </tr>
+                        `;
 
                 customerTable.append(customerRow);
 
@@ -1186,29 +1226,29 @@
                 const customerResponsive = $('.list-responsive-customer');
                 customerResponsive.html("");
                 const customerResRow = `
-                    <div class="space-y-4">
-                        <div class="border rounded p-4 bg-white shadow-md">
-                            <div class="flex flex-col space-y-2">
-                                <div class="flex justify-between">
-                                    <span class="font-bold text-gray-700">Mã đặt vé:</span>
-                                    <span class="text-gray-900">${code || 'N/A'}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="font-bold text-gray-700">Khách hàng:</span>
-                                    <span class="text-gray-900">${rowData.fullname || 'N/A'}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="font-bold text-gray-700">Email:</span>
-                                    <span class="text-gray-900">${rowData.email || 'N/A'}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="font-bold text-gray-700">Số điện thoại:</span>
-                                    <span class="text-gray-900">${rowData.mobile || 'N/A'}</span>
+                        <div class="space-y-4">
+                            <div class="border rounded p-4 bg-white shadow-md">
+                                <div class="flex flex-col space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="font-bold text-gray-700">Mã đặt vé:</span>
+                                        <span class="text-gray-900">${code || 'N/A'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-bold text-gray-700">Khách hàng:</span>
+                                        <span class="text-gray-900">${rowData.fullname || 'N/A'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-bold text-gray-700">Email:</span>
+                                        <span class="text-gray-900">${rowData.email || 'N/A'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-bold text-gray-700">Số điện thoại:</span>
+                                        <span class="text-gray-900">${rowData.mobile || 'N/A'}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                `
+                    `
                 customerResponsive.append(customerResRow);
 
                 // Lưu mã đơn hàng và trạng thái vào nút xác nhận để sử dụng khi gọi API
@@ -1277,7 +1317,7 @@
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
+                success: function (response) {
                     $confirmBtn.prop('disabled', false);
 
                     if (response.success) {
@@ -1303,7 +1343,7 @@
                             type: 'button',
                             class: 'px-4 py-2 bg-primary text-white rounded flex items-center transition',
                             html: '<i class="fas fa-file-pdf mr-1"></i> Tải PDF'
-                        }).on('click', function() {
+                        }).on('click', function () {
                             downloadPdf(code);
                         });
 
@@ -1313,7 +1353,7 @@
                             type: 'button',
                             class: 'px-4 py-2 bg-success text-white rounded flex items-center transition',
                             html: '<i class="fas fa-envelope mr-1"></i> Gửi mail'
-                        }).on('click', function() {
+                        }).on('click', function () {
                             sendEmail(code);
                         });
 
@@ -1339,7 +1379,7 @@
                         $messageBox.html('<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || errorMessage));
                     }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     $confirmBtn.prop('disabled', false);
 
                     // Reset button text dựa trên trạng thái
@@ -1378,7 +1418,7 @@
                 xhrFields: {
                     responseType: 'blob' // Nhận dữ liệu dưới dạng blob
                 },
-                success: function(response) {
+                success: function (response) {
                     // Tạo URL từ blob
                     const url = window.URL.createObjectURL(new Blob([response]));
                     const link = document.createElement('a');
@@ -1393,7 +1433,7 @@
                         .addClass('bg-green-100 text-green-700')
                         .html('<i class="fas fa-check-circle mr-1"></i> Tải PDF thành công!');
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     // Hiển thị thông báo lỗi
                     $messageBox.removeClass('bg-blue-100 text-blue-700')
                         .addClass('bg-red-100 text-red-700')
@@ -1421,7 +1461,7 @@
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
+                success: function (response) {
                     if (response.success) {
                         // Hiển thị thông báo thành công
                         $messageBox.removeClass('bg-blue-100 text-blue-700')
@@ -1434,7 +1474,7 @@
                             .html('<i class="fas fa-exclamation-circle mr-1"></i> ' + (response.message || 'Có lỗi xảy ra khi gửi email'));
                     }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     // Hiển thị thông báo lỗi
                     $messageBox.removeClass('bg-blue-100 text-blue-700')
                         .addClass('bg-red-100 text-red-700')
@@ -1490,7 +1530,7 @@
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
+                success: function (response) {
                     if (response.success) {
                         // Làm mới DataTable
                         dataTables.ajax.reload();
@@ -1509,7 +1549,7 @@
                         confirmBtn.innerHTML = '<i class="fas fa-trash-alt mr-1.5"></i> Xác nhận xóa';
                     }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     // Hiển thị thông báo lỗi
                     messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
                     messageBox.classList.add('bg-red-100', 'text-red-700');
@@ -1528,7 +1568,7 @@
             ajax: {
                 url: `/admin/booking/get-data-sunworld-table`,
                 type: 'GET',
-                dataSrc: function(json) {
+                dataSrc: function (json) {
                     return json.data.map(item => {
                         // Parse products nếu là string
                         if (typeof item.products === 'string') {
@@ -1544,97 +1584,107 @@
                 }
             },
             columns: [{
-                    data: 'third_party_number',
-                    render: function(data) {
-                        return `<a href="#">${data}</a>` || '<span class="text-muted">N/A</span>';
+                data: 'third_party_number',
+                render: function (data) {
+                    return `<a href="#">${data}</a>` || '<span class="text-muted">N/A</span>';
+                }
+            },
+            {
+                data: 'booking_status',
+                render: function (data) {
+                    return renderStatus(data || 0);
+                }
+            },
+            {
+                data: 'products',
+                render: function (data) {
+                    if (Array.isArray(data) && data.length > 0) {
+                        return data[0].quantity || 1;
                     }
-                },
-                {
-                    data: 'booking_status',
-                    render: function(data) {
-                        return renderStatus(data || 0);
+                    return '<span class="text-muted">0</span>';
+                }
+            },
+            {
+                data: 'fullname',
+                render: function (data) {
+                    return data || '<span class="text-muted">N/A</span>';
+                }
+            },
+            {
+                data: 'mobile',
+                render: function (data) {
+                    return data || '<span class="text-muted">N/A</span>';
+                }
+            },
+            {
+                data: 'created_at',
+                render: function (data, type) {
+                    if (type === 'display') {
+                        return formatDate(data);
+                    } else if (type === 'filter') {
+                        const date = new Date(data);
+                        return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+                    } else {
+                        return new Date(data).getTime();
                     }
-                },
-                {
-                    data: 'products',
-                    render: function(data) {
-                        if (Array.isArray(data) && data.length > 0) {
-                            return data[0].quantity || 1;
-                        }
-                        return '<span class="text-muted">0</span>';
-                    }
-                },
-                {
-                    data: 'fullname',
-                    render: function(data) {
-                        return data || '<span class="text-muted">N/A</span>';
-                    }
-                },
-                {
-                    data: 'mobile',
-                    render: function(data) {
-                        return data || '<span class="text-muted">N/A</span>';
-                    }
-                },
-                {
-                    data: 'created_at',
-                    render: function(data, type) {
-                        if (type === 'display') {
-                            return formatDate(data);
-                        } else if (type === 'filter') {
-                            const date = new Date(data);
-                            return `${date.getDate()}/${date.getMonth()+1}/${date.getFullYear()}`;
-                        } else {
-                            return new Date(data).getTime();
-                        }
-                    }
-                },
-                {
-                    data: null,
-                    orderable: false,
-                    render: function(data, type, row) {
-                        // Kiểm tra trạng thái booking
-                        const isPaid = parseInt(row.booking_status) === 1;
+                }
+            },
+            {
+                data: null,
+                orderable: false,
+                render: function (data, type, row) {
+                    // Kiểm tra trạng thái booking
+                    const isPaid = parseInt(row.booking_status) === 1;
 
-                        // Tạo các nút với style tương tự như trang khác
-                        let buttons = `<div class="table-actions flex flex-col justify-center items-center">
-                            <button class="btn btn-outline-primary btn-sm"
-                                onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
-                                data-id="${row.id}">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
-                                    <path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z" stroke="currentColor" stroke-width="1.5"/>
-                                    <path d="M12.0012 3.5C7.52282 3.5 3.73089 6.94288 2.45793 11.5C3.73089 16.0571 7.52282 19.5 12.0012 19.5C16.4795 19.5 20.2715 16.0571 21.5444 11.5C20.2715 6.94288 16.4795 3.5 12.0012 3.5Z" stroke="currentColor" stroke-width="1.5"/>
-                                </svg>
-                                Chi tiết
-                            </button>
-                            <button class="btn btn-outline-success btn-sm"
-                                data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')" data-is-paid="${isPaid}">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
-                                    <path d="M15.2869 3.15178C14.3601 2.22497 12.8206 2.22497 11.8938 3.15178L4.83852 10.2071C4.56196 10.4836 4.40036 10.8421 4.3792 11.2238L4.06296 15.6608C4.03127 16.304 4.60771 16.8804 5.25085 16.8487L9.68781 16.5325C10.0695 16.5113 10.428 16.3497 10.7046 16.0732L17.7598 9.01787C18.6866 8.09106 18.6866 6.55159 17.7598 5.62478L15.2869 3.15178Z" stroke="currentColor" stroke-width="1.5"/>
-                                    <path opacity="0.5" d="M11.8938 3.15178L14.3668 5.62478L17.7598 9.01787L20.2328 11.4909" stroke="currentColor" stroke-width="1.5"/>
-                                    <path opacity="0.5" d="M20 15V22H3V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                Xuất vé
-                            </button>`;
+                    // Lấy role của người dùng từ backend
+                    let isAccountant = {{ auth()->user()->role == 4 ? 'true' : 'false' }};
 
-                        // Chỉ thêm nút xóa nếu booking chưa thanh toán
-                        if (!isPaid) {
-                            buttons += `<button class="btn btn-outline-danger btn-sm"
-                                onclick="deleteBooking('${row.third_party_number}')"
-                                data-id="${row.id}">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
-                                    <path d="M9.17065 4C9.58249 2.83481 10.6937 2 11.9999 2C13.3062 2 14.4174 2.83481 14.8292 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                    <path d="M20.5001 6H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                    <path d="M18.8334 8.5L18.3735 15.3991C18.1965 18.054 18.108 19.3815 17.243 20.1907C16.378 21 15.0476 21 12.3868 21H11.6134C8.9526 21 7.6222 21 6.75719 20.1907C5.89218 19.3815 5.80368 18.054 5.62669 15.3991L5.16675 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                </svg>
-                                Xóa
-                            </button>`;
-                        }
+                    // Tạo các nút với style tương tự như trang khác
+                    let buttons = `<div class="table-actions flex flex-col justify-center items-center">
+            <button class="btn btn-outline-primary btn-sm"
+                onclick="openBookingModal('${row.third_party_number}', '${row.id}')"
+                data-id="${row.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
+                    <path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M12.0012 3.5C7.52282 3.5 3.73089 6.94288 2.45793 11.5C3.73089 16.0571 7.52282 19.5 12.0012 19.5C16.4795 19.5 20.2715 16.0571 21.5444 11.5C20.2715 6.94288 16.4795 3.5 12.0012 3.5Z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                Chi tiết
+            </button>`;
 
-                        buttons += '</div>';
-                        return buttons;
+                    // Nếu người dùng không phải là kế toán (role khác 4), cho phép xuất vé và xóa
+                    if (!isAccountant) {
+                        buttons += `
+                <button class="btn btn-outline-success btn-sm"
+                    data-id="${row.id}" onclick="exportTicket('${row.third_party_number}', '${row.id}')" data-is-paid="${isPaid}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
+                        <path d="M15.2869 3.15178C14.3601 2.22497 12.8206 2.22497 11.8938 3.15178L4.83852 10.2071C4.56196 10.4836 4.40036 10.8421 4.3792 11.2238L4.06296 15.6608C4.03127 16.304 4.60771 16.8804 5.25085 16.8487L9.68781 16.5325C10.0695 16.5113 10.428 16.3497 10.7046 16.0732L17.7598 9.01787C18.6866 8.09106 18.6866 6.55159 17.7598 5.62478L15.2869 3.15178Z" stroke="currentColor" stroke-width="1.5"/>
+                        <path opacity="0.5" d="M11.8938 3.15178L14.3668 5.62478L17.7598 9.01787L20.2328 11.4909" stroke="currentColor" stroke-width="1.5"/>
+                        <path opacity="0.5" d="M20 15V22H3V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Xuất vé
+                </button>
+                <button class="btn btn-outline-danger btn-sm"
+                    onclick="deleteBooking('${row.third_party_number}')"
+                    data-id="${row.id}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="ltr:mr-1 rtl:ml-1">
+                        <path d="M9.17065 4C9.58249 2.83481 10.6937 2 11.9999 2C13.3062 2 14.4174 2.83481 14.8292 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M20.5001 6H3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M18.8334 8.5L18.3735 15.3991C18.1965 18.054 18.108 19.3815 17.243 20.1907C16.378 21 15.0476 21 12.3868 21H11.6134C8.9526 21 7.6222 21 6.75719 20.1907C5.89218 19.3815 5.80368 18.054 5.62669 15.3991L5.16675 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Xóa
+                </button>`;
                     }
-                },
+
+                    // Nếu người dùng là kế toán (role == 4), ẩn hoàn toàn các nút "Xuất vé" và "Xóa"
+                    else {
+                        // Không thêm các button "Xuất vé" và "Xóa" vào HTML
+                    }
+
+                    buttons += '</div>';
+                    return buttons;
+                }
+
+            },
             ],
             order: [
                 [5, 'desc']
@@ -1668,7 +1718,7 @@
         });
 
         // Làm mới bảng
-        $('.restart_table').on('click', function() {
+        $('.restart_table').on('click', function () {
             dataTables.ajax.reload();
         });
 
@@ -1720,15 +1770,15 @@
                     amount: numericAmount,
                     _token: $('meta[name="csrf-token"]').attr('content')
                 },
-                                 success: function(response) {
-                     if (response.success && response.depositFormHtml) {
-                         // Hiển thị form nạp tiền từ Sunworld trong modal
-                         showSunworldDepositForm(response.depositFormHtml, response.amount);
-                     } else {
-                         showDepositError(response.message || 'Không thể lấy giao diện nạp tiền từ Sunworld');
-                     }
-                 },
-                error: function(xhr) {
+                success: function (response) {
+                    if (response.success && response.depositFormHtml) {
+                        // Hiển thị form nạp tiền từ Sunworld trong modal
+                        showSunworldDepositForm(response.depositFormHtml, response.amount);
+                    } else {
+                        showDepositError(response.message || 'Không thể lấy giao diện nạp tiền từ Sunworld');
+                    }
+                },
+                error: function (xhr) {
                     let errorMessage = 'Có lỗi xảy ra khi xử lý yêu cầu. Vui lòng thử lại sau.';
 
                     if (xhr.responseJSON && xhr.responseJSON.message) {
@@ -1741,7 +1791,7 @@
 
                     showDepositError(errorMessage);
                 },
-                complete: function() {
+                complete: function () {
                     // Reset loading state
                     confirmBtn.disabled = false;
                     loadingDiv.classList.add('hidden');
@@ -1762,44 +1812,44 @@
 
             // Tạo modal mới để hiển thị form Sunworld
             const modalHtml = `
-                <div class="fixed inset-0 z-50 bg-black/60" id="sunworldFormModal" onclick="closeSunworldFormModal(event)">
-                    <div class="flex items-center justify-center min-h-screen px-4">
-                        <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative" onclick="event.stopPropagation()">
-                            <!-- Modal Header -->
-                            <div class="flex items-center justify-between mb-4 sticky top-0 bg-white pb-2 border-b">
-                                <h3 class="text-xl font-semibold text-gray-800">Form Nạp Tiền Sunworld</h3>
-                                <button type="button" class="text-gray-400 hover:text-gray-600" onclick="closeSunworldFormModal()">
-                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                </button>
-                            </div>
+                    <div class="fixed inset-0 z-50 bg-black/60" id="sunworldFormModal" onclick="closeSunworldFormModal(event)">
+                        <div class="flex items-center justify-center min-h-screen px-4">
+                            <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative" onclick="event.stopPropagation()">
+                                <!-- Modal Header -->
+                                <div class="flex items-center justify-between mb-4 sticky top-0 bg-white pb-2 border-b">
+                                    <h3 class="text-xl font-semibold text-gray-800">Form Nạp Tiền Sunworld</h3>
+                                    <button type="button" class="text-gray-400 hover:text-gray-600" onclick="closeSunworldFormModal()">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                    </button>
+                                </div>
 
-                            <!-- Modal Content -->
-                            <div class="sunworld-form-content">
-                                ${depositFormHtml}
-                            </div>
+                                <!-- Modal Content -->
+                                <div class="sunworld-form-content">
+                                    ${depositFormHtml}
+                                </div>
 
-                            <!-- Modal Footer -->
-                            <div class="mt-6 flex items-center justify-end space-x-3 sticky bottom-0 bg-white pt-2 border-t">
-                                <button type="button"
-                                        class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
-                                        onclick="closeSunworldFormModal()">
-                                    Đóng
-                                </button>
-                                <button type="button"
-                                        class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-                                        onclick="openSunworldInNewTab()">
-                                    <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                    </svg>
-                                    Mở Sunworld
-                                </button>
+                                <!-- Modal Footer -->
+                                <div class="mt-6 flex items-center justify-end space-x-3 sticky bottom-0 bg-white pt-2 border-t">
+                                    <button type="button"
+                                            class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors"
+                                            onclick="closeSunworldFormModal()">
+                                        Đóng
+                                    </button>
+                                    <button type="button"
+                                            class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                                            onclick="openSunworldInNewTab()">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                        </svg>
+                                        Mở Sunworld
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            `;
+                `;
 
             // Thêm modal vào body
             document.body.insertAdjacentHTML('beforeend', modalHtml);
@@ -1863,7 +1913,7 @@
         }
 
         // Format số tiền khi nhập
-        document.getElementById('deposit_amount').addEventListener('input', function(e) {
+        document.getElementById('deposit_amount').addEventListener('input', function (e) {
             let value = e.target.value.replace(/[^\d]/g, '');
             if (value) {
                 // Format with thousands separator
@@ -1873,7 +1923,7 @@
         });
 
         // Prevent non-numeric input
-        document.getElementById('deposit_amount').addEventListener('keypress', function(e) {
+        document.getElementById('deposit_amount').addEventListener('keypress', function (e) {
             if (!/[\d]/.test(e.key) && !['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
                 e.preventDefault();
             }
