@@ -578,15 +578,6 @@
             </button>
         `;
     } else {
-        // Nếu là kế toán, vô hiệu hóa nút "Sửa" và "Hủy đơn"
-        actions += `
-            <button class="btn btn-outline-danger btn-sm cancelBooking" disabled>
-                Hủy đơn 
-            </button>
-            <button class="btn btn-outline-success btn-sm editUser" disabled>
-                Sửa 
-            </button>
-        `;
     }
 
     actions += `</div>`;
