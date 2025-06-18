@@ -64,6 +64,9 @@
                                     @elseif($user->role == 3)
                                         <p class="text-nowrap">Quản trị Sunworld</p>
                                     @endif
+                                    @elseif($user->role == 4)  
+                                        <p class="text-nowrap">Kế toán</p>
+                                    @endif
                                 </td>
                                 <td>
                                     @if ($user->status == '1')

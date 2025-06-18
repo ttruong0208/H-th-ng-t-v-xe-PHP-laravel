@@ -520,7 +520,77 @@
                                 ''}
                             </div>`;
                     }
-                },
+    // Kiểm tra xem người dùng có phải là kế toán không (role == 4)
+    let isAccountant = {{ auth()->user()->role == 4 ? 'true' : 'false' }};
+    
+    // Tạo các nút hành động cơ bản
+    let actions = `
+        <div class="table-actions">
+            <button class="btn btn-outline-primary btn-sm" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}/?q=${row.status}'" data-id="${data.id}">
+                Chi tiết
+            </button>
+    `;
+    
+    // Nếu người dùng không phải là kế toán (role khác 4), cho phép sửa và hủy
+    if (!isAccountant) {
+        actions += `
+            <button class="btn btn-outline-danger btn-sm cancelBooking" data-order-code="${data.order_code}" data-booking-code="${data.booking_code}">
+                Hủy đơn
+            </button>
+            <button class="btn btn-outline-success btn-sm editUser" data-id="${data.id}">
+                Sửa
+            </button>
+        `;
+    } else {
+        // Nếu là kế toán, vô hiệu hóa nút "Sửa" và "Hủy đơn"
+        actions += `
+            <button class="btn btn-outline-danger btn-sm cancelBooking" disabled>
+                Hủy đơn 
+            </button>
+            <button class="btn btn-outline-success btn-sm editUser" disabled>
+                Sửa 
+            </button>
+        `;
+    }
+
+    actions += `</div>`;
+    return actions;
+}
+    // Kiểm tra xem người dùng có phải là kế toán không (role == 4)
+    let isAccountant = {{ auth()->user()->role == 4 ? 'true' : 'false' }};
+    
+    // Tạo các nút hành động cơ bản
+    let actions = `
+        <div class="table-actions">
+            <button class="btn btn-outline-primary btn-sm" onclick="window.location.href='/admin/booking/${lastSegment}/${row.booking_code}/?q=${row.status}'" data-id="${data.id}">
+                Chi tiết
+            </button>
+    `;
+    
+    // Nếu người dùng không phải là kế toán (role khác 4), cho phép sửa và hủy
+    if (!isAccountant) {
+        actions += `
+            <button class="btn btn-outline-danger btn-sm cancelBooking" data-order-code="${data.order_code}" data-booking-code="${data.booking_code}">
+                Hủy đơn
+            </button>
+            <button class="btn btn-outline-success btn-sm editUser" data-id="${data.id}">
+                Sửa
+            </button>
+        `;
+    } else {
+        // Nếu là kế toán, vô hiệu hóa nút "Sửa" và "Hủy đơn"
+        actions += `
+            <button class="btn btn-outline-danger btn-sm cancelBooking" disabled>
+                Hủy đơn 
+            </button>
+            <button class="btn btn-outline-success btn-sm editUser" disabled>
+                Sửa 
+            </button>
+        `;
+    }
+
+    actions += `</div>`;
+    return actions;
             ],
             order: [
                 [7, 'desc']

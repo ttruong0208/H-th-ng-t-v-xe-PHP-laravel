@@ -29,7 +29,7 @@
                         </div>
                     </a>
                 </li>
-                @if (auth()->user()->role == 2)
+                @if (auth()->user()->role == 2 || auth()->user()->role == 3 || auth()->user()->role == 4)
                     <!-- Mục Đặt vé với xổ lên/xuống -->
                     <li class="nav-item">
                         <a class="item-sidebar nav-link group flex items-center justify-between py-2 px-4 rounded-md hover:bg-primary/5 transition-all duration-200"
