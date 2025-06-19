@@ -20,6 +20,13 @@ class UserSeeder extends Seeder
             'role' => 2,
             'password' => Hash::make('admin'),
         ]);
+        User::firstOrCreate([
+            'email' => 'accountant@example.com',
+        ], [
+            'name' => 'accountant',
+            'role' => 4,
+            'password' => Hash::make('accountant'),
+        ]);
 
     }
 }
