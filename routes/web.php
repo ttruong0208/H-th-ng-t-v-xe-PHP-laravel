@@ -105,6 +105,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
         Route::post('/sunworld-export-ticket/{code}', [AdminBookingController::class, 'exportTicketSunworld'])->name('admin.booking.exportTicket');
         Route::get('/sunworld-download-pdf/{code}', [AdminBookingController::class, 'downloadPdfSunworld'])->name('admin.booking.downloadPdf');
         Route::post('/sunworld-send-email/{code}', [AdminBookingController::class, 'sendEmailSunworld'])->name('admin.booking.sendEmail');
+        Route::delete('/sunworld-delete/{code}', [AdminBookingController::class, 'deleteBookingSunworld'])->name('admin.booking.deleteBookingSunworld');
+        // Route::get('/sunworld/auto-deposit', [AdminBookingController::class, 'autoDepositSunworld'])->name('admin.booking.sunworld.autoDeposit');
         Route::get('train-detail/{id}', [AdminBookingController::class, 'showTrainDetail']);
         Route::get('/edit-train/{id}', [AdminBookingController::class, 'editTrain'])->name('admin.booking.editTrain');
         Route::post('/update-train/{id}', [AdminBookingController::class, 'updateTrain'])->name('admin.booking.updateTrain');

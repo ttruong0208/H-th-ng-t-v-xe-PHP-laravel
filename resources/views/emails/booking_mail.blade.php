@@ -85,13 +85,13 @@
                         <td style="font-weight: bold;">Giá vé:</td>
                         <td>
                             @foreach ($data['fare'] as $fare)
-                                {{ formatCurrency($fare) }} x1 vé<br>
+                                {{ formatCurrency($fare + getCommission('bus')) }} x1 vé<br>
                             @endforeach
                         </td>
                     </tr>
                     <tr>
                         <td style="font-weight: bold;">Tổng giá:</td>
-                        <td>{{ formatCurrency($data['amount_booking']) }}</td>
+                        <td>{{ formatCurrency($data['amount_booking'] + (getCommission('bus') * count($data['fare']))) }}</td>
                     </tr>
                 </table>
 

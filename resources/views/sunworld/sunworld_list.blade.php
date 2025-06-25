@@ -9,12 +9,15 @@
             height: 90px;
             border-radius: 50%;
         }
+
         .success-icon-circle i {
             font-size: 40px;
         }
+
         .process-timeline {
             position: relative;
         }
+
         .process-timeline::before {
             content: '';
             position: absolute;
@@ -24,6 +27,7 @@
             border-top: 2px dashed #dee2e6;
             z-index: 0;
         }
+
         .process-step {
             flex: 1;
             text-align: center;
@@ -31,9 +35,11 @@
             z-index: 1;
             padding: 0 10px;
         }
+
         .step-icon-wrapper {
             margin-bottom: 10px;
         }
+
         .step-icon {
             width: 40px;
             height: 40px;
@@ -46,24 +52,29 @@
             margin: 0 auto;
             color: #6c757d;
         }
+
         .process-step.active .step-icon {
             background-color: #d1e7dd;
             border-color: #198754;
             color: #198754;
         }
+
         .step-text {
             font-size: 12px;
             color: #6c757d;
         }
+
         .process-step.active .step-text {
             color: #198754;
             font-weight: bold;
         }
+
         #bookingCodeSuccess {
             font-family: monospace;
             letter-spacing: 1px;
             font-size: 28px;
         }
+
         .order-code-box {
             box-shadow: 0 0 15px rgba(25, 135, 84, 0.1);
         }
@@ -168,19 +179,19 @@
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     @foreach ($products as $item)
                         @php
-                            $isCombo = $item['productType'] == 'S3' && $item['personType'] == 'ALL';
+                            $isCombo = isContainText($item['name'], ['combo', 'CB']);
                             $badgeClass = $isCombo ? 'text-bg-info' : 'text-bg-warning';
                             $iconClass = $isCombo ? 'fa-user-group' : 'fa-user-tag';
                             $badgeText = $isCombo ? 'Combo' : 'Vé lẻ';
-                            $typeProductText = match($item['productType']) {
+                            $typeProductText = match ($item['productType']) {
                                 'S1' => 'Nội tỉnh',
                                 'S4' => 'MTTN',
-                                default => 'Ngoại tỉnh'
+                                default => 'Ngoại tỉnh',
                             };
-                            $badgeClassProduct = match($item['productType']) {
+                            $badgeClassProduct = match ($item['productType']) {
                                 'S1' => 'text-bg-light',
                                 'S4' => 'text-bg-success',
-                                default => 'text-bg-dark'
+                                default => 'text-bg-dark',
                             };
                         @endphp
                         <div class="col">
@@ -214,24 +225,35 @@
                                         <i class="fas fa-shopping-cart me-1"></i> Đã bán: {{ rand(10, 20) }} vé
                                     </div>
 
-                                    @if(isset($item['restaurantCode']) && $item['restaurantCode'] != '')
-                                        <div class="text-muted small">
-                                            <i class="fas fa-utensils me-1"></i> {{$item['restaurantName']}}
-                                        </div>
-                                    @endif
+                                    <div class="text-muted small">
+                                        @php
+                                            $hasRestaurantInfo = !empty($item['restaurantCode']) && !empty($item['restaurantName']);
+                                            $showTime = $item['showTime'] ?? '';
+                                            $restaurantName = $item['restaurantName'] ?? '';
+                                        @endphp
+
+                                        @if ($hasRestaurantInfo)
+                                            <i class="fas fa-utensils me-1 text-warning"></i>
+                                            <span class="me-2">{{ $showTime }}</span>
+                                            <i class="fas fa-store me-1 text-info"></i>
+                                            <span>{{ $restaurantName }}</span>
+                                        @else
+                                            <span class="invisible">placeholder</span>
+                                        @endif
+                                    </div>
 
                                     <div class="mt-auto">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <div>
-                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['unitPrice']) }}</div>
-                                                @if (isset($item['publicPrice']) && $item['publicPrice'] !== 0 && $item['publicPrice'] != $item['unitPrice'])
+                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['pricePolicy']['unitPrice']) }}</div>
+                                                @if (isset($item['pricePolicy']['publicPrice']) && $item['pricePolicy']['publicPrice'] !== 0 && $item['pricePolicy']['publicPrice'] != $item['pricePolicy']['unitPrice'])
                                                     <div class="text-decoration-line-through text-muted small">
-                                                        {{ formatCurrency($item['publicPrice']) }}
+                                                        {{ formatCurrency($item['pricePolicy']['publicPrice']) }}
                                                     </div>
                                                 @endif
                                             </div>
-                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-site-code="{{ $item['site']['code'] }}" data-unit-price="{{ $item['unitPrice'] }}"
-                                                data-public-price="{{ $item['publicPrice'] ?? $item['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}">
+                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['pricePolicy']['unitPrice'] }}"
+                                                data-public-price="{{ $item['pricePolicy']['publicPrice'] ?? $item['pricePolicy']['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}" data-showtime="{{ $item['showTime'] ?? '' }}" data-restaurant-code="{{ $item['restaurantCode'] ?? '' }}" data-restaurant-name="{{ $item['restaurantName'] ?? '' }}">
                                                 Đặt vé
                                             </button>
                                         </div>
@@ -357,7 +379,7 @@
                             <!-- Performance Selection -->
                             <div class="mb-4">
                                 <label class="form-label fw-bold text-dark d-flex align-items-center">
-                                    <i class="fas fa-calendar-day text-orange me-2"></i>Chọn ngày sử dụng
+                                    <i class="fas fa-calendar-day text-orange me-2"></i>Ngày mở bán
                                 </label>
                                 <div class="performance-dates overflow-auto pb-2 mt-3">
                                     <div class="d-flex flex-wrap gap-2" id="performanceList">
@@ -369,6 +391,9 @@
                             <!-- Ticket Info -->
                             <div class="ticket-info p-3 rounded bg-light border mb-4">
                                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                    <input type="hidden" id="showtime" name="showtime">
+                                    <input type="hidden" id="restaurantCode" name="restaurantCode">
+                                    <input type="hidden" id="restaurantName" name="restaurantName">
                                     <h3 class="fs-5 mb-0 fw-bold" id="ticketName">Tên vé</h3>
                                     <span class="badge bg-orange rounded-pill px-3 py-1" id="personType">Loại</span>
                                 </div>
@@ -619,6 +644,9 @@
                     performances: $(this).data('performances'),
                     siteCode: $(this).data('site-code'),
                     personType: $(this).data('person-type') || 'ALL',
+                    showtime: $(this).data('showtime') || '',
+                    restaurantCode: $(this).data('restaurant-code') || '',
+                    restaurantName: $(this).data('restaurant-name') || '',
                 };
 
                 // Set form values and update UI
@@ -639,6 +667,9 @@
                 setSiteCode(siteCode);
 
                 // Update display
+                $('#showtime').val(data.showtime);
+                $('#restaurantCode').val(data.restaurantCode);
+                $('#restaurantName').val(data.restaurantName);
                 $('#ticketName').text(data.name);
                 $('#personType').text(data.personType);
                 if (data.publicPrice != 0) {
@@ -831,6 +862,9 @@
                     siteCode: $('#siteCode').val(),
                     usageDate: formatDateForAPI(activePerformance.data('start-date')),
                     usageDateTo: formatDateForAPI(activePerformance.data('end-date')),
+                    showtime: $('#showtime').val() ?? '',
+                    restaurantCode: $('#restaurantCode').val() ?? '',
+                    restaurantName: $('#restaurantName').val() ?? '',
                     productName: $('#ticketName').text(),
                     unitPrice: cleanPrice($('#originalPrice').text()),
                     publicPrice: cleanPrice($('#salePrice').text()),

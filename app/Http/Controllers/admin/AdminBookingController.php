@@ -25,8 +25,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\Sunworld\SunworldSearchController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\OrderSunworld;
-use Barryvdh\DomPDF\Facade\PDF;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -656,7 +655,18 @@ class AdminBookingController extends Controller
                 return response()->json([
                     'success' => true,
                     'message' => 'Vé đã được xuất trước đó',
-                    'data' => $orderSunworld
+                    'data' => [
+                        'order_code' => $orderSunworld ? $orderSunworld->order_code : null,
+                        'booking_id' => $booking->id,
+                        'order_status' => $orderSunworld ? $orderSunworld->order_status : null,
+                        'order_date' => $orderSunworld ? $orderSunworld->order_date : null,
+                        'booking' => [
+                            'third_party_number' => $booking->third_party_number,
+                            'email' => $booking->email,
+                            'mobile' => $booking->mobile,
+                            'fullname' => $booking->fullname,
+                        ]
+                    ]
                 ]);
             }
 
@@ -740,7 +750,18 @@ class AdminBookingController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Xuất vé thành công!',
-                'data' => $orderSunworld
+                'data' => [
+                    'order_code' => $orderSunworld->order_code,
+                    'booking_id' => $orderSunworld->booking_id,
+                    'order_status' => $orderSunworld->order_status,
+                    'order_date' => $orderSunworld->order_date,
+                    'booking' => [
+                        'third_party_number' => $booking->third_party_number,
+                        'email' => $booking->email,
+                        'mobile' => $booking->mobile,
+                        'fullname' => $booking->fullname,
+                    ]
+                ]
             ]);
         } catch (\Exception $e) {
             // Ghi log lỗi
@@ -835,7 +856,9 @@ class AdminBookingController extends Controller
                             // Xác định loại vé (người lớn/trẻ em) dựa trên thông tin sản phẩm
                             if (
                                 strpos(strtolower($item['productName']), 'trẻ em') !== false ||
-                                strpos(strtolower($item['productName']), 'child') !== false
+                                strpos(strtolower($item['productName']), 'child') !== false ||
+                                strpos(strtoupper($item['productName']), 'TRẺ EM') !== false ||
+                                strpos(strtoupper($item['productName']), 'TE') !== false
                             ) {
                                 $ticket['ticketType'] = 'Trẻ em';
                             } else {
@@ -908,7 +931,7 @@ class AdminBookingController extends Controller
             }
 
             // Tạo PDF với mỗi ticket một trang
-            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+            $pdf = Pdf::loadView('pdf.sunworld_ticket', [
                 'booking' => $booking,
                 'order' => $orderData,
                 'tickets' => $allTickets
@@ -1151,7 +1174,7 @@ class AdminBookingController extends Controller
             }
 
             // Tạo PDF đính kèm
-            $pdf = PDF::loadView('pdf.sunworld_ticket', [
+            $pdf = Pdf::loadView('pdf.sunworld_ticket', [
                 'booking' => $booking,
                 'order' => $orderData,
                 'tickets' => $allTickets
@@ -1205,4 +1228,56 @@ class AdminBookingController extends Controller
         return $siteCodes[$siteCode] ?? "Sun World";
     }
 
+    /**
+     * Xóa booking Sunworld
+     */
+    public function deleteBookingSunworld(Request $request, $code)
+    {
+        try {
+            // Tìm đơn đặt vé
+            $booking = BookingSunworld::where('third_party_number', $code)->first();
+
+            if (!$booking) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không tìm thấy đơn đặt vé',
+                ], 404);
+            }
+
+            // Kiểm tra trạng thái booking
+            if ($booking->booking_status == config('apps.common.sunworld_booking_status.paid')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không thể xóa đơn hàng đã xuất vé',
+                ], 400);
+            }
+
+            // Xóa booking
+            $booking->delete();
+
+            // Ghi log
+            Log::info('Xóa booking Sunworld thành công', [
+                'booking_id' => $booking->id,
+                'third_party_number' => $code,
+                'user_id' => Auth::id()
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Xóa đơn hàng thành công',
+            ]);
+        } catch (\Exception $e) {
+            // Ghi log lỗi
+            Log::error('Lỗi khi xóa booking Sunworld', [
+                'code' => $code,
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Có lỗi xảy ra khi xóa đơn hàng: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 }

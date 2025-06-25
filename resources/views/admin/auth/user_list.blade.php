@@ -57,13 +57,15 @@
                                 <td>{{ $user->email }}</td>
                                 <td>{{ $user->phone }}</td>
                                 <td>
-                                    @if ($user->role == 2)
-                                        <p class="text-nowrap">Quản trị viên</p>
-                                    @elseif($user->role == 1)
-                                        <p class="text-nowrap">Người dùng</p>
-                                    @elseif($user->role == 3)
-                                        <p class="text-nowrap">Quản trị Sunworld</p>
-                                    @endif
+                                @if ($user->role == 2)
+                                    <p class="text-nowrap">Quản trị viên</p>
+                                @elseif($user->role == 1)
+                                    <p class="text-nowrap">Người dùng</p>
+                                @elseif($user->role == 3)
+                                    <p class="text-nowrap">Quản trị Sunworld</p>
+                                @elseif($user->role == 4)  
+                                    <p class="text-nowrap">Kế toán</p>
+                                @endif
                                 </td>
                                 <td>
                                     @if ($user->status == '1')

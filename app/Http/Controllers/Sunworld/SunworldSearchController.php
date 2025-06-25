@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
+use App\Helpers\SettingsHelper;
 
 class SunworldSearchController extends Controller
 {
@@ -28,7 +29,7 @@ class SunworldSearchController extends Controller
         $this->client = new Client();
         $this->base_url = env('SUNWORLD_BASE_URL');
         $this->token_url = env('SUNWORLD_TOKEN_URL');
-        $this->scope = env('SUNWOLRD_SCOPE');
+        $this->scope = env('SUNWORLD_SCOPE');
         $this->sub_key = env('SUNWORLD_SUBSCRIPTION_KEY');
         $this->client_id = env('SUNWORLD_CLIENT_ID');
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
@@ -145,6 +146,24 @@ class SunworldSearchController extends Controller
             $responseBody = json_decode($response->getBody(), true);
             $allProducts = $responseBody['result'] ?? [];
 
+            // Lấy commission Sunworld từ settings
+            $commissionSunworld = (int) SettingsHelper::get('commission_sunworld', 0);
+
+            // Cộng commission vào giá của từng sản phẩm
+            if (!empty($allProducts) && $commissionSunworld > 0) {
+                foreach ($allProducts as &$product) {
+                    if (isset($product['pricePolicy']['unitPrice'])) {
+                        $originalPrice = $product['pricePolicy']['unitPrice'];
+                        $product['pricePolicy']['unitPrice'] = $originalPrice + $commissionSunworld;
+
+                        // Lưu giá gốc để tham khảo nếu cần
+                        $product['pricePolicy']['originalPrice'] = $originalPrice;
+                        $product['pricePolicy']['commission'] = $commissionSunworld;
+                    }
+                }
+                unset($product); // Unset reference để tránh lỗi
+            }
+
             // Sort the products by price
             if (!empty($allProducts)) {
                 usort($allProducts, function ($a, $b) use ($sortOrder) {
@@ -253,6 +272,10 @@ class SunworldSearchController extends Controller
             'customerName' => 'required|string',
             'specialRequest' => 'nullable|string',
             'bookingStatus' => 'nullable|integer',
+            'showtime' => 'nullable|string',
+            'restaurantCode' => 'nullable|string',
+            'restaurantName' => 'nullable|string',
+            'productName' => 'nullable|string',
             'unitPrice' => 'required|numeric',
             'totalAmount' => 'required|numeric',
             'publicPrice' => 'required|numeric',
@@ -287,6 +310,10 @@ class SunworldSearchController extends Controller
                         'unitPrice' => $validated['unitPrice'],
                         'totalPrice' => $validated['totalAmount'],
                         'publicPrice' => $validated['publicPrice'],
+                        'showtime' => $validated['showtime'] ?? null,
+                        'restaurantCode' => $validated['restaurantCode'] ?? null,
+                        'restaurantName' => $validated['restaurantName'] ?? null,
+                        'productName' => $validated['productName'] ?? null,
                     ]
                 ],
                 'special_request' => $validated['specialRequest'] ?? null,
@@ -314,25 +341,25 @@ class SunworldSearchController extends Controller
             foreach ($arrayNumber as $phoneNumber) {
                 Helpers::sendMessageZalo($phoneNumber, '
             Kính gửi Bộ phận Chăm sóc Khách hàng,
-Chúng tôi xin thông báo vừa có một đơn đặt vé Sunworld mới từ khách hàng. Dưới đây là thông tin chi tiết:
+            Chúng tôi xin thông báo vừa có một đơn đặt vé Sunworld mới từ khách hàng. Dưới đây là thông tin chi tiết:
 
-Họ và tên khách hàng: ' . $payload['fullname'] . '
-Số điện thoại liên hệ: ' . $payload['mobile'] . '
-Email khách hàng: ' . $payload['email'] . '
-Mã sản phẩm: ' . $payload['products'][0]['productCode'] . '
-Mã điểm: ' . config('apps.common.sunworld_site_code')[$payload['products'][0]['siteCode']] . '
-Ngày sử dụng: ' . $payload['products'][0]['usageDate'] . '
-Số lượng: ' . $payload['products'][0]['quantity'] . '
-Số tiền: ' . number_format((int) $payload['products'][0]['totalPrice'], 0, ',', '.') . 'VNĐ' . '
-Mã đơn: ' . $thirdPartyNumber . '
-Trạng thái đơn hàng: Chờ thanh toán
-Yêu cầu thực hiện:
+            Họ và tên khách hàng: ' . $payload['fullname'] . '
+            Số điện thoại liên hệ: ' . $payload['mobile'] . '
+            Email khách hàng: ' . $payload['email'] . '
+            Mã sản phẩm: ' . $payload['products'][0]['productCode'] . '
+            Mã điểm: ' . config('apps.common.sunworld_site_code')[$payload['products'][0]['siteCode']] . '
+            Ngày sử dụng: ' . $payload['products'][0]['usageDate'] . '
+            Số lượng: ' . $payload['products'][0]['quantity'] . '
+            Số tiền: ' . number_format((int) $payload['products'][0]['totalPrice'], 0, ',', '.') . 'VNĐ' . '
+            Mã đơn: ' . $thirdPartyNumber . '
+            Trạng thái đơn hàng: Chờ thanh toán
+            Yêu cầu thực hiện:
 
-Kiểm tra và xác nhận thông tin đặt vé với khách hàng trên hệ thống.
-Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
-Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất thanh toán.
-Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
-Trân trọng,');
+            Kiểm tra và xác nhận thông tin đặt vé với khách hàng trên hệ thống.
+            Đảm bảo khách hàng được hỗ trợ đầy đủ trong trường hợp có yêu cầu.
+            Cập nhật trạng thái vé lên hệ thống sau khi hoàn tất thanh toán.
+            Nếu có bất kỳ vấn đề nào phát sinh, vui lòng báo cáo lại để xử lý kịp thời.
+            Trân trọng,');
             }
 
             return response()->json([
