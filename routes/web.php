@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\admin\BlogController;
 use App\Http\Controllers\BlogControllers;
 use App\Http\Controllers\Auth\InfoController;
-use App\Http\Controllers\Auth\GoogleController;
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Middleware\CheckLoginAdminMiddleware;
 use App\Http\Controllers\admin\AuthAdminController;
 use App\Http\Middleware\AuthMiddleware;
@@ -170,12 +170,12 @@ Route::get('/payment/ve-tau', [PaymentController::class, 'showPaymentTrainPage']
 Route::get('/payment-result/{oder_code}', [PaymentController::class, 'showPaymentResult'])->name('payment.result');
 
 # user login
-Route::get('auth/google', [GoogleController::class, 'redirectToGoogle'])->name('auth.google');
-Route::get('auth/google/callback', [GoogleController::class, 'handleGoogleCallback'])->name('auth.google.callback');
-Route::post('/add-phone', [GoogleController::class, 'addPhone'])->name('auth.addPhone');
+Route::get('auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+Route::post('/add-phone', [AuthController::class, 'addPhone'])->name('auth.addPhone');
 
 #Account information
-Route::middleware('auth.google')->prefix('/tai-khoan')->group(function () {
+Route::middleware('auth')->prefix('/tai-khoan')->group(function () {
     Route::get('/thong-tin', [InfoController::class, 'index'])->name('auth.info');
     Route::get('/thanh-vien', [InfoController::class, 'membership'])->name('auth.membership');
     Route::get('/ve-cua-toi', [InfoController::class, 'getBookingInfo'])->name('auth.ticket');
@@ -211,3 +211,13 @@ Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/create-booking', [SunworldSearchController::class, 'createBooking'])->name('booking.create');
     Route::get('/result-booking/{order_code}', [SunworldSearchController::class, 'resultBooking'])->name('booking.result');
 });
+
+
+Route::middleware('web')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
+
+Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
