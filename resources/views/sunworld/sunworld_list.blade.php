@@ -499,34 +499,51 @@
                             <div class="alert alert-danger d-none" id="bookingErrorMessage">
                                 <i class="fas fa-exclamation-triangle me-2"></i>Vui lòng điền đầy đủ thông tin.
                             </div>
+                            @php
+                                $user = auth()->user();
+                                $isAdmin = $user && $user->role == 2;
+                            @endphp
 
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" class="form-control" id="customerName" name="customerName" placeholder="Nhập họ tên" required>
+                                        <input type="text" 
+                                            class="form-control" 
+                                            id="customerName" 
+                                            name="customerName" 
+                                            placeholder="Nhập họ tên" 
+                                            value="{{ $isAdmin ? $user->name : '' }}" 
+                                            {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerName">Họ và tên <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
+
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="tel" class="form-control" id="customerPhone" name="customerPhone" placeholder="Nhập số điện thoại" required>
+                                        <input type="tel" 
+                                            class="form-control" 
+                                            id="customerPhone" 
+                                            name="customerPhone" 
+                                            placeholder="Nhập số điện thoại" 
+                                            value="{{ $isAdmin ? ($user->phone ?? '0123456789') : '' }}" 
+                                            {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerPhone">Số điện thoại <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
+
                                 <div class="col-12">
                                     <div class="form-floating mb-3">
-                                        <input type="email" class="form-control" id="customerEmail" name="customerEmail" placeholder="Nhập email" required>
+                                        <input type="email" 
+                                            class="form-control" 
+                                            id="customerEmail" 
+                                            name="customerEmail" 
+                                            placeholder="Nhập email" 
+                                            value="{{ $isAdmin ? $user->email : '' }}" 
+                                            {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerEmail">Email <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <textarea class="form-control" id="specialRequest" name="specialRequest" style="height: 100px" placeholder="Nhập yêu cầu đặc biệt"></textarea>
-                                        <label for="specialRequest">Yêu cầu đặc biệt (nếu có)</label>
-                                    </div>
-                                </div>
                             </div>
-
                             <div class="d-flex justify-content-between mt-4">
                                 <button type="button" id="backStepBtn" class="btn btn-outline-secondary px-4 py-2 rounded-pill">
                                     <i class="fas fa-arrow-left me-2"></i>Quay lại
@@ -553,77 +570,98 @@
     </div>
 
     <!-- Thêm modal thông báo đặt vé thành công -->
-    <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="successModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-header bg-success text-white py-3">
-                    <h5 class="modal-title" id="successModalLabel"><i class="fas fa-check-double me-2"></i>Đặt hàng thành công</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    @php
+    $user = auth()->user();
+    $isAdmin = $user && $user->role == 2; // role admin = 2
+@endphp
+
+<!-- Modal thành công -->
+<div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-success text-white py-3">
+                <h5 class="modal-title" id="successModalLabel">
+                    <i class="fas fa-check-double me-2"></i>Đặt {{ $isAdmin ? 'chỗ' : 'hàng' }} thành công
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body p-4">
+                <div class="text-center mb-4">
+                    <div class="success-icon-circle mb-3 mx-auto bg-success-subtle d-flex align-items-center justify-content-center">
+                        <i class="fas fa-check-circle text-success"></i>
+                    </div>
+                    <h4 class="fw-bold text-success mb-2">Cảm ơn {{ $isAdmin ? 'bạn' : 'quý khách' }}!</h4>
+                    <p class="text-dark">
+                        {{ $isAdmin ? 'Bạn đã đặt chỗ thành công' : 'Đơn hàng của quý khách đã được tiếp nhận thành công' }}
+                    </p>
                 </div>
-                <div class="modal-body p-4">
-                    <div class="text-center mb-4">
-                        <div class="success-icon-circle mb-3 mx-auto bg-success-subtle d-flex align-items-center justify-content-center">
-                            <i class="fas fa-check-circle text-success"></i>
+
+                <div class="order-code-box bg-light rounded-3 p-3 text-center mb-4 border border-success">
+                    <p class="mb-1 small text-muted">Mã đơn: </p>
+                    <h3 id="bookingCodeSuccess" class="fw-bold text-success mb-0"></h3>
+                </div>
+
+                @if(!$isAdmin)
+                <div class="process-steps mb-4">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2 text-success"></i>Quy trình xử lý đơn hàng:</h6>
+                    <div class="d-flex process-timeline position-relative">
+                        <div class="process-step active">
+                            <div class="step-icon-wrapper">
+                                <div class="step-icon">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                            </div>
+                            <div class="step-text">Tiếp nhận đơn hàng</div>
                         </div>
-                        <h4 class="fw-bold text-success mb-2">Cảm ơn quý khách!</h4>
-                        <p class="text-dark">Đơn hàng của quý khách đã được tiếp nhận thành công</p>
-                    </div>
-
-                    <div class="order-code-box bg-light rounded-3 p-3 text-center mb-4 border border-success">
-                        <p class="mb-1 small text-muted">Mã đơn hàng của quý khách:</p>
-                        <h3 id="bookingCodeSuccess" class="fw-bold text-success mb-0"></h3>
-                    </div>
-
-                    <div class="process-steps mb-4">
-                        <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2 text-success"></i>Quy trình xử lý đơn hàng:</h6>
-                        <div class="d-flex process-timeline position-relative">
-                            <div class="process-step active">
-                                <div class="step-icon-wrapper">
-                                    <div class="step-icon">
-                                        <i class="fas fa-file-invoice"></i>
-                                    </div>
+                        <div class="process-step">
+                            <div class="step-icon-wrapper">
+                                <div class="step-icon">
+                                    <i class="fas fa-phone-alt"></i>
                                 </div>
-                                <div class="step-text">Tiếp nhận đơn hàng</div>
                             </div>
-                            <div class="process-step">
-                                <div class="step-icon-wrapper">
-                                    <div class="step-icon">
-                                        <i class="fas fa-phone-alt"></i>
-                                    </div>
-                                </div>
-                                <div class="step-text">Xác nhận & thanh toán</div>
-                            </div>
-                            <div class="process-step">
-                                <div class="step-icon-wrapper">
-                                    <div class="step-icon">
-                                        <i class="fas fa-ticket-alt"></i>
-                                    </div>
-                                </div>
-                                <div class="step-text">Xuất vé</div>
-                            </div>
+                            <div class="step-text">Xác nhận & thanh toán</div>
                         </div>
-                    </div>
-
-                    <div class="customer-notice p-3 bg-light rounded border mb-0">
-                        <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle me-2 text-info"></i>Lưu ý quan trọng:</h6>
-                        <ul class="list-unstyled mb-0 small text-secondary">
-                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ với quý khách để xác nhận đơn hàng trong thời gian sớm nhất.</li>
-                            <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Quý khách sẽ nhận được vé qua email sau khi đơn hàng được xác nhận và thanh toán thành công.</li>
-                            <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
-                        </ul>
+                        <div class="process-step">
+                            <div class="step-icon-wrapper">
+                                <div class="step-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                            </div>
+                            <div class="step-text">Xuất vé</div>
+                        </div>
                     </div>
                 </div>
-                <div class="modal-footer bg-light py-3">
+
+                <div class="customer-notice p-3 bg-light rounded border mb-0">
+                    <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle me-2 text-info"></i>Lưu ý quan trọng:</h6>
+                    <ul class="list-unstyled mb-0 small text-secondary">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ xác nhận đơn hàng.</li>
+                        <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Vé sẽ gửi qua email sau khi thanh toán.</li>
+                        <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
+                    </ul>
+                </div>
+                @endif
+            </div>
+
+            <div class="modal-footer bg-light py-3">
+                @if($isAdmin)
+                    <a href="{{ route('admin.booking.sunworld') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-list me-1"></i>Xem đơn đã đặt
+                    </a>
+                @else
                     <a href="{{ route('sunworld.index') }}" class="btn btn-outline-secondary">
                         <i class="fas fa-search me-1"></i>Tìm kiếm vé khác
                     </a>
-                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
-                        <i class="fas fa-check me-1"></i>Đóng
-                    </button>
-                </div>
+                @endif
+
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-1"></i>Đóng
+                </button>
             </div>
         </div>
     </div>
+</div>
 
 @endsection
 
@@ -936,4 +974,22 @@
             }
         });
     </script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const isAdmin = {{ $isAdmin ? 'true' : 'false' }};
+    if (isAdmin) {
+        document.getElementById('customerPhone').value = '{{ $user->phone ?? '0123456789' }}';
+    }
+});
+function showSuccessModal(bookingCode) {
+    document.getElementById('bookingCodeSuccess').innerText = bookingCode;
+    var successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    successModal.show();
+}
+
+</script>
+
+
+
+    
 @endpush
