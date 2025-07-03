@@ -16,6 +16,7 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
+use App\Http\Controllers\Admin\AdminInfoController;
 use App\Http\Controllers\admin\AdminFqaController;
 use App\Http\Controllers\AIController;
 use Illuminate\Support\Facades\Cache;
@@ -131,6 +132,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
 
         Route::post('/send-question-ai', [AdminFqaController::class, 'sendQuestionAi'])->name('admin.qasQuestion.sendQuestionAi');
     });
+    Route::get('/account/info', [AdminInfoController::class, 'index'])->name('account.info');
+    Route::post('/admin/account/change-password', [AdminInfoController::class, 'changePassword'])->name('admin.account.change_password');
 });
 
 Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
