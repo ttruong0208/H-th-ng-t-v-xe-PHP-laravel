@@ -4,15 +4,18 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use Illuminate\Http\Request;
-use Exception;
-use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Facades\Socialite;
 use App\Models\User;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
+use Laravel\Socialite\Facades\Socialite;
 
-class GoogleController extends Controller
+class AuthController extends Controller
 {
+    // ----- Google Login -----
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
@@ -74,5 +77,91 @@ class GoogleController extends Controller
             // Chuyển hướng người dùng về trang login với thông báo lỗi
             return redirect('/')->with('error', 'Đăng nhập bằng Google thất bại. Vui lòng thử lại sau.');
         }
+    }
+
+
+    // ----- Login -----
+    public function showLoginForm()
+    {
+        // Nếu chưa login thì show form
+        if (!Auth::check()) {
+            return view('auth.login');
+        }
+    
+        // Nếu đã login mà là admin thì không cần login lại
+        if (Auth::user()->role >= 2) {
+            return redirect()->route('admin');
+        }
+    
+        // Nếu đã login nhưng là user thường thì vẫn show form để login tk khác
+        return view('auth.login');
+    }
+    
+
+
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            $role = Auth::user()->role;
+
+            switch ($role) {
+                case 3:
+                case 2:
+                    return redirect()->intended('/admin')->with('success', 'Đăng nhập thành công!');
+                case 1:
+                default:
+                    return redirect()->intended('/')->with('success', 'Đăng nhập thành công!');
+            }
+        }
+
+        return back()->withErrors([
+            'email' => 'Email hoặc mật khẩu không đúng.',
+        ])->onlyInput('email');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home')->with('success', 'Đăng xuất thành công!');
+    }
+
+    // ----- Register -----
+    public function showRegistrationForm()
+    {
+        return view('auth.register');
+    }
+
+    public function register(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'role' => 1,
+            'password' => Hash::make($request->password),
+        ]);
+
+        Auth::login($user);
+
+        return redirect('/login');
     }
 }
