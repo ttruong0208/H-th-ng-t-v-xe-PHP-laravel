@@ -71,58 +71,64 @@
                 </div>
             </div>
             <!-- Form Content -->
-            <div class="col-md-9">
-                <form class="d-flex flex-column h-100" method="POST" id="myForm" action="{{ route('update_profile') }}">
-                    @csrf
-                    <div class="mb-1">
-                        <div class="alert alert-info" role="alert">
-                            Bổ sung đầy đủ thông tin sẽ giúp Vexere hỗ trợ bạn tốt hơn khi đặt vé
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Họ và tên<span class="text-danger">*</span></label>
-                        <input type="text" id="name" name="name" class="form-control" value="{{ $user->name }}">
-                        <div class="text-danger" id="name-error"></div> <!-- Thông báo lỗi sẽ được hiển thị ở đây -->
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Số điện thoại</label>
-                        <input type="text" name="phone" class="form-control" value="{{ $user->phone ?? '' }}" readonly disabled>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="datepicker" class="form-label">Ngày sinh</label>
-                        <input type="date" id="birthdate" name="birthday" class="form-control" placeholder="Chọn ngày sinh" value="{{ $user->birthdate ?? '' }}">
-                        <div class="text-danger" id="birthdate-error"></div> <!-- Thông báo lỗi sẽ được hiển thị ở đây -->
-                    </div>
-            
-                    <div class="mb-3">
-                        <label class="form-label">Giới tính</label>
-                        <div class="d-flex">
-                            <div class="btn-group w-100" role="group" aria-label="Gender">
-                                <input type="radio" id="gender-male" name="sex" value="1" class="btn-check" 
-                                    {{ isset($user->sex) && $user->sex == config('apps.common.sex.male') ? 'checked' : '' }}>
-                                <label class="btn btn-outline-primary" for="gender-male">Nam</label>
-            
-                                <input type="radio" id="gender-female" name="sex" value="0" class="btn-check" 
-                                    {{ isset($user->sex) && $user->sex == config('apps.common.sex.female') ? 'checked' : '' }}>
-                                <label class="btn btn-outline-primary" for="gender-female">Nữ</label>
-            
-                                <input type="radio" id="gender-other" name="sex" value="2" class="btn-check" 
-                                    {{ isset($user->sex) && $user->sex == config('apps.common.sex.other') ? 'checked' : '' }}>
-                                <label class="btn btn-outline-primary" for="gender-other">Khác</label>
+            @php
+                $isAdmin = auth()->check() && auth()->user()->role == 2; 
+            @endphp
+            @if(!$isAdmin)
+                <div class="col-md-9">
+                    <form class="d-flex flex-column h-100" method="POST" id="myForm" action="{{ route('update_profile') }}">
+                        @csrf
+                        <div class="mb-1">
+                            <div class="alert alert-info" role="alert">
+                                Bổ sung đầy đủ thông tin sẽ giúp Vexere hỗ trợ bạn tốt hơn khi đặt vé
                             </div>
                         </div>
-                        <div class="text-danger" id="sex-error"></div> <!-- Thông báo lỗi cho giới tính -->
-                    </div>
-                    
-                    <hr class="my-3">
-                    
-                    <div class="mt-auto">
-                        <button id="save-button" type="submit" class="btn btn-primary btn-lg btn-block w-100">Lưu</button>          
-                    </div>
-                </form>
-            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Họ và tên<span class="text-danger">*</span></label>
+                            <input type="text" id="name" name="name" class="form-control" value="{{ $user->name }}">
+                            <div class="text-danger" id="name-error"></div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Số điện thoại</label>
+                            <input type="text" name="phone" class="form-control" value="{{ $user->phone ?? '' }}" readonly disabled>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="datepicker" class="form-label">Ngày sinh</label>
+                            <input type="date" id="birthdate" name="birthday" class="form-control" placeholder="Chọn ngày sinh" value="{{ $user->birthdate ?? '' }}">
+                            <div class="text-danger" id="birthdate-error"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Giới tính</label>
+                            <div class="d-flex">
+                                <div class="btn-group w-100" role="group" aria-label="Gender">
+                                    <input type="radio" id="gender-male" name="sex" value="1" class="btn-check" 
+                                        {{ isset($user->sex) && $user->sex == config('apps.common.sex.male') ? 'checked' : '' }}>
+                                    <label class="btn btn-outline-primary" for="gender-male">Nam</label>
+
+                                    <input type="radio" id="gender-female" name="sex" value="0" class="btn-check" 
+                                        {{ isset($user->sex) && $user->sex == config('apps.common.sex.female') ? 'checked' : '' }}>
+                                    <label class="btn btn-outline-primary" for="gender-female">Nữ</label>
+
+                                    <input type="radio" id="gender-other" name="sex" value="2" class="btn-check" 
+                                        {{ isset($user->sex) && $user->sex == config('apps.common.sex.other') ? 'checked' : '' }}>
+                                    <label class="btn btn-outline-primary" for="gender-other">Khác</label>
+                                </div>
+                            </div>
+                            <div class="text-danger" id="sex-error"></div>
+                        </div>
+                        
+                        <hr class="my-3">
+                        
+                        <div class="mt-auto">
+                            <button id="save-button" type="submit" class="btn btn-primary btn-lg btn-block w-100">Lưu</button>          
+                        </div>
+                    </form>
+                </div>
+            @endif
+
         </div>
     </div>
 
