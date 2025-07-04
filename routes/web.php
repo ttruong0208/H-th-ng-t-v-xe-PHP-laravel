@@ -221,3 +221,11 @@ Route::middleware('web')->group(function () {
 Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+Route::get('/admin/booking/sunworld-booking-quantity', [AdminBookingController::class, 'getBookingQuantity']);
+Route::get('/admin/booking/sales-by-category', [AdminBookingController::class, 'salesByCategory']);
+Route::get('/bus-sales-summary', [AdminBookingController::class, 'getBusSalesSummary']);
+Route::get('/admin', [AdminBookingController::class, 'bookingOverview'])->name('admin');
+
+

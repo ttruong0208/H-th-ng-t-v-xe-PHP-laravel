@@ -26,6 +26,7 @@ use App\Http\Controllers\Sunworld\SunworldSearchController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\OrderSunworld;
 use Barryvdh\DomPDF\Facade\Pdf;
+
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -1280,4 +1281,158 @@ class AdminBookingController extends Controller
             ], 500);
         }
     }
+    public function getBookingQuantity() {
+        $data = DB::table('booking_sunworld')
+            ->select(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(products, '$[0].usageDate')) as date"), DB::raw('COUNT(*) as quantity'))
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get();
+    
+        return response()->json($data);
+    }
+    public function salesByCategory()
+{
+    $bookings = DB::table('booking_sunworld')->select('products')->get();
+
+    $categoryCounts = [];
+
+    foreach ($bookings as $booking) {
+        $products = json_decode($booking->products, true);
+
+        if (is_array($products)) {
+            foreach ($products as $product) {
+                $category = $product['personType'] ?? 'Unknown';
+                $quantity = isset($product['quantity']) ? (int)$product['quantity'] : 1;
+
+                if (!isset($categoryCounts[$category])) {
+                    $categoryCounts[$category] = 0;
+                }
+                $categoryCounts[$category] += $quantity;
+            }
+        }
+    }
+
+    $result = [];
+    foreach ($categoryCounts as $category => $quantity) {
+        $result[] = [
+            'category' => $category,
+            'quantity' => $quantity
+        ];
+    }
+
+    return response()->json($result);
+}
+
+
+
+public function getBusSalesSummary(Request $request)
+    {
+        // Lấy ngày từ query param hoặc mặc định hôm nay
+        $date = $request->query('date', date('Y-m-d'));
+
+        // Lấy token từ .env
+        $token = env('BUS_API_TOKEN');
+
+        // Gọi API bên thứ 3
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+            'Accept' => 'application/json',
+        ])->get('https://uat-vroute.vexere.net/v2/route', [
+            'filter[from]' => 15,
+            'filter[to]' => 24,
+            'filter[date]' => $date,
+            'filter[limousine]' => 0,
+            'filter[seat_type][0]' => 2,
+            'page' => 1,
+            'pagesize' => 20,
+        ]);
+
+        if ($response->failed()) {
+            return response()->json(['error' => 'Failed to fetch API'], 500);
+        }
+
+        $routes = $response->json('data'); // giả sử API trả về key data chứa danh sách tuyến
+
+        // Xử lý dữ liệu: nhóm tổng vé theo ngày (ở đây giả sử mỗi tuyến có tổng vé là 'available_seat_info')
+        $summaryByDate = [];
+
+        foreach ($routes as $route) {
+            $dateKey = $date; // hoặc lấy ngày chính xác từ dữ liệu nếu có
+
+            $routeName = $route['route']['name'] ?? 'Unknown route';
+
+            // Giả sử lấy tổng số vé còn trống từ available_seat_info
+            $availableSeats = 0;
+            if (isset($route['available_seat_info']['seat_type'])) {
+                foreach ($route['available_seat_info']['seat_type'] as $seatType => $info) {
+                    $availableSeats += $info['total_available_seat'] ?? 0;
+                }
+            }
+
+            // Tổng vé theo ngày (giả sử cộng dồn)
+            if (!isset($summaryByDate[$dateKey])) {
+                $summaryByDate[$dateKey] = [
+                    'totalTickets' => 0,
+                    'routes' => [],
+                ];
+            }
+
+            $summaryByDate[$dateKey]['totalTickets'] += $availableSeats;
+            $summaryByDate[$dateKey]['routes'][$routeName] = ($summaryByDate[$dateKey]['routes'][$routeName] ?? 0) + $availableSeats;
+        }
+
+        // Chuyển mảng thành dạng list để frontend dễ dùng
+        $result = [];
+        foreach ($summaryByDate as $dateKey => $info) {
+            $result[] = [
+                'date' => $dateKey,
+                'totalTickets' => $info['totalTickets'],
+                'routes' => $info['routes'],
+            ];
+        }
+
+        return response()->json($result);
+    }
+
+    public function bookingOverview()
+{
+    // Bus
+    $busType = config('apps.common.type_booking.bus');
+    $busType = config('apps.common.type_booking.bus');
+
+$paidStatus = config('apps.common.status_booking.paid');
+$unpaidStatus = config('apps.common.status_booking.pending');
+$refundStatus = config('apps.common.status_booking.refund');
+$cancelStatus = config('apps.common.status_booking.cancel');
+$expiredStatus = config('apps.common.status_booking.expired');
+
+$busStats = [
+    'total' => (int) Booking::where('type', $busType)->count(),
+    'paid' => (int) Booking::where('type', $busType)->where('status', $paidStatus)->count(),
+    'unpaid' => (int) Booking::where('type', $busType)->where('status', $unpaidStatus)->count(),
+    'refund' => (int) Booking::where('type', $busType)->where('status', $refundStatus)->count(),
+    'canceled' => (int) Booking::where('type', $busType)->where('status', $cancelStatus)->count(),
+    'expired' => (int) Booking::where('type', $busType)->where('status', $expiredStatus)->count(),
+    'revenue' => (int) Booking::where('type', $busType)->where('status', $paidStatus)->sum('price'),
+];
+
+    // Sunworld
+    $sunStats = [
+        'total'    => BookingSunworld::count(),
+       'paid'     => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))->count(),
+'unpaid'   => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.pending'))->count(),
+'refund'   => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.refund'))->count(),
+'canceled' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.cancel'))->count(),
+    ];
+
+    return view('admin.dashboard', [
+        'busStats' => $busStats,
+        'sunStats' => $sunStats,
+    ]);
+}
+
+
+    
+
+
 }

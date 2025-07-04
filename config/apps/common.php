@@ -18,7 +18,8 @@ return [
         'bus' => 0,
         'train' => 1,
         'one_way' => 2,
-        'two_way' => 3
+        'two_way' => 3,
+        'sunworld' => 5 
     ],
     'sex' => [
         'female' => 0,

@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
 use App\Helpers\SettingsHelper;
+use Illuminate\Support\Facades\DB;
 
 class SunworldSearchController extends Controller
 {
@@ -472,4 +473,37 @@ class SunworldSearchController extends Controller
 
         return $responseBody;
     }
+    public function getBookingQuantityByDay()
+{
+    // Lấy dữ liệu chi tiết booking (cột details là json chứa nhiều vé)
+    $bookings = DB::table('booking_sunworld')->select('details')->get();
+
+    // Khai báo mảng để đếm số lượng vé theo ngày
+    $dateCounts = [];
+
+    foreach ($bookings as $booking) {
+        $details = json_decode($booking->details, true);
+        if (is_array($details)) {
+            foreach ($details as $item) {
+                $date = $item['usageDate'] ?? null;
+                $quantity = isset($item['quantity']) ? intval($item['quantity']) : 1;
+                if ($date) {
+                    if (!isset($dateCounts[$date])) {
+                        $dateCounts[$date] = 0;
+                    }
+                    $dateCounts[$date] += $quantity;
+                }
+            }
+        }
+    }
+
+    // Chuyển dữ liệu thành array để dễ dùng ở frontend
+    $result = [];
+    foreach ($dateCounts as $date => $count) {
+        $result[] = ['date' => $date, 'quantity' => $count];
+    }
+
+    // Trả về json
+    return response()->json($result);
+}
 }
