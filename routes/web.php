@@ -16,7 +16,7 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
-use App\Http\Controllers\Admin\AdminInfoController;
+use App\Http\Controllers\admin\AdminInfoController;
 use App\Http\Controllers\admin\AdminFqaController;
 use App\Http\Controllers\AIController;
 use Illuminate\Support\Facades\Cache;

@@ -1,5 +1,5 @@
 <?php
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -11,6 +11,42 @@ use App\Models\User;
 
 class AdminInfoController extends Controller
 {
+    // Constants cho avatar upload
+    const AVATAR_MAX_SIZE_KB = 5120; // 5MB
+    const ALLOWED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+
+    /**
+     * Kiểm tra file có phải là hình ảnh hợp lệ không
+     * Không sử dụng php_fileinfo extension
+     */
+    private function isValidImageFile($file, $allowedExtensions = self::ALLOWED_IMAGE_EXTENSIONS)
+    {
+        // Kiểm tra extension
+        $fileExtension = strtolower($file->getClientOriginalExtension());
+        if (!in_array($fileExtension, $allowedExtensions)) {
+            return [
+                'valid' => false,
+                'message' => 'File phải có định dạng: ' . implode(', ', $allowedExtensions),
+                'extension' => null
+            ];
+        }
+
+        // Kiểm tra file có thực sự là hình ảnh không
+        $imageInfo = @getimagesize($file->getPathname());
+        if ($imageInfo === false) {
+            return [
+                'valid' => false,
+                'message' => 'File không phải là hình ảnh hợp lệ',
+                'extension' => null
+            ];
+        }
+
+        return [
+            'valid' => true,
+            'message' => 'File hợp lệ',
+            'extension' => $fileExtension
+        ];
+    }
     public function index()
     {
         $user = Auth::user();
@@ -48,13 +84,16 @@ class AdminInfoController extends Controller
 
     /**
      * Upload avatar via API
+     *
+     * Sử dụng validation không phụ thuộc vào php_fileinfo extension
+     * để tránh lỗi "Unable to guess the MIME type" trên server production
      */
     public function uploadAvatar(Request $request)
     {
         try {
-            // Validation
+            // Validation cơ bản không dựa vào MIME type
             $validator = Validator::make($request->all(), [
-                'avatar' => 'required|image|mimes:jpeg,jpg,png,webp|max:5120', // 5MB max
+                'avatar' => 'required|file|max:' . self::AVATAR_MAX_SIZE_KB,
             ]);
 
             if ($validator->fails()) {
@@ -63,6 +102,19 @@ class AdminInfoController extends Controller
                     'message' => $validator->errors()->first()
                 ], 400);
             }
+
+                                    // Kiểm tra file hình ảnh
+            $file = $request->file('avatar');
+            $validation = $this->isValidImageFile($file);
+
+            if (!$validation['valid']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $validation['message']
+                ], 400);
+            }
+
+            $fileExtension = $validation['extension'];
 
             /** @var User $admin */
             $admin = Auth::user();
@@ -78,8 +130,11 @@ class AdminInfoController extends Controller
                 Storage::disk('public')->delete($admin->avatar);
             }
 
-            // Upload avatar mới
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
+            // Tạo tên file an toàn
+            $fileName = 'avatar_' . $admin->id . '_' . time() . '.' . $fileExtension;
+
+            // Upload avatar mới với tên file custom
+            $avatarPath = $file->storeAs('avatars', $fileName, 'public');
 
             // Cập nhật database
             $admin->avatar = $avatarPath;
