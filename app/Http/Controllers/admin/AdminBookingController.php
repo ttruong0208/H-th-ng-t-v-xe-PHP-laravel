@@ -26,7 +26,7 @@ use App\Http\Controllers\Sunworld\SunworldSearchController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\OrderSunworld;
 use Barryvdh\DomPDF\Facade\Pdf;
-
+use App\Models\User;
 class AdminBookingController extends Controller
 {
     private $main_url;
@@ -230,17 +230,17 @@ class AdminBookingController extends Controller
             $booking->status = $request->status;
         }
 
-        $booking->customer_name     = $request->name;
-        $booking->customer_email    = $request->email;
-        $booking->customer_phone    = $request->phone;
-        $booking->seats             = $request->seats;
-        $booking->code              = $request->code;
-        $booking->booking_code      = $request->booking_code;
-        $booking->tickets           = $request->ticket;
-        $booking->price             = $request->price;
-        $booking->pickup_id         = $request->pickup_id;
-        $booking->drop_off_info     = $request->droff_off_info;
-        $booking->drop_off_id       = $request->droff_off_id;
+        $booking->customer_name = $request->name;
+        $booking->customer_email = $request->email;
+        $booking->customer_phone = $request->phone;
+        $booking->seats = $request->seats;
+        $booking->code = $request->code;
+        $booking->booking_code = $request->booking_code;
+        $booking->tickets = $request->ticket;
+        $booking->price = $request->price;
+        $booking->pickup_id = $request->pickup_id;
+        $booking->drop_off_info = $request->droff_off_info;
+        $booking->drop_off_id = $request->droff_off_id;
         $booking->save();
 
         return response()->json([
@@ -366,15 +366,15 @@ class AdminBookingController extends Controller
             $booking->status = $request->status;
         }
 
-        $booking->customer_name     = $request->name;
-        $booking->customer_email    = $request->email;
-        $booking->customer_phone    = $request->phone;
-        $booking->seats             = $request->seats;
-        $booking->code              = $request->code;
-        $booking->booking_code      = $request->booking_code;
-        $booking->tickets           = $request->ticket;
-        $booking->price             = $request->price;
-        $booking->pickup_date       = $request->pickup_date;
+        $booking->customer_name = $request->name;
+        $booking->customer_email = $request->email;
+        $booking->customer_phone = $request->phone;
+        $booking->seats = $request->seats;
+        $booking->code = $request->code;
+        $booking->booking_code = $request->booking_code;
+        $booking->tickets = $request->ticket;
+        $booking->price = $request->price;
+        $booking->pickup_date = $request->pickup_date;
         $booking->save();
 
         return response()->json([
@@ -386,7 +386,7 @@ class AdminBookingController extends Controller
 
     public function showTrainDetail(Request $request, $id)
     {
-        $clientGroups  = [
+        $clientGroups = [
             'ADT' => 'Người lớn',
             'CHD' => 'Trẻ em',
             'STU' => 'Học sinh/Sinh viên',
@@ -840,7 +840,7 @@ class AdminBookingController extends Controller
                             $ticket['booking_code'] = $booking->third_party_number;
                             // Thêm thông tin sản phẩm vào mỗi ticket
                             $ticket['productName'] = $item['productName'];
-                            $ticket['ticketNo'] = (int)$i + 1;
+                            $ticket['ticketNo'] = (int) $i + 1;
                             $ticket['totalTicket'] = $totalTicket;
                             $ticket['productCode'] = $item['productCode'];
                             $ticket['unitPrice'] = $item['unitPrice'];
@@ -1085,7 +1085,7 @@ class AdminBookingController extends Controller
                             // Thêm thông tin sản phẩm vào mỗi ticket
                             $ticket['booking_code'] = $booking->third_party_number;
                             $ticket['productName'] = $item['productName'];
-                            $ticket['ticketNo'] = (int)$i + 1;
+                            $ticket['ticketNo'] = (int) $i + 1;
                             $ticket['totalTicket'] = $totalTicket;
                             $ticket['productCode'] = $item['productCode'];
                             $ticket['unitPrice'] = $item['unitPrice'];
@@ -1281,51 +1281,52 @@ class AdminBookingController extends Controller
             ], 500);
         }
     }
-    public function getBookingQuantity() {
+    public function getBookingQuantity()
+    {
         $data = DB::table('booking_sunworld')
             ->select(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(products, '$[0].usageDate')) as date"), DB::raw('COUNT(*) as quantity'))
             ->groupBy('date')
             ->orderBy('date')
             ->get();
-    
+
         return response()->json($data);
     }
     public function salesByCategory()
-{
-    $bookings = DB::table('booking_sunworld')->select('products')->get();
+    {
+        $bookings = DB::table('booking_sunworld')->select('products')->get();
 
-    $categoryCounts = [];
+        $categoryCounts = [];
 
-    foreach ($bookings as $booking) {
-        $products = json_decode($booking->products, true);
+        foreach ($bookings as $booking) {
+            $products = json_decode($booking->products, true);
 
-        if (is_array($products)) {
-            foreach ($products as $product) {
-                $category = $product['personType'] ?? 'Unknown';
-                $quantity = isset($product['quantity']) ? (int)$product['quantity'] : 1;
+            if (is_array($products)) {
+                foreach ($products as $product) {
+                    $category = $product['personType'] ?? 'Unknown';
+                    $quantity = isset($product['quantity']) ? (int) $product['quantity'] : 1;
 
-                if (!isset($categoryCounts[$category])) {
-                    $categoryCounts[$category] = 0;
+                    if (!isset($categoryCounts[$category])) {
+                        $categoryCounts[$category] = 0;
+                    }
+                    $categoryCounts[$category] += $quantity;
                 }
-                $categoryCounts[$category] += $quantity;
             }
         }
+
+        $result = [];
+        foreach ($categoryCounts as $category => $quantity) {
+            $result[] = [
+                'category' => $category,
+                'quantity' => $quantity
+            ];
+        }
+
+        return response()->json($result);
     }
 
-    $result = [];
-    foreach ($categoryCounts as $category => $quantity) {
-        $result[] = [
-            'category' => $category,
-            'quantity' => $quantity
-        ];
-    }
-
-    return response()->json($result);
-}
 
 
-
-public function getBusSalesSummary(Request $request)
+    public function getBusSalesSummary(Request $request)
     {
         // Lấy ngày từ query param hoặc mặc định hôm nay
         $date = $request->query('date', date('Y-m-d'));
@@ -1338,14 +1339,14 @@ public function getBusSalesSummary(Request $request)
             'Authorization' => 'Bearer ' . $token,
             'Accept' => 'application/json',
         ])->get('https://uat-vroute.vexere.net/v2/route', [
-            'filter[from]' => 15,
-            'filter[to]' => 24,
-            'filter[date]' => $date,
-            'filter[limousine]' => 0,
-            'filter[seat_type][0]' => 2,
-            'page' => 1,
-            'pagesize' => 20,
-        ]);
+                    'filter[from]' => 15,
+                    'filter[to]' => 24,
+                    'filter[date]' => $date,
+                    'filter[limousine]' => 0,
+                    'filter[seat_type][0]' => 2,
+                    'page' => 1,
+                    'pagesize' => 20,
+                ]);
 
         if ($response->failed()) {
             return response()->json(['error' => 'Failed to fetch API'], 500);
@@ -1394,45 +1395,210 @@ public function getBusSalesSummary(Request $request)
         return response()->json($result);
     }
 
-    public function bookingOverview()
-{
-    // Bus
-    $busType = config('apps.common.type_booking.bus');
-    $busType = config('apps.common.type_booking.bus');
 
-$paidStatus = config('apps.common.status_booking.paid');
-$unpaidStatus = config('apps.common.status_booking.pending');
-$refundStatus = config('apps.common.status_booking.refund');
-$cancelStatus = config('apps.common.status_booking.cancel');
-$expiredStatus = config('apps.common.status_booking.expired');
+    public function bookingOverview(Request $request)
+    {
 
-$busStats = [
-    'total' => (int) Booking::where('type', $busType)->count(),
-    'paid' => (int) Booking::where('type', $busType)->where('status', $paidStatus)->count(),
-    'unpaid' => (int) Booking::where('type', $busType)->where('status', $unpaidStatus)->count(),
-    'refund' => (int) Booking::where('type', $busType)->where('status', $refundStatus)->count(),
-    'canceled' => (int) Booking::where('type', $busType)->where('status', $cancelStatus)->count(),
-    'expired' => (int) Booking::where('type', $busType)->where('status', $expiredStatus)->count(),
-    'revenue' => (int) Booking::where('type', $busType)->where('status', $paidStatus)->sum('price'),
-];
+        $filter = $request->query('filter', 'day'); 
+        $now = Carbon::now(); 
 
-    // Sunworld
-    $sunStats = [
-        'total'    => BookingSunworld::count(),
-       'paid'     => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))->count(),
-'unpaid'   => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.pending'))->count(),
-'refund'   => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.refund'))->count(),
-'canceled' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.cancel'))->count(),
-    ];
+        switch ($filter) {
+            case 'month':
+                $start = $now->copy()->startOfMonth();
+                $end = $now->copy()->endOfMonth();
+                break;
+            case 'year':
+                $start = $now->copy()->startOfYear();
+                $end = $now->copy()->endOfYear();
+                break;
+            default:
+                $start = $now->copy()->startOfDay();
+                $end = $now->copy()->endOfDay();
+                break;
+        }
 
-    return view('admin.dashboard', [
-        'busStats' => $busStats,
-        'sunStats' => $sunStats,
-    ]);
-}
+        // ==== BUS STATS ====
+        $busType = config('apps.common.type_booking.bus');
+        $paidStatus = config('apps.common.status_booking.paid');
+        $unpaidStatus = config('apps.common.status_booking.pending');
+        $refundStatus = config('apps.common.status_booking.refund');
+        $cancelStatus = config('apps.common.status_booking.cancel');
+        $expiredStatus = config('apps.common.status_booking.expired');
+
+        // Lấy thống kê vé bus đã thanh toán
+        $busStats = [
+            'total' => Booking::where('type', $busType)->count(),
+            'paid' => Booking::where('type', $busType)->where('status', $paidStatus)->count(),
+            'unpaid' => Booking::where('type', $busType)->where('status', $unpaidStatus)->count(),
+            'refund' => Booking::where('type', $busType)->where('status', $refundStatus)->count(),
+            'canceled' => Booking::where('type', $busType)->where('status', $cancelStatus)->count(),
+            'expired' => Booking::where('type', $busType)->where('status', $expiredStatus)->count(),
+            'revenue' => (int) Booking::where('type', $busType)
+                ->where('status', $paidStatus)
+                ->whereBetween('created_at', [$start, $end])
+                ->sum('price'),
+        ];
+
+        // ==== BUS DATA BY DAY ====
+        $busData = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('DATE(created_at) as day, count(*) as total')
+            ->groupBy('day')
+            ->orderBy('day')
+            ->get(); 
+
+        // ==== TOP BUS ROUTES ====
+        $topBusRoutes = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->pluck('tickets')
+            ->flatMap(function ($ticketJson) {
+                $decoded = is_string($ticketJson) ? json_decode($ticketJson, true) : [];
+                return is_array($decoded) ? collect($decoded)->pluck('route_name') : [];
+            })
+            ->countBy()
+            ->sortDesc()
+            ->take(5);
+
+        // ==== SUNWORLD ====
+        $siteNames = [
+            'SBD' => 'Sun World Bà Đen Mountain',
+            'BNH' => 'Sun World Bà Nà Hills',
+            'HT' => 'Sun World Hòn Thơm',
+            'HLL' => 'Sun World Hạ Long',
+            'SS' => 'Sun World Sầm Sơn',
+            'CB' => 'Sun World Cát Bà',
+        ];
+        $totalBusTicketsPerDay = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('DATE(created_at) as day, count(*) as total')
+            ->groupBy('day')
+            ->orderBy('day')
+            ->get();
+
+        // Thống kê vé bus theo tháng
+        $totalBusTicketsPerMonth = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('MONTH(created_at) as month, YEAR(created_at) as year, count(*) as total')
+            ->groupBy('month', 'year')
+            ->orderBy('year', 'asc')
+            ->orderBy('month', 'asc')
+            ->get();
+
+        // Thống kê vé bus theo năm
+        $totalBusTicketsPerYear = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('YEAR(created_at) as year, count(*) as total')
+            ->groupBy('year')
+            ->orderBy('year')
+            ->get();
+
+        $totalSunworldTicketsPerDay = BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('DATE(created_at) as day, count(*) as total')
+            ->groupBy('day')
+            ->orderBy('day')
+            ->get();
+
+        // Tổng vé Sunworld theo tháng
+        $totalSunworldTicketsPerMonth = BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('MONTH(created_at) as month, YEAR(created_at) as year, count(*) as total')
+            ->groupBy('month', 'year')
+            ->orderBy('year')
+            ->get();
+
+        // Tổng vé Sunworld theo năm
+        $totalSunworldTicketsPerYear = BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))
+            ->whereBetween('created_at', [$start, $end])
+            ->selectRaw('YEAR(created_at) as year, count(*) as total')
+            ->groupBy('year')
+            ->get();
+
+        // Thống kê vé Sunworld
+        $sunStats = [
+            'total' => BookingSunworld::count(),
+            'paid' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))->count(),
+            'unpaid' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.pending'))->count(),
+            'refund' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.refund'))->count(),
+            'canceled' => BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.cancel'))->count(),
+        ];
+
+        $siteStats = [];
+        $paidBookings = BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))
+            ->whereBetween('created_at', [$start, $end])
+            ->get();
+
+        foreach ($paidBookings as $booking) {
+            $products = $booking->products;
+            if (!is_array($products)) {
+                $products = json_decode($products, true); 
+            }
+            if (!is_array($products))
+                continue; 
+
+            foreach ($products as $item) {
+                $siteCode = $item['siteCode'] ?? 'unknown'; 
+                $siteName = $siteNames[$siteCode] ?? $siteCode; 
+                $quantity = (int) ($item['quantity'] ?? 1); 
+
+                $siteStats[$siteName] = ($siteStats[$siteName] ?? 0) + $quantity;
+            }
+        }
+        // Sắp xếp theo số lượng vé và lấy top 5
+        arsort($siteStats);
+        $topSunworldTickets = collect($siteStats)->take(5);
+
+        $newUsers = User::whereBetween('created_at', [$start, $end])->count(); 
+        $totalUsers = User::count(); 
+        $percentageNewUsers = $totalUsers > 0 ? ($newUsers / $totalUsers) * 100 : 0;
+
+        $bookings = Booking::where('status', 4) 
+            ->where('type', 0) 
+            ->whereBetween('created_at', [$start, $end])
+            ->get(); 
+        $totalBusTickets = Booking::where('type', $busType)
+            ->where('status', $paidStatus)
+            ->whereBetween('created_at', [$start, $end])
+            ->count();
+
+        // Tổng vé Sunworld đã thanh toán
+        $totalSunworldTickets = BookingSunworld::where('booking_status', config('apps.common.sunworld_booking_status.paid'))
+            ->whereBetween('created_at', [$start, $end])
+            ->count();
+
+        // Tính tổng số vé
+        $totalTickets = $totalBusTickets + $totalSunworldTickets;
+
+        // Tính tỷ lệ phần trăm
+        $percentageBus = $totalTickets > 0 ? ($totalBusTickets / $totalTickets) * 100 : 0;
+        $percentageSunworld = $totalTickets > 0 ? ($totalSunworldTickets / $totalTickets) * 100 : 0;
 
 
-    
+        return view('admin.dashboard', [
+            'filter' => $filter,
+            'bookings' => $bookings,
+            'busStats' => $busStats,
+            'topBusRoutes' => $topBusRoutes,
+            'sunStats' => $sunStats,
+            'topSunworldTickets' => $topSunworldTickets,
+            'percentageNewUsers' => $percentageNewUsers, 
+            'totalBusTicketsPerDay' => $totalBusTicketsPerDay,
+            'totalBusTicketsPerMonth' => $totalBusTicketsPerMonth,
+            'totalBusTicketsPerYear' => $totalBusTicketsPerYear,
+            'totalSunworldTicketsPerDay' => $totalSunworldTicketsPerDay,
+            'totalSunworldTicketsPerMonth' => $totalSunworldTicketsPerMonth,
+            'totalSunworldTicketsPerYear' => $totalSunworldTicketsPerYear,
+            'percentageBus' => $percentageBus, 
+            'percentageSunworld' => $percentageSunworld,
+        ]);
+    }
+
+
 
 
 }
