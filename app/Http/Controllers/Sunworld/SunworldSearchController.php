@@ -6,11 +6,13 @@ use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
 use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
 use App\Helpers\SettingsHelper;
+use App\Services\TokenService;
 
 class SunworldSearchController extends Controller
 {
@@ -22,9 +24,9 @@ class SunworldSearchController extends Controller
     private $client_id;
     private $client_secret;
     private $client;
-
-
-    public function __construct()
+    protected $tokenService;
+    
+    public function __construct(TokenService $tokenService)
     {
         $this->client = new Client();
         $this->base_url = env('SUNWORLD_BASE_URL');
@@ -33,6 +35,7 @@ class SunworldSearchController extends Controller
         $this->sub_key = env('SUNWORLD_SUBSCRIPTION_KEY');
         $this->client_id = env('SUNWORLD_CLIENT_ID');
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
+        $this->tokenService = $tokenService;
     }
 
     public function index(Request $request)
@@ -472,4 +475,42 @@ class SunworldSearchController extends Controller
 
         return $responseBody;
     }
+    
+    public function checkStock(Request $request)
+{
+    $request->validate([
+        'productCode' => 'required|string',
+        'date' => 'required|date',
+    ]);
+
+    $accessToken = $this->tokenService->getToken();
+
+    $response = Http::withHeaders([
+        'Authorization' => "Bearer $accessToken",
+        'swg-subscription-key' => env('SWG_SUBSCRIPTION_KEY'),
+        'Accept' => 'application/json',
+    ])->post('https://proxy-dev.its-solution.vn/swg/svcotasap/stg/ota/product/check-stock-available', [
+        'products' => [[
+            'productCode' => $request->productCode,
+            'date' => $request->date,
+            'quantity' => 10
+        ]]
+    ]);
+
+    if ($response->successful()) {
+        $data = $response->json();
+
+        return response()->json([
+            'success' => true,
+            'remaining' => $data['result'][0]['inStock'] ?? 0,
+        ]);
+    }
+
+    return response()->json([
+        'success' => false,
+        'message' => 'API gọi không thành công',
+        'response' => $response->body(),
+    ], 500);
+}
+
 }

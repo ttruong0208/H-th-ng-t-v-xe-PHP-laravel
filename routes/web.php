@@ -223,3 +223,4 @@ Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/create-booking', [SunworldSearchController::class, 'createBooking'])->name('booking.create');
     Route::get('/result-booking/{order_code}', [SunworldSearchController::class, 'resultBooking'])->name('booking.result');
 });
+Route::post('/check-stock', [SunworldSearchController::class, 'checkStock'])->name('check.stock');

@@ -271,7 +271,8 @@
                                                 @endif
                                             </div>
                                             <button type="button"
-                                                class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance"
+                                                class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance book-ticket"
+                                                id="book-ticket"
                                                 data-performances="{{ json_encode($item['performances'] ?? []) }}"
                                                 data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}"
                                                 data-unit-price="{{ $item['pricePolicy']['unitPrice'] }}"
@@ -480,9 +481,12 @@
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div>
                                         <label class="fw-bold d-flex align-items-center">
-                                            <i class="fas fa-ticket-alt text-orange me-2 "></i>Số lượng vé còn lại: <small
-                                                class="text-muted d-block ticket-number remaining-tickets"
-                                                id="remaining-tickets">...</small>
+                                        <small class="remaining-tickets" data-ticket-id="" id="modalRemainingTickets">
+                                        <label class="fw-bold d-flex align-items-center">
+                                            <i class="fas fa-ticket-alt text-orange me-2"></i>Số lượng vé còn lại
+                                        </label> <small class="text-muted d-block mt-1"><span class="ticket-number">...</span></small> 
+                                        </small>
+
                                         </label>
                                     </div>
                                 </div>
@@ -886,14 +890,14 @@
                         });
 
                         const dateBtn = $(`
-    <button type="button"
-    class="btn rounded-pill px-3 py-2 performance-date ${(index === 0 && perf.status == "Active") ? 'active' : ''}"
-    data-performance-id="${perf.performanceId}"
-    data-start-date="${perf.startDate}"
-    data-end-date="${perf.endDate}">
-    ${formattedDate}
-    </button>
-    `);
+                                            <button type="button"
+                                            class="btn rounded-pill px-3 py-2 performance-date ${(index === 0 && perf.status == "Active") ? 'active' : ''}"
+                                            data-performance-id="${perf.performanceId}"
+                                            data-start-date="${perf.startDate}"
+                                            data-end-date="${perf.endDate}">
+                                            ${formattedDate}
+                                            </button>
+                                            `);
 
                         if (index === 0) {
                             $('#selectedPerformanceId').val(perf.performanceId);
@@ -1057,103 +1061,71 @@
                 return priceString.trim().replace('₫', '').replace(/\./g, '').replace(',', '.');
             }
         });
+
+        
     </script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const isAdmin = {{ $isAdmin ? 'true' : 'false' }};
-            if (isAdmin) {
-                document.getElementById('customerPhone').value = '{{ $user->phone ?? '0123456789' }}';
-            }
-        });
-        function showSuccessModal(bookingCode) {
-            document.getElementById('bookingCodeSuccess').innerText = bookingCode;
-            var successModal = new bootstrap.Modal(document.getElementById('successModal'));
-            successModal.show();
-        }
+   
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const bookingModal = document.getElementById('bookingModal');
+        const selectedProductInput = document.getElementById('selectedProductId');
 
-        function formatDate(date) {
-            const year = date.getFullYear();
-            const month = ("0" + (date.getMonth() + 1)).slice(-2);
-            const day = ("0" + date.getDate()).slice(-2);
-            return `${year}-${month}-${day}`;
-        }
+        // B1: Khi nhấn "Đặt vé" -> lưu productId và gán vào modal
+        document.querySelectorAll('.book-ticket').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const productCode = this.dataset.productId;
+                selectedProductInput.value = productCode;
 
-        const today = new Date();
-        const todayFormatted = formatDate(today); const apiUrl = 'https://proxy-dev.its-solution.vn/swg/svcotasap/stg/ota/product/check-stock-available';
-        const accessToken = "eyJhbGciOiJSUzI1NiIsImtpZCI6Ilg1ZVhrNHh5b2pORnVtMWtsMll0djhkbE5QNC1jNTdkTzZRR1RWQndhTmsiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOiIwYTcwOTdjOS0xNThlLTQ1YjgtYjRkYi04ZGI0MGFhNmJkMzIiLCJpc3MiOiJodHRwczovL3N1bndvcmxkYjJjZGV2LmIyY2xvZ2luLmNvbS9jMDEzM2E3YS00Njk3LTRlN2MtOGYxYy1mNGU4MzIyYjA1NzUvdjIuMC8iLCJleHAiOjE3NTIwNTA0NzIsIm5iZiI6MTc1MjA0Njg3MiwidGZwIjoiQjJDXzFfcm9wYyIsImF6cGFjciI6IjEiLCJzdWIiOiIwYTlkNGJiNy1jMzFjLTQwNjEtOTNhNS1jOTg1MDUzZTEyY2QiLCJvaWQiOiIwYTlkNGJiNy1jMzFjLTQwNjEtOTNhNS1jOTg1MDUzZTEyY2QiLCJ0aWQiOiJjMDEzM2E3YS00Njk3LTRlN2MtOGYxYy1mNGU4MzIyYjA1NzUiLCJ2ZXIiOiIyLjAiLCJhenAiOiIyYTM1YzBiZC1hMGRkLTRiNGMtYWE0OC0zOTYyNGU5YWE4ZjkiLCJpYXQiOjE3NTIwNDY4NzJ9.G_yKdojwL8GJr_H3UcRVCnYyLQLZAJ1c9jgHlXva7b3jos9K6YTDnQB5DrAgABRd36pn3PYNfa0O76fmIkJPb5jkPhtraK-FwVtIsrz_rzX_LGGlRYUiVcbdtYMZUgvKigAnwcAfX-vbI3Rl9cV9_qL2b2fs6KaeewoMxEFL2zC-uE22O_UEP02HdLM-XGqjCiaQQlRCai7z8UOZMv7uumuFfXwzOUNp5ud9JsfuswuHOKuABu96IiCUJ0-xWLTlDvct7YXpB7yO1Is7RNAeVeKDWhkp2f1Y2hSyfAUdUWScjLo3-2pQA_lPJxvxxupIarZ0GsmvRBjZ214XDgwRww"; // Thay bằng token của bạn
-
-        const requestData = (productCode, date) => ({
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${accessToken}`,
-                'swg-subscription-key': 'a2444ab319f24285b470ef4177a234f8',
-            },
-            body: JSON.stringify({
-                "products": [
-                    {
-                        "productCode": productCode,
-                        "date": date,
-                        "quantity": 10
-                    }
-                ]
-            })
-        });
-
-        function displayTickets(remainingTickets) {
-            const ticketElement = document.getElementById('remaining-tickets');
-
-            if (ticketElement) {
-                ticketElement.textContent = remainingTickets;
-                if (remainingTickets === 0) {
-                    showOutOfStockModal();
+                // Đồng thời gán lại data-ticket-id trong modal để đảm bảo tìm đúng
+                const ticketWrapper = document.querySelector('.remaining-tickets');
+                if (ticketWrapper) {
+                    ticketWrapper.setAttribute('data-ticket-id', productCode);
                 }
-            } else {
-                console.error('Phần tử #remaining-tickets không tồn tại trong DOM');
-            }
-        }
-
-        function fetchTicketsForDate(productCode, date) {
-            fetch(apiUrl, requestData(productCode, date))
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success && data.result && data.result.length > 0) {
-                        const remainingTickets = data.result[0].inStock;
-
-                        displayTickets(remainingTickets);
-                    } else {
-                        displayTickets('Không có dữ liệu');
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching data:', error);
-                    displayTickets('Lỗi khi lấy dữ liệu');
-                });
-        }
-
-        function reloadPage() {
-            location.reload();
-        }
-
-        function showOutOfStockModal() {
-            const outOfStockModal = new bootstrap.Modal(document.getElementById('outOfStockModal'));
-            outOfStockModal.show();
-            outOfStockModal._element.addEventListener('hidden.bs.modal', function () {
-                reloadPage();
-            });
-        }
-
-        const buttons = document.querySelectorAll('.choose-performance');
-        buttons.forEach(button => {
-            button.addEventListener('click', function () {
-                const productCode = this.getAttribute('data-product-id');
-                const today = new Date();
-                const todayFormatted = today.toISOString().split('T')[0];
-                fetchTicketsForDate(productCode, todayFormatted);
             });
         });
 
-    </script>
+        // B2: Khi modal mở hoàn toàn mới gọi API check-stock
+        bookingModal.addEventListener('shown.bs.modal', function () {
+            const productCode = selectedProductInput.value;
+            const todayFormatted = formatDate(new Date());
+
+            fetch('/check-stock', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({ productCode, date: todayFormatted })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("📦 Dữ liệu tồn kho:", data);
+
+                    const ticketWrapper = document.querySelector(`.remaining-tickets[data-ticket-id="${productCode}"]`);
+                    if (!ticketWrapper) {
+                        console.warn(`⚠️ Không tìm thấy phần tử .remaining-tickets cho productCode: ${productCode}`);
+                        return;
+                    }
+
+                    const ticketSpan = ticketWrapper.querySelector('.ticket-number');
+                    if (!ticketSpan) {
+                        console.warn('⚠️ Không tìm thấy .ticket-number trong .remaining-tickets');
+                        return;
+                    }
+
+                    ticketSpan.textContent = data.success ? data.remaining : 'Không có dữ liệu';
+                })
+                .catch(err => {
+                    console.error("❌ Lỗi gọi check-stock:", err);
+                });
+        });
+
+        // Helper: format ngày về dạng yyyy-mm-dd
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+    });
+</script>
 
 
 @endpush
