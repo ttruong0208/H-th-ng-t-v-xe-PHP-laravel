@@ -23,7 +23,6 @@ class SunworldSearchController extends Controller
     private $client_id;
     private $client_secret;
     private $client;
-    protected $tokenService;
     public function __construct()
     {
         $this->client = new Client();
@@ -481,10 +480,10 @@ class SunworldSearchController extends Controller
 
         try {
             $accessToken = Helpers::getTokenSunWorld(
-                env('SUNWORLD_TOKEN_URL'),
-                env('SUNWORLD_CLIENT_ID'),
-                env('SUNWORLD_CLIENT_SECRET'),
-                env('SUNWORLD_SCOPE')
+                 $this->token_url,
+                 $this->client_id,
+                 $this->client_secret,
+                 $this->scope
             );
 
             if (!$accessToken || str_contains($accessToken, 'Lỗi')) {
