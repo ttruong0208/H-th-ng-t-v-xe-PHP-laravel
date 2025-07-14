@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
 use App\Helpers\SettingsHelper;
-use App\Services\TokenService;
 
 class SunworldSearchController extends Controller
 {
@@ -25,8 +24,7 @@ class SunworldSearchController extends Controller
     private $client_secret;
     private $client;
     protected $tokenService;
-    
-    public function __construct(TokenService $tokenService)
+    public function __construct()
     {
         $this->client = new Client();
         $this->base_url = env('SUNWORLD_BASE_URL');
@@ -35,7 +33,6 @@ class SunworldSearchController extends Controller
         $this->sub_key = env('SUNWORLD_SUBSCRIPTION_KEY');
         $this->client_id = env('SUNWORLD_CLIENT_ID');
         $this->client_secret = env('SUNWORLD_CLIENT_SECRET');
-        $this->tokenService = $tokenService;
     }
 
     public function index(Request $request)
@@ -49,7 +46,7 @@ class SunworldSearchController extends Controller
                 $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
                 $response = $this->client->get($this->base_url . '/ota/site/listing', [
                     'headers' => [
-                        'Authorization' => 'Bearer ' .  $token,
+                        'Authorization' => 'Bearer ' . $token,
                         'Content-Type' => 'application/x-www-form-urlencoded',
                         'swg-subscription-key' => $this->sub_key,
                     ],
@@ -93,14 +90,14 @@ class SunworldSearchController extends Controller
         $code = $request->code;
         $date = $request->date;
         $site = $request->q;
-        $adult = (int)$request->adult ?: 1;
-        $child = (int)$request->child ?: 0;
+        $adult = (int) $request->adult ?: 1;
+        $child = (int) $request->child ?: 0;
         // Tham số sắp xếp
         $sortOrder = $request->order ?? 'asc';
 
         // Tham số phân trang
-        $page = (int)$request->page ?: 1;
-        $perPage = (int)$request->perPage ?: 6;
+        $page = (int) $request->page ?: 1;
+        $perPage = (int) $request->perPage ?: 6;
 
         // Check date and current date
         if ($date = $request->date) {
@@ -475,42 +472,81 @@ class SunworldSearchController extends Controller
 
         return $responseBody;
     }
-    
     public function checkStock(Request $request)
-{
-    $request->validate([
-        'productCode' => 'required|string',
-        'date' => 'required|date',
-    ]);
-
-    $accessToken = $this->tokenService->getToken();
-
-    $response = Http::withHeaders([
-        'Authorization' => "Bearer $accessToken",
-        'swg-subscription-key' => env('SWG_SUBSCRIPTION_KEY'),
-        'Accept' => 'application/json',
-    ])->post('https://proxy-dev.its-solution.vn/swg/svcotasap/stg/ota/product/check-stock-available', [
-        'products' => [[
-            'productCode' => $request->productCode,
-            'date' => $request->date,
-            'quantity' => 10
-        ]]
-    ]);
-
-    if ($response->successful()) {
-        $data = $response->json();
-
-        return response()->json([
-            'success' => true,
-            'remaining' => $data['result'][0]['inStock'] ?? 0,
+    {
+        $request->validate([
+            'productCode' => 'required|string',
+            'date' => 'required|date',
         ]);
+
+        try {
+            $accessToken = Helpers::getTokenSunWorld(
+                env('SUNWORLD_TOKEN_URL'),
+                env('SUNWORLD_CLIENT_ID'),
+                env('SUNWORLD_CLIENT_SECRET'),
+                env('SUNWORLD_SCOPE')
+            );
+
+            if (!$accessToken || str_contains($accessToken, 'Lỗi')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không lấy được token từ hệ thống Sun World.',
+                    'token' => $accessToken,
+                ], 500);
+            }
+
+            $response = Http::withHeaders([
+                'Authorization' => "Bearer $accessToken",
+                'swg-subscription-key' => env('SWG_SUBSCRIPTION_KEY'),
+                'Accept' => 'application/json',
+            ])->post($this->base_url . '/ota/product/check-stock-available', [
+                        'products' => [
+                            [
+                                'productCode' => $request->productCode,
+                                'date' => $request->date,
+                                'quantity' => 10
+                            ]
+                        ]
+                    ]);
+
+            if ($response->successful()) {
+                $data = $response->json();
+
+                if (!empty($data['result']) && isset($data['result'][0]['inStock'])) {
+                    return response()->json([
+                        'success' => true,
+                        'remaining' => (int) $data['result'][0]['inStock'],
+                    ]);
+                }
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không có dữ liệu tồn kho trả về từ API.',
+                    'raw' => $data
+                ], 422);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'API gọi không thành công.',
+                'status' => $response->status(),
+                'response' => $response->body(),
+            ], $response->status());
+
+        } catch (\Throwable $e) {
+            \Log::error('Lỗi checkStock SunWorld', [
+                'message' => $e->getMessage(),
+                'line' => $e->getLine(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Lỗi hệ thống khi gọi API tồn kho.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
-    return response()->json([
-        'success' => false,
-        'message' => 'API gọi không thành công',
-        'response' => $response->body(),
-    ], 500);
-}
+
 
 }

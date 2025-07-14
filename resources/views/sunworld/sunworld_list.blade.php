@@ -1139,7 +1139,7 @@
             // Nếu còn vé thì chuyển qua bước tiếp theo
             document.getElementById('ticketSelectionStep').classList.add('d-none');
             document.getElementById('customerInfoStep').classList.remove('d-none');
-            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step1').classList.remove('active');$
             document.getElementById('step2').classList.add('active');
         }
     });
