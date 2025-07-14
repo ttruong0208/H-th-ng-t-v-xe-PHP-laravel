@@ -1125,6 +1125,29 @@
             return date.toISOString().split('T')[0];
         }
     });
+
+
+
+    document.getElementById('nextStepBtn').addEventListener('click', function () {
+        const ticketSpan = document.querySelector('#modalRemainingTickets .ticket-number');
+        const remaining = parseInt(ticketSpan?.textContent || '0', 10);
+
+        if (remaining <= 0) {
+            const outOfStockModal = new bootstrap.Modal(document.getElementById('outOfStockModal'));
+            outOfStockModal.show(); // Hiển thị modal hết vé
+        } else {
+            // Nếu còn vé thì chuyển qua bước tiếp theo
+            document.getElementById('ticketSelectionStep').classList.add('d-none');
+            document.getElementById('customerInfoStep').classList.remove('d-none');
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+        }
+    });
+
+    // Hàm reload trang khi đóng modal
+    function reloadPage() {
+        window.location.reload();
+    }
 </script>
 
 
