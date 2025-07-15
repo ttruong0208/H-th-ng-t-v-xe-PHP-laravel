@@ -496,7 +496,7 @@ class SunworldSearchController extends Controller
 
             $response = Http::withHeaders([
                 'Authorization' => "Bearer $accessToken",
-                'swg-subscription-key' => env('SWG_SUBSCRIPTION_KEY'),
+                'swg-subscription-key' => $this->sub_key,
                 'Accept' => 'application/json',
             ])->post($this->base_url . '/ota/product/check-stock-available', [
                         'products' => [
@@ -545,7 +545,5 @@ class SunworldSearchController extends Controller
             ], 500);
         }
     }
-
-
 
 }
