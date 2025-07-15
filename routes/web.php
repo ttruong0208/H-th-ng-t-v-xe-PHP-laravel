@@ -16,7 +16,7 @@ use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\admin\AdminBookingController;
 use App\Http\Controllers\admin\ControllerPayment;
-use App\Http\Controllers\Admin\AdminInfoController;
+use App\Http\Controllers\admin\AdminInfoController;
 use App\Http\Controllers\admin\AdminFqaController;
 use App\Http\Controllers\AIController;
 use Illuminate\Support\Facades\Cache;
@@ -135,6 +135,9 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     Route::get('/account/info', [AdminInfoController::class, 'index'])->name('account.info');
     Route::post('/admin/account/change-password', [AdminInfoController::class, 'changePassword'])->name('admin.account.change_password');
 });
+// API routes for profile management
+Route::post('/api/admin/profile/avatar', [AdminInfoController::class, 'uploadAvatar'])->name('admin.profile.avatar');
+Route::put('/api/admin/profile/password', [AdminInfoController::class, 'changePasswordApi'])->name('admin.profile.password');
 
 Route::get('/', [RouteController::class, 'planeRouteSearch'])->name('home');
 Route::get('/index', [RouteController::class, 'index'])->name('home.index');
@@ -173,6 +176,15 @@ Route::get('/payment-result/{oder_code}', [PaymentController::class, 'showPaymen
 Route::get('auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 Route::post('/add-phone', [AuthController::class, 'addPhone'])->name('auth.addPhone');
+Route::middleware('web')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+});
+
+Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 
 #Account information
 Route::middleware('auth')->prefix('/tai-khoan')->group(function () {
@@ -211,21 +223,3 @@ Route::prefix('/sunworld')->name('sunworld.')->group(function () {
     Route::post('/create-booking', [SunworldSearchController::class, 'createBooking'])->name('booking.create');
     Route::get('/result-booking/{order_code}', [SunworldSearchController::class, 'resultBooking'])->name('booking.result');
 });
-
-
-Route::middleware('web')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
-});
-
-Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-
-Route::get('/admin/booking/sunworld-booking-quantity', [AdminBookingController::class, 'getBookingQuantity']);
-Route::get('/admin/booking/sales-by-category', [AdminBookingController::class, 'salesByCategory']);
-Route::get('/bus-sales-summary', [AdminBookingController::class, 'getBusSalesSummary']);
-Route::get('/admin', [AdminBookingController::class, 'bookingOverview'])->name('admin');
-
-

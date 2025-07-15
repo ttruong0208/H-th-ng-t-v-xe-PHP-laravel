@@ -423,7 +423,7 @@
                                         <label class="fw-bold d-flex align-items-center">
                                             <i class="fas fa-ticket-alt text-orange me-2"></i>Số lượng vé
                                         </label>
-                                        <small class="text-muted d-block mt-1" id="validText">Mỗi giao dịch tối đa 10 vé</small>
+                                        <small class="text-muted d-block mt-1" id="validText">Mỗi giao dịch tối đa 50 vé</small>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
                                         <button type="button" class="btn btn-outline-orange rounded-circle" id="decreaseBtn" style="width:40px;height:40px">
@@ -680,6 +680,7 @@
                     unitPrice: $(this).data('unit-price'),
                     publicPrice: $(this).data('public-price'),
                     performances: $(this).data('performances'),
+                    siteCode: $(this).data('site-code'),
                     personType: $(this).data('person-type') || 'ALL',
                     showtime: $(this).data('showtime') || '',
                     restaurantCode: $(this).data('restaurant-code') || '',
@@ -697,7 +698,7 @@
                 console.log(data);
 
                 // Set basic data
-                const siteCode = data.performances?.length > 0 ? data.performances[0].siteCode || "SBD" : "SBD";
+                const siteCode = data.siteCode || "SBD";
 
                 // Set form values
                 $('#selectedProductId').val(data.id);
@@ -840,7 +841,7 @@
 
             $('#increaseBtn').click(function() {
                 const currentVal = parseInt($('#ticketQuantity').val());
-                if (currentVal < 10) {
+                if (currentVal < 50) {
                     $('#ticketQuantity').val(currentVal + 1);
                     updateTotal();
                 }
