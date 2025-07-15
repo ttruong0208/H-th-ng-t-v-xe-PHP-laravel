@@ -1573,10 +1573,17 @@ class AdminBookingController extends Controller
 
         // Tính tổng số vé
         $totalTickets = $totalBusTickets + $totalSunworldTickets;
-
+        $totalTickets = $totalTickets ?? 0;
+        $totalBusTickets = $totalBusTickets ?? 0;
+        $totalSunworldTickets = $totalSunworldTickets ?? 0;
         // Tính tỷ lệ phần trăm
-        $percentageBus = $totalTickets > 0 ? ($totalBusTickets / $totalTickets) * 100 : 0;
-        $percentageSunworld = $totalTickets > 0 ? ($totalSunworldTickets / $totalTickets) * 100 : 0;
+        $percentageBus = $totalTickets > 0
+        ? round(($totalBusTickets / $totalTickets) * 100, 2)
+        : 0;
+    
+    $percentageSunworld = $totalTickets > 0
+        ? round(($totalSunworldTickets / $totalTickets) * 100, 2)
+        : 0;
 
 
         return view('admin.dashboard', [
@@ -1593,8 +1600,8 @@ class AdminBookingController extends Controller
             'totalSunworldTicketsPerDay' => $totalSunworldTicketsPerDay,
             'totalSunworldTicketsPerMonth' => $totalSunworldTicketsPerMonth,
             'totalSunworldTicketsPerYear' => $totalSunworldTicketsPerYear,
-            'percentageBus' => $percentageBus, 
-            'percentageSunworld' => $percentageSunworld,
+            'percentageBus' => $percentageBus ?? 0,
+    'percentageSunworld' => $percentageSunworld ?? 0,
         ]);
     }
 

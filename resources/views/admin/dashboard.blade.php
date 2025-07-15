@@ -96,8 +96,14 @@
                     </div>
                 </div>
                 <div class="mt-5 flex items-center">
-                    <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{ number_format($percentageBus, 2) }}%</div>
-                    <div class="badge bg-white/30">- 2.35%</div>
+                    <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">
+                        @if (isset($percentageBus))
+                            {{ number_format($percentageBus ?? 0, 2) }}%
+                                @else
+                                    <span class="text-gray-400">N/A</span>
+                        @endif
+                    </div>
+                    <!-- <div class="badge bg-white/30">- 2.35%</div> -->
                 </div>
                 <div class="mt-5 flex items-center font-semibold">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -129,8 +135,9 @@
                     </div>
                 </div>
                 <div class="mt-5 flex items-center">
-                    <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{ number_format($percentageSunworld, 2) }}%</div>
-                    <div class="badge bg-white/30">+ 1.35%</div>
+                    <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">{{ number_format($percentageSunworld ?? 0, 2) }}%
+                    </div>
+                    <!-- <div class="badge bg-white/30">+ 1.35%</div> -->
                 </div>
                 <div class="mt-5 flex items-center font-semibold">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -162,7 +169,7 @@
                 </div>
                 <div class="mt-5 flex items-center">
                     <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">49.10%</div>
-                    <div class="badge bg-white/30">- 0.35%</div>
+                    <!-- <div class="badge bg-white/30">- 0.35%</div> -->
                 </div>
                 <div class="mt-5 flex items-center font-semibold">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -233,7 +240,7 @@
         </div>
 
     </div>
-    <div>
+    <div class ="animate__animated p-6">
         <div class="pt-5">
             <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <div class="grid gap-6 xl:grid-flow-row">
@@ -316,7 +323,6 @@
                                         <thead>
                                             <tr>
                                                 <th>Tháng</th>
-                                                <th>Năm</th>
                                                 <th>Số lượng </th>
                                             </tr>
                                         </thead>
@@ -382,7 +388,6 @@
                                         <thead>
                                             <tr>
                                                 <th>Tháng</th>
-                                                <th>Năm</th>
                                                 <th>Số lượng </th>
                                             </tr>
                                         </thead>
@@ -390,7 +395,6 @@
                                             @foreach($totalSunworldTicketsPerMonth as $ticket)
                                                 <tr>
                                                     <td>{{ $ticket->month }}</td>
-                                                    <td>{{ $ticket->year }}</td>
                                                     <td>{{ $ticket->total }}</td>
                                                 </tr>
                                             @endforeach
