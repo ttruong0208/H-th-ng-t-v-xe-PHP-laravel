@@ -6,6 +6,7 @@ use App\Helpers\Helpers;
 use App\Http\Controllers\Controller;
 use App\Models\BookingSunworld;
 use GuzzleHttp\Client;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -23,8 +24,6 @@ class SunworldSearchController extends Controller
     private $client_id;
     private $client_secret;
     private $client;
-
-
     public function __construct()
     {
         $this->client = new Client();
@@ -47,7 +46,7 @@ class SunworldSearchController extends Controller
                 $token = Helpers::getTokenSunWorld($this->token_url, $this->client_id, $this->client_secret, $this->scope);
                 $response = $this->client->get($this->base_url . '/ota/site/listing', [
                     'headers' => [
-                        'Authorization' => 'Bearer ' .  $token,
+                        'Authorization' => 'Bearer ' . $token,
                         'Content-Type' => 'application/x-www-form-urlencoded',
                         'swg-subscription-key' => $this->sub_key,
                     ],
@@ -91,14 +90,14 @@ class SunworldSearchController extends Controller
         $code = $request->code;
         $date = $request->date;
         $site = $request->q;
-        $adult = (int)$request->adult ?: 1;
-        $child = (int)$request->child ?: 0;
+        $adult = (int) $request->adult ?: 1;
+        $child = (int) $request->child ?: 0;
         // Tham số sắp xếp
         $sortOrder = $request->order ?? 'asc';
 
         // Tham số phân trang
-        $page = (int)$request->page ?: 1;
-        $perPage = (int)$request->perPage ?: 6;
+        $page = (int) $request->page ?: 1;
+        $perPage = (int) $request->perPage ?: 6;
 
         // Check date and current date
         if ($date = $request->date) {
@@ -473,37 +472,79 @@ class SunworldSearchController extends Controller
 
         return $responseBody;
     }
-    public function getBookingQuantityByDay()
-{
-    // Lấy dữ liệu chi tiết booking (cột details là json chứa nhiều vé)
-    $bookings = DB::table('booking_sunworld')->select('details')->get();
+    public function checkStock(Request $request)
+    {
+        $request->validate([
+            'productCode' => 'required|string',
+            'date' => 'required|date',
+        ]);
 
-    // Khai báo mảng để đếm số lượng vé theo ngày
-    $dateCounts = [];
+        try {
+            $accessToken = Helpers::getTokenSunWorld(
+                 $this->token_url,
+                 $this->client_id,
+                 $this->client_secret,
+                 $this->scope
+            );
 
-    foreach ($bookings as $booking) {
-        $details = json_decode($booking->details, true);
-        if (is_array($details)) {
-            foreach ($details as $item) {
-                $date = $item['usageDate'] ?? null;
-                $quantity = isset($item['quantity']) ? intval($item['quantity']) : 1;
-                if ($date) {
-                    if (!isset($dateCounts[$date])) {
-                        $dateCounts[$date] = 0;
-                    }
-                    $dateCounts[$date] += $quantity;
-                }
+            if (!$accessToken || str_contains($accessToken, 'Lỗi')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không lấy được token từ hệ thống Sun World.',
+                    'token' => $accessToken,
+                ], 500);
             }
+
+            $response = Http::withHeaders([
+                'Authorization' => "Bearer $accessToken",
+                'swg-subscription-key' => $this->sub_key,
+                'Accept' => 'application/json',
+            ])->post($this->base_url . '/ota/product/check-stock-available', [
+                        'products' => [
+                            [
+                                'productCode' => $request->productCode,
+                                'date' => $request->date,
+                                'quantity' => 10
+                            ]
+                        ]
+                    ]);
+
+            if ($response->successful()) {
+                $data = $response->json();
+
+                if (!empty($data['result']) && isset($data['result'][0]['inStock'])) {
+                    return response()->json([
+                        'success' => true,
+                        'remaining' => (int) $data['result'][0]['inStock'],
+                    ]);
+                }
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Không có dữ liệu tồn kho trả về từ API.',
+                    'raw' => $data
+                ], 422);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'API gọi không thành công.',
+                'status' => $response->status(),
+                'response' => $response->body(),
+            ], $response->status());
+
+        } catch (\Throwable $e) {
+            \Log::error('Lỗi checkStock SunWorld', [
+                'message' => $e->getMessage(),
+                'line' => $e->getLine(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Lỗi hệ thống khi gọi API tồn kho.',
+                'error' => $e->getMessage()
+            ], 500);
         }
     }
 
-    // Chuyển dữ liệu thành array để dễ dùng ở frontend
-    $result = [];
-    foreach ($dateCounts as $date => $count) {
-        $result[] = ['date' => $date, 'quantity' => $count];
-    }
-
-    // Trả về json
-    return response()->json($result);
-}
 }

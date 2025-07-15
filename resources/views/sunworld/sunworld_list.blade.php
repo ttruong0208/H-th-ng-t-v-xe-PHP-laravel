@@ -78,6 +78,14 @@
         .order-code-box {
             box-shadow: 0 0 15px rgba(25, 135, 84, 0.1);
         }
+
+        .ticket-number {
+            margin-left: 5px;
+        }
+
+        .modal-top {
+            margin-top: -320px;
+        }
     </style>
 @endsection
 
@@ -141,7 +149,8 @@
                                     <div class="ms-3">
                                         <div class="small text-muted">Số lượng khách</div>
                                         <div class="fw-bold">
-                                            <span class="me-2"><i class="fas fa-user text-primary"></i> {{ $adult }} người lớn</span>
+                                            <span class="me-2"><i class="fas fa-user text-primary"></i> {{ $adult }} người
+                                                lớn</span>
                                             <span><i class="fas fa-child text-info"></i> {{ $child }} trẻ em</span>
                                         </div>
                                     </div>
@@ -153,12 +162,17 @@
 
                         <div class="d-flex flex-wrap justify-content-between align-items-center">
                             <div class="d-flex align-items-center">
-                                <span class="me-2 text-nowrap"><i class="fas fa-sort-amount-down text-orange me-1"></i> Sắp xếp:</span>
+                                <span class="me-2 text-nowrap"><i class="fas fa-sort-amount-down text-orange me-1"></i> Sắp
+                                    xếp:</span>
                                 <div class="btn-group btn-group-sm">
-                                    <button type="button" class="btn {{ $order == 'asc' ? 'btn-orange' : 'btn-outline-secondary' }}" onclick="document.getElementById('sortOrder').value='asc';document.getElementById('sortForm').submit();">
+                                    <button type="button"
+                                        class="btn {{ $order == 'asc' ? 'btn-orange' : 'btn-outline-secondary' }}"
+                                        onclick="document.getElementById('sortOrder').value='asc';document.getElementById('sortForm').submit();">
                                         <i class="fas fa-sort-amount-up-alt me-1"></i> Thấp đến cao
                                     </button>
-                                    <button type="button" class="btn {{ $order == 'desc' ? 'btn-orange' : 'btn-outline-secondary' }}" onclick="document.getElementById('sortOrder').value='desc';document.getElementById('sortForm').submit();">
+                                    <button type="button"
+                                        class="btn {{ $order == 'desc' ? 'btn-orange' : 'btn-outline-secondary' }}"
+                                        onclick="document.getElementById('sortOrder').value='desc';document.getElementById('sortForm').submit();">
                                         <i class="fas fa-sort-amount-down me-1"></i> Cao đến thấp
                                     </button>
                                 </div>
@@ -197,7 +211,8 @@
                         <div class="col">
                             <div class="card h-100 product-card border-0 shadow-sm hover-shadow">
                                 <div class="position-relative">
-                                    <img src="{{ getSunworldProductImage($item['site']['code'], $item['name']) }}" class="card-img-top" alt="{{ $item['name'] }}">
+                                    <img src="{{ getSunworldProductImage($item['site']['code'], $item['name']) }}"
+                                        class="card-img-top" alt="{{ $item['name'] }}">
                                     <div class="position-absolute top-0 end-0 m-2">
                                         <span class="badge text-bg-danger">
                                             <i class="fas fa-star me-1"></i> Hot
@@ -217,8 +232,10 @@
                                 <div class="card-body d-flex flex-column">
                                     <h5 class="card-title fw-bold">{{ $item['name'] }}</h5>
                                     <div class="d-flex text-muted small">
-                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i> {{ $item['site']['name'] ?? $site }}</span>
-                                        <span><i class="fas fa-calendar-check me-1 text-primary"></i> {{ formatDateTime($date, 'd-m-Y') }}</span>
+                                        <span class="me-3"><i class="fas fa-map-marker-alt me-1 text-danger"></i>
+                                            {{ $item['site']['name'] ?? $site }}</span>
+                                        <span><i class="fas fa-calendar-check me-1 text-primary"></i>
+                                            {{ formatDateTime($date, 'd-m-Y') }}</span>
                                     </div>
 
                                     <div class="text-muted small">
@@ -245,15 +262,25 @@
                                     <div class="mt-auto">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <div>
-                                                <div class="fw-bold text-orange fs-5">{{ formatCurrency($item['pricePolicy']['unitPrice']) }}</div>
+                                                <div class="fw-bold text-orange fs-5">
+                                                    {{ formatCurrency($item['pricePolicy']['unitPrice']) }}</div>
                                                 @if (isset($item['pricePolicy']['publicPrice']) && $item['pricePolicy']['publicPrice'] !== 0 && $item['pricePolicy']['publicPrice'] != $item['pricePolicy']['unitPrice'])
                                                     <div class="text-decoration-line-through text-muted small">
                                                         {{ formatCurrency($item['pricePolicy']['publicPrice']) }}
                                                     </div>
                                                 @endif
                                             </div>
-                                            <button type="button" class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance" data-performances="{{ json_encode($item['performances'] ?? []) }}" data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}" data-unit-price="{{ $item['pricePolicy']['unitPrice'] }}"
-                                                data-public-price="{{ $item['pricePolicy']['publicPrice'] ?? $item['pricePolicy']['unitPrice'] }}" data-person-type="{{ $item['personType'] ?? 'ALL' }}" data-showtime="{{ $item['showTime'] ?? '' }}" data-restaurant-code="{{ $item['restaurantCode'] ?? '' }}" data-restaurant-name="{{ $item['restaurantName'] ?? '' }}">
+                                            <button type="button"
+                                                class="btn btn-outline-orange rounded-pill px-5 py-2 choose-performance book-ticket"
+                                                id="book-ticket"
+                                                data-performances="{{ json_encode($item['performances'] ?? []) }}"
+                                                data-product-id="{{ $item['code'] }}" data-product-name="{{ $item['name'] }}"
+                                                data-unit-price="{{ $item['pricePolicy']['unitPrice'] }}"
+                                                data-public-price="{{ $item['pricePolicy']['publicPrice'] ?? $item['pricePolicy']['unitPrice'] }}"
+                                                data-person-type="{{ $item['personType'] ?? 'ALL' }}"
+                                                data-showtime="{{ $item['showTime'] ?? '' }}"
+                                                data-restaurant-code="{{ $item['restaurantCode'] ?? '' }}"
+                                                data-restaurant-name="{{ $item['restaurantName'] ?? '' }}">
                                                 Đặt vé
                                             </button>
                                         </div>
@@ -271,7 +298,9 @@
                             <ul class="pagination justify-content-center flex-wrap">
                                 <!-- Nút previous -->
                                 <li class="page-item {{ $pagination['current'] <= 1 ? 'disabled' : '' }}">
-                                    <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] - 1])) }}" aria-label="Previous">
+                                    <a class="page-link rounded-circle mx-1"
+                                        href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] - 1])) }}"
+                                        aria-label="Previous">
                                         <i class="fas fa-chevron-left small"></i>
                                     </a>
                                 </li>
@@ -289,7 +318,8 @@
                                 <!-- Trang đầu tiên -->
                                 @if ($startPage > 1)
                                     <li class="page-item">
-                                        <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => 1])) }}">1</a>
+                                        <a class="page-link rounded-circle mx-1"
+                                            href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => 1])) }}">1</a>
                                     </li>
                                     @if ($startPage > 2)
                                         <li class="page-item disabled">
@@ -301,7 +331,8 @@
                                 <!-- Các trang giữa -->
                                 @for ($i = $startPage; $i <= $endPage; $i++)
                                     <li class="page-item {{ $pagination['current'] == $i ? 'active' : '' }}">
-                                        <a class="page-link rounded-circle mx-1 {{ $pagination['current'] == $i ? 'bg-orange border-orange' : '' }}" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $i])) }}">{{ $i }}</a>
+                                        <a class="page-link rounded-circle mx-1 {{ $pagination['current'] == $i ? 'bg-orange border-orange' : '' }}"
+                                            href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $i])) }}">{{ $i }}</a>
                                     </li>
                                 @endfor
 
@@ -313,13 +344,16 @@
                                         </li>
                                     @endif
                                     <li class="page-item">
-                                        <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['pageCount']])) }}">{{ $pagination['pageCount'] }}</a>
+                                        <a class="page-link rounded-circle mx-1"
+                                            href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['pageCount']])) }}">{{ $pagination['pageCount'] }}</a>
                                     </li>
                                 @endif
 
                                 <!-- Nút next -->
                                 <li class="page-item {{ $pagination['current'] >= $pagination['pageCount'] ? 'disabled' : '' }}">
-                                    <a class="page-link rounded-circle mx-1" href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] + 1])) }}" aria-label="Next">
+                                    <a class="page-link rounded-circle mx-1"
+                                        href="{{ route('sunworld.product.list', array_merge(request()->query(), ['page' => $pagination['current'] + 1])) }}"
+                                        aria-label="Next">
                                         <i class="fas fa-chevron-right small"></i>
                                     </a>
                                 </li>
@@ -344,14 +378,14 @@
         </div>
     </div>
 
-
     <!-- Booking Modal -->
     <div class="modal fade" id="bookingModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-orange text-white">
                     <h5 class="modal-title" id="bookingModalLabel"><i class="fas fa-ticket-alt me-2"></i>Đặt vé</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
                     <!-- Step Indicator -->
@@ -400,16 +434,19 @@
                                 <div class="d-flex justify-content-between align-items-start">
                                     <div class="d-flex align-items-start">
                                         <div class="ms-3">
-                                            <small class="text-muted d-block"><i class="fas fa-tag text-orange"></i> Giá vé:</small>
+                                            <small class="text-muted d-block"><i class="fas fa-tag text-orange"></i> Giá
+                                                vé:</small>
                                             <div class="mt-1">
-                                                <span class="text-decoration-line-through text-muted me-2" id="originalPrice" hiden>₫0</span>
+                                                <span class="text-decoration-line-through text-muted me-2"
+                                                    id="originalPrice" hiden>₫0</span>
                                                 <span class="fw-bold text-orange fs-5" id="salePrice">₫0</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="d-flex align-items-start">
                                         <div class="ms-3">
-                                            <small class="text-muted d-block"><i class="fas fa-map-marker-alt text-orange"></i> Địa điểm:</small>
+                                            <small class="text-muted d-block"><i
+                                                    class="fas fa-map-marker-alt text-orange"></i> Địa điểm:</small>
                                             <div class="fw-bold mt-1" id="siteName">{{ $site }}</div>
                                         </div>
                                     </div>
@@ -423,16 +460,34 @@
                                         <label class="fw-bold d-flex align-items-center">
                                             <i class="fas fa-ticket-alt text-orange me-2"></i>Số lượng vé
                                         </label>
-                                        <small class="text-muted d-block mt-1" id="validText">Mỗi giao dịch tối đa 50 vé</small>
+                                        <small class="text-muted d-block mt-1" id="validText">Mỗi giao dịch tối đa 10
+                                            vé</small>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="decreaseBtn" style="width:40px;height:40px">
+                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="decreaseBtn"
+                                            style="width:40px;height:40px">
                                             <i class="fas fa-minus"></i>
                                         </button>
-                                        <input type="text" class="form-control text-center fw-bold" id="ticketQuantity" name="quantity" value="1" readonly style="width: 60px">
-                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="increaseBtn" style="width:40px;height:40px">
+                                        <input type="text" class="form-control text-center fw-bold" id="ticketQuantity"
+                                            name="quantity" value="1" readonly style="width: 60px">
+                                        <button type="button" class="btn btn-outline-orange rounded-circle" id="increaseBtn"
+                                            style="width:40px;height:40px">
                                             <i class="fas fa-plus"></i>
                                         </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quantity-section p-3 rounded bg-light border mb-4">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <label class="fw-bold d-flex align-items-center">
+                                        <small class="remaining-tickets" data-ticket-id="" id="modalRemainingTickets">
+                                        <label class="fw-bold d-flex align-items-center">
+                                            <i class="fas fa-ticket-alt text-orange me-2"></i>Số lượng vé còn lại
+                                        </label> <small class="text-muted d-block mt-1"><span class="ticket-number">...</span></small> 
+                                        </small>
+
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -446,9 +501,11 @@
                             </div>
 
                             <div class="text-center">
-                                <button type="button" id="nextStepBtn" class="btn btn-outline-orange btn-lg px-5 py-2 rounded-pill fs-6">
+                                <button type="button" id="nextStepBtn"
+                                    class="btn btn-outline-orange btn-lg px-5 py-2 rounded-pill fs-6">
                                     <i class="fas fa-arrow-right me-2"></i>Tiếp tục
                                 </button>
+                                <p id="out-of-stock-msg" style="display: none; color: red;">Hết vé</p>
                             </div>
                         </div>
 
@@ -507,45 +564,32 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="text" 
-                                            class="form-control" 
-                                            id="customerName" 
-                                            name="customerName" 
-                                            placeholder="Nhập họ tên" 
-                                            value="{{ $isAdmin ? $user->name : '' }}" 
-                                            {{ $isAdmin ? 'readonly' : 'required' }}>
+                                        <input type="text" class="form-control" id="customerName" name="customerName"
+                                            placeholder="Nhập họ tên" value="{{ $isAdmin ? $user->name : '' }}" {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerName">Họ và tên <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <div class="form-floating mb-3">
-                                        <input type="tel" 
-                                            class="form-control" 
-                                            id="customerPhone" 
-                                            name="customerPhone" 
-                                            placeholder="Nhập số điện thoại" 
-                                            value="{{ $isAdmin ? ($user->phone ?? '0123456789') : '' }}" 
-                                            {{ $isAdmin ? 'readonly' : 'required' }}>
+                                        <input type="tel" class="form-control" id="customerPhone" name="customerPhone"
+                                            placeholder="Nhập số điện thoại"
+                                            value="{{ $isAdmin ? ($user->phone ?? '0123456789') : '' }}" {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerPhone">Số điện thoại <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
 
                                 <div class="col-12">
                                     <div class="form-floating mb-3">
-                                        <input type="email" 
-                                            class="form-control" 
-                                            id="customerEmail" 
-                                            name="customerEmail" 
-                                            placeholder="Nhập email" 
-                                            value="{{ $isAdmin ? $user->email : '' }}" 
-                                            {{ $isAdmin ? 'readonly' : 'required' }}>
+                                        <input type="email" class="form-control" id="customerEmail" name="customerEmail"
+                                            placeholder="Nhập email" value="{{ $isAdmin ? $user->email : '' }}" {{ $isAdmin ? 'readonly' : 'required' }}>
                                         <label for="customerEmail">Email <span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between mt-4">
-                                <button type="button" id="backStepBtn" class="btn btn-outline-secondary px-4 py-2 rounded-pill">
+                                <button type="button" id="backStepBtn"
+                                    class="btn btn-outline-secondary px-4 py-2 rounded-pill">
                                     <i class="fas fa-arrow-left me-2"></i>Quay lại
                                 </button>
                                 <button type="button" id="submitBookingBtn" class="btn btn-orange px-5 py-2 rounded-pill">
@@ -555,9 +599,12 @@
                         </div>
 
                         <!-- Loading overlay for form submission -->
-                        <div id="loadingOverlay" class="d-none position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex align-items-center justify-content-center" style="z-index: 1050;">
+                        <div id="loadingOverlay"
+                            class="d-none position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex align-items-center justify-content-center"
+                            style="z-index: 1050;">
                             <div class="text-center">
-                                <div class="spinner-border text-orange mb-2" style="width: 3rem; height: 3rem;" role="status">
+                                <div class="spinner-border text-orange mb-2" style="width: 3rem; height: 3rem;"
+                                    role="status">
                                     <span class="visually-hidden">Đang xử lý...</span>
                                 </div>
                                 <div class="fw-bold text-orange">Đang xử lý đơn hàng của bạn...</div>
@@ -571,108 +618,149 @@
 
     <!-- Thêm modal thông báo đặt vé thành công -->
     @php
-    $user = auth()->user();
-    $isAdmin = $user && $user->role == 2; // role admin = 2
-@endphp
+        $user = auth()->user();
+        $isAdmin = $user && $user->role == 2; // role admin = 2
+    @endphp
 
-<!-- Modal thành công -->
-<div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="successModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-success text-white py-3">
-                <h5 class="modal-title" id="successModalLabel">
-                    <i class="fas fa-check-double me-2"></i>Đặt {{ $isAdmin ? 'chỗ' : 'hàng' }} thành công
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+    <!-- Modal thành công -->
+    <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+        aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white py-3">
+                    <h5 class="modal-title" id="successModalLabel">
+                        <i class="fas fa-check-double me-2"></i>Đặt {{ $isAdmin ? 'chỗ' : 'hàng' }} thành công
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
 
-            <div class="modal-body p-4">
-                <div class="text-center mb-4">
-                    <div class="success-icon-circle mb-3 mx-auto bg-success-subtle d-flex align-items-center justify-content-center">
-                        <i class="fas fa-check-circle text-success"></i>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <div
+                            class="success-icon-circle mb-3 mx-auto bg-success-subtle d-flex align-items-center justify-content-center">
+                            <i class="fas fa-check-circle text-success"></i>
+                        </div>
+                        <h4 class="fw-bold text-success mb-2">Cảm ơn {{ $isAdmin ? 'bạn' : 'quý khách' }}!</h4>
+                        <p class="text-dark">
+                            {{ $isAdmin ? 'Bạn đã đặt chỗ thành công' : 'Đơn hàng của quý khách đã được tiếp nhận thành công' }}
+                        </p>
                     </div>
-                    <h4 class="fw-bold text-success mb-2">Cảm ơn {{ $isAdmin ? 'bạn' : 'quý khách' }}!</h4>
-                    <p class="text-dark">
-                        {{ $isAdmin ? 'Bạn đã đặt chỗ thành công' : 'Đơn hàng của quý khách đã được tiếp nhận thành công' }}
-                    </p>
-                </div>
 
-                <div class="order-code-box bg-light rounded-3 p-3 text-center mb-4 border border-success">
-                    <p class="mb-1 small text-muted">Mã đơn: </p>
-                    <h3 id="bookingCodeSuccess" class="fw-bold text-success mb-0"></h3>
-                </div>
-
-                @if(!$isAdmin)
-                <div class="process-steps mb-4">
-                    <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2 text-success"></i>Quy trình xử lý đơn hàng:</h6>
-                    <div class="d-flex process-timeline position-relative">
-                        <div class="process-step active">
-                            <div class="step-icon-wrapper">
-                                <div class="step-icon">
-                                    <i class="fas fa-file-invoice"></i>
-                                </div>
-                            </div>
-                            <div class="step-text">Tiếp nhận đơn hàng</div>
-                        </div>
-                        <div class="process-step">
-                            <div class="step-icon-wrapper">
-                                <div class="step-icon">
-                                    <i class="fas fa-phone-alt"></i>
-                                </div>
-                            </div>
-                            <div class="step-text">Xác nhận & thanh toán</div>
-                        </div>
-                        <div class="process-step">
-                            <div class="step-icon-wrapper">
-                                <div class="step-icon">
-                                    <i class="fas fa-ticket-alt"></i>
-                                </div>
-                            </div>
-                            <div class="step-text">Xuất vé</div>
-                        </div>
+                    <div class="order-code-box bg-light rounded-3 p-3 text-center mb-4 border border-success">
+                        <p class="mb-1 small text-muted">Mã đơn: </p>
+                        <h3 id="bookingCodeSuccess" class="fw-bold text-success mb-0"></h3>
                     </div>
+
+                    @if(!$isAdmin)
+                        <div class="process-steps mb-4">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-tasks me-2 text-success"></i>Quy trình xử lý đơn hàng:
+                            </h6>
+                            <div class="d-flex process-timeline position-relative">
+                                <div class="process-step active">
+                                    <div class="step-icon-wrapper">
+                                        <div class="step-icon">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </div>
+                                    </div>
+                                    <div class="step-text">Tiếp nhận đơn hàng</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-icon-wrapper">
+                                        <div class="step-icon">
+                                            <i class="fas fa-phone-alt"></i>
+                                        </div>
+                                    </div>
+                                    <div class="step-text">Xác nhận & thanh toán</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-icon-wrapper">
+                                        <div class="step-icon">
+                                            <i class="fas fa-ticket-alt"></i>
+                                        </div>
+                                    </div>
+                                    <div class="step-text">Xuất vé</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="customer-notice p-3 bg-light rounded border mb-0">
+                            <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle me-2 text-info"></i>Lưu ý quan
+                                trọng:</h6>
+                            <ul class="list-unstyled mb-0 small text-secondary">
+                                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ
+                                    xác nhận đơn hàng.</li>
+                                <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Vé sẽ gửi qua email sau
+                                    khi thanh toán.</li>
+                                <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
+                            </ul>
+                        </div>
+                    @endif
                 </div>
 
-                <div class="customer-notice p-3 bg-light rounded border mb-0">
-                    <h6 class="fw-bold text-dark mb-2"><i class="fas fa-info-circle me-2 text-info"></i>Lưu ý quan trọng:</h6>
-                    <ul class="list-unstyled mb-0 small text-secondary">
-                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Bộ phận CSKH sẽ liên hệ xác nhận đơn hàng.</li>
-                        <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Vé sẽ gửi qua email sau khi thanh toán.</li>
-                        <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Hotline: 0968.141.400</li>
-                    </ul>
+                <div class="modal-footer bg-light py-3">
+                    @if($isAdmin)
+                        <a href="{{ route('admin.booking.sunworld') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-list me-1"></i>Xem đơn đã đặt
+                        </a>
+                    @else
+                        <a href="{{ route('sunworld.index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-search me-1"></i>Tìm kiếm vé khác
+                        </a>
+                    @endif
+
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-1"></i>Đóng
+                    </button>
                 </div>
-                @endif
-            </div>
-
-            <div class="modal-footer bg-light py-3">
-                @if($isAdmin)
-                    <a href="{{ route('admin.booking.sunworld') }}" class="btn btn-outline-primary">
-                        <i class="fas fa-list me-1"></i>Xem đơn đã đặt
-                    </a>
-                @else
-                    <a href="{{ route('sunworld.index') }}" class="btn btn-outline-secondary">
-                        <i class="fas fa-search me-1"></i>Tìm kiếm vé khác
-                    </a>
-                @endif
-
-                <button type="button" class="btn btn-success" data-bs-dismiss="modal">
-                    <i class="fas fa-check me-1"></i>Đóng
-                </button>
             </div>
         </div>
     </div>
-</div>
+
+    <!-- Modal Hết Vé -->
+    <div class="modal fade" id="outOfStockModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false"
+        aria-labelledby="outOfStockModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow modal-top">
+                <div class="modal-header bg-orange text-white py-3">
+                    <h5 class="modal-title" id="outOfStockModalLabel">
+                        <i class="fas fa-times-circle me-2"></i>Hết vé
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <div
+                            class="success-icon-circle mb-3 mx-auto bg-orange-subtle d-flex align-items-center justify-content-center">
+                            <i class="fas fa-times-circle text-orange"></i>
+                        </div>
+                        <h4 class="fw-bold text-orange mb-2">Rất tiếc, vé đã hết</h4>
+                        <p class="text-dark">Hiện tại không còn vé cho sự kiện này. Vui lòng thử lại sau.</p>
+                    </div>
+                </div>
+
+                <div class="modal-footer bg-light py-3">
+                    <button type="button" class="btn btn-orange" data-bs-dismiss="modal" aria-label="Close"
+                        onclick="reloadPage()">
+                        <i class="fas fa-check me-1"></i>Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 @endsection
 
 @push('page-scripts')
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Global variables
             let currentProductData = {};
 
             // Handle booking button click
-            $('.choose-performance').click(function() {
+            $('.choose-performance').click(function () {
                 // Extract product data
                 currentProductData = {
                     id: $(this).data('product-id'),
@@ -680,7 +768,6 @@
                     unitPrice: $(this).data('unit-price'),
                     publicPrice: $(this).data('public-price'),
                     performances: $(this).data('performances'),
-                    siteCode: $(this).data('site-code'),
                     personType: $(this).data('person-type') || 'ALL',
                     showtime: $(this).data('showtime') || '',
                     restaurantCode: $(this).data('restaurant-code') || '',
@@ -698,7 +785,7 @@
                 console.log(data);
 
                 // Set basic data
-                const siteCode = data.siteCode || "SBD";
+                const siteCode = data.performances?.length > 0 ? data.performances[0].siteCode || "SBD" : "SBD";
 
                 // Set form values
                 $('#selectedProductId').val(data.id);
@@ -734,7 +821,7 @@
             }
 
             // Handle step navigation
-            $('#nextStepBtn').click(function() {
+            $('#nextStepBtn').click(function () {
                 if (!validateStep1()) return;
 
                 // Update summary
@@ -742,7 +829,7 @@
                 showStep(2);
             });
 
-            $('#backStepBtn').click(function() {
+            $('#backStepBtn').click(function () {
                 showStep(1);
             });
 
@@ -803,14 +890,14 @@
                         });
 
                         const dateBtn = $(`
-                            <button type="button"
-                                class="btn rounded-pill px-3 py-2 performance-date ${(index === 0 && perf.status == "Active") ? 'active' : ''}"
-                                data-performance-id="${perf.performanceId}"
-                                data-start-date="${perf.startDate}"
-                                data-end-date="${perf.endDate}">
-                                ${formattedDate}
-                            </button>
-                        `);
+                                            <button type="button"
+                                            class="btn rounded-pill px-3 py-2 performance-date ${(index === 0 && perf.status == "Active") ? 'active' : ''}"
+                                            data-performance-id="${perf.performanceId}"
+                                            data-start-date="${perf.startDate}"
+                                            data-end-date="${perf.endDate}">
+                                            ${formattedDate}
+                                            </button>
+                                            `);
 
                         if (index === 0) {
                             $('#selectedPerformanceId').val(perf.performanceId);
@@ -820,7 +907,7 @@
                     });
 
                     // Handle date selection
-                    $('.performance-date').click(function() {
+                    $('.performance-date').click(function () {
                         $('.performance-date').removeClass('active');
                         $(this).addClass('active');
                         $('#selectedPerformanceId').val($(this).data('performance-id'));
@@ -831,7 +918,7 @@
             }
 
             // Quantity handlers
-            $('#decreaseBtn').click(function() {
+            $('#decreaseBtn').click(function () {
                 const currentVal = parseInt($('#ticketQuantity').val());
                 if (currentVal > 1) {
                     $('#ticketQuantity').val(currentVal - 1);
@@ -839,9 +926,9 @@
                 }
             });
 
-            $('#increaseBtn').click(function() {
+            $('#increaseBtn').click(function () {
                 const currentVal = parseInt($('#ticketQuantity').val());
-                if (currentVal < 50) {
+                if (currentVal < 10) {
                     $('#ticketQuantity').val(currentVal + 1);
                     updateTotal();
                 }
@@ -855,7 +942,7 @@
             }
 
             // Form submission
-            $('#submitBookingBtn').click(function() {
+            $('#submitBookingBtn').click(function () {
                 if (!validateForm()) return;
                 submitBooking();
             });
@@ -942,7 +1029,7 @@
                         clearBookingForm();
 
                         // Hiển thị modal thông báo thành công
-                        setTimeout(function() {
+                        setTimeout(function () {
                             $('#successModal').modal('show');
                         }, 500);
                     } else {
@@ -974,23 +1061,94 @@
                 return priceString.trim().replace('₫', '').replace(/\./g, '').replace(',', '.');
             }
         });
-    </script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const isAdmin = {{ $isAdmin ? 'true' : 'false' }};
-    if (isAdmin) {
-        document.getElementById('customerPhone').value = '{{ $user->phone ?? '0123456789' }}';
-    }
-});
-function showSuccessModal(bookingCode) {
-    document.getElementById('bookingCodeSuccess').innerText = bookingCode;
-    var successModal = new bootstrap.Modal(document.getElementById('successModal'));
-    successModal.show();
-}
 
+        
+    </script>
+   
+   <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const bookingModal = document.getElementById('bookingModal');
+        const selectedProductInput = document.getElementById('selectedProductId');
+
+        // B1: Khi nhấn "Đặt vé" -> lưu productId và gán vào modal
+        document.querySelectorAll('.book-ticket').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const productCode = this.dataset.productId;
+                selectedProductInput.value = productCode;
+
+                // Đồng thời gán lại data-ticket-id trong modal để đảm bảo tìm đúng
+                const ticketWrapper = document.querySelector('.remaining-tickets');
+                if (ticketWrapper) {
+                    ticketWrapper.setAttribute('data-ticket-id', productCode);
+                }
+            });
+        });
+
+        // B2: Khi modal mở hoàn toàn mới gọi API check-stock
+        bookingModal.addEventListener('shown.bs.modal', function () {
+            const productCode = selectedProductInput.value;
+            const todayFormatted = formatDate(new Date());
+
+            fetch('/check-stock', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({ productCode, date: todayFormatted })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("📦 Dữ liệu tồn kho:", data);
+
+                    const ticketWrapper = document.querySelector(`.remaining-tickets[data-ticket-id="${productCode}"]`);
+                    if (!ticketWrapper) {
+                        console.warn(`⚠️ Không tìm thấy phần tử .remaining-tickets cho productCode: ${productCode}`);
+                        return;
+                    }
+
+                    const ticketSpan = ticketWrapper.querySelector('.ticket-number');
+                    if (!ticketSpan) {
+                        console.warn('⚠️ Không tìm thấy .ticket-number trong .remaining-tickets');
+                        return;
+                    }
+
+                    ticketSpan.textContent = data.success ? data.remaining : 'Không có dữ liệu';
+                })
+                .catch(err => {
+                    console.error("❌ Lỗi gọi check-stock:", err);
+                });
+        });
+
+        // Helper: format ngày về dạng yyyy-mm-dd
+        function formatDate(date) {
+            return date.toISOString().split('T')[0];
+        }
+    });
+
+
+
+    document.getElementById('nextStepBtn').addEventListener('click', function () {
+        const ticketSpan = document.querySelector('#modalRemainingTickets .ticket-number');
+        const remaining = parseInt(ticketSpan?.textContent || '0', 10);
+
+        if (remaining <= 0) {
+            const outOfStockModal = new bootstrap.Modal(document.getElementById('outOfStockModal'));
+            outOfStockModal.show(); // Hiển thị modal hết vé
+        } else {
+            // Nếu còn vé thì chuyển qua bước tiếp theo
+            document.getElementById('ticketSelectionStep').classList.add('d-none');
+            document.getElementById('customerInfoStep').classList.remove('d-none');
+            document.getElementById('step1').classList.remove('active');$
+            document.getElementById('step2').classList.add('active');
+        }
+    });
+
+    // Hàm reload trang khi đóng modal
+    function reloadPage() {
+        window.location.reload();
+    }
 </script>
 
 
-
-    
 @endpush
