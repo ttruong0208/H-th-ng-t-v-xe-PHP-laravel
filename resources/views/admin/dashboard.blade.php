@@ -62,7 +62,7 @@
                 </div>
                 <div class="mt-5 flex items-center">
                     <div class="text-3xl font-bold ltr:mr-3 rtl:ml-3">
-                        <strong>{{ number_format($percentageNewUsers, 2) }}%</strong>
+                    <strong>{{ number_format($percentageNewUsers ?? 0, 2) }}%</strong>
                     </div>
 
                 </div>
@@ -299,7 +299,7 @@
                         <div class="relative mt-5">
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div class="col-span-1">
-                                    <h3>Tổng vé bus theo ngày:</h3>
+                                    <h3>Vé bus theo ngày:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -318,7 +318,7 @@
                                     </table>
                                 </div>
                                 <div class="col-span-1">
-                                    <h3>Tổng vé bus theo tháng:</h3>
+                                    <h3>Vé bus theo tháng:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -338,7 +338,7 @@
                                     </table>
                                 </div>
                                 <div class="col-span-1">
-                                    <h3>Tổng vé bus theo năm:</h3>
+                                    <h3>Vé bus theo năm:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -364,7 +364,7 @@
 
                                 <!-- Vé Sunworld -->
                                 <div class="col-span-1">
-                                    <h3>Tổng vé Sunworld theo ngày:</h3>
+                                    <h3>Vé Sunworld theo ngày:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -383,7 +383,7 @@
                                     </table>
                                 </div>
                                 <div class="col-span-1">
-                                    <h3>Tổng vé Sunworld theo tháng:</h3>
+                                    <h3>Vé Sunworld theo tháng:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -402,7 +402,7 @@
                                     </table>
                                 </div>
                                 <div class="col-span-1">
-                                    <h3>Tổng vé Sunworld theo năm:</h3>
+                                    <h3><Var></Var>é Sunworld theo năm:</h3>
                                     <table>
                                         <thead>
                                             <tr>

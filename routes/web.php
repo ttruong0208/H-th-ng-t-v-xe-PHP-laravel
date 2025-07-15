@@ -36,7 +36,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     })->name('admin');
     #login admin
     Route::get('/auth/logout', [AuthAdminController::class, 'doLogout'])->name('admin.auth.logout');
-
+    Route::get('/', [AdminBookingController::class, 'bookingOverview'])->name('admin');
+    
     Route::prefix('/user')->group(function () {
         Route::get('/', [UserController::class, 'index'])->name('admin.user');
         Route::get('/create', [UserController::class, 'create'])->name('admin.user.create');
@@ -134,6 +135,8 @@ Route::middleware('auth.admin')->prefix('/admin')->group(function () {
     });
     Route::get('/account/info', [AdminInfoController::class, 'index'])->name('account.info');
     Route::post('/admin/account/change-password', [AdminInfoController::class, 'changePassword'])->name('admin.account.change_password');
+    Route::get('/booking/sunworld-booking-quantity', [AdminBookingController::class, 'getBookingQuantity']);
+    Route::get('/booking/sales-by-category', [AdminBookingController::class, 'salesByCategory']);
 });
 // API routes for profile management
 Route::post('/api/admin/profile/avatar', [AdminInfoController::class, 'uploadAvatar'])->name('admin.profile.avatar');

@@ -1283,32 +1283,34 @@ class AdminBookingController extends Controller
     }
     public function getBookingQuantity()
     {
-        $data = DB::table('booking_sunworld')
-            ->select(DB::raw("JSON_UNQUOTE(JSON_EXTRACT(products, '$[0].usageDate')) as date"), DB::raw('COUNT(*) as quantity'))
-            ->groupBy('date')
-            ->orderBy('date')
-            ->get();
-
-        return response()->json($data);
+        try {
+            $data = DB::table('booking_sunworld')
+                ->selectRaw("DATE(JSON_UNQUOTE(JSON_EXTRACT(products, '$[0].usageDate'))) as date, COUNT(*) as quantity")
+                ->whereRaw("JSON_EXTRACT(products, '$[0].usageDate') IS NOT NULL")
+                ->groupBy('date')
+                ->orderBy('date')
+                ->get();
+    
+            return response()->json($data);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
     }
     public function salesByCategory()
-    {
+{
+    try {
         $bookings = DB::table('booking_sunworld')->select('products')->get();
-
         $categoryCounts = [];
 
         foreach ($bookings as $booking) {
             $products = json_decode($booking->products, true);
 
-            if (is_array($products)) {
+            if (json_last_error() === JSON_ERROR_NONE && is_array($products)) {
                 foreach ($products as $product) {
                     $category = $product['personType'] ?? 'Unknown';
                     $quantity = isset($product['quantity']) ? (int) $product['quantity'] : 1;
 
-                    if (!isset($categoryCounts[$category])) {
-                        $categoryCounts[$category] = 0;
-                    }
-                    $categoryCounts[$category] += $quantity;
+                    $categoryCounts[$category] = ($categoryCounts[$category] ?? 0) + $quantity;
                 }
             }
         }
@@ -1322,7 +1324,11 @@ class AdminBookingController extends Controller
         }
 
         return response()->json($result);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()], 500);
     }
+}
+
 
 
 
@@ -1555,7 +1561,10 @@ class AdminBookingController extends Controller
 
         $newUsers = User::whereBetween('created_at', [$start, $end])->count(); 
         $totalUsers = User::count(); 
-        $percentageNewUsers = $totalUsers > 0 ? ($newUsers / $totalUsers) * 100 : 0;
+
+        $percentageNewUsers = isset($newUsers, $totalUsers) && $totalUsers > 0
+            ? ($newUsers / $totalUsers) * 100
+            : 0;
 
         $bookings = Booking::where('status', 4) 
             ->where('type', 0) 
@@ -1593,7 +1602,7 @@ class AdminBookingController extends Controller
             'topBusRoutes' => $topBusRoutes,
             'sunStats' => $sunStats,
             'topSunworldTickets' => $topSunworldTickets,
-            'percentageNewUsers' => $percentageNewUsers, 
+            'percentageNewUsers' => $percentageNewUsers ?? 0,
             'totalBusTicketsPerDay' => $totalBusTicketsPerDay,
             'totalBusTicketsPerMonth' => $totalBusTicketsPerMonth,
             'totalBusTicketsPerYear' => $totalBusTicketsPerYear,
@@ -1601,7 +1610,7 @@ class AdminBookingController extends Controller
             'totalSunworldTicketsPerMonth' => $totalSunworldTicketsPerMonth,
             'totalSunworldTicketsPerYear' => $totalSunworldTicketsPerYear,
             'percentageBus' => $percentageBus ?? 0,
-    'percentageSunworld' => $percentageSunworld ?? 0,
+            'percentageSunworld' => $percentageSunworld ?? 0,
         ]);
     }
 
