@@ -288,57 +288,16 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="panel overflow-hidden">
+
                         <div class="flex items-center justify-between">
-                            <div>
-                                <div class="text-lg font-bold">Số Lượng vé</div>
-                                <div class="text-danger">Sbay travel</div>
-                            </div>
+                           
                         </div>
                         <div class="relative mt-5">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="grid grid-cols-1 gap-6">
+                                
+                                
                                 <div class="col-span-1">
-                                    <h3>Vé bus theo ngày:</h3>
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Ngày</th>
-                                                <th>Số lượng </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($totalBusTicketsPerDay as $ticket)
-                                                <tr>
-                                                    <td>{{ $ticket->day }}</td>
-                                                    <td>{{ $ticket->total }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-span-1">
-                                    <h3>Vé bus theo tháng:</h3>
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Tháng</th>
-                                                <th>Số lượng </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($totalBusTicketsPerMonth as $ticket)
-                                                <tr>
-                                                    <td>{{ $ticket->month }}</td>
-                                                    <td>{{ $ticket->year }}</td>
-                                                    <td>{{ $ticket->total }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-span-1">
-                                    <h3>Vé bus theo năm:</h3>
+                                    <h3>Vé bus đã thanh toán:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -359,50 +318,9 @@
                             </div>
                         </div>
                         <div class="relative mt-5">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-
-                                <!-- Vé Sunworld -->
+                            <div class="grid grid-cols-1 gap-6">
                                 <div class="col-span-1">
-                                    <h3>Vé Sunworld theo ngày:</h3>
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Ngày</th>
-                                                <th>Số lượng </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($totalSunworldTicketsPerDay as $ticket)
-                                                <tr>
-                                                    <td>{{ $ticket->day }}</td>
-                                                    <td>{{ $ticket->total }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-span-1">
-                                    <h3>Vé Sunworld theo tháng:</h3>
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th>Tháng</th>
-                                                <th>Số lượng </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($totalSunworldTicketsPerMonth as $ticket)
-                                                <tr>
-                                                    <td>{{ $ticket->month }}</td>
-                                                    <td>{{ $ticket->total }}</td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-span-1">
-                                    <h3><Var></Var>é Sunworld theo năm:</h3>
+                                    <h3><Var></Var>Vé Sunworld đã thanh toán:</h3>
                                     <table>
                                         <thead>
                                             <tr>
@@ -424,7 +342,7 @@
                             </div>
                         </div>
                     </div>
-
+                    
                 </div>
                 <div class="panel">
                     <div class="mb-5 text-lg font-bold">Vé SUNWORLD được ưa chuộng nhất</div>

@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use App\Models\OrderSunworld;
 use App\Helpers\SettingsHelper;
-use Illuminate\Support\Facades\DB;
 
 class SunworldSearchController extends Controller
 {
